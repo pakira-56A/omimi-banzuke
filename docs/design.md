@@ -67,7 +67,9 @@
 耳で中毒になるかがコンセプトなので、動画の見た目で投票してほしくない。
 
 - YouTube の規約で、次はできない: プレーヤーを隠して音だけ鳴らす、上に何かを重ねて隠す、200×200px より小さくする、画面を見ていない状態で再生する。
-- そのため「再生バーと秒数だけ」の表示は作れない。見せ方は未定。
+- そのため「再生バーと秒数だけ」の表示は作れない。
+- 見せ方: プレーヤーは 200×200px の小さい画面にして、その横に再生バーと秒数を大きく置く。
+- 一覧（番付・マイページ）にはサムネイルを出さない。
 - 出典: [Developer Policies](https://developers.google.com/youtube/terms/developer-policies)・[Required Minimum Functionality](https://developers.google.com/youtube/terms/required-minimum-functionality)
 
 ## 投稿のきまり
