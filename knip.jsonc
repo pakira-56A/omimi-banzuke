@@ -1,0 +1,8 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema-jsonc.json",
+  "ignoreIssues": {
+    // 上限値・部門・推しポイントは、画面より先に定数として決めてある。まだ使う画面が無いので未使用扱いになる。
+    // 画面が使い始めたら、この除外を消す
+    "src/lib/constants.ts": ["exports"]
+  }
+}

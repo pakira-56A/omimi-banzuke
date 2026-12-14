@@ -2,3 +2,13 @@
 node_modules/
 .next/
 .DS_Store
+
+# build / tool output
+/out/
+/build
+/coverage
+*.tsbuildinfo
+next-env.d.ts
+.vercel
+*.pem
+npm-debug.log*

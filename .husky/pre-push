@@ -1,0 +1,2 @@
+# push の前に、CI と同じ確認を手元で回す
+npm run check

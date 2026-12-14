@@ -40,4 +40,18 @@ flowchart LR
 ## 資料
 
 - 設計書: [docs/design.md](docs/design.md)
-- 今の段階: 画面のモックを作る前
+- 今の段階: 土台（Next.js・shadcn/ui・確認コマンド・CI）ができた。画面のモックはこれから
+
+## 開発
+
+Node は `.nvmrc` の版を使う。
+
+| コマンド | すること |
+|---|---|
+| `npm install` | 依存を入れる。push 前の確認（git フック）もここで有効になる |
+| `npm run dev` | 手元で画面を開く |
+| `npm run check` | lint・型チェック・未使用コード・重複・build をまとめて回す |
+
+- push の前に `npm run check` が自動で回る。
+- CI は下書きでない PR だけで回る。文書だけの変更では回らない。
+- 部門名・推しポイント・上限値は `src/lib/constants.ts` にまとめる。
