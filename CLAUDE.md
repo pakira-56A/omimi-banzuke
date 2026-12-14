@@ -31,4 +31,5 @@
 
 ## 除外の決まり
 - 重複の検出は `src/` だけ。`globals.css` は、明るい配色と暗い配色が同じ並びになるので外している
-- `constants.ts` の未使用は、画面がまだ無いので `knip.jsonc` で外している。画面が使い始めたら除外を消す
+- `src/components/ui/`（shadcn が生成した部品）の未使用 export は `knip.jsonc` で外している
+- `constants.ts` の `LIMITS` はまだ画面で使わへんので `/** @public */` を付けている。使い始めたら消す
