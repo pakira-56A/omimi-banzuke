@@ -40,7 +40,7 @@ flowchart LR
 ## 資料
 
 - 設計書: [docs/design.md](docs/design.md)
-- 今の段階: 土台（Next.js・shadcn/ui・確認コマンド・CI）ができた。画面のモックはこれから
+- 今の段階: 土台（Next.js・shadcn/ui・確認コマンド・CI）ができた。画面のモックは番付（トップ）画面とヘッダー・フッターまで
 
 ## 開発
 

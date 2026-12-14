@@ -15,6 +15,8 @@ export const OSHI_POINTS = [
   { id: "rhythm", label: "リズム" },
 ] as const;
 
+// まだ画面で使ってへん。使い始めたら下の @public を消す
+/** @public */
 export const LIMITS = {
   searchesPerUserPerDay: 5,
   maxViewCount: 3_000_000,
@@ -22,3 +24,22 @@ export const LIMITS = {
   playerSizePx: 200,
   youtubeDataRetentionDays: 30,
 } as const;
+
+export type CategoryId = (typeof CATEGORIES)[number]["id"];
+export type OshiPointId = (typeof OSHI_POINTS)[number]["id"];
+
+export const APP_CATCHPHRASE = "なーんかリピートしちゃう、お耳の依存先みつけてみましょう";
+
+export const APP_DESCRIPTION = [
+  "マイナーやのに何回もリピートしてしまう曲を、投稿・投票して集めるアプリ。",
+  "動画の面白さやなく、耳で中毒になるかで投票する。",
+] as const;
+
+export const FOOTER_NAV = [
+  { id: "home", emoji: "🏠", label: "ホーム", href: "/" },
+  // 画面を作ったら href を足す
+  { id: "post", emoji: "➕", label: "投稿", href: null },
+  { id: "mypage", emoji: "👤", label: "マイページ", href: null },
+] as const;
+
+export const MENU_ITEMS = ["マイページ", "利用規約・プライバシーポリシー", "ログアウト"] as const;
