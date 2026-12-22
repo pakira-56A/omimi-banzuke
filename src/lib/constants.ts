@@ -15,8 +15,6 @@ export const OSHI_POINTS = [
   { id: "rhythm", label: "リズム" },
 ] as const;
 
-// まだ画面で使ってへん。使い始めたら下の @public を消す
-/** @public */
 export const LIMITS = {
   searchesPerUserPerDay: 5,
   maxViewCount: 3_000_000,
@@ -38,7 +36,7 @@ export const APP_DESCRIPTION = [
 export const FOOTER_NAV = [
   { id: "home", emoji: "🏠", label: "ホーム", href: "/" },
   // 画面を作ったら href を足す
-  { id: "post", emoji: "➕", label: "投稿", href: null },
+  { id: "post", emoji: "➕", label: "投稿", href: "/post" },
   { id: "mypage", emoji: "👤", label: "マイページ", href: null },
 ] as const;
 
