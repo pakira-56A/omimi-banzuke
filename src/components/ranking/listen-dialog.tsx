@@ -46,7 +46,7 @@ export function ListenDialog({ songs }: { songs: Song[] }) {
 
   return (
       <Dialog open={open} onOpenChange={setOpen}>
-        <DialogTrigger render={<Button className={UI_STYLES.primaryButton} />}>
+        <DialogTrigger render={<Button className={`${UI_STYLES.primaryButton} font-bold`} />}>
           <Play aria-hidden fill="currentColor" /> {LISTEN.buttonLabel}
         </DialogTrigger>
         <DialogContent>

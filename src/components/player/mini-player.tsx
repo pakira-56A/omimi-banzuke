@@ -42,13 +42,7 @@ function SeekGauge({ playing }: { playing: boolean }) {
     return () => clearInterval(timer);
   }, [playing]);
   return (
-    <div className="space-y-0.5">
-      <p
-        className="text-right text-sm font-light text-green-900 tabular-nums sm:text-xs"
-        aria-hidden
-      >
-        -{remainingText(seconds)}
-      </p>
+    <div className="flex items-center gap-2">
       <input
         type="range"
         min={0}
@@ -57,8 +51,14 @@ function SeekGauge({ playing }: { playing: boolean }) {
         style={gaugeStyle((seconds / MOCK_SONG_SECONDS) * 100)}
         aria-label={PLAYER.seek}
         onChange={(e) => setSeconds(Number(e.target.value))}
-        className={UI_STYLES.miniPlayerVolume}
+        className={`${UI_STYLES.miniPlayerVolume} min-w-0 flex-1`}
       />
+      <p
+        className="shrink-0 text-sm font-light text-green-900 tabular-nums sm:text-xs"
+        aria-hidden
+      >
+        -{remainingText(seconds)}
+      </p>
     </div>
   );
 }
