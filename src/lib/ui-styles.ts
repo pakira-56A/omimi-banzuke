@@ -95,7 +95,10 @@ export const UI_STYLES = {
   songCard: "relative bg-white ring-0",
   // 順位の数字（オレンジ）
   rankNumber:
-    "order-1 w-7 max-sm:self-center sm:order-none shrink-0 text-center text-lg font-bold tabular-nums text-orange-600",
+    "shrink-0 whitespace-nowrap text-center text-lg font-bold tabular-nums text-orange-600",
+  // 順位とお気に入り数のまとまり（スマホは横並びでサムネの右、PC はサムネの左に 順位／ハート／票数 を縦並び）
+  rankColumn:
+    "order-1 flex shrink-0 items-center gap-2 max-sm:self-center sm:order-none sm:w-10 sm:flex-col sm:gap-0.5",
   // タブ名の件数バッジ（スマホはタブ名の下、それ以外は右隣）（選択中は白地・緑文字に反転）
   tabCount:
     "ml-1 max-sm:ml-0 inline-flex min-w-5 items-center justify-center rounded-full bg-green-900 px-1.5 text-xs font-bold text-white group-data-active/count:bg-white group-data-active/count:text-green-900",
@@ -132,10 +135,10 @@ export const UI_STYLES = {
     "group order-2 inline-flex size-9 shrink-0 sm:absolute sm:right-3 sm:bottom-3 sm:order-none cursor-pointer items-center justify-center rounded-lg text-pink-500 hover:bg-pink-500 hover:text-white",
   // Xシェアボタン（お気に入り数がある一覧用。スマホでは件数の右隣に並べる）
   xShareButtonBesideCount:
-    "group order-2 inline-flex size-9 shrink-0 sm:absolute sm:right-14 sm:bottom-3 sm:order-none cursor-pointer items-center justify-center rounded-lg hover:bg-gray-600",
-  // お気に入り数（ピンク）
+    "group order-2 max-sm:ml-auto inline-flex size-9 shrink-0 sm:absolute sm:right-14 sm:bottom-3 sm:order-none cursor-pointer items-center justify-center rounded-lg hover:bg-gray-600",
+  // お気に入り数（ピンク。スマホでは順位の右隣に横並び）
   favoriteCount:
-    "order-2 ml-auto max-sm:self-center shrink-0 sm:order-none sm:ml-0 text-sm font-bold tabular-nums text-pink-500",
+    "inline-flex items-center gap-1 whitespace-nowrap max-sm:flex-row sm:flex-col sm:gap-0 shrink-0 text-sm font-bold tabular-nums text-pink-500",
   // アイコンだけのボタンにホバーしたとき出る機能名の吹き出し（対象ボタンの真上に固定表示）
   iconTooltip:
     "pointer-events-none fixed z-[9999] -translate-x-1/2 -translate-y-full -mt-2.5 whitespace-nowrap rounded-md bg-gray-400 px-2 py-1 text-xs font-bold text-white after:-bottom-1 after:absolute after:left-1/2 after:size-2 after:-translate-x-1/2 after:rotate-45 after:bg-gray-400 after:content-['']",

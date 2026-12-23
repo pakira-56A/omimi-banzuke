@@ -34,10 +34,13 @@ export function SongRow({
     <Card size="sm" className={UI_STYLES.songCard}>
       <CardContent className="flex flex-wrap items-start gap-x-3 gap-y-2 sm:flex-nowrap">
         {isRanking && (
-          <span className={UI_STYLES.rankNumber}>
-            {rank}
-            <span className="sr-only">位</span>
-          </span>
+          <div className={UI_STYLES.rankColumn}>
+            <span className={UI_STYLES.rankNumber}>
+              {rank}
+              <span className="text-sm">位</span>
+            </span>
+            <FavoriteCount count={song.favoriteCount} />
+          </div>
         )}
         <SongThumbnailButton queue={queue} index={rank - 1} />
         <div className="order-4 min-w-0 basis-full space-y-1.5 sm:order-none sm:basis-0 sm:flex-1">
@@ -69,7 +72,6 @@ export function SongRow({
             )}
           </div>
         </div>
-        {isRanking && <FavoriteCount count={song.favoriteCount} />}
         <XShareButton
           title={song.title}
           songId={song.id}
