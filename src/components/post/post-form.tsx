@@ -119,12 +119,11 @@ export function PostForm() {
         </h2>
         <div
           className={cn(
-            "flex flex-col items-start gap-2 sm:flex-row sm:items-center sm:gap-3",
+            "flex flex-wrap items-center gap-3",
             urlDone && UI_STYLES.sectionDisabled,
           )}
           inert={urlDone}
         >
-          <p className="text-sm font-light text-orange-600">URL をコピーして貼ってね</p>
           <a
             href={youtubeHref}
             target="_blank"
@@ -135,6 +134,7 @@ export function PostForm() {
             <Image src="/yt-logo-white.png" alt="" width={84} height={28} />
             <ExternalLinkIcon aria-hidden="true" />
           </a>
+          <p className="text-sm font-light text-orange-600">URL をコピーして貼ってね</p>
         </div>
         <div className="relative">
           {urlInvalid ? (
