@@ -40,7 +40,7 @@ export const UI_STYLES = {
   counter:
     "pointer-events-none absolute bottom-2 right-3 text-xs text-gray-400",
   // 吹き出し（入力欄の右上に、手前のボタンに被って出す。下向きのしっぽ付き）
-  bubble: `${BUBBLE_BASE} bg-orange-300 font-light text-green-900 after:bg-orange-300`,
+  bubble: `${BUBBLE_BASE} bg-orange-300 font-bold text-green-900 after:bg-orange-300`,
   // 入力エラーの吹き出し（bubble と同じ形で、色だけ赤系）
   bubbleError: `${BUBBLE_BASE} bg-red-100 font-bold text-red-700 after:bg-red-100`,
   // 未入力の必須項目のラベルのハイライト（黄色の背景）
