@@ -1,6 +1,6 @@
 "use client";
 
-import { ExternalLinkIcon } from "lucide-react";
+import { ExternalLinkIcon, XIcon } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
@@ -202,8 +202,21 @@ export function PostForm() {
             }}
             aria-invalid={urlInvalid || urlOver}
             aria-describedby="url-hint"
-            className={cn(UI_STYLES.textInput, "h-11")}
+            className={cn(UI_STYLES.textInput, UI_STYLES.inputWithClear, "h-11")}
           />
+          {url !== "" ? (
+            <button
+              type="button"
+              aria-label="URLを消す"
+              className={UI_STYLES.clearButton}
+              onClick={() => {
+                setUrl("");
+                setChecked(null);
+              }}
+            >
+              <XIcon aria-hidden="true" className="size-4" />
+            </button>
+          ) : null}
         </div>
       </section>
 
