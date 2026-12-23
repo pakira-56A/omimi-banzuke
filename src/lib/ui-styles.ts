@@ -69,7 +69,7 @@ export const UI_STYLES = {
   // ランキングの1曲の枠（オレンジの細枠）
   songCard: "border border-orange-300 bg-white",
   // 順位の数字（オレンジ）
-  rankNumber: "w-7 shrink-0 text-center text-lg font-bold tabular-nums text-orange-600",
+  rankNumber: "order-1 w-7 sm:order-none shrink-0 text-center text-lg font-bold tabular-nums text-orange-600",
   // 曲名（深緑の太字）
   songTitle: "line-clamp-2 font-bold break-words text-green-900",
   // 「by アイコン 名前」の投稿者表示
@@ -77,7 +77,7 @@ export const UI_STYLES = {
   // 投稿者のアイコン（丸・画像が無いときは頭文字）
   avatar: "flex size-5 shrink-0 items-center justify-center overflow-hidden rounded-full bg-orange-300 text-[10px] font-bold text-white",
   // 票数（ピンク）
-  votes: "shrink-0 text-sm font-bold tabular-nums text-pink-500",
+  votes: "order-2 ml-auto shrink-0 sm:order-none sm:ml-0 text-sm font-bold tabular-nums text-pink-500",
   // 推しポイントの小さいバッジ
   badge: "bg-green-100 text-green-900",
   // 副ボタン（白地・オレンジ枠）
@@ -110,7 +110,7 @@ export const UI_STYLES = {
   // 音量スライダー（つまみと軌道をオレンジに）
   miniPlayerVolume: "h-1 w-full cursor-pointer accent-orange-400",
   // サムネイルボタン（16:9・角丸・読み込み前は薄いグレー。ホバーで少し拡大）
-  thumbButton: "group relative block aspect-video w-28 shrink-0 cursor-pointer overflow-hidden rounded-lg bg-gray-200 sm:w-36",
+  thumbButton: "group relative order-3 block aspect-video w-full shrink-0 sm:order-none cursor-pointer overflow-hidden rounded-lg bg-gray-200 sm:w-36",
   // サムネイル画像（ホバーで少し明るく・拡大）
   thumbImage: "size-full object-cover transition duration-200 group-hover:scale-105 group-hover:brightness-110",
   // サムネイルの上の再生アイコンの丸（中央・半透明の黒丸）

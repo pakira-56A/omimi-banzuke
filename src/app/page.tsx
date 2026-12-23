@@ -6,7 +6,7 @@ import { UI_STYLES } from "@/lib/ui-styles";
 export default function Home() {
   return (
     <main className="mx-auto w-full max-w-3xl flex-1 space-y-6 px-4 py-6">
-      <section className="space-y-2">
+      <section className="space-y-2 text-center">
         <h1 className={UI_STYLES.pageTitle}>{APP_NAME}</h1>
         <p className="font-bold text-orange-600 [word-break:auto-phrase]">{APP_CATCHPHRASE}</p>
       </section>

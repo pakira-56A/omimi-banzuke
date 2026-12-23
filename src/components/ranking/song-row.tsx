@@ -11,13 +11,13 @@ export function SongRow({ rank, queue }: { rank: number; queue: Song[] }) {
   const song = queue[rank - 1];
   return (
     <Card size="sm" className={UI_STYLES.songCard}>
-      <CardContent className="flex items-start gap-3">
+      <CardContent className="flex flex-wrap items-start gap-x-3 gap-y-2 sm:flex-nowrap">
         <span className={UI_STYLES.rankNumber}>
           {rank}
           <span className="sr-only">位</span>
         </span>
         <SongThumbnailButton queue={queue} index={rank - 1} />
-        <div className="min-w-0 flex-1 space-y-1.5">
+        <div className="order-4 min-w-0 basis-full space-y-1.5 sm:order-none sm:basis-0 sm:flex-1">
           <h2 className={UI_STYLES.songTitle}>{song.title}</h2>
           <p className={UI_STYLES.byline}>
             by <UserAvatar name={song.postedBy} iconUrl={song.postedByIconUrl} />
