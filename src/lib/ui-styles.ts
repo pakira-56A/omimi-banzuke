@@ -57,9 +57,15 @@ export const UI_STYLES = {
   pageTitle: "text-xl font-bold text-green-900",
   // ページの説明文（深緑の細字）
   pageText: "text-sm font-light text-green-900",
-  // 部門タブ（選択中は深緑背景・太字白文字。ホバーは薄い緑）
+  // 部門タブの並び（レコード箱の仕切り板が並ぶ帯。スマホは横スクロールでスナップ）
+  tabList:
+    "group-data-horizontal/tabs:h-auto w-full snap-x snap-mandatory justify-start gap-1 overflow-x-auto rounded-none bg-transparent p-0 px-1 pt-3",
+  // 部門タブ1枚=仕切り板（黒白・等幅ラベル。選択中は持ち上がって白黒反転。ホバーでも少し持ち上がる）
   tabTrigger:
-    "h-9 cursor-pointer text-xs text-green-900 hover:bg-green-100 data-active:bg-green-900 data-active:font-bold data-active:text-white",
+    "h-auto min-w-24 flex-none shrink-0 translate-y-1.5 -rotate-1 cursor-pointer snap-start rounded-t-xl rounded-b-none border-2 border-b-0 border-black bg-white px-3 py-2 font-mono text-[11px] font-bold tracking-wide text-black transition-transform duration-200 hover:-translate-y-0.5 hover:bg-white hover:text-black data-active:z-10 data-active:-translate-y-1 data-active:rotate-0 data-active:bg-black data-active:py-3 data-active:text-white",
+  // 仕切り板の下の箱（段ボール色の枠。ランキングが入る）
+  recordBox:
+    "rounded-b-xl border-4 border-amber-700 bg-amber-100 p-3 shadow-[inset_0_6px_0_0_rgba(120,53,15,0.25)]",
   // ランキングの1曲の枠（オレンジの細枠）
   songCard: "border border-orange-300 bg-white",
   // 順位の数字（オレンジ）

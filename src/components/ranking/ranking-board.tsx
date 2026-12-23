@@ -15,7 +15,7 @@ export function RankingBoard({ songs }: { songs: Song[] }) {
 
   return (
     <Tabs defaultValue={CATEGORIES[0].id} className="gap-4">
-      <TabsList className="w-full">
+      <TabsList className={UI_STYLES.tabList}>
         {CATEGORIES.map((category) => (
           <TabsTrigger key={category.id} value={category.id} className={UI_STYLES.tabTrigger}>
             {category.emoji} {category.label}
@@ -30,7 +30,7 @@ export function RankingBoard({ songs }: { songs: Song[] }) {
       </div>
 
       {CATEGORIES.map((category) => (
-        <TabsContent key={category.id} value={category.id}>
+        <TabsContent key={category.id} value={category.id} className={UI_STYLES.recordBox}>
           <RankingList songs={rankSongs(songs, category.id, oshiPoints)} />
         </TabsContent>
       ))}
