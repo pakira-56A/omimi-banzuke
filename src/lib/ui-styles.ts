@@ -115,21 +115,24 @@ export const UI_STYLES = {
   // Xシェアボタン（カード右下。ふだんは背景なし・薄い黒ロゴ・影あり、ホバーでグレー背景・白ロゴ・影なし）
   xShareButton:
     "group absolute right-3 bottom-3 inline-flex size-9 cursor-pointer items-center justify-center rounded-lg hover:bg-gray-600",
-  // Xシェアの左隣のボタン（お気に入り解除・投稿編集）。ふだんは背景なし、ホバーでページの基調色の背景・白アイコン
+  // 右端のボタン（お気に入り解除）。ふだんは背景なし、ホバーでページの基調色の背景・白アイコン
   songActionButton:
-    "group absolute right-12 bottom-3 inline-flex size-9 cursor-pointer items-center justify-center rounded-lg text-green-900 hover:bg-green-900 hover:text-white",
-  // 削除ボタン（編集ボタンのさらに左隣）
+    "group absolute right-3 bottom-3 inline-flex size-9 cursor-pointer items-center justify-center rounded-lg text-green-900 hover:bg-green-900 hover:text-white",
+  // 編集ボタン（削除の左隣）
+  songEditButton:
+    "group absolute right-14 bottom-3 inline-flex size-9 cursor-pointer items-center justify-center rounded-lg text-green-900 hover:bg-green-900 hover:text-white",
+  // 削除ボタン（右端。左へ 編集・Xシェア の順。ボタン同士は 0.5rem あける）
   songDeleteButton:
-    "group absolute right-[5.25rem] bottom-3 inline-flex size-9 cursor-pointer items-center justify-center rounded-lg text-green-900 hover:bg-green-900 hover:text-white",
+    "group absolute right-3 bottom-3 inline-flex size-9 cursor-pointer items-center justify-center rounded-lg text-green-900 hover:bg-green-900 hover:text-white",
   // ホバー前後でアイコンを切り替える（片方を隠す）
   iconBeforeHover: "size-5 group-hover:hidden",
   iconAfterHover: "hidden size-5 group-hover:block",
   // お気に入り登録ボタン（ランキング一覧用。Xシェアの左隣。スマホでは票数の右・Xシェアの左に並べる）
   favoriteButton:
-    "group order-2 inline-flex size-9 shrink-0 sm:absolute sm:right-12 sm:bottom-3 sm:order-none cursor-pointer items-center justify-center rounded-lg text-pink-500 hover:bg-pink-500 hover:text-white",
+    "group order-2 inline-flex size-9 shrink-0 sm:absolute sm:right-3 sm:bottom-3 sm:order-none cursor-pointer items-center justify-center rounded-lg text-pink-500 hover:bg-pink-500 hover:text-white",
   // Xシェアボタン（票数がある一覧用。スマホでは票数の右隣に並べる）
   xShareButtonBesideVotes:
-    "group order-2 inline-flex size-9 shrink-0 sm:absolute sm:right-3 sm:bottom-3 sm:order-none cursor-pointer items-center justify-center rounded-lg hover:bg-gray-600",
+    "group order-2 inline-flex size-9 shrink-0 sm:absolute sm:right-14 sm:bottom-3 sm:order-none cursor-pointer items-center justify-center rounded-lg hover:bg-gray-600",
   // 票数（ピンク）
   votes:
     "order-2 ml-auto max-sm:self-center shrink-0 sm:order-none sm:ml-0 text-sm font-bold tabular-nums text-pink-500",
@@ -139,8 +142,8 @@ export const UI_STYLES = {
   // 虫眼鏡ボタンだけ、吹き出しをボタンの下に出す
   iconTooltipBelow:
     "pointer-events-none fixed z-[9999] -translate-x-1/2 mt-2.5 whitespace-nowrap rounded-md bg-gray-400 px-2 py-1 text-xs font-bold text-white after:-top-1 after:absolute after:left-1/2 after:size-2 after:-translate-x-1/2 after:rotate-45 after:bg-gray-400 after:content-['']",
-  // 推しポイントの小さいバッジ
-  badge: "bg-green-100 text-green-900",
+  // 推しポイントの表示（「#推しポイント」・背景なし）
+  oshiTag: "text-xs font-medium text-green-900",
   // 副ボタン（白地・オレンジ枠）
   secondaryButton:
     "cursor-pointer border-orange-300 bg-white text-orange-600 shadow-md hover:bg-orange-50 hover:text-orange-600 hover:shadow-none",

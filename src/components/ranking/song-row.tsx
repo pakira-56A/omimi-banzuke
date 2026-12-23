@@ -10,14 +10,12 @@ import {
   TrashIcon,
   TrashSimpleIcon,
 } from "@phosphor-icons/react/ssr";
-import { Badge } from "@/components/ui/badge";
 import { XShareButton } from "@/components/ranking/x-share-button";
 import { Card, CardContent } from "@/components/ui/card";
 import { MOCK_FAVORITE_SONG_IDS, OSHI_POINTS, SONG_ROW_ACTIONS } from "@/lib/constants";
 import { userPath } from "@/lib/user-path";
 import type { RowVariant, Song } from "@/lib/songs";
 import { UI_STYLES } from "@/lib/ui-styles";
-import { cn } from "@/lib/utils";
 
 export function SongRow({
   rank,
@@ -49,9 +47,7 @@ export function SongRow({
                 song.oshiPoints.includes(point.id),
               ).map((point) => (
                 <li key={point.id}>
-                  <Badge variant="secondary" className={cn(UI_STYLES.badge)}>
-                    {point.label}
-                  </Badge>
+                  <span className={UI_STYLES.oshiTag}>#{point.label}</span>
                 </li>
               ))}
             </ul>
@@ -73,6 +69,18 @@ export function SongRow({
           </div>
         </div>
         {isRanking && <p className={UI_STYLES.votes}>{song.votes}票</p>}
+        <XShareButton
+          title={song.title}
+          songId={song.id}
+          besideVotes={isRanking}
+          className={
+            variant === "mine"
+              ? "right-[6.25rem]"
+              : variant === "favorites"
+                ? "right-14"
+                : undefined
+          }
+        />
         {isRanking && (
           <button
             type="button"
@@ -106,17 +114,12 @@ export function SongRow({
               <TrashSimpleIcon weight="fill" className={UI_STYLES.iconBeforeHover} aria-hidden />
               <TrashIcon weight="fill" className={UI_STYLES.iconAfterHover} aria-hidden />
             </button>
-            <button type="button" aria-label={SONG_ROW_ACTIONS.edit} className={UI_STYLES.songActionButton}>
+            <button type="button" aria-label={SONG_ROW_ACTIONS.edit} className={UI_STYLES.songEditButton}>
               <PencilSimpleIcon weight="fill" className={UI_STYLES.iconBeforeHover} aria-hidden />
               <PencilSimpleLineIcon weight="fill" className={UI_STYLES.iconAfterHover} aria-hidden />
             </button>
           </>
         )}
-        <XShareButton
-          title={song.title}
-          songId={song.id}
-          besideVotes={isRanking}
-        />
       </CardContent>
     </Card>
   );

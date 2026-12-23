@@ -2,7 +2,6 @@ import Link from "next/link";
 import { UserAvatar } from "@/components/common/user-avatar";
 import { SongThumbnailButton } from "@/components/ranking/song-thumbnail-button";
 import { ActionButtons } from "@/components/song-detail/action-buttons";
-import { Badge } from "@/components/ui/badge";
 import { CATEGORIES, OSHI_POINTS, SONG_DETAIL } from "@/lib/constants";
 import type { Song } from "@/lib/songs";
 import { UI_STYLES } from "@/lib/ui-styles";
@@ -23,9 +22,7 @@ export function SongDetailCard({ song }: { song: Song }) {
         <ul className={UI_STYLES.oshiList} aria-label={SONG_DETAIL.oshiPointsLabel}>
           {OSHI_POINTS.filter((p) => song.oshiPoints.includes(p.id)).map((p) => (
             <li key={p.id}>
-              <Badge variant="secondary" className={UI_STYLES.badge}>
-                {p.label}
-              </Badge>
+              <span className={UI_STYLES.oshiTag}>#{p.label}</span>
             </li>
           ))}
         </ul>

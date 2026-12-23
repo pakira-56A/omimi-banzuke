@@ -16,7 +16,7 @@ export function SongThumbnailButton({ queue, index, className }: { queue: Song[]
   const song = queue[index];
 
   return (
-    <button type="button" className={cn(UI_STYLES.thumbButton, className)} aria-label={THUMBNAIL.playLabel(song.title)} onClick={() => playFrom(queue, index)}>
+    <button type="button" className={cn(UI_STYLES.thumbButton, className)} aria-label={THUMBNAIL.playLabel()} onClick={() => playFrom(queue, index)}>
       {!failed && (
         // eslint-disable-next-line @next/next/no-img-element -- 外部の YouTube 画像。最適化は不要
         <img src={thumbnailUrl(song.videoId)} alt={song.title} loading="lazy" className={UI_STYLES.thumbImage} onError={() => setFailed(true)} />

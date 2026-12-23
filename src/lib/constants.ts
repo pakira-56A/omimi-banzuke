@@ -47,7 +47,7 @@ export const MOCK_MY_SONG_IDS = ["s01", "s04", "d01", "d03", "l02"] as const;
 
 // マイページのプロフィール編集モーダルの文言
 export const PROFILE_EDIT = {
-  button: "プロフィールを編集",
+  button: "編集",
   title: "プロフィールを編集",
   iconLabel: "ユーザーアイコン",
   nameLabel: "ユーザー名",
@@ -93,7 +93,7 @@ export const MOCK_LOGIN_USER = "こたつ番長";
 
 // 曲カードのサムネイルボタンの文言
 export const THUMBNAIL = {
-  playLabel: (title: string) => `${title}を再生`,
+  playLabel: () => "再生",
 } as const;
 
 // 再生中の小窓の文言
@@ -101,14 +101,14 @@ export const PLAYER = {
   label: "再生中",
   play: "再生",
   pause: "停止",
-  prev: "前の曲",
-  next: "次の曲",
+  prev: "前へ",
+  next: "次へ",
   volume: "音量",
   seek: "再生位置",
-  close: "再生を終了",
-  collapse: "小さく表示",
-  expand: "大きく表示",
-  share: "再生中の曲をXでシェアする",
+  close: "終了",
+  collapse: "縮小",
+  expand: "拡大",
+  share: "シェア",
 } as const;
 
 // 投稿できたときのフラッシュメッセージ
@@ -132,8 +132,8 @@ export const SONG_DETAIL = {
 
 // 一覧の各行にあるボタンの読み上げ名
 export const SONG_ROW_ACTIONS = {
-  unfavorite: "お気に入りを解除する",
-  favorite: "お気に入りに登録する",
-  edit: "投稿を編集する",
-  remove: "投稿を削除する",
+  unfavorite: "解除",
+  favorite: "登録",
+  edit: "編集",
+  remove: "削除",
 } as const;

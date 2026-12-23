@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { cn } from "@/lib/utils";
 import { buildXShareUrl } from "@/lib/x-share";
 import { UI_STYLES } from "@/lib/ui-styles";
 
@@ -9,25 +10,28 @@ export function XShareButton({
   songId,
   besideVotes = false,
   detail = false,
+  className,
 }: {
   title: string;
   songId: string;
   besideVotes?: boolean;
   detail?: boolean; // 詳細画面用の見た目（グレー枠・横幅いっぱい）
+  className?: string; // 並び位置の上書き（右からの距離）
 }) {
   return (
     <a
       href={buildXShareUrl(title, songId)}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Xでシェアする"
-      className={
+      aria-label="シェア"
+      className={cn(
         detail
           ? UI_STYLES.xShareButtonDetail
           : besideVotes
             ? UI_STYLES.xShareButtonBesideVotes
-            : UI_STYLES.xShareButton
-      }
+            : UI_STYLES.xShareButton,
+        className,
+      )}
     >
       <Image
         src="/x-logo-black.png"
