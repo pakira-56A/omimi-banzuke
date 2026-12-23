@@ -79,16 +79,6 @@ export function ListenDialog({ songs }: { songs: Song[] }) {
           </div>
 
           <div>
-            <p className={UI_STYLES.listenGroupTitle}>{LISTEN.targetLabel}</p>
-            <RadioGroup<ListenTargetId> name="listen-target" options={LISTEN.targets} value={filter.target} onChange={(target) => update({ target })} />
-          </div>
-
-          <div>
-            <p className={UI_STYLES.listenGroupTitle}>{LISTEN.orderLabel}</p>
-            <RadioGroup<ListenOrderId> name="listen-order" options={LISTEN.orders} value={filter.order} onChange={(order) => update({ order })} />
-          </div>
-
-          <div>
             <p className={UI_STYLES.listenGroupTitle}>{LISTEN.excludeLabel}</p>
             <div className="flex flex-wrap gap-2">
               <label className={UI_STYLES.selectCheckbox}>
@@ -100,6 +90,16 @@ export function ListenDialog({ songs }: { songs: Song[] }) {
                 {LISTEN.excludeFavorites}
               </label>
             </div>
+          </div>
+
+          <div>
+            <p className={UI_STYLES.listenGroupTitle}>{LISTEN.orderLabel}</p>
+            <RadioGroup<ListenOrderId> name="listen-order" options={LISTEN.orders} value={filter.order} onChange={(order) => update({ order })} />
+          </div>
+
+          <div>
+            <p className={UI_STYLES.listenGroupTitle}>{LISTEN.targetLabel}</p>
+            <RadioGroup<ListenTargetId> name="listen-target" options={LISTEN.targets} value={filter.target} onChange={(target) => update({ target })} />
           </div>
 
           <DialogFooter className="items-center justify-center bg-transparent sm:justify-center">
