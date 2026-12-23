@@ -28,11 +28,6 @@ export type OshiPointId = (typeof OSHI_POINTS)[number]["id"];
 
 export const APP_CATCHPHRASE = "なーんかリピートしちゃう曲を投稿・投票しよう！";
 
-export const APP_DESCRIPTION = [
-  "マイナーやのに何回もリピートしてしまう曲を、投稿・投票して集めるアプリ。",
-  "動画の面白さやなく、耳で中毒になるかで投票する。",
-] as const;
-
 export const FOOTER_NAV = [
   { id: "home", emoji: "🏠", label: "ホーム", href: "/" },
   // 画面を作ったら href を足す
