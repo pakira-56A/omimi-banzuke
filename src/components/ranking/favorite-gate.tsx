@@ -1,10 +1,9 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { useMockAuth } from "@/components/layout/mock-auth";
-import { MOCK_LOGIN_USER } from "@/lib/constants";
+import { useIsOwner, useMockAuth } from "@/components/layout/mock-auth";
 
-// お気に入りボタンは、ログイン中で、かつ自分の投稿ではないカードにだけ出す
+// お気に入りボタンは、ログイン中で、かつ自分の投稿ではないカードにだけ出す（一覧・詳細で共通）
 export function FavoriteGate({
   postedBy,
   children,
@@ -13,6 +12,7 @@ export function FavoriteGate({
   children: ReactNode;
 }) {
   const { loggedIn } = useMockAuth();
-  if (!loggedIn || postedBy === MOCK_LOGIN_USER) return null;
+  const isOwner = useIsOwner(postedBy);
+  if (!loggedIn || isOwner) return null;
   return children;
 }

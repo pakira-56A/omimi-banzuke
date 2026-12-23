@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import {
   Dialog,
   DialogContent,
+  DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
@@ -18,8 +19,9 @@ import { DELETE_POST, SONG_ROW_ACTIONS } from "@/lib/constants";
 import { UI_STYLES } from "@/lib/ui-styles";
 import { cn } from "@/lib/utils";
 
-// 削除ボタン。押すと確認モーダル→「削除」で完了メッセージを出してマイページへ（モックなので実際には消えない）
-export function DeleteButton() {
+// 削除ボタン。押すと確認モーダル→「削除」で完了メッセージを出してマイページへ（モックなので実際には消えない）。
+// 詳細画面は文字つきのボタン、マイページ一覧（iconOnly）はごみ箱のアイコンだけ。モーダルと完了メッセージは同じ
+export function DeleteButton({ songTitle, iconOnly = false }: { songTitle: string; iconOnly?: boolean }) {
   const router = useRouter();
   const [open, setOpen] = useState(false);
 
@@ -33,18 +35,23 @@ export function DeleteButton() {
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger
         render={
-          <button
-            type="button"
-            className={cn(UI_STYLES.detailActionBase, UI_STYLES.detailActionOwner, "px-4")}
-          />
+          iconOnly ? (
+            <button type="button" aria-label={SONG_ROW_ACTIONS.remove} className={UI_STYLES.songDeleteButton} />
+          ) : (
+            <button
+              type="button"
+              className={cn(UI_STYLES.detailActionBase, UI_STYLES.detailActionOwner, "px-4")}
+            />
+          )
         }
       >
-        <HoverIconSwap before={TrashSimpleIcon} after={TrashIcon} detail />
-        {SONG_ROW_ACTIONS.remove}
+        <HoverIconSwap before={TrashSimpleIcon} after={TrashIcon} detail={!iconOnly} />
+        {!iconOnly && SONG_ROW_ACTIONS.remove}
       </DialogTrigger>
       <DialogContent>
         <DialogHeader className={UI_STYLES.listenHeader}>
           <DialogTitle className={UI_STYLES.listenTitle}>{DELETE_POST.confirm}</DialogTitle>
+          <DialogDescription className={UI_STYLES.deleteTarget}>{songTitle}</DialogDescription>
         </DialogHeader>
         <DialogFooter className="items-center justify-center bg-transparent sm:justify-center">
           <Button variant="outline" onClick={() => setOpen(false)}>

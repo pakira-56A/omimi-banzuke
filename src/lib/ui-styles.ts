@@ -88,6 +88,8 @@ export const UI_STYLES = {
   profileIconPreview: "flex size-20 items-center justify-center overflow-hidden rounded-full border-2 border-green-900 bg-green-100 text-green-900",
   listenHeader: "text-center",
   listenTitle: "font-bold",
+  // 削除確認モーダルの、消す曲の名前（深緑の太字）
+  deleteTarget: "font-bold text-green-900",
   // 推しポイントのチェックボックス（選択済みは部門ボタンと同じ見た目）
   selectCheckbox: `flex cursor-pointer items-center gap-1 rounded-lg border px-2 py-1 sm:gap-2 sm:px-3 ${SELECT_BASE} has-[:not(:checked)]:hover:bg-green-100 has-[:checked]:bg-green-900 has-[:checked]:hover:bg-green-700 has-[:checked]:font-bold has-[:checked]:text-white`,
   // チェックボックス本体

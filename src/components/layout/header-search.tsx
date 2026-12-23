@@ -1,8 +1,8 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
 import { SearchIcon } from "lucide-react";
+import { NewPostLink } from "@/components/post/new-post-link";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { HEADER, SEARCH_EMPTY_MESSAGE, SEARCH_NEW_POST_LABEL } from "@/lib/constants";
@@ -106,9 +106,7 @@ export function HeaderSearch({ titles }: { titles: Suggestion[] }) {
           ) : (
             <div id={listId}>
               <p className={UI_STYLES.suggestEmpty}>{SEARCH_EMPTY_MESSAGE}</p>
-              <Link href="/post/create" className={UI_STYLES.newPostButton}>
-                {SEARCH_NEW_POST_LABEL}
-              </Link>
+              <NewPostLink>{SEARCH_NEW_POST_LABEL}</NewPostLink>
             </div>
           )}
         </div>

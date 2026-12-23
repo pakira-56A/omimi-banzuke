@@ -11,10 +11,9 @@ import {
   UserCircleIcon,
 } from "@phosphor-icons/react/ssr";
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
-import { toast } from "sonner";
-import { useMockAuth } from "@/components/layout/mock-auth";
-import { FOOTER_NAV, LOGIN_REQUIRED_MESSAGE } from "@/lib/constants";
+import { usePathname } from "next/navigation";
+import { useRequireLogin } from "@/components/layout/mock-auth";
+import { FOOTER_NAV } from "@/lib/constants";
 import { UI_STYLES } from "@/lib/ui-styles";
 
 // あるある神経衰弱と同じ：メニュー名は太字、アイコンは常に塗りつぶし、ホバーで背景色と文字・アイコン色を反転。今いる画面も反転させる
@@ -42,16 +41,10 @@ const ITEM_STYLES = {
 } as const;
 
 export function SiteFooter() {
-  const { loggedIn } = useMockAuth();
-  const router = useRouter();
+  const requireLogin = useRequireLogin();
   const pathname = usePathname();
-  // あるある神経衰弱と同じ：未ログインでログイン後のメニューを押したら、メッセージを出してホームへ戻す
-  const guard = (needsLogin: boolean) => (e: React.MouseEvent) => {
-    if (!needsLogin || loggedIn) return;
-    e.preventDefault();
-    toast.error(LOGIN_REQUIRED_MESSAGE);
-    router.push("/");
-  };
+  // ログイン後のメニューだけ、未ログインなら止める（確かめ方は mock-auth の1か所）
+  const guard = (needsLogin: boolean) => (needsLogin ? requireLogin : undefined);
   return (
     <footer className="fixed inset-x-0 bottom-0 z-40 border-t bg-background pb-[env(safe-area-inset-bottom)]">
       <nav className="mx-auto max-w-3xl px-4 py-1">

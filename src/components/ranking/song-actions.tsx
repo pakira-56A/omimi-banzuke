@@ -5,12 +5,11 @@ import {
   HeartBreakIcon,
   PencilSimpleIcon,
   PencilSimpleLineIcon,
-  TrashIcon,
-  TrashSimpleIcon,
 } from "@phosphor-icons/react/ssr";
 import { HoverIconSwap } from "@/components/common/hover-icon-swap";
 import { FavoriteGate } from "@/components/ranking/favorite-gate";
 import { XShareButton } from "@/components/ranking/x-share-button";
+import { DeleteButton } from "@/components/song-detail/delete-button";
 import { MOCK_FAVORITE_SONG_IDS, SONG_ROW_ACTIONS } from "@/lib/constants";
 import type { RowVariant, Song } from "@/lib/songs";
 import { UI_STYLES } from "@/lib/ui-styles";
@@ -47,9 +46,7 @@ export function SongActions({ song, variant }: { song: Song; variant: RowVariant
           <Link href={`/post/edit?id=${song.id}`} aria-label={SONG_ROW_ACTIONS.edit} className={UI_STYLES.songEditButton}>
             <HoverIconSwap before={PencilSimpleIcon} after={PencilSimpleLineIcon} />
           </Link>
-          <button type="button" aria-label={SONG_ROW_ACTIONS.remove} className={UI_STYLES.songDeleteButton}>
-            <HoverIconSwap before={TrashSimpleIcon} after={TrashIcon} />
-          </button>
+          <DeleteButton songTitle={song.title} iconOnly />
         </>
       )}
     </div>

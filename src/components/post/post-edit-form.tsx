@@ -40,7 +40,7 @@ export function PostEditForm() {
         onCommentChange={setComment}
       />
       <div className="flex items-center justify-between gap-2">
-        <DeleteButton />
+        <DeleteButton songTitle={song.title} />
         <SubmitButton
           disabled={category === null || oshiPoints.length === 0}
           onClick={() => {
