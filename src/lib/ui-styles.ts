@@ -70,8 +70,8 @@ export const UI_STYLES = {
   // 仕切り板の下の箱（上の深緑の帯が選択中タブと一続き。枠も影も深緑系。フォーカス時だけ控えめな緑の輪）
   recordBox:
     "-mt-4 rounded-b-xl border-2 border-t-[10px] border-green-900 bg-amber-100 p-3 shadow-none outline-none focus-visible:ring-2 focus-visible:ring-green-700/40",
-  // ランキングの1曲の枠（オレンジの細枠）
-  songCard: "relative bg-white",
+  // ランキングの1曲の枠（白地・外枠なし）
+  songCard: "relative bg-white ring-0",
   // 順位の数字（オレンジ）
   rankNumber:
     "order-1 w-7 sm:order-none shrink-0 text-center text-lg font-bold tabular-nums text-orange-600",
