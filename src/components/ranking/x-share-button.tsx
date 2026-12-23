@@ -8,10 +8,12 @@ export function XShareButton({
   title,
   songId,
   besideVotes = false,
+  detail = false,
 }: {
   title: string;
   songId: string;
   besideVotes?: boolean;
+  detail?: boolean; // 詳細画面用の見た目（グレー枠・横幅いっぱい）
 }) {
   const params = new URLSearchParams({
     text: `\n#${APP_NAME}\n${title}\n${SITE_URL}/songs/${songId}`,
@@ -23,7 +25,11 @@ export function XShareButton({
       rel="noopener noreferrer"
       aria-label="Xでシェアする"
       className={
-        besideVotes ? UI_STYLES.xShareButtonBesideVotes : UI_STYLES.xShareButton
+        detail
+          ? UI_STYLES.xShareButtonDetail
+          : besideVotes
+            ? UI_STYLES.xShareButtonBesideVotes
+            : UI_STYLES.xShareButton
       }
     >
       <Image

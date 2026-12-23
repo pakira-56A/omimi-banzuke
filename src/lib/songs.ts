@@ -9,6 +9,7 @@ export type Song = {
   category: CategoryId;
   oshiPoints: OshiPointId[];
   votes: number;
+  comment?: string; // 投稿者の推し文（詳細画面に出す。無い曲は出さない）
   postedAt: string; // ISO 8601
 };
 

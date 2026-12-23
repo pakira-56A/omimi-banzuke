@@ -99,3 +99,16 @@ export const POSTED_MESSAGE = "投稿できたよ！";
 
 // モック用の1曲の長さ（秒）。本実装では YouTube の動画情報に差し替える
 export const MOCK_SONG_SECONDS = 200;
+
+// 投稿詳細画面の文言
+export const SONG_DETAIL = {
+  oshiPointsLabel: "推しポイント",
+  by: "by",
+  favorite: "お気に入り",
+  favoriteLabel: "お気に入りに追加",
+  vote: "投票",
+  voteLabel: "この曲に投票する",
+  reportLead:
+    "動画が削除・非公開になっている場合や、曲と無関係な投稿・不適切な内容を見つけた場合は、下のボタンから運営へお知らせください。",
+  reportButton: "問題を通報する",
+} as const;
