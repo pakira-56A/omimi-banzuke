@@ -19,7 +19,7 @@ export function OshiFilter({ value, onChange, label = "推しポイントで絞�
       className="flex-wrap"
     >
       {OSHI_POINTS.map((point) => (
-        <ToggleGroupItem key={point.id} value={point.id} className={UI_STYLES.selectButton}>
+        <ToggleGroupItem key={point.id} value={point.id} className={UI_STYLES.selectButtonCompact}>
           {point.label}
         </ToggleGroupItem>
       ))}
