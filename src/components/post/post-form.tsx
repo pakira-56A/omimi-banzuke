@@ -5,7 +5,7 @@ import { useState } from "react";
 import { CandidateList } from "@/components/post/candidate-list";
 import { CategoryPicker } from "@/components/post/category-picker";
 import { SearchForm } from "@/components/post/search-form";
-import { OshiFilter } from "@/components/ranking/oshi-filter";
+import { OshiCheckboxes } from "@/components/post/oshi-checkboxes";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { UI_STYLES } from "@/lib/ui-styles";
@@ -74,16 +74,16 @@ export function PostForm() {
       <section className="space-y-4">
         <h2 className="text-lg font-bold">曲のことを教える</h2>
         <div className="space-y-2">
-          <p className="text-sm font-medium">これを聞くと何が出る？（1つ）</p>
+          <p className="text-sm font-medium">これを聞くと何が出る？</p>
           <CategoryPicker value={category} onChange={setCategory} />
         </div>
         <div className="space-y-2">
-          <p className="text-sm font-medium">これのどこ推し？（1つ以上）</p>
-          <OshiFilter value={oshiPoints} onChange={setOshiPoints} label="これのどこ推し？" />
+          <p className="text-sm font-medium">これのどこ推し？</p>
+          <OshiCheckboxes value={oshiPoints} onChange={setOshiPoints} />
         </div>
         <div className="space-y-1">
           <label htmlFor="comment" className={UI_STYLES.formLabel}>
-            推し文（任意・{LIMITS.oshiCommentMaxLength}文字まで）
+            推し文（任意）
           </label>
           <Input
             id="comment"
