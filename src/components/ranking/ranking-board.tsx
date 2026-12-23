@@ -12,8 +12,10 @@ import type { RowVariant, Song } from "@/lib/songs";
 
 export function RankingBoard({ songs, variant = "ranking", actions }: { songs: Song[]; variant?: RowVariant; actions?: ReactNode }) {
   const [oshiPoints, setOshiPoints] = useState<OshiPointId[]>([]);
-  const [view, setView] = useState<HomeViewId>("popular");
+  const [view, setView] = useState<HomeViewId>("posted")
+  const [popularHover, setPopularHover] = useState(false);
   const isRanking = variant === "ranking";
+  const hot = isRanking && (view === "popular" || popularHover);
   const listFor = (categoryId: (typeof CATEGORIES)[number]["id"]) => {
     const ranked = rankSongs(songs, categoryId, oshiPoints);
     return isRanking && view === "posted" ? sortByNewest(ranked) : ranked;
@@ -27,14 +29,18 @@ export function RankingBoard({ songs, variant = "ranking", actions }: { songs: S
       </div>
 
       {isRanking && (
-        <div className={UI_STYLES.viewToggle} role="group" aria-label="表示の切り替え">
+        <div className={hot ? UI_STYLES.viewToggleHot : UI_STYLES.viewToggle} role="group" aria-label="表示の切り替え">
           {HOME_VIEWS.map((item) => (
             <button
               key={item.id}
               type="button"
               aria-pressed={view === item.id}
               onClick={() => setView(item.id)}
-              className={UI_STYLES.viewToggleButton}
+              onMouseEnter={item.id === "popular" ? () => setPopularHover(true) : undefined}
+              onMouseLeave={item.id === "popular" ? () => setPopularHover(false) : undefined}
+              onFocus={item.id === "popular" ? () => setPopularHover(true) : undefined}
+              onBlur={item.id === "popular" ? () => setPopularHover(false) : undefined}
+              className={hot ? UI_STYLES.viewToggleButtonHot : UI_STYLES.viewToggleButton}
             >
               {item.label}
             </button>
@@ -54,7 +60,7 @@ export function RankingBoard({ songs, variant = "ranking", actions }: { songs: S
       </TabsList>
 
       {CATEGORIES.map((category) => (
-        <TabsContent key={category.id} value={category.id} className={UI_STYLES.recordBox}>
+        <TabsContent key={category.id} value={category.id} className={hot ? UI_STYLES.recordBoxHot : UI_STYLES.recordBox}>
           <div className="mb-3">
             <OshiFilter value={oshiPoints} onChange={setOshiPoints} />
           </div>

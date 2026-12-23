@@ -92,8 +92,8 @@ export const LISTEN = {
 
 // ホームの表示切り替え（人気順 / 投稿一覧）
 export const HOME_VIEWS = [
-  { id: "popular", label: "人気順" },
   { id: "posted", label: "投稿一覧" },
+  { id: "popular", label: "人気順" },
 ] as const;
 export type HomeViewId = (typeof HOME_VIEWS)[number]["id"];
 

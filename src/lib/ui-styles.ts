@@ -88,6 +88,10 @@ export const UI_STYLES = {
   viewToggle: "inline-flex self-start overflow-hidden rounded-full border-2 border-green-900 bg-white",
   viewToggleButton:
     "px-4 py-1.5 text-sm font-bold text-green-900 transition-colors aria-pressed:bg-green-900 aria-pressed:text-white",
+  // 人気順にホバー／選択中のときの切替UI（お気に入りと同じピンク）
+  viewToggleHot: "inline-flex self-start overflow-hidden rounded-full border-2 border-pink-500 bg-white",
+  viewToggleButtonHot:
+    "px-4 py-1.5 text-sm font-bold text-pink-500 transition-colors aria-pressed:bg-pink-500 aria-pressed:text-white",
   tabList:
     "group-data-horizontal/tabs:h-auto w-full items-end justify-start gap-1 rounded-none bg-transparent p-0 pt-1",
   // 部門タブ1枚=仕切り板（深緑・等幅ラベル。選択中は深緑に白文字で、下の箱の上帯とつながる）
@@ -96,6 +100,9 @@ export const UI_STYLES = {
   // 仕切り板の下の箱（上の深緑の帯が選択中タブと一続き。枠も影も深緑系。フォーカス時だけ控えめな緑の輪）
   recordBox:
     "-mt-4 rounded-b-xl border-2 border-t-[10px] border-green-900 bg-amber-100 p-3 shadow-none outline-none focus-visible:ring-2 focus-visible:ring-green-700/40",
+  // 人気順にホバー／選択中のときの箱（背景だけ薄いピンク）
+  recordBoxHot:
+    "-mt-4 rounded-b-xl border-2 border-t-[10px] border-green-900 bg-pink-50 p-3 shadow-none outline-none focus-visible:ring-2 focus-visible:ring-green-700/40",
   // ランキングの1曲の枠（白地・外枠なし）
   songCard: "relative bg-white ring-0",
   // 再生中の投稿カードの縁（オレンジ）
