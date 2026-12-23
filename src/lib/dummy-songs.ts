@@ -1,3 +1,4 @@
+import { MOCK_FAVORITE_SONG_IDS } from "@/lib/constants";
 import type { Song } from "@/lib/songs";
 
 // 画面モック用の架空の曲。DB につないだら、このファイルと getSongs の呼び出し元を差し替える
@@ -38,4 +39,11 @@ export function getPosterNames(): string[] {
 // 投稿詳細ページを事前に作るための曲 ID の一覧
 export function getSongIds(): string[] {
   return SONGS.map((song) => song.id);
+}
+
+// お気に入り一覧用（モックは固定の曲。新しい投稿が上）
+export function getFavoriteSongs(): Song[] {
+  return SONGS.filter((song) => (MOCK_FAVORITE_SONG_IDS as readonly string[]).includes(song.id)).sort((a, b) =>
+    b.postedAt.localeCompare(a.postedAt),
+  );
 }

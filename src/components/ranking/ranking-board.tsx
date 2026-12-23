@@ -23,7 +23,7 @@ export function RankingBoard({ songs, variant = "ranking" }: { songs: Song[]; va
         {CATEGORIES.map((category) => (
           <TabsTrigger key={category.id} value={category.id} className={UI_STYLES.tabTrigger}>
             <span className="whitespace-nowrap">{category.emoji}<span className="ml-0.5">{category.label}</span></span>
-            {variant === "user" && (
+            {variant !== "ranking" && (
               <span className={UI_STYLES.tabCount}>{rankSongs(songs, category.id, oshiPoints).length}</span>
             )}
           </TabsTrigger>

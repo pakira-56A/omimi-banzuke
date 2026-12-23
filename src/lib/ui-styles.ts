@@ -28,7 +28,9 @@ export const UI_STYLES = {
   footerIcon: "size-6 fill-current",
   footerToneHome: "text-green-600 hover:bg-green-600",
   footerTonePost: "text-orange-500 hover:bg-orange-500",
-  footerToneMypage: "text-pink-500 hover:bg-pink-500",
+  footerToneFavorites: "text-pink-500 hover:bg-pink-500",
+  // あるある神経衰弱のマイページ（#00cee8）に近い水色
+  footerToneMypage: "text-cyan-400 hover:bg-cyan-400",
   searchButton: "h-auto min-h-8 self-stretch bg-clip-border px-3 py-0",
   // 入力フォームの入力欄（選択中は枠より薄い色の輪・オレンジの太枠・深緑の太字・影なし）
   textInput:

@@ -35,8 +35,12 @@ export const FOOTER_NAV = [
   { id: "home", label: "ホーム", href: "/" },
   // 画面を作ったら href を足す
   { id: "post", label: "投稿", href: "/post" },
+  { id: "favorites", label: "お気に入り", href: "/favorites" },
   { id: "mypage", label: "マイページ", href: null },
 ] as const;
+
+// お気に入り一覧のモックで「お気に入り済み」にする曲の id（本実装では DB のお気に入りに差し替える）
+export const MOCK_FAVORITE_SONG_IDS = ["s01", "s03", "d01", "d03", "d04", "l01", "l02"] as const;
 
 export const MENU_ITEMS = [
   "利用規約",

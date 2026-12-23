@@ -3,6 +3,8 @@ import {
   ChatCenteredIcon,
   HouseIcon,
   HouseSimpleIcon,
+  HeartIcon,
+  HeartbeatIcon,
   UserCircleGearIcon,
   UserCircleIcon,
 } from "@phosphor-icons/react/ssr";
@@ -22,6 +24,11 @@ const ITEM_STYLES = {
     HoverIcon: ChatCenteredDotsIcon,
     tone: UI_STYLES.footerTonePost,
   },
+  favorites: {
+    Icon: HeartIcon,
+    HoverIcon: HeartbeatIcon,
+    tone: UI_STYLES.footerToneFavorites,
+  },
   mypage: {
     Icon: UserCircleIcon,
     HoverIcon: UserCircleGearIcon,
@@ -33,7 +40,7 @@ export function SiteFooter() {
   return (
     <footer className="fixed inset-x-0 bottom-0 z-40 border-t bg-background pb-[env(safe-area-inset-bottom)]">
       <nav className="mx-auto max-w-3xl px-4 py-1">
-        <ul className="grid grid-cols-3 gap-2">
+        <ul className="grid grid-cols-4 gap-2">
           {FOOTER_NAV.map((item) => {
             const { Icon, HoverIcon, tone } = ITEM_STYLES[item.id];
             const className = `${UI_STYLES.footerItem} ${tone}`;

@@ -189,3 +189,10 @@
   --color-green-900: var(--color-green-600);
   --color-green-700: var(--color-green-500);
 }
+
+/* お気に入り一覧ページ：緑の部分をピンク（pink-500）に差し替える */
+.favorites-page-pink {
+  --color-green-900: var(--color-pink-500);
+  --color-green-700: var(--color-pink-600);
+  --color-green-100: var(--color-pink-100);
+}

@@ -45,7 +45,7 @@ export function SongRow({
                 </li>
               ))}
             </ul>
-            {isRanking && (
+            {variant !== "user" && (
               <p className={UI_STYLES.byline}>
                 by{" "}
                 <Link
