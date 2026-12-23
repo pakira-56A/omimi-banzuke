@@ -23,6 +23,12 @@ function gaugeStyle(percent: number): CSSProperties {
   return { "--gauge-percent": `${percent}%` } as CSSProperties;
 }
 
+// 残り秒数を mm:ss にする
+function remainingText(seconds: number): string {
+  const left = MOCK_SONG_SECONDS - seconds;
+  return `${String(Math.floor(left / 60)).padStart(2, "0")}:${String(left % 60).padStart(2, "0")}`;
+}
+
 function SeekGauge({ playing }: { playing: boolean }) {
   const [seconds, setSeconds] = useState(0);
   useEffect(() => {
@@ -34,16 +40,21 @@ function SeekGauge({ playing }: { playing: boolean }) {
     return () => clearInterval(timer);
   }, [playing]);
   return (
-    <input
-      type="range"
-      min={0}
-      max={MOCK_SONG_SECONDS}
-      value={seconds}
-      style={gaugeStyle((seconds / MOCK_SONG_SECONDS) * 100)}
-      aria-label={PLAYER.seek}
-      onChange={(e) => setSeconds(Number(e.target.value))}
-      className={UI_STYLES.miniPlayerVolume}
-    />
+    <div className="space-y-0.5">
+      <p className="text-right text-xs font-light tabular-nums" aria-hidden>
+        -{remainingText(seconds)}
+      </p>
+      <input
+        type="range"
+        min={0}
+        max={MOCK_SONG_SECONDS}
+        value={seconds}
+        style={gaugeStyle((seconds / MOCK_SONG_SECONDS) * 100)}
+        aria-label={PLAYER.seek}
+        onChange={(e) => setSeconds(Number(e.target.value))}
+        className={UI_STYLES.miniPlayerVolume}
+      />
+    </div>
   );
 }
 
@@ -100,9 +111,9 @@ export function MiniPlayer() {
       <SeekGauge key={current.id} playing={playing} />
       <div className="flex items-center gap-2 text-green-900">
         {volume === 0 ? (
-          <VolumeX className="size-5 shrink-0" aria-hidden />
+          <VolumeX className="size-5 shrink-0" strokeWidth={1.5} aria-hidden />
         ) : (
-          <Volume2 className="size-5 shrink-0" aria-hidden />
+          <Volume2 className="size-5 shrink-0" strokeWidth={1.5} aria-hidden />
         )}
         <input
           type="range"
@@ -115,7 +126,7 @@ export function MiniPlayer() {
           className={`${UI_STYLES.miniPlayerVolume} flex-1`}
         />
         <span
-          className="w-8 shrink-0 text-right text-xs font-bold tabular-nums"
+          className="w-8 shrink-0 text-right text-xs font-light tabular-nums"
           aria-hidden
         >
           {volume}
