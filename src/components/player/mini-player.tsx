@@ -31,6 +31,7 @@ export function MiniPlayer() {
       />
       <section
         aria-label={PLAYER.label}
+        data-mini-player
         className={`${UI_STYLES.miniPlayer} ${collapsed ? UI_STYLES.miniPlayerCompact : ""}`}
       >
         <div className="flex items-center gap-2">

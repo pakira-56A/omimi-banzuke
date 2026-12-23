@@ -17,34 +17,44 @@ const SELECT_BASE =
 export const UI_STYLES = {
   // Google ログインのボタン（白い丸ボタン・影つき・ホバーでオレンジ枠）
   googleLoginButton:
-    "h-8 gap-1 rounded-full border border-input bg-white px-3 font-semibold text-gray-400 drop-shadow-md hover:border-orange-500 hover:bg-white hover:drop-shadow-none",
+    "h-8 gap-1 rounded-full border border-input bg-white px-3 font-semibold text-gray-500 drop-shadow-md hover:border-orange-700 hover:bg-white hover:drop-shadow-none",
   // 検索フォーム全体（あるある神経衰弱と同じく横長にせず、入力欄＋ボタンで 11rem 程度。ヘッダー内では中央寄せ）
   searchRoot: "relative flex w-44 min-w-0 gap-0.5",
-  // 検索フォームの入力欄（選択中は枠より薄い色の輪・ピンクの枠・深緑の太字）
+  // 検索フォームの入力欄（ピンクの枠・深緑の太字。選択中の輪は globals.css の共通の輪）
   searchInput:
-    "h-8 w-full rounded-md border-pink-300 focus-visible:border-pink-300 focus-visible:ring-pink-200 pl-2 text-green-900 font-bold shadow-none placeholder:text-xs placeholder:font-normal placeholder:text-gray-400",
+    "h-8 w-full rounded-md border-pink-500 focus-visible:border-pink-500 focus-visible:ring-0 pl-2 text-green-900 font-bold shadow-none placeholder:text-xs placeholder:font-normal placeholder:text-gray-500",
   // 投稿フォームのボタン（入力欄の枠と同じオレンジ）。ホバー前は影つき＋少し薄い、ホバー後は影なし＋濃い
-  primaryButton: `${BUTTON_BASE} bg-orange-400 hover:bg-orange-600`,
+  primaryButton: `${BUTTON_BASE} bg-orange-700 hover:bg-orange-800`,
   // YouTube へ遷移するボタン（YouTube の赤＋白ロゴ＋外部リンクアイコン。素材は templates/assets/youtube-brand。余白もここに含む）
-  youtubeButton: `${BUTTON_BASE} min-h-11 gap-0 bg-[#ff4d4d] pl-0 pr-2 hover:bg-[#ff0000]`,
+  youtubeButton: `${BUTTON_BASE} min-h-11 gap-0 bg-[#cc0000] pl-0 pr-2 hover:bg-[#a30000]`,
   // ヘッダーの検索ボタン（ピンク）。ホバーの動きは primaryButton と同じ
-  headerButton: `${BUTTON_BASE} bg-pink-400 hover:bg-pink-600`,
-  // フッターのメニュー：通常は色文字＋色アイコン、ホバーで背景色と文字・アイコン色を反転（アイコンは常に塗りつぶし）
+  headerButton: `${BUTTON_BASE} bg-pink-600 hover:bg-pink-700`,
+  // フッターのメニュー：通常は色文字＋色アイコン、ホバーと今いる画面（aria-current）は背景色と文字・アイコン色を反転（アイコンは常に塗りつぶし）
   footerItem:
-    "group flex h-14 w-full cursor-pointer flex-col items-center justify-center gap-0.5 rounded-lg text-xs font-bold drop-shadow-md hover:text-white hover:drop-shadow-none",
+    "group flex h-14 w-full cursor-pointer flex-col items-center justify-center gap-0.5 rounded-lg text-xs font-bold drop-shadow-md hover:text-white hover:drop-shadow-none aria-[current=page]:text-white aria-[current=page]:drop-shadow-none",
   footerIcon: "size-6 fill-current",
-  footerToneHome: "text-green-600 hover:bg-green-600",
-  footerTonePost: "text-orange-500 hover:bg-orange-500",
-  footerToneFavorites: "text-pink-500 hover:bg-pink-500",
-  // あるある神経衰弱のマイページ（#00cee8）に近い水色
-  footerToneMypage: "text-cyan-600 hover:bg-cyan-600",
+  footerToneHome: "text-green-700 hover:bg-green-700 aria-[current=page]:bg-green-700",
+  footerTonePost: "text-orange-700 hover:bg-orange-700 aria-[current=page]:bg-orange-700",
+  footerToneFavorites: "text-pink-700 hover:bg-pink-700 aria-[current=page]:bg-pink-700",
+  // あるある神経衰弱のマイページ（#00cee8）に近い水色（白地で読める濃さ）
+  footerToneMypage: "text-cyan-700 hover:bg-cyan-700 aria-[current=page]:bg-cyan-700",
   searchButton: "h-auto min-h-8 self-stretch bg-clip-border px-3 py-0",
-  // 入力フォームの入力欄（選択中は枠より薄い色の輪・オレンジの太枠・深緑の太字・影なし）
+  // ヘッダー左のロゴ（ログイン後。ピンク、ホバーでオレンジ）
+  headerLogo:
+    "flex shrink-0 flex-col items-center font-bold text-pink-700 drop-shadow-md hover:text-orange-700 hover:drop-shadow-none",
+  // ヘッダー右の「メニュー」（縦3点のオレンジのアイコン＋白い角丸のドロップダウン）
+  headerMenuButton: "flex size-8 items-center justify-center text-orange-700 drop-shadow-md hover:drop-shadow-none",
+  headerMenuList: "absolute right-0 top-full z-10 mt-6 w-[210px] rounded-xl bg-white p-2 shadow-lg",
+  headerMenuItem: "w-full rounded-lg px-3 py-2 text-left text-sm font-bold hover:bg-yellow-50 text-orange-700 hover:text-red-700",
+  headerMenuLogout: "w-full rounded-lg px-3 py-2 text-left text-sm font-bold hover:bg-yellow-50 text-gray-500",
+  // トップのキャッチコピー（オレンジの太字・1行）
+  catchphrase: "whitespace-nowrap text-[clamp(11px,3.6vw,16px)] font-bold text-orange-700 sm:text-base",
+  // 入力フォームの入力欄（オレンジの太枠・深緑の太字・影なし。選択中の輪は globals.css の共通の輪）
   textInput:
-    "rounded-md border-2 border-orange-300 focus-visible:border-orange-300 focus-visible:ring-orange-200 text-sm font-bold text-green-900 shadow-none placeholder:font-normal placeholder:text-gray-400",
+    "rounded-md border-2 border-orange-600 focus-visible:border-orange-600 focus-visible:ring-0 text-sm font-bold text-green-900 shadow-none placeholder:font-normal placeholder:text-gray-500",
   // 入力欄の右端の×（44px角のタップ領域。文字と重ならんよう入力欄に右余白 inputWithClear を付ける）
   clearButton:
-    "absolute right-0 top-0 flex size-11 items-center justify-center rounded-md text-gray-400 hover:text-orange-600",
+    "absolute right-0 top-0 flex size-11 items-center justify-center rounded-md text-gray-500 hover:text-orange-700",
   inputWithClear: "pr-12",
   // 画面の区切り枠（どちらか一方を選ぶ2択のまとまりを囲む）
   sectionBox: "space-y-4 rounded-lg bg-white p-4",
@@ -54,7 +64,7 @@ export const UI_STYLES = {
   formLabel: "block text-xs font-bold text-black",
   // 入力欄の文字数表示（グレー・入力欄の右下に重ねる）
   counter:
-    "pointer-events-none absolute bottom-2 right-3 text-xs text-gray-400",
+    "pointer-events-none absolute bottom-2 right-3 text-xs text-gray-500",
   // 吹き出し（入力欄の右上に、手前のボタンに被って出す。下向きのしっぽ付き）
   bubble: `${BUBBLE_BASE} bg-orange-300 font-bold text-green-900 after:bg-orange-300`,
   // 入力エラーの吹き出し（bubble と同じ形で、色だけ赤系）
@@ -73,7 +83,7 @@ export const UI_STYLES = {
   // 絞り込みモーダルの「N曲を再生」ボタン
   listenPlay: "h-10 px-6 text-base sm:h-11 sm:px-7",
   // マイページの歯車ボタン（絞り込んで再生するボタンの右隣）
-  gearButton: "size-10 shrink-0 cursor-pointer rounded-full border-0 bg-transparent text-green-900 hover:bg-cyan-600 hover:text-white sm:size-12",
+  gearButton: "size-10 shrink-0 cursor-pointer rounded-full border-0 bg-transparent text-green-900 hover:bg-cyan-700 hover:text-white sm:size-12",
   // プロフィール編集のアイコンのプレビュー（丸）
   profileIconPreview: "flex size-20 items-center justify-center overflow-hidden rounded-full border-2 border-green-900 bg-green-100 text-green-900",
   listenHeader: "text-center",
@@ -83,7 +93,7 @@ export const UI_STYLES = {
   // チェックボックス本体
   checkbox: "size-4 accent-green-900",
   // 入力欄の横の補足文（オレンジの小さい文字）
-  hintText: "text-sm font-light text-orange-600",
+  hintText: "text-sm font-light text-orange-700",
   // 一覧系の画面（ホーム・お気に入り・マイページ・投稿者）の本文の幅と余白
   pageMain: "mx-auto w-full max-w-3xl flex-1 space-y-6 px-4 py-6",
   // ページの見出し（深緑の太字）
@@ -97,28 +107,30 @@ export const UI_STYLES = {
   viewToggleButton:
     "px-4 py-1.5 text-sm font-bold text-green-900 transition-colors aria-pressed:bg-green-900 aria-pressed:text-white",
   // 人気順にホバー／選択中のときの切替UI（お気に入りと同じピンク）
-  viewToggleHot: "inline-flex self-end overflow-hidden rounded-full border-2 border-pink-500 bg-white",
+  viewToggleHot: "inline-flex self-end overflow-hidden rounded-full border-2 border-pink-700 bg-white",
   viewToggleButtonHot:
-    "px-4 py-1.5 text-sm font-bold text-pink-500 transition-colors aria-pressed:bg-pink-500 aria-pressed:text-white",
+    "px-4 py-1.5 text-sm font-bold text-pink-700 transition-colors aria-pressed:bg-pink-700 aria-pressed:text-white",
   // 部門タブの並び（箱の上の帯。横スクロールだけ。縦スクロールは出さない）
   tabList:
     "group-data-horizontal/tabs:h-auto w-full items-end justify-start gap-1 rounded-none bg-transparent p-0 pt-1",
   // 部門タブ1枚=仕切り板（深緑・等幅ラベル。選択中は深緑に白文字で、下の箱の上帯とつながる）
   tabTrigger:
     "group/count max-sm:flex-col max-sm:gap-0 h-auto min-w-0 flex-1 cursor-pointer rounded-t-xl rounded-b-none border-2 border-b-0 border-green-900 bg-white px-2 max-sm:px-1 py-1 font-mono text-sm font-extrabold tracking-wide text-green-900 transition-colors duration-200 hover:bg-green-100 hover:text-green-900 data-active:z-10 data-active:py-2.5 data-active:bg-green-900 data-active:text-white data-active:hover:bg-green-900 data-active:hover:text-green-100",
-  // 仕切り板の下の箱（上の深緑の帯が選択中タブと一続き。枠も影も深緑系。フォーカス時だけ控えめな緑の輪）
+  // 仕切り板の下の箱（上の深緑の帯が選択中タブと一続き。枠も影も深緑系。フォーカスの輪は globals.css の共通の輪）
   recordBox:
-    "-mt-4 rounded-b-xl border-2 border-t-[10px] border-green-900 bg-amber-100 p-3 shadow-none outline-none focus-visible:ring-2 focus-visible:ring-green-700/40",
+    "-mt-4 rounded-b-xl border-2 border-t-[10px] border-green-900 bg-amber-100 p-3 shadow-none",
   // 人気順にホバー／選択中のときの箱（背景だけ薄いピンク）
   recordBoxHot:
-    "-mt-4 rounded-b-xl border-2 border-t-[10px] border-green-900 bg-pink-100 p-3 shadow-none outline-none focus-visible:ring-2 focus-visible:ring-green-700/40",
+    "-mt-4 rounded-b-xl border-2 border-t-[10px] border-green-900 bg-pink-100 p-3 shadow-none",
   // ランキングの1曲の枠（白地・外枠なし）
   songCard: "relative bg-white ring-0",
-  // 再生中の投稿カードの縁（オレンジ）
-  songCardPlaying: "ring-2 ring-orange-400",
+  // 再生中の投稿カードの縁（濃いオレンジ）と、色以外でも分かる「再生中」の小さいバッジ
+  songCardPlaying: "ring-2 ring-orange-700",
+  playingBadge:
+    "absolute top-0 left-3 z-10 rounded-b-md bg-orange-700 px-2 text-xs font-bold leading-5 text-white",
   // 順位の数字（オレンジ）
   rankNumber:
-    "shrink-0 whitespace-nowrap text-center text-lg font-bold tabular-nums text-orange-600",
+    "shrink-0 whitespace-nowrap text-center text-lg font-bold tabular-nums text-orange-700",
   // 順位とお気に入り数のまとまり（スマホは横並びでサムネの右、PC はサムネの左に 順位／ハート／票数 を縦並び）
   rankColumn:
     "order-1 flex shrink-0 items-center gap-2 max-sm:self-center sm:order-none sm:w-10 sm:flex-col sm:gap-0.5",
@@ -139,7 +151,7 @@ export const UI_STYLES = {
   byline: "flex items-center gap-1 text-xs font-light text-green-900",
   // 投稿者のアイコン（丸・画像が無いときは頭文字）
   avatar:
-    "flex size-5 shrink-0 items-center justify-center overflow-hidden rounded-full bg-orange-300 text-[10px] font-bold text-white",
+    "flex size-5 shrink-0 items-center justify-center overflow-hidden rounded-full bg-orange-700 text-[10px] font-bold text-white",
   // Xシェアボタン（カード最下段のボタン群。ふだんは背景なし・薄い黒ロゴ・影あり、ホバーでグレー背景・白ロゴ・影なし）
   xShareButton:
     "group inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-lg hover:bg-gray-600",
@@ -161,50 +173,50 @@ export const UI_STYLES = {
   favoriteButton: SONG_ICON_PINK,
   // お気に入り数（ピンク。スマホでは順位の右隣に横並び）
   favoriteCount:
-    "inline-flex items-center gap-1 whitespace-nowrap max-sm:flex-row sm:flex-col sm:gap-0 shrink-0 text-sm font-bold tabular-nums text-pink-500",
+    "inline-flex items-center gap-1 whitespace-nowrap max-sm:flex-row sm:flex-col sm:gap-0 shrink-0 text-sm font-bold tabular-nums text-pink-700",
   // アイコンだけのボタンにホバーしたとき出る機能名の吹き出し（対象ボタンの真上に固定表示）
   iconTooltip:
-    "pointer-events-none fixed z-[9999] -translate-x-1/2 -translate-y-full -mt-2.5 whitespace-nowrap rounded-md bg-gray-400 px-2 py-1 text-xs font-bold text-white after:-bottom-1 after:absolute after:left-1/2 after:size-2 after:-translate-x-1/2 after:rotate-45 after:bg-gray-400 after:content-['']",
+    "pointer-events-none fixed z-[9999] -translate-x-1/2 -translate-y-full -mt-2.5 whitespace-nowrap rounded-md bg-gray-600 px-2 py-1 text-xs font-bold text-white after:-bottom-1 after:absolute after:left-1/2 after:size-2 after:-translate-x-1/2 after:rotate-45 after:bg-gray-600 after:content-['']",
   // 虫眼鏡ボタンだけ、吹き出しをボタンの下に出す
   iconTooltipBelow:
-    "pointer-events-none fixed z-[9999] -translate-x-1/2 mt-2.5 whitespace-nowrap rounded-md bg-gray-400 px-2 py-1 text-xs font-bold text-white after:-top-1 after:absolute after:left-1/2 after:size-2 after:-translate-x-1/2 after:rotate-45 after:bg-gray-400 after:content-['']",
+    "pointer-events-none fixed z-[9999] -translate-x-1/2 mt-2.5 whitespace-nowrap rounded-md bg-gray-600 px-2 py-1 text-xs font-bold text-white after:-top-1 after:absolute after:left-1/2 after:size-2 after:-translate-x-1/2 after:rotate-45 after:bg-gray-600 after:content-['']",
   // 推しポイントの表示（「#推しポイント」・背景なし）
   oshiTag: "text-xs font-medium text-green-900",
   // 副ボタン（白地・オレンジ枠）
   secondaryButton:
-    "cursor-pointer border-orange-300 bg-white text-orange-600 shadow-md hover:bg-orange-50 hover:text-orange-600 hover:shadow-none",
+    "cursor-pointer border-orange-600 bg-white text-orange-700 shadow-md hover:bg-orange-50 hover:text-orange-700 hover:shadow-none",
   // ヘッダー検索の候補リスト（白・角丸・影つき。入力欄の下に重ねる）
   suggestList:
     "absolute left-0 right-0 top-full z-50 mt-1 max-h-72 overflow-y-auto rounded-lg border border-pink-200 bg-white py-1 shadow-lg",
-  // 候補の1行（深緑・1行省略。ホバー／キーボード選択は薄いピンク背景＋オレンジ文字）
+  // 候補の1行（深緑・1行省略。ホバー／キーボード選択は薄いピンク背景＋濃いオレンジ文字）
   suggestItem:
-    "cursor-pointer truncate px-3 py-2 text-sm text-green-900 hover:bg-pink-100 hover:text-orange-600 aria-selected:bg-pink-100 aria-selected:text-orange-600",
+    "cursor-pointer truncate px-3 py-2 text-sm text-green-900 hover:bg-pink-100 hover:text-orange-800 aria-selected:bg-pink-100 aria-selected:text-orange-800",
   // 候補が無いときの案内文（グレー・中央寄せ）
   suggestEmpty: "px-3 pt-3 text-center text-sm text-gray-500",
   // 「自分で曲を投稿」ボタン（オレンジ。ホバー前は影つき・ホバー後は影なし）
-  newPostButton: `${BUTTON_BASE} mx-auto my-3 flex w-fit items-center rounded-lg bg-orange-400 px-4 py-2 text-sm font-semibold hover:bg-orange-600`,
+  newPostButton: `${BUTTON_BASE} mx-auto my-3 flex w-fit items-center rounded-lg bg-orange-700 px-4 py-2 text-sm font-semibold hover:bg-orange-800`,
   // 視聴モーダルの項目名（深緑の太字の小見出し）
   listenGroupTitle: "mb-2 text-sm font-bold text-green-900",
-  // 再生中の小窓（画面右下に固定。白地・オレンジ枠・影つき）
+  // 再生中の小窓（画面右下に固定。薄いオレンジ地・白枠・影つき。文字とアイコンは深緑）
   miniPlayer:
-    "fixed inset-x-0 bottom-[calc(4rem+1px+env(safe-area-inset-bottom))] z-50 space-y-3 border-white bg-orange-400 p-3 max-sm:rounded-t-xl max-sm:border-t-4 sm:inset-x-auto sm:right-3 sm:bottom-20 sm:w-64 sm:space-y-2 sm:rounded-xl sm:border-4 sm:shadow-lg",
+    "fixed inset-x-0 bottom-[calc(4rem+1px+env(safe-area-inset-bottom))] z-50 space-y-3 border-white bg-orange-300 p-3 max-sm:rounded-t-xl max-sm:border-t-4 sm:inset-x-auto sm:right-3 sm:bottom-20 sm:w-64 sm:space-y-2 sm:rounded-xl sm:border-4 sm:shadow-lg",
   // スマホで小窓が出ている間、本文が隠れんようにする下の余白（縮小時／展開時）
   miniPlayerSpacerCollapsed: "h-20 shrink-0 sm:hidden",
   miniPlayerSpacerExpanded: "h-60 shrink-0 sm:hidden",
   // 小窓の曲名（深緑の太字・1行省略）
   miniPlayerTitle:
     "min-w-0 flex-1 overflow-hidden text-sm font-extrabold sm:text-xs text-green-900",
-  // 小窓の操作ボタン（再生・停止・前後。白いアイコンだけ・背景なし。ホバーで深緑）
+  // 小窓の操作ボタン（再生・停止・前後。深緑のアイコンだけ・背景なし。ホバーで少し明るい丸）
   miniPlayerButton:
-    "inline-flex size-10 cursor-pointer items-center justify-center rounded-full text-white sm:size-8 hover:text-green-900",
+    "inline-flex size-10 cursor-pointer items-center justify-center rounded-full text-green-900 sm:size-8 hover:bg-orange-200",
   // 縮小表示のスマホ用に、ボタンと余白を小さくする
   miniPlayerButtonCompact: "max-sm:size-10",
   miniPlayerCompact: "max-sm:space-y-0 max-sm:px-3 max-sm:py-1",
   // 拡大表示の X シェアボタン（白地に黒アイコン。縮小ボタンと同じ右端に置く）
   miniPlayerShare:
-    "absolute right-0 inline-flex size-10 cursor-pointer items-center justify-center rounded-full bg-white hover:bg-orange-300 sm:size-6",
+    "absolute right-0 inline-flex size-10 cursor-pointer items-center justify-center rounded-full bg-white hover:bg-orange-200 sm:size-6",
   miniPlayerClose:
-    "inline-flex size-10 shrink-0 cursor-pointer sm:size-6 items-center justify-center rounded-full text-green-900 hover:bg-orange-300",
+    "inline-flex size-10 shrink-0 cursor-pointer sm:size-6 items-center justify-center rounded-full text-green-900 hover:bg-orange-200",
   // 音量スライダー（つまみと軌道をオレンジに）
   miniPlayerVolume: "mini-player-gauge w-full cursor-pointer",
   // サムネイルボタン（16:9・角丸・読み込み前は薄いグレー。ホバーで少し拡大）
@@ -242,12 +254,12 @@ export const UI_STYLES = {
   // 詳細画面の操作ボタン共通（白地・色枠・ホバーで背景色・文字白に反転。アイコンは文字色に追従）
   detailActionBase:
     "group inline-flex cursor-pointer items-center justify-center gap-1 rounded-lg border bg-white px-1 py-2 text-sm font-bold hover:text-white",
-  detailActionFavorite: "border-pink-500 text-pink-500 hover:bg-pink-500",
+  detailActionFavorite: "border-pink-700 text-pink-700 hover:bg-pink-700",
   // 自分の投稿の編集・削除（一覧の mine と同じ深緑）
   detailActionOwner: "border-green-900 text-green-900 hover:bg-green-900",
   // Xシェア（詳細用）：グレー枠、ホバーでグレー背景に反転（ロゴは group-hover で白に差し替え）
   xShareButtonDetail:
-    "group inline-flex cursor-pointer items-center justify-center rounded-lg border border-gray-400 bg-white px-1 py-2 hover:bg-gray-600",
+    "group inline-flex cursor-pointer items-center justify-center rounded-lg border border-gray-500 bg-white px-1 py-2 hover:bg-gray-600",
   detailActionIcon: "size-4",
   // 通報セクション（薄いクリーム地・枠線）
   reportBox:

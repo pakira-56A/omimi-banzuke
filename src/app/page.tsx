@@ -8,7 +8,7 @@ export default function Home() {
     <main className={UI_STYLES.pageMain}>
       <section className="space-y-2 text-center">
         <h1 className={UI_STYLES.pageTitle}>{APP_NAME}</h1>
-        <p className="whitespace-nowrap text-[clamp(11px,3.6vw,16px)] font-bold text-orange-600 sm:text-base">{APP_CATCHPHRASE}</p>
+        <p className={UI_STYLES.catchphrase}>{APP_CATCHPHRASE}</p>
       </section>
       <RankingBoard songs={getSongs()} />
     </main>

@@ -118,13 +118,20 @@
 
 @layer base {
   * {
-    @apply border-border outline-ring/50;
+    @apply border-border;
   }
   body {
     @apply bg-background text-foreground;
   }
   html {
     @apply font-sans;
+    /* キーボードで移った先が、上の固定ヘッダー（3.5rem）と下の固定フッター（4rem）に隠れんようにする */
+    scroll-padding-top: 4rem;
+    scroll-padding-bottom: calc(5rem + env(safe-area-inset-bottom));
+  }
+  /* 再生の小窓が出ている間は、小窓の高さぶん（スマホの展開時で最大 15rem）も足す */
+  html:has([data-mini-player]) {
+    scroll-padding-bottom: calc(20rem + env(safe-area-inset-bottom));
   }
   button:not(:disabled),
   [role="button"]:not([aria-disabled="true"]),
@@ -139,6 +146,15 @@
     cursor: pointer;
   }
 }
+/* フォーカスの輪（全部品共通）：キーボードで選んだ所に、濃い色の 2px の輪を 2px 外側に出す。
+   どの背景（白・薄い黄色・薄いピンク・薄い水色・小窓の薄いオレンジ）に対しても 3:1 以上になる深緑。
+   ページごとの色の差し替え（下の .favorites-page-pink など）の中では、その画面の濃い色になる。
+   部品側の outline-none に負けんよう、@layer の外に置く */
+:focus-visible {
+  outline: 2px solid var(--color-green-900);
+  outline-offset: 2px;
+}
+
 /* 再生中の小窓：曲名を左へ少しずつ流す（はみ出す分だけ。動きを減らす設定の人は止める） */
 @keyframes mini-player-marquee {
   from { transform: translateX(0); }
@@ -184,22 +200,25 @@
   .mini-player-gauge::-moz-range-thumb { width: 1.25rem; height: 1.25rem; }
 }
 
-/* 投稿者ごとの一覧ページ：深緑を少し明るい緑に差し替える（この中の green-900 / green-700 だけ） */
+/* 投稿者ごとの一覧ページ：深緑を少し明るい緑に差し替える（この中の green-900 / green-700 だけ）。
+   白地の文字・白文字の地のどちらでも 4.5:1 以上になる濃さ（green-800 で 7.09、green-700 で 4.94） */
 .user-page-green {
-  --color-green-900: var(--color-green-600);
-  --color-green-700: var(--color-green-500);
+  --color-green-900: var(--color-green-800);
+  --color-green-700: var(--color-green-700);
 }
 
-/* お気に入り一覧ページ：緑の部分をピンク（pink-500）に差し替える */
+/* お気に入り一覧ページ：緑の部分をピンク（pink-700）に差し替える。
+   白地で 5.89、薄いピンク地で 5.01。ホバーの地（pink-800）に白文字で 7.90 */
 .favorites-page-pink {
-  --color-green-900: var(--color-pink-500);
-  --color-green-700: var(--color-pink-600);
+  --color-green-900: var(--color-pink-700);
+  --color-green-700: var(--color-pink-800);
   --color-green-100: var(--color-pink-100);
 }
 
-/* マイページ：緑の部分を水色（cyan-600）に差し替える */
+/* マイページ：緑の部分を水色（cyan-700）に差し替える。
+   白地で 5.28、薄い水色地で 4.71。ホバーの地（cyan-800）に白文字で 7.25 */
 .mypage-cyan {
-  --color-green-900: var(--color-cyan-600);
-  --color-green-700: var(--color-cyan-700);
+  --color-green-900: var(--color-cyan-700);
+  --color-green-700: var(--color-cyan-800);
   --color-green-100: var(--color-cyan-100);
 }

@@ -11,13 +11,13 @@ import {
   UserCircleIcon,
 } from "@phosphor-icons/react/ssr";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { useMockAuth } from "@/components/layout/mock-auth";
 import { FOOTER_NAV, LOGIN_REQUIRED_MESSAGE } from "@/lib/constants";
 import { UI_STYLES } from "@/lib/ui-styles";
 
-// あるある神経衰弱と同じ：メニュー名は太字、アイコンは常に塗りつぶし、ホバーで背景色と文字・アイコン色を反転
+// あるある神経衰弱と同じ：メニュー名は太字、アイコンは常に塗りつぶし、ホバーで背景色と文字・アイコン色を反転。今いる画面も反転させる
 const ITEM_STYLES = {
   home: {
     Icon: HouseIcon,
@@ -44,6 +44,7 @@ const ITEM_STYLES = {
 export function SiteFooter() {
   const { loggedIn } = useMockAuth();
   const router = useRouter();
+  const pathname = usePathname();
   // あるある神経衰弱と同じ：未ログインでログイン後のメニューを押したら、メッセージを出してホームへ戻す
   const guard = (needsLogin: boolean) => (e: React.MouseEvent) => {
     if (!needsLogin || loggedIn) return;
@@ -76,7 +77,12 @@ export function SiteFooter() {
             return (
               <li key={item.id}>
                 {item.href ? (
-                  <Link href={item.href} className={className} onClick={guard(item.needsLogin)}>
+                  <Link
+                    href={item.href}
+                    className={className}
+                    aria-current={pathname === item.href ? "page" : undefined}
+                    onClick={guard(item.needsLogin)}
+                  >
                     {content}
                   </Link>
                 ) : (

@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useMockAuth } from "@/components/layout/mock-auth";
 import { HEADER, LOGOUT_LABEL, MENU_ITEMS } from "@/lib/constants";
+import { UI_STYLES } from "@/lib/ui-styles";
 
 // あるある神経衰弱と同じ：オレンジの縦3点アイコン（影つき、ホバーで影が消える）→ 白い角丸のドロップダウン
 export function HeaderMenu() {
@@ -27,25 +28,23 @@ export function HeaderMenu() {
         data-tip-below
         aria-expanded={open}
         onClick={() => setOpen((value) => !value)}
-        className="flex size-8 items-center justify-center drop-shadow-md hover:drop-shadow-none"
+        className={UI_STYLES.headerMenuButton}
       >
-        <svg viewBox="0 0 512 512" width="25" height="25" fill="#ff6e00" aria-hidden="true">
+        <svg viewBox="0 0 512 512" width="25" height="25" fill="currentColor" aria-hidden="true">
           <circle cx="256" cy="55.091" r="55.091" />
           <circle cx="256" cy="256" r="55.091" />
           <circle cx="256" cy="456.909" r="55.091" />
         </svg>
       </button>
       {open ? (
-        <ul className="absolute right-0 top-full z-10 mt-6 w-[210px] rounded-xl bg-white p-2 shadow-lg">
+        <ul className={UI_STYLES.headerMenuList}>
           {/* 行き先の画面は未実装。モックでは項目だけ置く */}
           {MENU_ITEMS.map((item) => (
             <li key={item}>
               <button
                 type="button"
                 onClick={item === LOGOUT_LABEL ? () => { logout(); setOpen(false); } : undefined}
-                className={`w-full rounded-lg px-3 py-2 text-left text-sm font-bold hover:bg-yellow-50 ${
-                  item === LOGOUT_LABEL ? "text-gray-400" : "text-orange-500 hover:text-red-500"
-                }`}
+                className={item === LOGOUT_LABEL ? UI_STYLES.headerMenuLogout : UI_STYLES.headerMenuItem}
               >
                 {item}
               </button>
