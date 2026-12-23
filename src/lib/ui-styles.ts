@@ -74,7 +74,7 @@ export const UI_STYLES = {
   songCard: "relative bg-white ring-0",
   // 順位の数字（オレンジ）
   rankNumber:
-    "order-1 w-7 sm:order-none shrink-0 text-center text-lg font-bold tabular-nums text-orange-600",
+    "order-1 w-7 max-sm:self-center sm:order-none shrink-0 text-center text-lg font-bold tabular-nums text-orange-600",
   // タブ名の件数バッジ（スマホはタブ名の下、それ以外は右隣）（選択中は白地・緑文字に反転）
   tabCount:
     "ml-1 max-sm:ml-0 inline-flex min-w-5 items-center justify-center rounded-full bg-green-900 px-1.5 text-xs font-bold text-white group-data-active/count:bg-white group-data-active/count:text-green-900",
@@ -99,7 +99,7 @@ export const UI_STYLES = {
     "group order-2 inline-flex size-9 shrink-0 sm:absolute sm:right-3 sm:bottom-3 sm:order-none cursor-pointer items-center justify-center rounded-full hover:bg-gray-600",
   // 票数（ピンク）
   votes:
-    "order-2 ml-auto shrink-0 sm:order-none sm:ml-0 text-sm font-bold tabular-nums text-pink-500",
+    "order-2 ml-auto max-sm:self-center shrink-0 sm:order-none sm:ml-0 text-sm font-bold tabular-nums text-pink-500",
   // 推しポイントの小さいバッジ
   badge: "bg-green-100 text-green-900",
   // 副ボタン（白地・オレンジ枠）
