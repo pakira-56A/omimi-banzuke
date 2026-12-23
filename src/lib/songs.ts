@@ -8,7 +8,7 @@ export type Song = {
   postedByIconUrl?: string; // 投稿者のアイコン画像（Google ログイン時の画像、またはマイページで変えた画像）。無ければ頭文字を出す
   category: CategoryId;
   oshiPoints: OshiPointId[];
-  votes: number;
+  favoriteCount: number;
   comment?: string; // 投稿者の推し文（詳細画面に出す。無い曲は出さない）
   postedAt: string; // ISO 8601
 };

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { UserAvatar } from "@/components/common/user-avatar";
+import { FavoriteCount } from "@/components/ranking/favorite-count";
 import { SongThumbnailButton } from "@/components/ranking/song-thumbnail-button";
 import { ActionButtons } from "@/components/song-detail/action-buttons";
 import { CATEGORIES, OSHI_POINTS, SONG_DETAIL } from "@/lib/constants";
@@ -37,7 +38,7 @@ export function SongDetailCard({ song }: { song: Song }) {
             {song.postedBy}
           </Link>
         </p>
-        <p className={UI_STYLES.votes}>{song.votes}票</p>
+        <FavoriteCount count={song.favoriteCount} />
       </div>
       {song.comment && <p className={UI_STYLES.detailComment}>{song.comment}</p>}
       <ActionButtons song={song} />

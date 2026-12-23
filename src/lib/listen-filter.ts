@@ -19,8 +19,8 @@ export const DEFAULT_LISTEN_FILTER: ListenFilter = {
 
 const TOP_COUNT = 5;
 
-function byVotes(a: Song, b: Song): number {
-  return b.votes - a.votes || Date.parse(b.postedAt) - Date.parse(a.postedAt);
+function byFavoriteCount(a: Song, b: Song): number {
+  return b.favoriteCount - a.favoriteCount || Date.parse(b.postedAt) - Date.parse(a.postedAt);
 }
 
 function shuffle<T>(items: T[]): T[] {
@@ -38,7 +38,7 @@ export function pickListenSongs(songs: Song[], filter: ListenFilter, myName: str
     .filter((song) => filter.categories.length === 0 || filter.categories.includes(song.category))
     .filter((song) => filter.oshiPoints.length === 0 || song.oshiPoints.some((point) => filter.oshiPoints.includes(point)))
     .filter((song) => !filter.excludeMine || song.postedBy !== myName);
-  const targets = filter.target === "top5" ? [...matched].sort(byVotes).slice(0, TOP_COUNT) : matched;
+  const targets = filter.target === "top5" ? [...matched].sort(byFavoriteCount).slice(0, TOP_COUNT) : matched;
   if (filter.order === "shuffle") return shuffle(targets);
   return [...targets].sort((a, b) => Date.parse(a.postedAt) - Date.parse(b.postedAt));
 }

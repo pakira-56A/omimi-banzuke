@@ -29,7 +29,7 @@ export const LIMITS = {
 export type CategoryId = (typeof CATEGORIES)[number]["id"];
 export type OshiPointId = (typeof OSHI_POINTS)[number]["id"];
 
-export const APP_CATCHPHRASE = "なーんかリピートしちゃう曲を投稿・投票しよう！";
+export const APP_CATCHPHRASE = "なーんかリピートしちゃう曲を投稿・お気に入りしよう！";
 
 export const FOOTER_NAV = [
   { id: "home", label: "ホーム", href: "/" },
@@ -77,7 +77,7 @@ export const LISTEN = {
   emptyMessage: "該当する曲がないよ",
   targets: [
     { id: "all", label: "全投稿曲" },
-    { id: "top5", label: "投票順位TOP5" },
+    { id: "top5", label: "お気に入り順TOP5" },
   ],
   orders: [
     { id: "shuffle", label: "シャッフル再生" },
@@ -123,8 +123,6 @@ export const SONG_DETAIL = {
   by: "by",
   favorite: "お気に入り",
   favoriteLabel: "お気に入りに追加",
-  vote: "投票",
-  voteLabel: "この曲に投票する",
   reportLead:
     "動画が削除・非公開になっている場合や、曲と無関係な投稿・不適切な内容を見つけた場合は、下のボタンから運営へお知らせください。",
   reportButton: "問題を通報する",

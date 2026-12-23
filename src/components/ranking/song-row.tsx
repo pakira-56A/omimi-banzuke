@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { UserAvatar } from "@/components/common/user-avatar";
+import { FavoriteCount } from "@/components/ranking/favorite-count";
 import { SongThumbnailButton } from "@/components/ranking/song-thumbnail-button";
 import {
   HeartIcon,
@@ -68,11 +69,11 @@ export function SongRow({
             )}
           </div>
         </div>
-        {isRanking && <p className={UI_STYLES.votes}>{song.votes}票</p>}
+        {isRanking && <FavoriteCount count={song.favoriteCount} />}
         <XShareButton
           title={song.title}
           songId={song.id}
-          besideVotes={isRanking}
+          besideCount={isRanking}
           className={
             variant === "mine"
               ? "right-[6.25rem]"

@@ -127,14 +127,14 @@ export const UI_STYLES = {
   // ホバー前後でアイコンを切り替える（片方を隠す）
   iconBeforeHover: "size-5 group-hover:hidden",
   iconAfterHover: "hidden size-5 group-hover:block",
-  // お気に入り登録ボタン（ランキング一覧用。Xシェアの左隣。スマホでは票数の右・Xシェアの左に並べる）
+  // お気に入り登録ボタン（ランキング一覧用。Xシェアの左隣。スマホでは件数の右・Xシェアの左に並べる）
   favoriteButton:
     "group order-2 inline-flex size-9 shrink-0 sm:absolute sm:right-3 sm:bottom-3 sm:order-none cursor-pointer items-center justify-center rounded-lg text-pink-500 hover:bg-pink-500 hover:text-white",
-  // Xシェアボタン（票数がある一覧用。スマホでは票数の右隣に並べる）
-  xShareButtonBesideVotes:
+  // Xシェアボタン（お気に入り数がある一覧用。スマホでは件数の右隣に並べる）
+  xShareButtonBesideCount:
     "group order-2 inline-flex size-9 shrink-0 sm:absolute sm:right-14 sm:bottom-3 sm:order-none cursor-pointer items-center justify-center rounded-lg hover:bg-gray-600",
-  // 票数（ピンク）
-  votes:
+  // お気に入り数（ピンク）
+  favoriteCount:
     "order-2 ml-auto max-sm:self-center shrink-0 sm:order-none sm:ml-0 text-sm font-bold tabular-nums text-pink-500",
   // アイコンだけのボタンにホバーしたとき出る機能名の吹き出し（対象ボタンの真上に固定表示）
   iconTooltip:
@@ -209,12 +209,11 @@ export const UI_STYLES = {
   thumbDetail: "order-none sm:w-full",
   detailByRow: "flex items-center justify-between",
   detailComment: "text-sm text-green-900",
-  detailActions: "grid grid-cols-3 gap-2",
+  detailActions: "grid grid-cols-2 gap-2",
   // 詳細画面の操作ボタン共通（白地・色枠・ホバーで背景色・文字白に反転。アイコンは文字色に追従）
   detailActionBase:
     "group inline-flex cursor-pointer items-center justify-center gap-1 rounded-lg border bg-white px-1 py-2 text-sm font-bold hover:text-white",
   detailActionFavorite: "border-pink-500 text-pink-500 hover:bg-pink-500",
-  detailActionVote: "border-orange-500 text-orange-500 hover:bg-orange-500",
   // Xシェア（詳細用）：グレー枠、ホバーでグレー背景に反転（ロゴは group-hover で白に差し替え）
   xShareButtonDetail:
     "group inline-flex cursor-pointer items-center justify-center rounded-lg border border-gray-400 bg-white px-1 py-2 hover:bg-gray-600",

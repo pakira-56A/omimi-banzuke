@@ -6,5 +6,5 @@ export function rankSongs(songs: Song[], category: CategoryId, oshiPoints: OshiP
   return songs
     .filter((song) => song.category === category)
     .filter((song) => oshiPoints.length === 0 || song.oshiPoints.some((point) => oshiPoints.includes(point)))
-    .sort((a, b) => b.votes - a.votes || Date.parse(b.postedAt) - Date.parse(a.postedAt));
+    .sort((a, b) => b.favoriteCount - a.favoriteCount || Date.parse(b.postedAt) - Date.parse(a.postedAt));
 }

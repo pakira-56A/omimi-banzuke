@@ -8,13 +8,13 @@ import { UI_STYLES } from "@/lib/ui-styles";
 export function XShareButton({
   title,
   songId,
-  besideVotes = false,
+  besideCount = false,
   detail = false,
   className,
 }: {
   title: string;
   songId: string;
-  besideVotes?: boolean;
+  besideCount?: boolean;
   detail?: boolean; // 詳細画面用の見た目（グレー枠・横幅いっぱい）
   className?: string; // 並び位置の上書き（右からの距離）
 }) {
@@ -27,8 +27,8 @@ export function XShareButton({
       className={cn(
         detail
           ? UI_STYLES.xShareButtonDetail
-          : besideVotes
-            ? UI_STYLES.xShareButtonBesideVotes
+          : besideCount
+            ? UI_STYLES.xShareButtonBesideCount
             : UI_STYLES.xShareButton,
         className,
       )}
