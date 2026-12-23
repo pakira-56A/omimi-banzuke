@@ -109,6 +109,12 @@ export const UI_STYLES = {
     "inline-flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-full text-green-900 hover:bg-green-100",
   // 音量スライダー（つまみと軌道をオレンジに）
   miniPlayerVolume: "h-1 w-full cursor-pointer accent-orange-400",
+  // サムネイルボタン（16:9・角丸・読み込み前は薄いグレー。ホバーで少し拡大）
+  thumbButton: "group relative block aspect-video w-28 shrink-0 cursor-pointer overflow-hidden rounded-lg bg-gray-200 sm:w-36",
+  // サムネイル画像（ホバーで少し明るく・拡大）
+  thumbImage: "size-full object-cover transition duration-200 group-hover:scale-105 group-hover:brightness-110",
+  // サムネイルの上の再生アイコンの丸（中央・半透明の黒丸）
+  thumbPlayCircle: "absolute inset-0 m-auto flex size-9 items-center justify-center rounded-full bg-black/50 text-white transition group-hover:scale-110 group-hover:bg-black/60",
   // 送信ボタン
   submitButton: "rounded-lg font-semibold",
 } as const;

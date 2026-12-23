@@ -10,7 +10,7 @@ export function RankingList({ songs }: { songs: Song[] }) {
     <ol className="space-y-2">
       {songs.map((song, index) => (
         <li key={song.id}>
-          <SongRow rank={index + 1} song={song} />
+          <SongRow rank={index + 1} queue={songs} />
         </li>
       ))}
     </ol>

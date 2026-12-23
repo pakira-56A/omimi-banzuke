@@ -13,6 +13,7 @@ type PlayerState = {
 type PlayerContextValue = PlayerState & {
   current: Song | null;
   start: (queue: Song[]) => void;
+  playFrom: (queue: Song[], index: number) => void;
   toggle: () => void;
   next: () => void;
   prev: () => void;
@@ -29,6 +30,11 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
   const [state, setState] = useState<PlayerState>(INITIAL);
 
   const start = useCallback((queue: Song[]) => setState((prev) => ({ ...prev, queue, index: 0, playing: queue.length > 0 })), []);
+  // 一覧の表示順のまま、index の曲から再生する（index より前の曲は末尾に回る）
+  const playFrom = useCallback(
+    (queue: Song[], index: number) => setState((prev) => ({ ...prev, queue: [...queue.slice(index), ...queue.slice(0, index)], index: 0, playing: queue.length > 0 })),
+    [],
+  );
   const toggle = useCallback(() => setState((prev) => ({ ...prev, playing: !prev.playing })), []);
   // 末尾で次へ→先頭、先頭で前へ→末尾
   const next = useCallback(() => setState((prev) => (prev.queue.length === 0 ? prev : { ...prev, index: (prev.index + 1) % prev.queue.length })), []);
@@ -37,8 +43,8 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
   const stop = useCallback(() => setState((prev) => ({ ...INITIAL, volume: prev.volume })), []);
 
   const value = useMemo<PlayerContextValue>(
-    () => ({ ...state, current: state.queue[state.index] ?? null, start, toggle, next, prev: prevSong, setVolume, stop }),
-    [state, start, toggle, next, prevSong, setVolume, stop],
+    () => ({ ...state, current: state.queue[state.index] ?? null, start, playFrom, toggle, next, prev: prevSong, setVolume, stop }),
+    [state, start, playFrom, toggle, next, prevSong, setVolume, stop],
   );
 
   return <PlayerContext.Provider value={value}>{children}</PlayerContext.Provider>;

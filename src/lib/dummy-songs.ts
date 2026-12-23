@@ -2,18 +2,18 @@ import type { Song } from "@/lib/songs";
 
 // 画面モック用の架空の曲。DB につないだら、このファイルと getSongs の呼び出し元を差し替える
 const SONGS: Song[] = [
-  { id: "s01", title: "【MV】ねむり電波塔 - ゼリー色の終電（Official Music Video）", postedBy: "こたつ番長", category: "serotonin", oshiPoints: ["voice", "sound"], votes: 128, postedAt: "2026-12-01" },
-  { id: "s02", title: "まどろみ商店街「午後三時のぬるい風」Official Audio", postedBy: "豆腐の角", category: "serotonin", oshiPoints: ["lyrics"], votes: 97, postedAt: "2026-11-22" },
-  { id: "s03", title: "湯気とラジオ / ふとんの国境 [Lyric Video]", postedBy: "みかん係長", category: "serotonin", oshiPoints: ["voice", "lyrics"], votes: 97, postedAt: "2026-12-08" },
-  { id: "s04", title: "雨宿りペンギンズ - しずかな踏切 (Official Video)", postedBy: "ねぐせ三号", category: "serotonin", oshiPoints: ["sound", "rhythm"], votes: 41, postedAt: "2026-12-10" },
-  { id: "d01", title: "爆音たまご研究所 - 脳内ジェットコースター【Official MV】", postedBy: "深夜の麦茶", category: "dopamine", oshiPoints: ["rhythm", "sound"], votes: 215, postedAt: "2026-11-18" },
-  { id: "d02", title: "ギラギラ回覧板「無限サビ地獄」MUSIC VIDEO", postedBy: "押し入れの主", category: "dopamine", oshiPoints: ["rhythm"], votes: 164, postedAt: "2026-12-03" },
-  { id: "d03", title: "NEON DAIKON - Overheat Parade (Official Music Video)", postedBy: "こたつ番長", category: "dopamine", oshiPoints: ["voice", "rhythm"], votes: 88, postedAt: "2026-12-12" },
-  { id: "d04", title: "電撃しゃもじ隊 / 加速するおにぎり feat. ハイパー炊飯器（フルバージョン・公式）", postedBy: "豆腐の角", category: "dopamine", oshiPoints: ["lyrics", "sound"], votes: 52, postedAt: "2026-11-29" },
-  { id: "l01", title: "【公式】カニ歩き楽団 - 課長のスキップが止まらない", postedBy: "ねぐせ三号", category: "laugh", oshiPoints: ["lyrics"], votes: 173, postedAt: "2026-11-25" },
-  { id: "l02", title: "へっぽこ三銃士「靴下が片方ない」Official MV", postedBy: "みかん係長", category: "laugh", oshiPoints: ["lyrics", "voice"], votes: 131, postedAt: "2026-12-05" },
-  { id: "l03", title: "ポンコツ合唱団 - ぬか漬け讃歌 (Official Audio)", postedBy: "深夜の麦茶", category: "laugh", oshiPoints: ["voice"], votes: 76, postedAt: "2026-12-11" },
-  { id: "l04", title: "木魚ディスコ同好会 - ポクポク・ナイトフィーバー", postedBy: "押し入れの主", category: "laugh", oshiPoints: ["rhythm", "sound"], votes: 64, postedAt: "2026-11-30" },
+  { id: "s01", videoId: "dummys01", title: "【MV】ねむり電波塔 - ゼリー色の終電（Official Music Video）", postedBy: "こたつ番長", category: "serotonin", oshiPoints: ["voice", "sound"], votes: 128, postedAt: "2026-12-01" },
+  { id: "s02", videoId: "dummys02", title: "まどろみ商店街「午後三時のぬるい風」Official Audio", postedBy: "豆腐の角", category: "serotonin", oshiPoints: ["lyrics"], votes: 97, postedAt: "2026-11-22" },
+  { id: "s03", videoId: "dummys03", title: "湯気とラジオ / ふとんの国境 [Lyric Video]", postedBy: "みかん係長", category: "serotonin", oshiPoints: ["voice", "lyrics"], votes: 97, postedAt: "2026-12-08" },
+  { id: "s04", videoId: "dummys04", title: "雨宿りペンギンズ - しずかな踏切 (Official Video)", postedBy: "ねぐせ三号", category: "serotonin", oshiPoints: ["sound", "rhythm"], votes: 41, postedAt: "2026-12-10" },
+  { id: "d01", videoId: "dummyd01", title: "爆音たまご研究所 - 脳内ジェットコースター【Official MV】", postedBy: "深夜の麦茶", category: "dopamine", oshiPoints: ["rhythm", "sound"], votes: 215, postedAt: "2026-11-18" },
+  { id: "d02", videoId: "dummyd02", title: "ギラギラ回覧板「無限サビ地獄」MUSIC VIDEO", postedBy: "押し入れの主", category: "dopamine", oshiPoints: ["rhythm"], votes: 164, postedAt: "2026-12-03" },
+  { id: "d03", videoId: "dummyd03", title: "NEON DAIKON - Overheat Parade (Official Music Video)", postedBy: "こたつ番長", category: "dopamine", oshiPoints: ["voice", "rhythm"], votes: 88, postedAt: "2026-12-12" },
+  { id: "d04", videoId: "dummyd04", title: "電撃しゃもじ隊 / 加速するおにぎり feat. ハイパー炊飯器（フルバージョン・公式）", postedBy: "豆腐の角", category: "dopamine", oshiPoints: ["lyrics", "sound"], votes: 52, postedAt: "2026-11-29" },
+  { id: "l01", videoId: "dummyl01", title: "【公式】カニ歩き楽団 - 課長のスキップが止まらない", postedBy: "ねぐせ三号", category: "laugh", oshiPoints: ["lyrics"], votes: 173, postedAt: "2026-11-25" },
+  { id: "l02", videoId: "dummyl02", title: "へっぽこ三銃士「靴下が片方ない」Official MV", postedBy: "みかん係長", category: "laugh", oshiPoints: ["lyrics", "voice"], votes: 131, postedAt: "2026-12-05" },
+  { id: "l03", videoId: "dummyl03", title: "ポンコツ合唱団 - ぬか漬け讃歌 (Official Audio)", postedBy: "深夜の麦茶", category: "laugh", oshiPoints: ["voice"], votes: 76, postedAt: "2026-12-11" },
+  { id: "l04", videoId: "dummyl04", title: "木魚ディスコ同好会 - ポクポク・ナイトフィーバー", postedBy: "押し入れの主", category: "laugh", oshiPoints: ["rhythm", "sound"], votes: 64, postedAt: "2026-11-30" },
 ];
 
 export function getSongs(): Song[] {

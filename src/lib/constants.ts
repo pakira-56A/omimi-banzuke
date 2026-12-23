@@ -26,7 +26,7 @@ export const LIMITS = {
 export type CategoryId = (typeof CATEGORIES)[number]["id"];
 export type OshiPointId = (typeof OSHI_POINTS)[number]["id"];
 
-export const APP_CATCHPHRASE = "なーんかリピートしちゃう、お耳の依存先みつけてみましょう";
+export const APP_CATCHPHRASE = "なーんかリピートしちゃう曲を投稿・投票しよう！";
 
 export const APP_DESCRIPTION = [
   "マイナーやのに何回もリピートしてしまう曲を、投稿・投票して集めるアプリ。",
@@ -72,6 +72,11 @@ export type ListenOrderId = (typeof LISTEN.orders)[number]["id"];
 
 // ログイン機能ができるまでの、モックのログインユーザー名
 export const MOCK_LOGIN_USER = "こたつ番長";
+
+// 曲カードのサムネイルボタンの文言
+export const THUMBNAIL = {
+  playLabel: (title: string) => `${title}を再生`,
+} as const;
 
 // 再生中の小窓の文言
 export const PLAYER = {

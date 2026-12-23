@@ -22,3 +22,8 @@ export function extractVideoId(input: string): string {
   if (url.pathname === "/watch") return url.searchParams.get("v") ?? "";
   return url.pathname.split("/")[2] ?? "";
 }
+
+// サムネイル画像の URL（動画 ID から作る）
+export function thumbnailUrl(videoId: string): string {
+  return `https://i.ytimg.com/vi/${videoId}/mqdefault.jpg`;
+}
