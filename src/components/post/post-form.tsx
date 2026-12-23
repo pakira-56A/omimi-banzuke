@@ -2,7 +2,7 @@
 
 import { ExternalLinkIcon } from "lucide-react";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { CandidateList } from "@/components/post/candidate-list";
 import { CategoryPicker } from "@/components/post/category-picker";
 import { SearchForm } from "@/components/post/search-form";
@@ -14,8 +14,8 @@ import { Textarea } from "@/components/ui/textarea";
 import { UI_STYLES } from "@/lib/ui-styles";
 import { cn } from "@/lib/utils";
 import { LIMITS, type CategoryId, type OshiPointId } from "@/lib/constants";
-import { isYoutubeVideoUrl } from "@/lib/youtube-url";
-import { searchCandidates, type Candidate } from "@/lib/dummy-candidates";
+import { extractVideoId, isYoutubeVideoUrl } from "@/lib/youtube-url";
+import { fetchViewCount, searchCandidates, type Candidate } from "@/lib/dummy-candidates";
 
 export function PostForm() {
   const [artist, setArtist] = useState("");
@@ -30,14 +30,30 @@ export function PostForm() {
   const [posted, setPosted] = useState(false);
   const [urlFocused, setUrlFocused] = useState(false);
   const [searched, setSearched] = useState(false);
+  const [checked, setChecked] = useState<{ url: string; count: number } | null>(null);
 
   const query = `${artist} ${song}`.trim();
   const youtubeHref = query
     ? `https://www.youtube.com/results?search_query=${encodeURIComponent(query)}`
     : "https://www.youtube.com/";
-  const urlInvalid = url.trim() !== "" && !isYoutubeVideoUrl(url);
-  const hasVideo = selectedId !== null || (url.trim() !== "" && !urlInvalid);
+  const urlTrimmed = url.trim();
+  const urlInvalid = urlTrimmed !== "" && !isYoutubeVideoUrl(url);
+  const urlValid = urlTrimmed !== "" && !urlInvalid;
+  const urlChecking = urlValid && checked?.url !== urlTrimmed;
+  const urlOver = urlValid && checked?.url === urlTrimmed && checked.count > LIMITS.maxViewCount;
+  const hasVideo = selectedId !== null || (urlValid && !urlChecking && !urlOver);
   const canPost = hasVideo && category !== null && oshiPoints.length > 0;
+
+  useEffect(() => {
+    if (urlTrimmed === "" || !isYoutubeVideoUrl(urlTrimmed)) return;
+    let cancelled = false;
+    fetchViewCount(extractVideoId(urlTrimmed)).then((count) => {
+      if (!cancelled) setChecked({ url: urlTrimmed, count });
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [urlTrimmed]);
 
   if (posted) {
     return (
@@ -98,6 +114,14 @@ export function PostForm() {
             <p id="url-hint" role="alert" className={UI_STYLES.bubbleError}>
               YouTube の動画の URL を貼ってね
             </p>
+          ) : urlOver ? (
+            <p id="url-hint" role="alert" className={UI_STYLES.bubbleError}>
+              再生300万回を超えてる有名曲やから、投稿できへん
+            </p>
+          ) : urlChecking ? (
+            <p id="url-hint" role="status" className={UI_STYLES.bubble}>
+              再生回数を確認中…
+            </p>
           ) : urlFocused ? (
             <p id="url-hint" role="status" className={UI_STYLES.bubble}>
               動画タイトルが投稿タイトルに反映するよ
@@ -110,7 +134,7 @@ export function PostForm() {
             onChange={(event) => setUrl(event.target.value)}
             onFocus={() => setUrlFocused(true)}
             onBlur={() => setUrlFocused(false)}
-            aria-invalid={urlInvalid}
+            aria-invalid={urlInvalid || urlOver}
             aria-describedby="url-hint"
             className={cn(UI_STYLES.textInput, "h-11")} />
         </div>

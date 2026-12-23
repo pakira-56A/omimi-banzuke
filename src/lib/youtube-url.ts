@@ -14,3 +14,11 @@ export function isYoutubeVideoUrl(input: string): boolean {
   if (url.pathname === "/watch") return Boolean(url.searchParams.get("v"));
   return /^\/(shorts|live)\/[^/]+/.test(url.pathname);
 }
+
+// 動画の ID を取り出す（isYoutubeVideoUrl が true の URL だけ渡す）
+export function extractVideoId(input: string): string {
+  const url = new URL(input.trim());
+  if (url.hostname === "youtu.be") return url.pathname.slice(1);
+  if (url.pathname === "/watch") return url.searchParams.get("v") ?? "";
+  return url.pathname.split("/")[2] ?? "";
+}

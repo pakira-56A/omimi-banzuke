@@ -30,3 +30,10 @@ export function searchCandidates(artist: string, song: string): Candidate[] {
       normalizeForSearch(candidate.title).includes(songKey),
   );
 }
+
+// モック用：YouTube の動画情報の取得（再生回数）の代わり。ID が "hit" で始まる動画は300万回を超える扱い。
+// 本実装では YouTube Data API の videos.list に差し替える
+export async function fetchViewCount(videoId: string): Promise<number> {
+  await new Promise((resolve) => setTimeout(resolve, 600));
+  return videoId.startsWith("hit") ? 5_200_000 : 40_000;
+}
