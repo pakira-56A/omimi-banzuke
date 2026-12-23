@@ -84,13 +84,16 @@ export const UI_STYLES = {
   // 投稿者名のリンク（アイコン＋名前。ふだんは影つき、ホバーで影を消して太字・クリーム色の背景）
   userLink:
     "inline-flex cursor-pointer items-center gap-1 rounded-full px-2 py-0.5 drop-shadow-md hover:bg-amber-100 hover:font-bold hover:no-underline hover:drop-shadow-none",
-  // 投稿者の行と推しポイント（同じ行の左右。推しポイントは右端）
+  // 推しポイントと投稿者の行（同じ行の左右。推しポイントが左端、投稿者名が右端）
   bylineRow: "flex items-center justify-between gap-2",
-  oshiList: "flex flex-wrap justify-end gap-1",
+  oshiList: "flex flex-wrap justify-start gap-1",
   byline: "flex items-center gap-1 text-xs font-light text-green-900",
   // 投稿者のアイコン（丸・画像が無いときは頭文字）
   avatar:
     "flex size-5 shrink-0 items-center justify-center overflow-hidden rounded-full bg-orange-300 text-[10px] font-bold text-white",
+  // Xシェアボタン（濃いグレーの丸・白ロゴ）
+  xShareButton:
+    "inline-flex size-9 cursor-pointer items-center justify-center rounded-full bg-gray-700 hover:bg-gray-600",
   // 票数（ピンク）
   votes:
     "order-2 ml-auto shrink-0 sm:order-none sm:ml-0 text-sm font-bold tabular-nums text-pink-500",

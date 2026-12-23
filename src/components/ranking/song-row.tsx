@@ -2,6 +2,7 @@ import Link from "next/link";
 import { UserAvatar } from "@/components/common/user-avatar";
 import { SongThumbnailButton } from "@/components/ranking/song-thumbnail-button";
 import { Badge } from "@/components/ui/badge";
+import { XShareButton } from "@/components/ranking/x-share-button";
 import { Card, CardContent } from "@/components/ui/card";
 import { OSHI_POINTS } from "@/lib/constants";
 import { userPath } from "@/lib/user-path";
@@ -33,6 +34,17 @@ export function SongRow({
         <div className="order-4 min-w-0 basis-full space-y-1.5 sm:order-none sm:basis-0 sm:flex-1">
           <h2 className={UI_STYLES.songTitle}>{song.title}</h2>
           <div className={UI_STYLES.bylineRow}>
+            <ul className={UI_STYLES.oshiList} aria-label="推しポイント">
+              {OSHI_POINTS.filter((point) =>
+                song.oshiPoints.includes(point.id),
+              ).map((point) => (
+                <li key={point.id}>
+                  <Badge variant="secondary" className={cn(UI_STYLES.badge)}>
+                    {point.label}
+                  </Badge>
+                </li>
+              ))}
+            </ul>
             {isRanking && (
             <p className={UI_STYLES.byline}>
               by{" "}
@@ -48,20 +60,12 @@ export function SongRow({
               </Link>
             </p>
             )}
-            <ul className={UI_STYLES.oshiList} aria-label="推しポイント">
-              {OSHI_POINTS.filter((point) =>
-                song.oshiPoints.includes(point.id),
-              ).map((point) => (
-                <li key={point.id}>
-                  <Badge variant="secondary" className={cn(UI_STYLES.badge)}>
-                    {point.label}
-                  </Badge>
-                </li>
-              ))}
-            </ul>
           </div>
         </div>
-        {isRanking && <p className={UI_STYLES.votes}>{song.votes}票</p>}
+        <div className="ml-auto flex flex-col items-end gap-2">
+          {isRanking && <p className={UI_STYLES.votes}>{song.votes}票</p>}
+          <XShareButton title={song.title} videoId={song.videoId} />
+        </div>
       </CardContent>
     </Card>
   );
