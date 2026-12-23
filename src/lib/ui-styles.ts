@@ -166,7 +166,6 @@ export const UI_STYLES = {
   // 視聴モーダルの項目名（深緑の太字の小見出し）
   listenGroupTitle: "mb-2 text-sm font-bold text-green-900",
   // 視聴モーダルの注意文（該当曲なし。赤）
-  listenEmpty: "text-sm font-bold text-red-700",
   // 再生中の小窓（画面右下に固定。白地・オレンジ枠・影つき）
   miniPlayer:
     "fixed inset-x-0 bottom-[calc(4rem+1px+env(safe-area-inset-bottom))] z-50 space-y-3 border-white bg-orange-400 p-3 max-sm:rounded-t-xl max-sm:border-t-4 sm:inset-x-auto sm:right-3 sm:bottom-20 sm:w-64 sm:space-y-2 sm:rounded-xl sm:border-4 sm:shadow-lg",

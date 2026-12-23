@@ -74,7 +74,6 @@ export const LISTEN = {
   orderLabel: "再生順",
   excludeMine: "自分が投稿した曲は除外",
   submitLabel: "を再生",
-  emptyMessage: "該当する曲がないよ",
   targets: [
     { id: "all", label: "全投稿曲" },
     { id: "top5", label: "お気に入り順TOP5" },

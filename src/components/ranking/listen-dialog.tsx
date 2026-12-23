@@ -94,7 +94,6 @@ export function ListenDialog({ songs }: { songs: Song[] }) {
           </label>
 
           <DialogFooter className="items-center justify-center bg-transparent sm:justify-center">
-            {count === 0 && <p className={UI_STYLES.listenEmpty}>{LISTEN.emptyMessage}</p>}
             <Button className={`${UI_STYLES.primaryButton} ${UI_STYLES.listenPlay}`} disabled={count === 0} onClick={handlePlay}>
               <Play aria-hidden fill="currentColor" /> <span className="font-bold sm:text-base">{count}曲（{formatDuration(count * MOCK_SONG_SECONDS)}）{LISTEN.submitLabel}</span>
             </Button>
