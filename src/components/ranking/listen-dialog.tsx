@@ -6,10 +6,11 @@ import { usePlayer } from "@/components/player/player-provider";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
-import { CATEGORIES, LISTEN, MOCK_LOGIN_USER, OSHI_POINTS, type CategoryId, type ListenOrderId, type ListenTargetId, type OshiPointId } from "@/lib/constants";
+import { CATEGORIES, LISTEN, MOCK_LOGIN_USER, MOCK_SONG_SECONDS, OSHI_POINTS, type CategoryId, type ListenOrderId, type ListenTargetId, type OshiPointId } from "@/lib/constants";
 import { DEFAULT_LISTEN_FILTER, pickListenSongs, type ListenFilter } from "@/lib/listen-filter";
 import type { Song } from "@/lib/songs";
 import { UI_STYLES } from "@/lib/ui-styles";
+import { formatDuration } from "@/lib/utils";
 
 function RadioGroup<T extends string>({ name, options, value, onChange }: {
   name: string;
@@ -95,7 +96,7 @@ export function ListenDialog({ songs }: { songs: Song[] }) {
           <DialogFooter className="items-center justify-center sm:justify-center">
             {count === 0 && <p className={UI_STYLES.listenEmpty}>{LISTEN.emptyMessage}</p>}
             <Button className={`${UI_STYLES.primaryButton} ${UI_STYLES.listenPlay}`} disabled={count === 0} onClick={handlePlay}>
-              <Play aria-hidden fill="currentColor" /> <span className="font-bold sm:text-base">{count}曲{LISTEN.submitLabel}</span>
+              <Play aria-hidden fill="currentColor" /> <span className="font-bold sm:text-base">{count}曲（{formatDuration(count * MOCK_SONG_SECONDS)}）{LISTEN.submitLabel}</span>
             </Button>
           </DialogFooter>
         </DialogContent>

@@ -14,21 +14,14 @@ import {
 } from "lucide-react";
 import { useEffect, useState, type CSSProperties } from "react";
 import { usePlayer } from "@/components/player/player-provider";
-import { PLAYER } from "@/lib/constants";
+import { MOCK_SONG_SECONDS, PLAYER } from "@/lib/constants";
 import { UI_STYLES } from "@/lib/ui-styles";
+import { formatDuration } from "@/lib/utils";
 
 // モック：再生中は1秒ごとに進む。本実装で YouTube の再生位置に差し替える。
-const MOCK_SONG_SECONDS = 200;
-
 // ゲージの「進んだ分」の割合を CSS 変数で渡す
 function gaugeStyle(percent: number): CSSProperties {
   return { "--gauge-percent": `${percent}%` } as CSSProperties;
-}
-
-// 残り秒数を mm:ss にする
-function remainingText(seconds: number): string {
-  const left = MOCK_SONG_SECONDS - seconds;
-  return `${String(Math.floor(left / 60)).padStart(2, "0")}:${String(left % 60).padStart(2, "0")}`;
 }
 
 function SeekGauge({ playing }: { playing: boolean }) {
@@ -57,7 +50,7 @@ function SeekGauge({ playing }: { playing: boolean }) {
         className="shrink-0 text-sm font-bold text-green-900 tabular-nums sm:text-xs"
         aria-hidden
       >
-        -{remainingText(seconds)}
+        -{formatDuration(MOCK_SONG_SECONDS - seconds)}
       </p>
     </div>
   );

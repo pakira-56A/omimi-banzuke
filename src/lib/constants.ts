@@ -96,3 +96,6 @@ export const PLAYER = {
 
 // 投稿できたときのフラッシュメッセージ
 export const POSTED_MESSAGE = "投稿できたよ！";
+
+// モック用の1曲の長さ（秒）。本実装では YouTube の動画情報に差し替える
+export const MOCK_SONG_SECONDS = 200;
