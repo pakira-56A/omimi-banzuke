@@ -78,7 +78,7 @@ export const UI_STYLES = {
   // 「by アイコン 名前」の投稿者表示
   // 投稿者名のリンク（アイコン＋名前。ふだんは影つき、ホバーで影を消して太字・クリーム色の背景）
   userLink:
-    "inline-flex cursor-pointer items-center gap-1 rounded-full px-2 py-0.5 shadow-md hover:bg-amber-100 hover:font-bold hover:no-underline hover:shadow-none",
+    "inline-flex cursor-pointer items-center gap-1 rounded-full px-2 py-0.5 drop-shadow-md hover:bg-amber-100 hover:font-bold hover:no-underline hover:drop-shadow-none",
   // 投稿者の行と推しポイント（スマホは同じ行の左右、PCは縦に並べる）
   bylineRow: "flex items-center justify-between gap-2 sm:block sm:space-y-1.5",
   oshiList: "flex flex-wrap justify-end gap-1 sm:justify-start",
