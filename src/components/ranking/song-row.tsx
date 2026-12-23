@@ -39,6 +39,105 @@ export function SongRow({
   const isFavorite = (MOCK_FAVORITE_SONG_IDS as readonly string[]).includes(
     song.id,
   );
+  const hideByline = variant === "user" || variant === "mine";
+  const actions = (
+    <div className={UI_STYLES.songActions}>
+      <XShareButton title={song.title} songId={song.id} />
+      {(isRanking || variant === "user") && (
+        <button
+          type="button"
+          aria-label={
+            isFavorite ? SONG_ROW_ACTIONS.unfavorite : SONG_ROW_ACTIONS.favorite
+          }
+          className={
+            isRanking ? UI_STYLES.favoriteButton : UI_STYLES.songFavoriteButton
+          }
+        >
+          {isFavorite ? (
+            <>
+              <HeartbeatIcon
+                weight="fill"
+                className={UI_STYLES.iconBeforeHover}
+                aria-hidden
+              />
+              <HeartBreakIcon
+                weight="fill"
+                className={UI_STYLES.iconAfterHover}
+                aria-hidden
+              />
+            </>
+          ) : (
+            <>
+              <HeartIcon
+                weight="regular"
+                className={UI_STYLES.iconBeforeHover}
+                aria-hidden
+              />
+              <HeartbeatIcon
+                weight="fill"
+                className={UI_STYLES.iconAfterHover}
+                aria-hidden
+              />
+            </>
+          )}
+        </button>
+      )}
+      {variant === "favorites" && (
+        <button
+          type="button"
+          aria-label={SONG_ROW_ACTIONS.unfavorite}
+          className={UI_STYLES.songActionButton}
+        >
+          <HeartbeatIcon
+            weight="fill"
+            className={UI_STYLES.iconBeforeHover}
+            aria-hidden
+          />
+          <HeartBreakIcon
+            weight="fill"
+            className={UI_STYLES.iconAfterHover}
+            aria-hidden
+          />
+        </button>
+      )}
+      {variant === "mine" && (
+        <>
+          <Link
+            href={`/post/edit?id=${song.id}`}
+            aria-label={SONG_ROW_ACTIONS.edit}
+            className={UI_STYLES.songEditButton}
+          >
+            <PencilSimpleIcon
+              weight="fill"
+              className={UI_STYLES.iconBeforeHover}
+              aria-hidden
+            />
+            <PencilSimpleLineIcon
+              weight="fill"
+              className={UI_STYLES.iconAfterHover}
+              aria-hidden
+            />
+          </Link>
+          <button
+            type="button"
+            aria-label={SONG_ROW_ACTIONS.remove}
+            className={UI_STYLES.songDeleteButton}
+          >
+            <TrashSimpleIcon
+              weight="fill"
+              className={UI_STYLES.iconBeforeHover}
+              aria-hidden
+            />
+            <TrashIcon
+              weight="fill"
+              className={UI_STYLES.iconAfterHover}
+              aria-hidden
+            />
+          </button>
+        </>
+      )}
+    </div>
+  );
   return (
     <SongCard songId={song.id}>
       <CardContent className="flex flex-wrap items-start gap-x-3 gap-y-2 sm:flex-nowrap">
@@ -71,9 +170,10 @@ export function SongRow({
                 </li>
               ))}
             </ul>
+            {hideByline && actions}
           </div>
-          <div className={UI_STYLES.songFooter}>
-            {variant !== "user" && variant !== "mine" && (
+          {!hideByline && (
+            <div className={UI_STYLES.songFooter}>
               <p className={UI_STYLES.byline}>
                 by{" "}
                 <Link
@@ -87,108 +187,9 @@ export function SongRow({
                   {song.postedBy}
                 </Link>
               </p>
-            )}
-            <div className={UI_STYLES.songActions}>
-              <XShareButton title={song.title} songId={song.id} />
-              {(isRanking || variant === "user") && (
-                <button
-                  type="button"
-                  aria-label={
-                    isFavorite
-                      ? SONG_ROW_ACTIONS.unfavorite
-                      : SONG_ROW_ACTIONS.favorite
-                  }
-                  className={
-                    isRanking
-                      ? UI_STYLES.favoriteButton
-                      : UI_STYLES.songFavoriteButton
-                  }
-                >
-                  {isFavorite ? (
-                    <>
-                      <HeartbeatIcon
-                        weight="fill"
-                        className={UI_STYLES.iconBeforeHover}
-                        aria-hidden
-                      />
-                      <HeartBreakIcon
-                        weight="fill"
-                        className={UI_STYLES.iconAfterHover}
-                        aria-hidden
-                      />
-                    </>
-                  ) : (
-                    <>
-                      <HeartIcon
-                        weight="regular"
-                        className={UI_STYLES.iconBeforeHover}
-                        aria-hidden
-                      />
-                      <HeartbeatIcon
-                        weight="fill"
-                        className={UI_STYLES.iconAfterHover}
-                        aria-hidden
-                      />
-                    </>
-                  )}
-                </button>
-              )}
-              {variant === "favorites" && (
-                <button
-                  type="button"
-                  aria-label={SONG_ROW_ACTIONS.unfavorite}
-                  className={UI_STYLES.songActionButton}
-                >
-                  <HeartbeatIcon
-                    weight="fill"
-                    className={UI_STYLES.iconBeforeHover}
-                    aria-hidden
-                  />
-                  <HeartBreakIcon
-                    weight="fill"
-                    className={UI_STYLES.iconAfterHover}
-                    aria-hidden
-                  />
-                </button>
-              )}
-              {variant === "mine" && (
-                <>
-                  <Link
-                    href={`/post/edit?id=${song.id}`}
-                    aria-label={SONG_ROW_ACTIONS.edit}
-                    className={UI_STYLES.songEditButton}
-                  >
-                    <PencilSimpleIcon
-                      weight="fill"
-                      className={UI_STYLES.iconBeforeHover}
-                      aria-hidden
-                    />
-                    <PencilSimpleLineIcon
-                      weight="fill"
-                      className={UI_STYLES.iconAfterHover}
-                      aria-hidden
-                    />
-                  </Link>
-                  <button
-                    type="button"
-                    aria-label={SONG_ROW_ACTIONS.remove}
-                    className={UI_STYLES.songDeleteButton}
-                  >
-                    <TrashSimpleIcon
-                      weight="fill"
-                      className={UI_STYLES.iconBeforeHover}
-                      aria-hidden
-                    />
-                    <TrashIcon
-                      weight="fill"
-                      className={UI_STYLES.iconAfterHover}
-                      aria-hidden
-                    />
-                  </button>
-                </>
-              )}
+              {actions}
             </div>
-          </div>
+          )}
         </div>
       </CardContent>
     </SongCard>
