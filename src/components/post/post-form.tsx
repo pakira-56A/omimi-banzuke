@@ -116,7 +116,7 @@ export function PostForm() {
             </p>
           ) : urlOver ? (
             <p id="url-hint" role="alert" className={UI_STYLES.bubbleError}>
-              再生300万回を超えてる有名曲やから、投稿できへん
+              300万回以上再生されてる有名曲やから、投稿できへんわｺﾞﾒﾝ
             </p>
           ) : urlChecking ? (
             <p id="url-hint" role="status" className={UI_STYLES.bubble}>
