@@ -88,8 +88,8 @@ export function ListenDialog({ songs }: { songs: Song[] }) {
           </div>
 
           <label className={`${UI_STYLES.selectCheckbox} ${UI_STYLES.listenCompact} w-fit`}>
-            <input type="checkbox" checked={filter.excludeMine} onChange={(e) => update({ excludeMine: e.target.checked })} className={UI_STYLES.checkbox} />
             {LISTEN.excludeMine}
+            <input type="checkbox" checked={filter.excludeMine} onChange={(e) => update({ excludeMine: e.target.checked })} className={UI_STYLES.checkbox} />
           </label>
 
           <DialogFooter className="items-center">
