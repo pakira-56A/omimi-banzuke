@@ -121,7 +121,7 @@ export const UI_STYLES = {
   listenEmpty: "text-sm font-bold text-red-700",
   // 再生中の小窓（画面右下に固定。白地・オレンジ枠・影つき）
   miniPlayer:
-    "fixed inset-x-0 bottom-[calc(4rem+1px+env(safe-area-inset-bottom))] z-50 space-y-3 border-white bg-orange-400 p-3 shadow-lg max-sm:rounded-t-xl max-sm:border-t-4 sm:inset-x-auto sm:right-3 sm:bottom-20 sm:w-64 sm:space-y-2 sm:rounded-xl sm:border-4",
+    "fixed inset-x-0 bottom-[calc(4rem+1px+env(safe-area-inset-bottom))] z-50 space-y-3 border-white bg-orange-400 p-3 max-sm:rounded-t-xl max-sm:border-t-4 sm:inset-x-auto sm:right-3 sm:bottom-20 sm:w-64 sm:space-y-2 sm:rounded-xl sm:border-4 sm:shadow-lg",
   // スマホで小窓が出ている間、本文が隠れんようにする下の余白（縮小時／展開時）
   miniPlayerSpacerCollapsed: "h-28 shrink-0 sm:hidden",
   miniPlayerSpacerExpanded: "h-64 shrink-0 sm:hidden",
