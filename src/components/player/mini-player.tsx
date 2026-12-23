@@ -92,7 +92,7 @@ export function MiniPlayer() {
         </button>
       </div>
       <SeekGauge key={current.id} playing={playing} />
-      <div className="flex items-center gap-2 text-white">
+      <div className="flex items-center gap-2 text-green-900">
         {volume === 0 ? (
           <VolumeX className="size-5 shrink-0" aria-hidden />
         ) : (

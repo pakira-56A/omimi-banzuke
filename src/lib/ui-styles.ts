@@ -107,13 +107,13 @@ export const UI_STYLES = {
   miniPlayer:
     "fixed right-3 bottom-20 z-50 w-64 space-y-2 rounded-xl border-4 border-white bg-orange-400 p-3 shadow-lg",
   // 小窓の曲名（深緑の太字・1行省略）
-  miniPlayerTitle: "truncate text-xs font-bold text-white",
+  miniPlayerTitle: "truncate text-xs font-bold text-green-900",
   // 小窓の丸いボタン（再生・停止・前後・閉じる。ホバー前は影つき・ホバー後は影なし）
   miniPlayerButton:
-    "inline-flex size-8 cursor-pointer items-center justify-center rounded-full bg-white text-orange-600 shadow-md hover:bg-orange-100 hover:shadow-none",
+    "inline-flex size-8 cursor-pointer items-center justify-center rounded-full bg-white text-green-900 shadow-md hover:bg-green-100 hover:shadow-none",
   // 小窓の閉じるボタン（白地の小さい×）
   miniPlayerClose:
-    "inline-flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-full text-white hover:bg-orange-500",
+    "inline-flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-full text-green-900 hover:bg-orange-300",
   // 音量スライダー（つまみと軌道をオレンジに）
   miniPlayerVolume: "h-1 w-full cursor-pointer accent-white",
   // サムネイルボタン（16:9・角丸・読み込み前は薄いグレー。ホバーで少し拡大）
