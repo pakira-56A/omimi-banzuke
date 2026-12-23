@@ -5,20 +5,33 @@ export const UI_STYLES = {
   // Google ログインのボタン（白い丸ボタン・影つき・ホバーでオレンジ枠）
   googleLoginButton:
     "h-8 gap-1 rounded-full border border-input bg-white px-3 font-semibold text-gray-400 drop-shadow-md hover:border-orange-500 hover:bg-white hover:drop-shadow-none",
-  // 検索フォームの入力欄（ピンクの枠・オレンジの太字）
+  // 検索フォームの入力欄（選択中は枠より薄い色の輪・ピンクの枠・深緑の太字）
   searchInput:
-    "h-8 w-full rounded-md border-pink-300 pl-2 text-orange-500 font-bold shadow-md placeholder:text-xs placeholder:font-normal placeholder:text-gray-400",
-  // 検索ボタン（ピンク・ホバーで薄く＋オレンジ枠）
-  searchButton:
-    "h-8 border bg-pink-300 px-3 shadow-md hover:border-orange-500 hover:bg-pink-200",
-  // 入力フォームの入力欄（水色の太枠・オレンジの太字）
+    "h-8 w-full rounded-md border-pink-300 focus-visible:border-pink-300 focus-visible:ring-pink-200 pl-2 text-green-900 font-bold shadow-none placeholder:text-xs placeholder:font-normal placeholder:text-gray-400",
+  // 投稿フォームのボタン（入力欄の枠と同じオレンジ）。ホバー前は影つき＋少し薄い、ホバー後は影なし＋濃い
+  primaryButton:
+    "cursor-pointer bg-orange-400 text-white shadow-md hover:bg-orange-600 hover:shadow-none",
+  // ヘッダーの検索ボタン（ピンク）。ホバーの動きは primaryButton と同じ
+  headerButton:
+    "cursor-pointer bg-pink-400 text-white shadow-md hover:bg-pink-600 hover:shadow-none",
+  // 検索ボタン
+  searchButton: "h-8 px-3",
+  // 入力フォームの入力欄（選択中は枠より薄い色の輪・オレンジの太枠・深緑の太字・影なし）
   textInput:
-    "rounded-md border-2 border-sky-300 text-sm font-bold text-orange-500 placeholder:font-light placeholder:text-gray-300",
-  // 入力欄の名前（水色の小さい文字）
-  formLabel: "block text-xs text-sky-600",
-  // 入力欄の文字数表示（緑）
-  counter: "text-xs text-green-500",
-  // 送信ボタン（水色・ホバーでオレンジ・影つき）
-  submitButton:
-    "rounded-lg bg-sky-600 font-semibold text-white drop-shadow-lg hover:bg-orange-500 hover:drop-shadow-none",
+    "rounded-md border-2 border-orange-300 focus-visible:border-orange-300 focus-visible:ring-orange-200 text-sm font-bold text-green-900 shadow-none placeholder:font-light placeholder:text-gray-300",
+  // 画面の区切り枠（どちらか一方を選ぶ2択のまとまりを囲む）
+  sectionBox: "space-y-4 rounded-lg border border-orange-300 p-4",
+  // 入力欄の名前（オレンジの小さい文字）
+  formLabel: "block text-xs font-bold text-orange-600",
+  // 入力欄の文字数表示（グレー・入力欄の右下に重ねる）
+  counter: "pointer-events-none absolute bottom-2 right-3 text-xs text-gray-400",
+  // 吹き出し（入力欄の右上に、手前のボタンに被って出す。下向きのしっぽ付き）
+  bubble:
+    "pointer-events-none absolute -top-10 right-0 z-10 whitespace-nowrap rounded-lg bg-orange-300 px-3 py-1 text-xs font-light text-green-900 after:absolute after:-bottom-[7px] after:right-6 after:size-3 after:rotate-45 after:bg-orange-300 after:content-['']",
+  // 未入力の必須項目のラベルのハイライト（黄色の背景）
+  missing: "rounded bg-yellow-200 px-1",
+  // 必須マーク（赤）
+  requiredMark: "ml-1 text-xs font-bold text-destructive",
+  // 送信ボタン
+  submitButton: "rounded-lg font-semibold",
 } as const;

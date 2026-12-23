@@ -12,6 +12,21 @@ const CANDIDATES: Candidate[] = [
   { id: "c03", title: "ねむり電波塔 / 月曜日のおまじない [Lyric Video]", channel: "ねむり電波塔 Topic", viewCount: 3_210 },
 ];
 
-export function searchCandidates(): Candidate[] {
-  return CANDIDATES;
+// 全角・半角、大文字・小文字、ひらがな・カタカナ、空白の違いを無視して比べるための形にそろえる
+function normalizeForSearch(text: string): string {
+  return text
+    .normalize("NFKC")
+    .toLowerCase()
+    .replace(/[\u30a1-\u30f6]/g, (char) => String.fromCharCode(char.charCodeAt(0) - 0x60))
+    .replace(/\s+/g, "");
+}
+
+export function searchCandidates(artist: string, song: string): Candidate[] {
+  const artistKey = normalizeForSearch(artist);
+  const songKey = normalizeForSearch(song);
+  return CANDIDATES.filter(
+    (candidate) =>
+      normalizeForSearch(`${candidate.title}${candidate.channel}`).includes(artistKey) &&
+      normalizeForSearch(candidate.title).includes(songKey),
+  );
 }

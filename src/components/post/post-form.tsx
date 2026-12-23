@@ -1,13 +1,16 @@
 "use client";
 
+import { ExternalLinkIcon } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { CandidateList } from "@/components/post/candidate-list";
 import { CategoryPicker } from "@/components/post/category-picker";
 import { SearchForm } from "@/components/post/search-form";
 import { OshiCheckboxes } from "@/components/post/oshi-checkboxes";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
+import { RequiredMark } from "@/components/post/required-mark";
 import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
 import { UI_STYLES } from "@/lib/ui-styles";
 import { cn } from "@/lib/utils";
 import { LIMITS, type CategoryId, type OshiPointId } from "@/lib/constants";
@@ -24,13 +27,15 @@ export function PostForm() {
   const [category, setCategory] = useState<CategoryId | null>(null);
   const [oshiPoints, setOshiPoints] = useState<OshiPointId[]>([]);
   const [posted, setPosted] = useState(false);
+  const [urlFocused, setUrlFocused] = useState(false);
+  const [searched, setSearched] = useState(false);
 
+  const query = `${artist} ${song}`.trim();
+  const youtubeHref = query
+    ? `https://www.youtube.com/results?search_query=${encodeURIComponent(query)}`
+    : "https://www.youtube.com/";
   const hasVideo = selectedId !== null || url.trim() !== "";
-  const missing = [
-    hasVideo ? null : "動画",
-    category ? null : "「これを聞くと何が出る？」",
-    oshiPoints.length > 0 ? null : "「これのどこ推し？」",
-  ].filter((item) => item !== null);
+  const canPost = hasVideo && category !== null && oshiPoints.length > 0;
 
   if (posted) {
     return (
@@ -44,9 +49,11 @@ export function PostForm() {
   }
 
   return (
-    <div className="space-y-8">
-      <section className="space-y-4">
-        <h2 className="text-lg font-bold">動画を探す</h2>
+    <div className="space-y-4">
+      <section className={UI_STYLES.sectionBox}>
+        <h2 className="text-lg font-bold">
+          <span className={cn(!hasVideo && UI_STYLES.missing)}>YouTubeで探して投稿するなら</span>
+        </h2>
         <SearchForm
           artist={artist}
           song={song}
@@ -55,54 +62,92 @@ export function PostForm() {
           onSongChange={setSong}
           onSearch={() => {
             setRemaining((value) => value - 1);
-            setCandidates(searchCandidates());
+            setCandidates(searchCandidates(artist, song));
             setSelectedId(null);
+            setSearched(true);
           }}
         />
         {candidates.length > 0 ? <CandidateList candidates={candidates} selectedId={selectedId} onSelect={setSelectedId} /> : null}
+        {searched && candidates.length === 0 ? (
+          <p className="text-sm text-foreground/75">見つからなかった。下の「URLを貼って投稿」なら投稿できる。</p>
+        ) : null}
       </section>
 
-      <section className="space-y-2">
-        <h2 className="text-lg font-bold">URLを貼って投稿する</h2>
-        <p className="text-sm text-foreground/75">探せる回数は減らない。タイトルは YouTube の動画タイトルをそのまま使う。</p>
-        <label htmlFor="url" className={UI_STYLES.formLabel}>
-          YouTube の URL（任意）
-        </label>
-        <Input id="url" value={url} onChange={(event) => setUrl(event.target.value)} className={cn(UI_STYLES.textInput, "h-11")} />
+      <p className="text-center text-sm font-bold text-foreground/75">または</p>
+
+      <section className={UI_STYLES.sectionBox}>
+        <h2 className="text-lg font-bold">
+          <span className={cn(!hasVideo && UI_STYLES.missing)}>YouTubeのURLを貼って投稿するなら</span>
+        </h2>
+        <div className="flex flex-col items-start gap-2 sm:flex-row sm:items-center sm:gap-3">
+          <p className="text-sm font-light text-orange-600">URL をコピーして貼ってね</p>
+          <a
+            href={youtubeHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={cn(buttonVariants(), UI_STYLES.primaryButton, "min-h-11 gap-1 px-5")}
+          >
+            YouTube
+            <ExternalLinkIcon aria-hidden="true" />
+          </a>
+        </div>
+        <div className="relative">
+          {urlFocused ? (
+            <p id="url-hint" role="status" className={UI_STYLES.bubble}>
+              動画タイトルが投稿タイトルに反映するよ
+            </p>
+          ) : null}
+          <Input
+            id="url"
+            value={url}
+            placeholder="https://www.youtube.com/watch?v=..."
+            onChange={(event) => setUrl(event.target.value)}
+            onFocus={() => setUrlFocused(true)}
+            onBlur={() => setUrlFocused(false)}
+            aria-describedby="url-hint"
+            className={cn(UI_STYLES.textInput, "h-11")} />
+        </div>
       </section>
 
-      <section className="space-y-4">
-        <h2 className="text-lg font-bold">曲のことを教える</h2>
-        <div className="space-y-2">
-          <p className="text-sm font-medium">これを聞くと何が出る？</p>
+      <section className="space-y-4 pt-4">
+        <div className="space-y-1">
+          <p className={UI_STYLES.formLabel}>
+            <span className={cn(!category && UI_STYLES.missing)}>これを聞くと何が出る？</span>
+            <RequiredMark />
+          </p>
           <CategoryPicker value={category} onChange={setCategory} />
         </div>
-        <div className="space-y-2">
-          <p className="text-sm font-medium">これのどこ推し？</p>
+        <div className="space-y-1">
+          <p className={UI_STYLES.formLabel}>
+            <span className={cn(oshiPoints.length === 0 && UI_STYLES.missing)}>これのどこ推し？</span>
+            <RequiredMark />
+          </p>
           <OshiCheckboxes value={oshiPoints} onChange={setOshiPoints} />
         </div>
         <div className="space-y-1">
           <label htmlFor="comment" className={UI_STYLES.formLabel}>
-            推し文（任意）
+            推し文
           </label>
-          <Input
-            id="comment"
-            value={comment}
-            maxLength={LIMITS.oshiCommentMaxLength}
-            onChange={(event) => setComment(event.target.value)}
-            className={cn(UI_STYLES.textInput, "h-11")}
-          />
-          <p className={cn(UI_STYLES.counter, "tabular-nums")}>
-            {comment.length} / {LIMITS.oshiCommentMaxLength}
-          </p>
+          <div className="relative">
+            <Textarea
+              id="comment"
+              value={comment}
+              placeholder="この曲のどこがいいか、ひとことで"
+              maxLength={LIMITS.oshiCommentMaxLength}
+              onChange={(event) => setComment(event.target.value)}
+              className={cn(UI_STYLES.textInput, "min-h-24 pb-7")}
+            />
+            <p className={cn(UI_STYLES.counter, "tabular-nums")}>
+              {comment.length} / {LIMITS.oshiCommentMaxLength}
+            </p>
+          </div>
         </div>
       </section>
 
       <div className="space-y-2">
-        <Button className={cn(UI_STYLES.submitButton, "min-h-11 px-6")} disabled={missing.length > 0} onClick={() => setPosted(true)}>
+        <Button className={cn(UI_STYLES.primaryButton, UI_STYLES.submitButton, "min-h-11 px-6")} disabled={!canPost} onClick={() => setPosted(true)}>
           この曲を投稿する
         </Button>
-        {missing.length > 0 ? <p className="text-sm text-foreground/75">あと選ぶもの：{missing.join("、")}</p> : null}
       </div>
     </div>
   );

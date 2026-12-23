@@ -21,7 +21,7 @@ export function SiteHeader() {
         {/* 検索は未実装 */}
         <div role="search" className="flex min-w-0 flex-1 gap-0.5">
           <Input type="search" placeholder="曲名・歌手名" aria-label="投稿済みの曲を探す" className={UI_STYLES.searchInput} />
-          <Button type="submit" variant="outline" aria-label="探す" className={cn(UI_STYLES.searchButton, "shrink-0")}>
+          <Button type="submit" aria-label="探す" className={cn(UI_STYLES.headerButton, UI_STYLES.searchButton, "shrink-0")}>
             <SearchIcon className="size-5" />
           </Button>
         </div>

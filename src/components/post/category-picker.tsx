@@ -19,7 +19,7 @@ export function CategoryPicker({ value, onChange }: Props) {
         <ToggleGroupItem
           key={category.id}
           value={category.id}
-          className="min-h-11 px-4 aria-pressed:bg-primary aria-pressed:text-primary-foreground"
+          className="min-h-11 px-4 text-xs text-green-900 aria-pressed:bg-green-900 aria-pressed:font-bold aria-pressed:text-white"
         >
           {category.emoji} {category.label}
         </ToggleGroupItem>
