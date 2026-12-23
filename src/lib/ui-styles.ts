@@ -84,9 +84,9 @@ export const UI_STYLES = {
   // 投稿者名のリンク（アイコン＋名前。ふだんは影つき、ホバーで影を消して太字・クリーム色の背景）
   userLink:
     "inline-flex cursor-pointer items-center gap-1 rounded-full px-2 py-0.5 drop-shadow-md hover:bg-amber-100 hover:font-bold hover:no-underline hover:drop-shadow-none",
-  // 投稿者の行と推しポイント（スマホは同じ行の左右、PCは縦に並べる）
-  bylineRow: "flex items-center justify-between gap-2 sm:block sm:space-y-1.5",
-  oshiList: "flex flex-wrap justify-end gap-1 sm:justify-start",
+  // 投稿者の行と推しポイント（同じ行の左右。推しポイントは右端）
+  bylineRow: "flex items-center justify-between gap-2",
+  oshiList: "flex flex-wrap justify-end gap-1",
   byline: "flex items-center gap-1 text-xs font-light text-green-900",
   // 投稿者のアイコン（丸・画像が無いときは頭文字）
   avatar:
