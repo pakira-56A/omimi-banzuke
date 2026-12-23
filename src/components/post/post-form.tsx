@@ -18,8 +18,7 @@ import { extractVideoId, isYoutubeVideoUrl } from "@/lib/youtube-url";
 import { fetchViewCount, searchCandidates, type Candidate } from "@/lib/dummy-candidates";
 
 export function PostForm() {
-  const [artist, setArtist] = useState("");
-  const [song, setSong] = useState("");
+  const [keyword, setKeyword] = useState("");
   const [remaining, setRemaining] = useState<number>(LIMITS.searchesPerUserPerDay);
   const [candidates, setCandidates] = useState<Candidate[]>([]);
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -32,7 +31,7 @@ export function PostForm() {
   const [searched, setSearched] = useState(false);
   const [checked, setChecked] = useState<{ url: string; count: number } | null>(null);
 
-  const query = `${artist} ${song}`.trim();
+  const query = keyword.trim();
   const youtubeHref = query
     ? `https://www.youtube.com/results?search_query=${encodeURIComponent(query)}`
     : "https://www.youtube.com/";
@@ -80,14 +79,12 @@ export function PostForm() {
           <span className={cn(!hasVideo && UI_STYLES.missing)}>YouTubeで探して投稿するなら</span>
         </h2>
         <SearchForm
-          artist={artist}
-          song={song}
+          keyword={keyword}
           remaining={remaining}
-          onArtistChange={setArtist}
-          onSongChange={setSong}
+          onKeywordChange={setKeyword}
           onSearch={() => {
             setRemaining((value) => value - 1);
-            setCandidates(searchCandidates(artist, song));
+            setCandidates(searchCandidates(keyword));
             setSelectedId(null);
             setSearched(true);
           }}

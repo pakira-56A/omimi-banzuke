@@ -18,7 +18,7 @@ export const UI_STYLES = {
   searchButton: "h-8 px-3",
   // 入力フォームの入力欄（選択中は枠より薄い色の輪・オレンジの太枠・深緑の太字・影なし）
   textInput:
-    "rounded-md border-2 border-orange-300 focus-visible:border-orange-300 focus-visible:ring-orange-200 text-sm font-bold text-green-900 shadow-none placeholder:font-light placeholder:text-gray-300",
+    "rounded-md border-2 border-orange-300 focus-visible:border-orange-300 focus-visible:ring-orange-200 text-sm font-bold text-green-900 shadow-none placeholder:font-normal placeholder:text-gray-400",
   // 画面の区切り枠（どちらか一方を選ぶ2択のまとまりを囲む）
   sectionBox: "space-y-4 rounded-lg border border-orange-300 p-4",
   // もう一方のセクションで入力が済んだとき、操作できなくして薄く見せる

@@ -21,14 +21,9 @@ function normalizeForSearch(text: string): string {
     .replace(/\s+/g, "");
 }
 
-export function searchCandidates(artist: string, song: string): Candidate[] {
-  const artistKey = normalizeForSearch(artist);
-  const songKey = normalizeForSearch(song);
-  return CANDIDATES.filter(
-    (candidate) =>
-      normalizeForSearch(`${candidate.title}${candidate.channel}`).includes(artistKey) &&
-      normalizeForSearch(candidate.title).includes(songKey),
-  );
+export function searchCandidates(keyword: string): Candidate[] {
+  const key = normalizeForSearch(keyword);
+  return CANDIDATES.filter((candidate) => normalizeForSearch(`${candidate.title}${candidate.channel}`).includes(key));
 }
 
 // モック用：YouTube の動画情報の取得（再生回数）の代わり。ID が "hit" で始まる動画は300万回を超える扱い。
