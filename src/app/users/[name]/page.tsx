@@ -18,8 +18,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function UserPostsPage({ params }: Props) {
   const name = decodeURIComponent((await params).name);
   return (
-    <main className="user-page-green mx-auto w-full max-w-3xl flex-1 space-y-6 px-4 py-6">
-      <h1 className={`${UI_STYLES.pageTitle} text-center`}>{name}の投稿</h1>
+    <main className={`user-page-green ${UI_STYLES.pageMain}`}>
+      <h1 className={UI_STYLES.pageTitleCenter}>{name}の投稿</h1>
       <RankingBoard songs={getSongsByUser(name)} variant="user" />
     </main>
   );

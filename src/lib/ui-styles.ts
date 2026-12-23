@@ -10,6 +10,7 @@ const SONG_ICON_BUTTON =
   "group inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-lg";
 const SONG_ICON_GREEN = `${SONG_ICON_BUTTON} text-green-900 hover:bg-green-900 hover:text-white`;
 const SONG_ICON_PINK = `${SONG_ICON_BUTTON} text-pink-500 hover:bg-pink-500 hover:text-white`;
+const PAGE_TITLE = "text-xl font-bold text-green-900";
 const SELECT_BASE =
   "min-h-8 text-xs text-green-900 hover:bg-green-100 hover:text-green-900";
 
@@ -83,8 +84,12 @@ export const UI_STYLES = {
   checkbox: "size-4 accent-green-900",
   // 入力欄の横の補足文（オレンジの小さい文字）
   hintText: "text-sm font-light text-orange-600",
+  // 一覧系の画面（ホーム・お気に入り・マイページ・投稿者）の本文の幅と余白
+  pageMain: "mx-auto w-full max-w-3xl flex-1 space-y-6 px-4 py-6",
   // ページの見出し（深緑の太字）
-  pageTitle: "text-xl font-bold text-green-900",
+  pageTitle: PAGE_TITLE,
+  // 中央寄せの見出し（お気に入り・マイページ・投稿者の画面）
+  pageTitleCenter: `${PAGE_TITLE} text-center`,
   // ページの説明文（深緑の細字）
   pageText: "text-sm font-light text-green-900",
   // 人気順／投稿一覧の切替UI（丸い枠・深緑）

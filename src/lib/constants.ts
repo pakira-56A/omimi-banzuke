@@ -42,6 +42,9 @@ export const FOOTER_NAV = [
 // 未ログインでログイン後のメニューを押したときのメッセージ（あるある神経衰弱と同じ）
 export const LOGIN_REQUIRED_MESSAGE = "Googleログインが必要だよ〜！";
 
+// お気に入り一覧の画面の見出し
+export const FAVORITES_TITLE = "お気に入り";
+
 // お気に入り一覧のモックで「お気に入り済み」にする曲の id（本実装では DB のお気に入りに差し替える）
 export const MOCK_FAVORITE_SONG_IDS = ["s01", "s03", "d01", "d03", "d04", "l01", "l02"] as const;
 
@@ -57,11 +60,23 @@ export const PROFILE_EDIT = {
   save: "保存する",
 } as const;
 
+export const LOGOUT_LABEL = "ログアウト";
 export const MENU_ITEMS = [
   "利用規約",
   "プライバシーポリシー",
-  "ログアウト",
+  LOGOUT_LABEL,
 ] as const;
+
+// ヘッダーの文言（ログイン・検索・メニュー）
+export const HEADER = {
+  loginLabel: "Googleでログイン",
+  login: "ログイン",
+  searchPlaceholder: "曲名・歌手名",
+  searchLabel: "投稿済みの曲を探す",
+  searchButton: "探す",
+  suggestLabel: "曲の候補",
+  menuLabel: "その他",
+} as const;
 
 export const SEARCH_EMPTY_MESSAGE = "まだないよ！投稿しよう！";
 export const SEARCH_NEW_POST_LABEL = "自分で曲を投稿";

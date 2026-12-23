@@ -13,7 +13,7 @@ export function MyPageView({ songs }: { songs: Song[] }) {
   return (
     <>
       <div className="relative flex items-center justify-center px-12">
-        <h1 className={`${UI_STYLES.pageTitle} text-center`}>{profile.name}</h1>
+        <h1 className={UI_STYLES.pageTitleCenter}>{profile.name}</h1>
         <div className="absolute right-0">
           <ProfileEditDialog profile={profile} onSave={setProfile} />
         </div>
