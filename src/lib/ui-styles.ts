@@ -22,10 +22,10 @@ export const UI_STYLES = {
   // ヘッダーの検索ボタン（ピンク）。ホバーの動きは primaryButton と同じ
   headerButton: `${BUTTON_BASE} bg-pink-400 hover:bg-pink-600`,
   // 検索ボタン
-  // フッターのメニュー：通常は色文字＋色アイコン、ホバーで背景色と文字・アイコン色を反転（アイコンは塗りつぶしに変わる）
+  // フッターのメニュー：通常は色文字＋色アイコン、ホバーで背景色と文字・アイコン色を反転（アイコンは常に塗りつぶし）
   footerItem:
     "group flex h-14 w-full cursor-pointer flex-col items-center justify-center gap-0.5 rounded-lg text-xs font-bold drop-shadow-md hover:text-white hover:drop-shadow-none",
-  footerIcon: "size-6 group-hover:fill-white",
+  footerIcon: "size-6 fill-current group-hover:fill-white",
   footerToneHome: "text-green-600 hover:bg-green-600 [&_svg]:hover:stroke-green-600",
   footerTonePost: "text-orange-500 hover:bg-orange-500 [&_svg]:hover:stroke-orange-500",
   footerToneMypage: "text-pink-500 hover:bg-pink-500 [&_svg]:hover:stroke-pink-500",

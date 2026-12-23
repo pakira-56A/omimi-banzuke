@@ -1,12 +1,12 @@
-import { CirclePlus, House, UserRound } from "lucide-react";
+import { House, Music, UserRound } from "lucide-react";
 import Link from "next/link";
 import { FOOTER_NAV } from "@/lib/constants";
 import { UI_STYLES } from "@/lib/ui-styles";
 
-// あるある神経衰弱と同じ：メニュー名は太字、アイコンは線画→ホバーで塗りつぶし＋背景色と文字色を反転
+// あるある神経衰弱と同じ：メニュー名は太字、アイコンは常に塗りつぶし、ホバーで背景色と文字・アイコン色を反転
 const ITEM_STYLES = {
   home: { Icon: House, tone: UI_STYLES.footerToneHome },
-  post: { Icon: CirclePlus, tone: UI_STYLES.footerTonePost },
+  post: { Icon: Music, tone: UI_STYLES.footerTonePost },
   mypage: { Icon: UserRound, tone: UI_STYLES.footerToneMypage },
 } as const;
 
