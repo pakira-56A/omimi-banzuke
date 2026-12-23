@@ -1,12 +1,14 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useMockAuth } from "@/components/layout/mock-auth";
 import { MENU_ITEMS } from "@/lib/constants";
 
 // あるある神経衰弱と同じ：オレンジの縦3点アイコン（影つき、ホバーで影が消える）→ 白い角丸のドロップダウン
 export function HeaderMenu() {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
+  const { logout } = useMockAuth();
 
   useEffect(() => {
     if (!open) return;
@@ -39,6 +41,7 @@ export function HeaderMenu() {
             <li key={item}>
               <button
                 type="button"
+                onClick={item === "ログアウト" ? () => { logout(); setOpen(false); } : undefined}
                 className={`w-full rounded-lg px-3 py-2 text-left text-sm font-bold hover:bg-yellow-50 ${
                   item === "ログアウト" ? "text-gray-400" : "text-orange-500 hover:text-red-500"
                 }`}

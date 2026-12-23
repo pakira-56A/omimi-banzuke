@@ -1,3 +1,6 @@
+"use client";
+
+import { useMockAuth } from "@/components/layout/mock-auth";
 import { Button } from "@/components/ui/button";
 import { UI_STYLES } from "@/lib/ui-styles";
 
@@ -13,9 +16,10 @@ function GoogleIcon() {
 }
 
 export function GoogleLoginButton() {
-  // ログインは未実装。モックではボタンだけ置く
+  // ログインは未実装。モックでは押すとログイン済みの表示に切り替わるだけ
+  const { login } = useMockAuth();
   return (
-    <Button variant="outline" aria-label="Googleでログイン" className={UI_STYLES.googleLoginButton}>
+    <Button variant="outline" onClick={login} aria-label="Googleでログイン" className={UI_STYLES.googleLoginButton}>
       <GoogleIcon />
       <span className="text-xs font-light">ログイン</span>
     </Button>
