@@ -19,3 +19,13 @@ const SONGS: Song[] = [
 export function getSongs(): Song[] {
   return SONGS;
 }
+
+// 投稿者の投稿一覧（新しい投稿が上）
+export function getSongsByUser(name: string): Song[] {
+  return SONGS.filter((song) => song.postedBy === name).sort((a, b) => b.postedAt.localeCompare(a.postedAt));
+}
+
+// 投稿者名の一覧（投稿一覧ページを事前に作るため）
+export function getPosterNames(): string[] {
+  return [...new Set(SONGS.map((song) => song.postedBy))];
+}

@@ -1,27 +1,34 @@
+import Link from "next/link";
 import { UserAvatar } from "@/components/common/user-avatar";
 import { SongThumbnailButton } from "@/components/ranking/song-thumbnail-button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { OSHI_POINTS } from "@/lib/constants";
+import { userPath } from "@/lib/user-path";
 import type { Song } from "@/lib/songs";
 import { UI_STYLES } from "@/lib/ui-styles";
 import { cn } from "@/lib/utils";
 
-export function SongRow({ rank, queue }: { rank: number; queue: Song[] }) {
+export function SongRow({ rank, queue, showRank = true }: { rank: number; queue: Song[]; showRank?: boolean }) {
   const song = queue[rank - 1];
   return (
     <Card size="sm" className={UI_STYLES.songCard}>
       <CardContent className="flex flex-wrap items-start gap-x-3 gap-y-2 sm:flex-nowrap">
-        <span className={UI_STYLES.rankNumber}>
-          {rank}
-          <span className="sr-only">位</span>
-        </span>
+        {showRank && (
+          <span className={UI_STYLES.rankNumber}>
+            {rank}
+            <span className="sr-only">位</span>
+          </span>
+        )}
         <SongThumbnailButton queue={queue} index={rank - 1} />
         <div className="order-4 min-w-0 basis-full space-y-1.5 sm:order-none sm:basis-0 sm:flex-1">
           <h2 className={UI_STYLES.songTitle}>{song.title}</h2>
           <p className={UI_STYLES.byline}>
-            by <UserAvatar name={song.postedBy} iconUrl={song.postedByIconUrl} />
-            {song.postedBy}
+            by{" "}
+            <Link href={userPath(song.postedBy)} className={UI_STYLES.userLink}>
+              <UserAvatar name={song.postedBy} iconUrl={song.postedByIconUrl} />
+              {song.postedBy}
+            </Link>
           </p>
           <ul className="flex flex-wrap gap-1" aria-label="推しポイント">
             {OSHI_POINTS.filter((point) => song.oshiPoints.includes(point.id)).map((point) => (
