@@ -49,7 +49,6 @@ export const MOCK_MY_SONG_IDS = ["s01", "s04", "d01", "d03", "l02"] as const;
 export const PROFILE_EDIT = {
   button: "プロフィールを編集",
   title: "プロフィールを編集",
-  description: "ユーザーアイコンとユーザー名を変えられます。",
   iconLabel: "ユーザーアイコン",
   nameLabel: "ユーザー名",
   save: "保存する",

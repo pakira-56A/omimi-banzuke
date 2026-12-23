@@ -4,7 +4,7 @@ import { useState } from "react";
 import { GearIcon } from "@phosphor-icons/react/ssr";
 import { ProfileForm } from "@/components/mypage/profile-form";
 import { Button } from "@/components/ui/button";
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { PROFILE_EDIT } from "@/lib/constants";
 import { UI_STYLES } from "@/lib/ui-styles";
 
@@ -37,7 +37,6 @@ export function ProfileEditDialog({ profile, onSave }: { profile: Profile; onSav
       <DialogContent>
         <DialogHeader className={UI_STYLES.listenHeader}>
           <DialogTitle className={UI_STYLES.listenTitle}>{PROFILE_EDIT.title}</DialogTitle>
-          <DialogDescription>{PROFILE_EDIT.description}</DialogDescription>
         </DialogHeader>
         <ProfileForm
           name={draft.name}
