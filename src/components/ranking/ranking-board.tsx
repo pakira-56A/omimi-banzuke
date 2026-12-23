@@ -14,11 +14,11 @@ export function RankingBoard({ songs, variant = "ranking", actions }: { songs: S
   const [oshiPoints, setOshiPoints] = useState<OshiPointId[]>([]);
   const [view, setView] = useState<HomeViewId>("posted")
   const [popularHover, setPopularHover] = useState(false);
-  const isRanking = variant === "ranking";
-  const hot = isRanking && (view === "popular" || popularHover);
+  const hasToggle = variant === "ranking" || variant === "mine";
+  const hot = hasToggle && (view === "popular" || popularHover);
   const listFor = (categoryId: (typeof CATEGORIES)[number]["id"]) => {
     const ranked = rankSongs(songs, categoryId, oshiPoints);
-    return isRanking && view === "posted" ? sortByNewest(ranked) : ranked;
+    return hasToggle && view === "posted" ? sortByNewest(ranked) : ranked;
   };
 
   return (
@@ -28,7 +28,7 @@ export function RankingBoard({ songs, variant = "ranking", actions }: { songs: S
         {actions}
       </div>
 
-      {isRanking && (
+      {hasToggle && (
         <div className={hot ? UI_STYLES.viewToggleHot : UI_STYLES.viewToggle} role="group" aria-label="表示の切り替え">
           {HOME_VIEWS.map((item) => (
             <button
@@ -64,7 +64,7 @@ export function RankingBoard({ songs, variant = "ranking", actions }: { songs: S
           <div className="mb-3">
             <OshiFilter value={oshiPoints} onChange={setOshiPoints} />
           </div>
-          <RankingList songs={listFor(category.id)} variant={variant} showRank={!isRanking || view === "popular"} />
+          <RankingList songs={listFor(category.id)} variant={variant} showRank={!hasToggle || view === "popular"} />
         </TabsContent>
       ))}
     </Tabs>
