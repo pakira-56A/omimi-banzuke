@@ -135,10 +135,10 @@ export const UI_STYLES = {
     "order-2 ml-auto max-sm:self-center shrink-0 sm:order-none sm:ml-0 text-sm font-bold tabular-nums text-pink-500",
   // アイコンだけのボタンにホバーしたとき出る機能名の吹き出し（対象ボタンの真上に固定表示）
   iconTooltip:
-    "pointer-events-none fixed z-[9999] -translate-x-1/2 -translate-y-full -mt-2.5 whitespace-nowrap rounded-md bg-amber-100 px-2 py-1 text-xs font-bold text-green-900 shadow-md after:-bottom-1 after:absolute after:left-1/2 after:size-2 after:-translate-x-1/2 after:rotate-45 after:bg-amber-100 after:content-['']",
+    "pointer-events-none fixed z-[9999] -translate-x-1/2 -translate-y-full -mt-2.5 whitespace-nowrap rounded-md bg-gray-400 px-2 py-1 text-xs font-bold text-white after:-bottom-1 after:absolute after:left-1/2 after:size-2 after:-translate-x-1/2 after:rotate-45 after:bg-gray-400 after:content-['']",
   // 虫眼鏡ボタンだけ、吹き出しをボタンの下に出す
   iconTooltipBelow:
-    "pointer-events-none fixed z-[9999] -translate-x-1/2 mt-2.5 whitespace-nowrap rounded-md bg-amber-100 px-2 py-1 text-xs font-bold text-green-900 shadow-md after:-top-1 after:absolute after:left-1/2 after:size-2 after:-translate-x-1/2 after:rotate-45 after:bg-amber-100 after:content-['']",
+    "pointer-events-none fixed z-[9999] -translate-x-1/2 mt-2.5 whitespace-nowrap rounded-md bg-gray-400 px-2 py-1 text-xs font-bold text-white after:-top-1 after:absolute after:left-1/2 after:size-2 after:-translate-x-1/2 after:rotate-45 after:bg-gray-400 after:content-['']",
   // 推しポイントの小さいバッジ
   badge: "bg-green-100 text-green-900",
   // 副ボタン（白地・オレンジ枠）
