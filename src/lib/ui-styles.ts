@@ -94,7 +94,7 @@ export const UI_STYLES = {
   recordBox:
     "-mt-4 rounded-b-xl border-2 border-t-[10px] border-green-900 bg-amber-100 p-3 shadow-none outline-none focus-visible:ring-2 focus-visible:ring-green-700/40",
   // ランキングの1曲の枠（白地・外枠なし）
-  songCard: "relative bg-transparent ring-0",
+  songCard: "relative bg-white ring-0",
   // 再生中の投稿カードの縁（オレンジ）
   songCardPlaying: "ring-2 ring-orange-400",
   // 順位の数字（オレンジ）
