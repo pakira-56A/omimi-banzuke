@@ -211,6 +211,8 @@ export const UI_STYLES = {
   // 部門バッジ（深緑地・白文字）
   detailCategoryBadge:
     "rounded-full bg-green-900 px-3 py-0.5 text-xs font-bold text-white",
+  // 曲名のリンク（詳細画面へ）。ホバーで下線
+  songTitleLink: "hover:underline",
   detailTitle: "text-xl font-bold text-green-900",
   // サムネイルを横いっぱい・16:9にする（thumbButton の上書き）
   thumbDetail: "order-none sm:w-full",

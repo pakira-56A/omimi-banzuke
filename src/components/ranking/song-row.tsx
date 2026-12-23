@@ -44,7 +44,11 @@ export function SongRow({
         )}
         <SongThumbnailButton queue={queue} index={rank - 1} />
         <div className="order-4 min-w-0 basis-full space-y-1.5 sm:order-none sm:basis-0 sm:flex-1">
-          <h2 className={UI_STYLES.songTitle}>{song.title}</h2>
+          <h2 className={UI_STYLES.songTitle}>
+            <Link href={`/songs/${song.id}`} className={UI_STYLES.songTitleLink}>
+              {song.title}
+            </Link>
+          </h2>
           <div className={UI_STYLES.bylineRow}>
             <ul className={UI_STYLES.oshiList} aria-label="推しポイント">
               {OSHI_POINTS.filter((point) =>
