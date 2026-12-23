@@ -24,7 +24,7 @@ export function RankingBoard({ songs, variant = "ranking" }: { songs: Song[]; va
       <TabsList className={UI_STYLES.tabList}>
         {CATEGORIES.map((category) => (
           <TabsTrigger key={category.id} value={category.id} className={UI_STYLES.tabTrigger}>
-            {category.emoji} {category.label}
+            <span className="mr-1 max-sm:mr-0">{category.emoji}</span>{category.label}
             {variant === "user" && (
               <span className={UI_STYLES.tabCount}>{rankSongs(songs, category.id, oshiPoints).length}</span>
             )}

@@ -7,7 +7,7 @@ const itemClassName = cn(buttonVariants({ variant: "ghost" }), "h-14 w-full flex
 
 export function SiteFooter() {
   return (
-    <footer className="sticky bottom-0 z-40 border-t bg-background pb-[env(safe-area-inset-bottom)]">
+    <footer className="fixed inset-x-0 bottom-0 z-40 border-t bg-background pb-[env(safe-area-inset-bottom)]">
       <nav className="mx-auto max-w-3xl px-4 py-1">
         <ul className="grid grid-cols-3 gap-2">
           {FOOTER_NAV.map((item) => {
