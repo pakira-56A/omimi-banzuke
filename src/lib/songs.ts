@@ -14,4 +14,4 @@ export type Song = {
 };
 
 // 曲カードの見せ方。ranking=順位・投稿者・票数つき、user=投稿者ごとの一覧（順位・投稿者・票数を出さない）、favorites=お気に入り一覧（投稿者名は出す。順位・票数は出さない）
-export type RowVariant = "ranking" | "user" | "favorites";
+export type RowVariant = "ranking" | "user" | "mine" | "favorites";

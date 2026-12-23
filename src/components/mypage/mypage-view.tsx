@@ -18,7 +18,7 @@ export function MyPageView({ songs }: { songs: Song[] }) {
           <ProfileEditDialog profile={profile} onSave={setProfile} />
         </div>
       </div>
-      <RankingBoard songs={songs} variant="user" />
+      <RankingBoard songs={songs} variant="mine" />
     </>
   );
 }

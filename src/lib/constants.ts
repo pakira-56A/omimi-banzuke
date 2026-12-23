@@ -129,3 +129,9 @@ export const SONG_DETAIL = {
     "動画が削除・非公開になっている場合や、曲と無関係な投稿・不適切な内容を見つけた場合は、下のボタンから運営へお知らせください。",
   reportButton: "問題を通報する",
 } as const;
+
+// 一覧の各行にあるボタンの読み上げ名
+export const SONG_ROW_ACTIONS = {
+  unfavorite: "お気に入りを解除する",
+  edit: "投稿を編集する",
+} as const;

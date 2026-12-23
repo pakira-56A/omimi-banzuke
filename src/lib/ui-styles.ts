@@ -115,6 +115,9 @@ export const UI_STYLES = {
   // Xシェアボタン（カード右下。ふだんは背景なし・薄い黒ロゴ・影あり、ホバーでグレー背景・白ロゴ・影なし）
   xShareButton:
     "group absolute right-3 bottom-3 inline-flex size-9 cursor-pointer items-center justify-center rounded-lg hover:bg-gray-600",
+  // Xシェアの左隣のボタン（お気に入り解除・投稿編集）。ふだんは背景なし、ホバーでページの基調色の背景・白アイコン
+  songActionButton:
+    "absolute right-12 bottom-3 inline-flex size-9 cursor-pointer items-center justify-center rounded-lg text-green-900 hover:bg-green-900 hover:text-white",
   // Xシェアボタン（票数がある一覧用。スマホでは票数の右隣に並べる）
   xShareButtonBesideVotes:
     "group order-2 inline-flex size-9 shrink-0 sm:absolute sm:right-3 sm:bottom-3 sm:order-none cursor-pointer items-center justify-center rounded-lg hover:bg-gray-600",

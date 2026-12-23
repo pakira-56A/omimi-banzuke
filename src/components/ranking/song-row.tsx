@@ -1,10 +1,11 @@
 import Link from "next/link";
 import { UserAvatar } from "@/components/common/user-avatar";
 import { SongThumbnailButton } from "@/components/ranking/song-thumbnail-button";
+import { HeartHalfIcon, PencilSimpleIcon } from "@phosphor-icons/react/ssr";
 import { Badge } from "@/components/ui/badge";
 import { XShareButton } from "@/components/ranking/x-share-button";
 import { Card, CardContent } from "@/components/ui/card";
-import { OSHI_POINTS } from "@/lib/constants";
+import { OSHI_POINTS, SONG_ROW_ACTIONS } from "@/lib/constants";
 import { userPath } from "@/lib/user-path";
 import type { RowVariant, Song } from "@/lib/songs";
 import { UI_STYLES } from "@/lib/ui-styles";
@@ -45,7 +46,7 @@ export function SongRow({
                 </li>
               ))}
             </ul>
-            {variant !== "user" && (
+            {variant !== "user" && variant !== "mine" && (
               <p className={UI_STYLES.byline}>
                 by{" "}
                 <Link
@@ -63,6 +64,16 @@ export function SongRow({
           </div>
         </div>
         {isRanking && <p className={UI_STYLES.votes}>{song.votes}票</p>}
+        {variant === "favorites" && (
+          <button type="button" aria-label={SONG_ROW_ACTIONS.unfavorite} className={UI_STYLES.songActionButton}>
+            <HeartHalfIcon weight="fill" className="size-5" aria-hidden />
+          </button>
+        )}
+        {variant === "mine" && (
+          <button type="button" aria-label={SONG_ROW_ACTIONS.edit} className={UI_STYLES.songActionButton}>
+            <PencilSimpleIcon weight="fill" className="size-5" aria-hidden />
+          </button>
+        )}
         <XShareButton
           title={song.title}
           songId={song.id}
