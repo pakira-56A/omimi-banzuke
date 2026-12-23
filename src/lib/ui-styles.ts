@@ -91,9 +91,9 @@ export const UI_STYLES = {
   // 投稿者のアイコン（丸・画像が無いときは頭文字）
   avatar:
     "flex size-5 shrink-0 items-center justify-center overflow-hidden rounded-full bg-orange-300 text-[10px] font-bold text-white",
-  // Xシェアボタン（濃いグレーの丸・白ロゴ）
+  // Xシェアボタン（カード右下。ふだんは背景なし・薄い黒ロゴ・影あり、ホバーでグレー背景・白ロゴ・影なし）
   xShareButton:
-    "inline-flex size-9 cursor-pointer items-center justify-center rounded-full bg-gray-700 hover:bg-gray-600",
+    "group absolute right-3 bottom-3 inline-flex size-9 cursor-pointer items-center justify-center rounded-full hover:bg-gray-600",
   // 票数（ピンク）
   votes:
     "order-2 ml-auto shrink-0 sm:order-none sm:ml-0 text-sm font-bold tabular-nums text-pink-500",

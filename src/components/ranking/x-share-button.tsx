@@ -22,7 +22,20 @@ export function XShareButton({
       aria-label="Xでシェアする"
       className={UI_STYLES.xShareButton}
     >
-      <Image src="/x-logo-white.png" alt="" width={16} height={16} />
+      <Image
+        src="/x-logo-black.png"
+        alt=""
+        width={16}
+        height={16}
+        className="opacity-70 drop-shadow-md group-hover:hidden"
+      />
+      <Image
+        src="/x-logo-white.png"
+        alt=""
+        width={16}
+        height={16}
+        className="hidden group-hover:block"
+      />
     </a>
   );
 }
