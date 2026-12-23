@@ -1,9 +1,14 @@
+import { CirclePlus, House, UserRound } from "lucide-react";
 import Link from "next/link";
-import { buttonVariants } from "@/components/ui/button";
 import { FOOTER_NAV } from "@/lib/constants";
-import { cn } from "@/lib/utils";
+import { UI_STYLES } from "@/lib/ui-styles";
 
-const itemClassName = cn(buttonVariants({ variant: "ghost" }), "h-14 w-full flex-col gap-0.5 text-xs");
+// あるある神経衰弱と同じ：メニュー名は太字、アイコンは線画→ホバーで塗りつぶし＋背景色と文字色を反転
+const ITEM_STYLES = {
+  home: { Icon: House, tone: UI_STYLES.footerToneHome },
+  post: { Icon: CirclePlus, tone: UI_STYLES.footerTonePost },
+  mypage: { Icon: UserRound, tone: UI_STYLES.footerToneMypage },
+} as const;
 
 export function SiteFooter() {
   return (
@@ -11,22 +16,22 @@ export function SiteFooter() {
       <nav className="mx-auto max-w-3xl px-4 py-1">
         <ul className="grid grid-cols-3 gap-2">
           {FOOTER_NAV.map((item) => {
+            const { Icon, tone } = ITEM_STYLES[item.id];
+            const className = `${UI_STYLES.footerItem} ${tone}`;
             const content = (
               <>
-                <span className="text-lg leading-none" aria-hidden>
-                  {item.emoji}
-                </span>
+                <Icon className={UI_STYLES.footerIcon} aria-hidden />
                 {item.label}
               </>
             );
             return (
               <li key={item.id}>
                 {item.href ? (
-                  <Link href={item.href} className={itemClassName}>
+                  <Link href={item.href} className={className}>
                     {content}
                   </Link>
                 ) : (
-                  <button type="button" className={itemClassName}>
+                  <button type="button" className={className}>
                     {content}
                   </button>
                 )}

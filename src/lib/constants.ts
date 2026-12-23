@@ -32,10 +32,10 @@ export type OshiPointId = (typeof OSHI_POINTS)[number]["id"];
 export const APP_CATCHPHRASE = "なーんかリピートしちゃう曲を投稿・投票しよう！";
 
 export const FOOTER_NAV = [
-  { id: "home", emoji: "🏠", label: "ホーム", href: "/" },
+  { id: "home", label: "ホーム", href: "/" },
   // 画面を作ったら href を足す
-  { id: "post", emoji: "➕", label: "投稿", href: "/post" },
-  { id: "mypage", emoji: "👤", label: "マイページ", href: null },
+  { id: "post", label: "投稿", href: "/post" },
+  { id: "mypage", label: "マイページ", href: null },
 ] as const;
 
 export const MENU_ITEMS = [
