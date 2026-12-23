@@ -10,7 +10,7 @@ const SONG_ICON_BUTTON =
   "group inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-lg";
 const SONG_ICON_GREEN = `${SONG_ICON_BUTTON} text-green-900 hover:bg-green-900 hover:text-white`;
 const SONG_ICON_PINK = `${SONG_ICON_BUTTON} text-pink-500 hover:bg-pink-500 hover:text-white`;
-const PAGE_TITLE = "text-xl font-bold text-green-900";
+const PAGE_TITLE = "font-display text-xl text-green-900";
 const SELECT_BASE =
   "min-h-8 text-xs text-green-900 hover:bg-green-100 hover:text-green-900";
 
@@ -41,7 +41,7 @@ export const UI_STYLES = {
   searchButton: "h-auto min-h-8 self-stretch bg-clip-border px-3 py-0",
   // ヘッダー左のロゴ（ログイン後。ピンク、ホバーでオレンジ）
   headerLogo:
-    "flex shrink-0 flex-col items-center font-bold text-pink-700 drop-shadow-md hover:text-orange-700 hover:drop-shadow-none",
+    "flex shrink-0 flex-col items-center font-display text-pink-700 drop-shadow-md hover:text-orange-700 hover:drop-shadow-none",
   // ヘッダー右の「メニュー」（縦3点のオレンジのアイコン＋白い角丸のドロップダウン）
   headerMenuButton: "flex size-8 items-center justify-center text-orange-700 drop-shadow-md hover:drop-shadow-none",
   headerMenuList: "absolute right-0 top-full z-10 mt-6 w-[210px] rounded-xl bg-white p-2 shadow-lg",
@@ -136,7 +136,7 @@ export const UI_STYLES = {
     "absolute top-0 left-3 z-10 rounded-b-md bg-orange-700 px-2 text-xs font-bold leading-5 text-white",
   // 順位の数字（オレンジ）
   rankNumber:
-    "shrink-0 whitespace-nowrap text-center text-lg font-bold tabular-nums text-orange-700",
+    "shrink-0 whitespace-nowrap text-center font-display text-lg tabular-nums text-orange-700",
   // 順位とお気に入り数のまとまり（スマホは横並びでサムネの右、PC はサムネの左に 順位／ハート／票数 を縦並び）
   rankColumn:
     "order-1 flex shrink-0 items-center gap-2 max-sm:self-center sm:order-none sm:w-10 sm:flex-col sm:gap-0.5",
@@ -144,7 +144,7 @@ export const UI_STYLES = {
   tabCount:
     "ml-1 max-sm:ml-0 inline-flex min-w-5 items-center justify-center rounded-full bg-green-900 px-1.5 text-xs font-bold text-white group-data-active/count:bg-white group-data-active/count:text-green-900",
   // 曲名（深緑の太字）
-  songTitle: "line-clamp-2 font-bold break-words text-green-900",
+  songTitle: "line-clamp-2 font-display break-words text-green-900",
   // 投稿者名のリンク（アイコン＋名前。ふだんは影つき、ホバーで影を消して太字・クリーム色の背景）
   userLink:
     "inline-flex cursor-pointer items-center gap-1 rounded-full px-2 py-0.5 drop-shadow-md hover:bg-amber-100 hover:font-bold hover:no-underline hover:drop-shadow-none",
@@ -251,7 +251,7 @@ export const UI_STYLES = {
     "rounded-full bg-green-900 px-3 py-0.5 text-xs font-bold text-white",
   // 曲名のリンク（詳細画面へ）。ホバーで下線
   songTitleLink: "hover:underline",
-  detailTitle: "text-xl font-bold text-green-900",
+  detailTitle: "font-display text-xl text-green-900",
   // サムネイルを横いっぱい・16:9にする（thumbButton の上書き）
   thumbDetail: "order-none sm:w-full",
   detailByRow: "flex items-center justify-between",

@@ -8,10 +8,16 @@ import { SiteHeader } from "@/components/layout/site-header";
 import { APP_NAME } from "@/lib/constants";
 import { Toaster } from "sonner";
 import "./globals.css";
-import { Geist } from "next/font/google";
+import { M_PLUS_2, RocknRoll_One } from "next/font/google";
 import { cn } from "@/lib/utils";
 
-const geist = Geist({subsets:['latin'],variable:'--font-sans'});
+const sans = M_PLUS_2({ subsets: ["latin"], display: "swap", variable: "--font-sans" });
+const display = RocknRoll_One({
+  subsets: ["latin"],
+  weight: "400",
+  display: "swap",
+  variable: "--font-display",
+});
 
 export const metadata: Metadata = {
   title: APP_NAME,
@@ -19,7 +25,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="ja" className={cn("h-full antialiased", "font-sans", geist.variable)}>
+    <html lang="ja" className={cn("h-full antialiased", "font-sans", sans.variable, display.variable)}>
       <body className="min-h-full flex flex-col pb-[calc(4.5rem+env(safe-area-inset-bottom))]">
         <MockAuthProvider>
           <PlayerProvider>
