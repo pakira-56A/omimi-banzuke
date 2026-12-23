@@ -9,7 +9,15 @@ import type { Song } from "@/lib/songs";
 import { UI_STYLES } from "@/lib/ui-styles";
 import { cn } from "@/lib/utils";
 
-export function SongRow({ rank, queue, showRank = true }: { rank: number; queue: Song[]; showRank?: boolean }) {
+export function SongRow({
+  rank,
+  queue,
+  showRank = true,
+}: {
+  rank: number;
+  queue: Song[];
+  showRank?: boolean;
+}) {
   const song = queue[rank - 1];
   return (
     <Card size="sm" className={UI_STYLES.songCard}>
@@ -23,22 +31,32 @@ export function SongRow({ rank, queue, showRank = true }: { rank: number; queue:
         <SongThumbnailButton queue={queue} index={rank - 1} />
         <div className="order-4 min-w-0 basis-full space-y-1.5 sm:order-none sm:basis-0 sm:flex-1">
           <h2 className={UI_STYLES.songTitle}>{song.title}</h2>
-          <p className={UI_STYLES.byline}>
-            by{" "}
-            <Link href={userPath(song.postedBy)} className={UI_STYLES.userLink}>
-              <UserAvatar name={song.postedBy} iconUrl={song.postedByIconUrl} />
-              {song.postedBy}
-            </Link>
-          </p>
-          <ul className="flex flex-wrap gap-1" aria-label="推しポイント">
-            {OSHI_POINTS.filter((point) => song.oshiPoints.includes(point.id)).map((point) => (
-              <li key={point.id}>
-                <Badge variant="secondary" className={cn(UI_STYLES.badge)}>
-                  {point.label}
-                </Badge>
-              </li>
-            ))}
-          </ul>
+          <div className={UI_STYLES.bylineRow}>
+            <p className={UI_STYLES.byline}>
+              by{" "}
+              <Link
+                href={userPath(song.postedBy)}
+                className={UI_STYLES.userLink}
+              >
+                <UserAvatar
+                  name={song.postedBy}
+                  iconUrl={song.postedByIconUrl}
+                />
+                {song.postedBy}
+              </Link>
+            </p>
+            <ul className={UI_STYLES.oshiList} aria-label="推しポイント">
+              {OSHI_POINTS.filter((point) =>
+                song.oshiPoints.includes(point.id),
+              ).map((point) => (
+                <li key={point.id}>
+                  <Badge variant="secondary" className={cn(UI_STYLES.badge)}>
+                    {point.label}
+                  </Badge>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
         <p className={UI_STYLES.votes}>{song.votes}票</p>
       </CardContent>

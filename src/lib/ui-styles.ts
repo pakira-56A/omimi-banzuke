@@ -75,6 +75,9 @@ export const UI_STYLES = {
   // 「by アイコン 名前」の投稿者表示
   // 投稿者名のリンク（アイコン＋名前。ホバーで下線）
   userLink: "inline-flex cursor-pointer items-center gap-1 hover:underline",
+  // 投稿者の行と推しポイント（スマホは同じ行の左右、PCは縦に並べる）
+  bylineRow: "flex items-center justify-between gap-2 sm:block sm:space-y-1.5",
+  oshiList: "flex flex-wrap justify-end gap-1 sm:justify-start",
   byline: "flex items-center gap-1 text-xs font-light text-green-900",
   // 投稿者のアイコン（丸・画像が無いときは頭文字）
   avatar: "flex size-5 shrink-0 items-center justify-center overflow-hidden rounded-full bg-orange-300 text-[10px] font-bold text-white",
