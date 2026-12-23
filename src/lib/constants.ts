@@ -31,6 +31,12 @@ export type OshiPointId = (typeof OSHI_POINTS)[number]["id"];
 
 export const APP_CATCHPHRASE = "なーんかリピートしちゃう曲を投稿・お気に入りしよう！";
 
+// キャッチコピーの下の、初めて来た人向けの2行（何のアプリか・タブの分け方）
+export const APP_INTRO = [
+  "耳から離れへん曲を投稿して、お気に入りの数で番付にするアプリだよ。",
+  `タブは、聞いたときに出る気分で分けてるよ（${CATEGORIES.map((c) => `${c.emoji}${c.label}`).join("・")}）。`,
+] as const;
+
 export const FOOTER_NAV = [
   { id: "home", label: "ホーム", href: "/", needsLogin: false },
   // 画面を作ったら href を足す
@@ -53,7 +59,7 @@ export const MOCK_MY_SONG_IDS = ["s01", "s04", "d01", "d03", "l02"] as const;
 
 // マイページのプロフィール編集モーダルの文言
 export const PROFILE_EDIT = {
-  button: "編集",
+  button: "プロフィールを編集",
   title: "プロフィールを編集",
   iconLabel: "ユーザーアイコン",
   nameLabel: "ユーザー名",
@@ -75,7 +81,7 @@ export const HEADER = {
   searchLabel: "投稿済みの曲を探す",
   searchButton: "探す",
   suggestLabel: "曲の候補",
-  menuLabel: "その他",
+  menuLabel: "メニュー",
 } as const;
 
 export const SEARCH_EMPTY_MESSAGE = "まだないよ！投稿しよう！";
@@ -136,8 +142,10 @@ export const PLAYER = {
   close: "終了",
   collapse: "縮小",
   expand: "拡大",
-  share: "シェア",
 } as const;
+
+// Xシェアボタンの名前（吹き出しと読み上げ）
+export const X_SHARE_LABEL = "Xでシェア";
 
 // 投稿できたときのフラッシュメッセージ
 export const POSTED_MESSAGE = "投稿できたよ！";
@@ -152,6 +160,7 @@ export const POST_FORM = {
   searchTitleNote: "動画タイトルが投稿タイトルに反映されるよ",
   searchPlaceholder: "曲名・歌手名",
   searchButton: (remaining: number) => `探す（残り${remaining}回）`,
+  searchDailyNote: (perDay: number) => `探せるのは1日${perDay}回まで。毎日もとの回数に戻るよ`,
   searchUsedUp: ["今日の探せる回数を使い切ったよ。", "URLを貼る方法なら投稿できるよ"],
   searchNotFound: ["再生回数300万回以下では見つからなかった。", "隣のURL指定する方法でも投稿できるよ"],
   candidatesLabel: "見つかった動画",
@@ -159,7 +168,7 @@ export const POST_FORM = {
   candidateViews: (count: number) => `再生 ${count.toLocaleString("ja-JP")}回`,
   candidateSelected: "この動画を選んでいる",
   candidateSelect: "この動画を選ぶ",
-  or: "or",
+  or: "または",
   urlHeading: "YouTubeのURLで投稿するなら",
   youtubeLinkLabel: "YouTube で探す（別のタブで開く）",
   urlPasteHint: "URL をコピーして貼ってね",
@@ -191,12 +200,13 @@ export const DELETE_POST = {
   confirm: "えぇ〜 消しちゃうの？",
   cancel: "やめる",
   done: "消したよ〜 また投稿してね！",
+  irreversible: "消したら元に戻せないよ",
 } as const;
 
 // 一覧の各行にあるボタンの読み上げ名
 export const SONG_ROW_ACTIONS = {
-  unfavorite: "解除",
-  favorite: "登録",
+  unfavorite: "お気に入りを外す",
+  favorite: "お気に入りに追加",
   edit: "編集",
   remove: "削除",
 } as const;

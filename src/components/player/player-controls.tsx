@@ -1,6 +1,6 @@
 import { Pause, Play, SkipBack, SkipForward, type LucideIcon } from "lucide-react";
 import Image from "next/image";
-import { PLAYER } from "@/lib/constants";
+import { PLAYER, X_SHARE_LABEL } from "@/lib/constants";
 import type { Song } from "@/lib/songs";
 import { UI_STYLES } from "@/lib/ui-styles";
 import { buildXShareUrl } from "@/lib/x-share";
@@ -58,7 +58,7 @@ export function PlayerControls({ current, playing, collapsed, onPrev, onToggle, 
           href={buildXShareUrl(current.title, current.id)}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label={PLAYER.share}
+          aria-label={X_SHARE_LABEL}
           className={UI_STYLES.miniPlayerShare}
         >
           <Image src="/x-logo-black.png" alt="" width={14} height={14} />

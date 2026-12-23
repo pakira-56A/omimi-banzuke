@@ -51,13 +51,17 @@ export function DeleteButton({ songTitle, iconOnly = false }: { songTitle: strin
       <DialogContent>
         <DialogHeader className={UI_STYLES.listenHeader}>
           <DialogTitle className={UI_STYLES.listenTitle}>{DELETE_POST.confirm}</DialogTitle>
-          <DialogDescription className={UI_STYLES.deleteTarget}>{songTitle}</DialogDescription>
+          <DialogDescription className={UI_STYLES.deleteTarget}>
+            {songTitle}
+            <br />
+            <span className={UI_STYLES.deleteWarning}>{DELETE_POST.irreversible}</span>
+          </DialogDescription>
         </DialogHeader>
         <DialogFooter className="items-center justify-center bg-transparent sm:justify-center">
           <Button variant="outline" onClick={() => setOpen(false)}>
             {DELETE_POST.cancel}
           </Button>
-          <Button className={UI_STYLES.primaryButton} onClick={handleDelete}>
+          <Button className={UI_STYLES.dangerButton} onClick={handleDelete}>
             {SONG_ROW_ACTIONS.remove}
           </Button>
         </DialogFooter>

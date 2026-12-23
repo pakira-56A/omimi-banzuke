@@ -52,7 +52,7 @@ export function MiniPlayer() {
               type="button"
               aria-label={PLAYER.close}
               onClick={stop}
-              className={`${UI_STYLES.miniPlayerClose} max-sm:hidden`}
+              className={`${UI_STYLES.miniPlayerClose} ${collapsed ? "max-sm:size-7" : ""}`}
             >
               <X className="size-6 sm:size-4" aria-hidden />
             </button>

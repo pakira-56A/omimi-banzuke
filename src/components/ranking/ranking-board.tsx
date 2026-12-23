@@ -7,7 +7,7 @@ import { RankingList } from "@/components/ranking/ranking-list";
 import { ViewToggle } from "@/components/ranking/view-toggle";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { UI_STYLES } from "@/lib/ui-styles";
-import { CATEGORIES, type CategoryId, type HomeViewId, type OshiPointId } from "@/lib/constants";
+import { CATEGORIES, RANKING_TEXT, type CategoryId, type HomeViewId, type OshiPointId } from "@/lib/constants";
 import { rankSongs, sortByNewest } from "@/lib/ranking";
 import type { RowVariant, Song } from "@/lib/songs";
 
@@ -46,6 +46,7 @@ export function RankingBoard({ songs, variant = "ranking", actions }: { songs: S
       {CATEGORIES.map((category) => (
         <TabsContent key={category.id} value={category.id} className={listHot ? UI_STYLES.recordBoxHot : UI_STYLES.recordBox}>
           <div className="mb-3">
+            <p className={UI_STYLES.listenGroupTitle}>{RANKING_TEXT.oshiFilterLabel}</p>
             <OshiFilter value={oshiPoints} onChange={setOshiPoints} />
           </div>
           <RankingList songs={listFor(category.id)} variant={variant} showRank={listHot} />

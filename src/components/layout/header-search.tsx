@@ -1,5 +1,6 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import { SearchIcon } from "lucide-react";
 import { NewPostLink } from "@/components/post/new-post-link";
@@ -20,6 +21,7 @@ export function HeaderSearch({ titles }: { titles: Suggestion[] }) {
   const [active, setActive] = useState(-1);
   const rootRef = useRef<HTMLDivElement>(null);
   const listId = useId();
+  const router = useRouter();
 
   const key = normalizeForSearch(value);
   const hits = key
@@ -37,10 +39,12 @@ export function HeaderSearch({ titles }: { titles: Suggestion[] }) {
     return () => document.removeEventListener("mousedown", close);
   }, []);
 
-  const choose = (title: string) => {
-    setValue(title);
+  // 候補を選んだら、その曲の詳細へ移る
+  const choose = (song: Suggestion) => {
+    setValue(song.title);
     setOpen(false);
     setActive(-1);
+    router.push(`/songs/${song.id}`);
   };
 
   const onKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
@@ -54,9 +58,10 @@ export function HeaderSearch({ titles }: { titles: Suggestion[] }) {
       event.preventDefault();
       setOpen(true);
       setActive((index) => (index <= 0 ? hits.length - 1 : index - 1));
-    } else if (event.key === "Enter" && showList && active >= 0 && hits[active]) {
+    } else if (event.key === "Enter" && hits.length > 0) {
+      // 矢印で選んだ候補、選んでなければ一つ目の候補へ（虫眼鏡と同じ）
       event.preventDefault();
-      choose(hits[active].title);
+      choose(hits[active >= 0 ? active : 0]);
     }
   };
 
@@ -82,7 +87,11 @@ export function HeaderSearch({ titles }: { titles: Suggestion[] }) {
         onFocus={() => setOpen(true)}
         onKeyDown={onKeyDown}
       />
-      <Button type="submit" aria-label={HEADER.searchButton} data-tip-below className={cn(UI_STYLES.headerButton, UI_STYLES.searchButton, "shrink-0")}>
+      <Button
+        type="button"
+        aria-label={HEADER.searchButton}
+        // 虫眼鏡は、一つ目の候補の詳細へ移る（候補が無ければ候補の欄を開く）
+        onClick={() => (hits[0] ? choose(hits[0]) : setOpen(true))} data-tip-below className={cn(UI_STYLES.headerButton, UI_STYLES.searchButton, "shrink-0")}>
         <SearchIcon className="size-5" />
       </Button>
       {showList && (
@@ -97,7 +106,7 @@ export function HeaderSearch({ titles }: { titles: Suggestion[] }) {
                   aria-selected={index === active}
                   className={UI_STYLES.suggestItem}
                   onMouseDown={(event) => event.preventDefault()}
-                  onClick={() => choose(song.title)}
+                  onClick={() => choose(song)}
                 >
                   {song.title}
                 </li>

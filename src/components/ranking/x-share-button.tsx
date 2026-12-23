@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { X_SHARE_LABEL } from "@/lib/constants";
 import { buildXShareUrl } from "@/lib/x-share";
 import { UI_STYLES } from "@/lib/ui-styles";
 
@@ -18,7 +19,7 @@ export function XShareButton({
       href={buildXShareUrl(title, songId)}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="シェア"
+      aria-label={X_SHARE_LABEL}
       className={detail ? UI_STYLES.xShareButtonDetail : UI_STYLES.xShareButton}
     >
       <Image

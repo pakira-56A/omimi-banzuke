@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { POST_FORM } from "@/lib/constants";
+import { LIMITS, POST_FORM } from "@/lib/constants";
 import { UI_STYLES } from "@/lib/ui-styles";
 import { cn } from "@/lib/utils";
 
@@ -40,6 +40,7 @@ export function SearchForm({ keyword, remaining, notFound, onKeywordChange, onSe
         <Button className={cn(UI_STYLES.primaryButton, UI_STYLES.searchButton, "min-h-11 px-6")} disabled={!canSearch} onClick={onSearch}>
           {POST_FORM.searchButton(remaining)}
         </Button>
+        <p className={UI_STYLES.searchDailyNote}>{POST_FORM.searchDailyNote(LIMITS.searchesPerUserPerDay)}</p>
       </div>
     </div>
   );

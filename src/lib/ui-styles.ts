@@ -90,12 +90,17 @@ export const UI_STYLES = {
   listenTitle: "font-bold",
   // 削除確認モーダルの、消す曲の名前（深緑の太字）
   deleteTarget: "font-bold text-green-900",
+  // 削除確認モーダルの「元に戻せないよ」（赤・白地で 4.5:1 以上）と、削除ボタン（赤地に白文字。red-600 で 4.76、ホバーの red-700 で 6.42）
+  deleteWarning: "text-sm font-normal text-red-700",
+  dangerButton: `${BUTTON_BASE} bg-red-600 hover:bg-red-700`,
   // 推しポイントのチェックボックス（選択済みは部門ボタンと同じ見た目）
   selectCheckbox: `flex cursor-pointer items-center gap-1 rounded-lg border px-2 py-1 sm:gap-2 sm:px-3 ${SELECT_BASE} has-[:not(:checked)]:hover:bg-green-100 has-[:checked]:bg-green-900 has-[:checked]:hover:bg-green-700 has-[:checked]:font-bold has-[:checked]:text-white`,
   // チェックボックス本体
   checkbox: "size-4 accent-green-900",
   // 入力欄の横の補足文（オレンジの小さい文字）
   hintText: "text-sm font-light text-orange-700",
+  // 投稿画面の「探す」ボタンの下の、1日の回数の添え書き
+  searchDailyNote: "mt-1 text-xs font-light text-orange-700",
   // 一覧系の画面（ホーム・お気に入り・マイページ・投稿者）の本文の幅と余白
   pageMain: "mx-auto w-full max-w-3xl flex-1 space-y-6 px-4 py-6",
   // ページの見出し（深緑の太字）
