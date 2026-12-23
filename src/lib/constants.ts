@@ -81,7 +81,7 @@ export const LISTEN = {
   submitLabel: "を再生",
   targets: [
     { id: "all", label: "全投稿曲" },
-    { id: "top5", label: "お気に入り順TOP5" },
+    { id: "top5", label: "人気順TOP5" },
   ],
   orders: [
     { id: "shuffle", label: "シャッフル再生" },
