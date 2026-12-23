@@ -9,16 +9,21 @@ export const metadata: Metadata = {
 
 export default function PostPage() {
   return (
-    <main className="mx-auto w-full max-w-3xl flex-1 space-y-8 bg-amber-100 px-4 py-6">
-      <div className="space-y-1 text-center">
-        <h1 className="text-xl font-bold">曲を投稿する</h1>
-        <p className={UI_STYLES.hintText}>
-          再生回数<strong className="font-bold">{LIMITS.maxViewCount / 10_000}万回以下しか投稿できないよ！</strong>
-          <br className="sm:hidden" />
-          マイナー曲を布教しよう💃
-        </p>
+    <main className="w-full flex-1 bg-amber-100">
+      <div className="mx-auto w-full max-w-3xl space-y-8 px-4 py-6">
+        <div className="space-y-1 text-center">
+          <h1 className="text-xl font-bold">曲を投稿する</h1>
+          <p className={UI_STYLES.hintText}>
+            再生回数
+            <strong className="font-bold">
+              {LIMITS.maxViewCount / 10_000}万回以下しか投稿できないよ！
+            </strong>
+            <br className="sm:hidden" />
+            マイナー曲を布教しよう💃
+          </p>
+        </div>
+        <PostForm />
       </div>
-      <PostForm />
     </main>
   );
 }
