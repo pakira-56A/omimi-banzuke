@@ -24,6 +24,7 @@ export function HeaderMenu() {
       <button
         type="button"
         aria-label="メニュー"
+        data-tip-below
         aria-expanded={open}
         onClick={() => setOpen((value) => !value)}
         className="flex size-8 items-center justify-center drop-shadow-md hover:drop-shadow-none"
