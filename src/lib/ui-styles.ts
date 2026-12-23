@@ -22,7 +22,7 @@ export const UI_STYLES = {
   // ヘッダーの検索ボタン（ピンク）。ホバーの動きは primaryButton と同じ
   headerButton: `${BUTTON_BASE} bg-pink-400 hover:bg-pink-600`,
   // 検索ボタン
-  searchButton: "h-auto min-h-8 self-stretch px-3 py-0",
+  searchButton: "h-auto min-h-8 self-stretch bg-clip-border px-3 py-0",
   // 入力フォームの入力欄（選択中は枠より薄い色の輪・オレンジの太枠・深緑の太字・影なし）
   textInput:
     "rounded-md border-2 border-orange-300 focus-visible:border-orange-300 focus-visible:ring-orange-200 text-sm font-bold text-green-900 shadow-none placeholder:font-normal placeholder:text-gray-400",
