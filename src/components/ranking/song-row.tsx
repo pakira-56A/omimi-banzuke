@@ -42,14 +42,12 @@ export function SongRow({
   return (
     <SongCard songId={song.id}>
       <CardContent className="flex flex-wrap items-start gap-x-3 gap-y-2 sm:flex-nowrap">
-        {isRanking && (
+        {isRanking && showRank && (
           <div className={UI_STYLES.rankColumn}>
-            {showRank && (
-              <span className={UI_STYLES.rankNumber}>
-                {rank}
-                <span className="text-sm">位</span>
-              </span>
-            )}
+            <span className={UI_STYLES.rankNumber}>
+              {rank}
+              <span className="text-sm">位</span>
+            </span>
             <FavoriteCount count={song.favoriteCount} />
           </div>
         )}
