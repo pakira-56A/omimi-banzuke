@@ -15,7 +15,8 @@ export function RankingBoard({ songs, variant = "ranking", actions }: { songs: S
   const [view, setView] = useState<HomeViewId>("posted")
   const [popularHover, setPopularHover] = useState(false);
   const hasToggle = variant === "ranking" || variant === "mine";
-  const hot = hasToggle && (view === "popular" || popularHover);
+  const listHot = hasToggle && view === "popular";
+  const hot = listHot || (hasToggle && popularHover);
   const listFor = (categoryId: (typeof CATEGORIES)[number]["id"]) => {
     const ranked = rankSongs(songs, categoryId, oshiPoints);
     return hasToggle && view === "posted" ? sortByNewest(ranked) : ranked;
@@ -60,7 +61,7 @@ export function RankingBoard({ songs, variant = "ranking", actions }: { songs: S
       </TabsList>
 
       {CATEGORIES.map((category) => (
-        <TabsContent key={category.id} value={category.id} className={hot ? UI_STYLES.recordBoxHot : UI_STYLES.recordBox}>
+        <TabsContent key={category.id} value={category.id} className={listHot ? UI_STYLES.recordBoxHot : UI_STYLES.recordBox}>
           <div className="mb-3">
             <OshiFilter value={oshiPoints} onChange={setOshiPoints} />
           </div>
