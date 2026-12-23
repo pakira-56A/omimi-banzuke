@@ -21,6 +21,8 @@ export const UI_STYLES = {
     "rounded-md border-2 border-orange-300 focus-visible:border-orange-300 focus-visible:ring-orange-200 text-sm font-bold text-green-900 shadow-none placeholder:font-light placeholder:text-gray-300",
   // 画面の区切り枠（どちらか一方を選ぶ2択のまとまりを囲む）
   sectionBox: "space-y-4 rounded-lg border border-orange-300 p-4",
+  // もう一方のセクションで入力が済んだとき、操作できなくして薄く見せる
+  sectionDisabled: "pointer-events-none opacity-40",
   // 入力欄の名前（オレンジの小さい文字）
   formLabel: "block text-xs font-bold text-orange-600",
   // 入力欄の文字数表示（グレー・入力欄の右下に重ねる）

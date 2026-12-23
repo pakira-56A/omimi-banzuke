@@ -42,6 +42,10 @@ export function PostForm() {
   const urlChecking = urlValid && checked?.url !== urlTrimmed;
   const urlOver = urlValid && checked?.url === urlTrimmed && checked.count > LIMITS.maxViewCount;
   const hasVideo = selectedId !== null || (urlValid && !urlChecking && !urlOver);
+  const searchDone = selectedId !== null;
+  const urlDone = urlValid && !urlChecking && !urlOver;
+  const searchSectionLocked = urlDone && !searchDone;
+  const urlSectionLocked = searchDone && !urlDone;
   const canPost = hasVideo && category !== null && oshiPoints.length > 0;
 
   useEffect(() => {
@@ -68,7 +72,10 @@ export function PostForm() {
 
   return (
     <div className="space-y-4">
-      <section className={UI_STYLES.sectionBox}>
+      <section
+        className={cn(UI_STYLES.sectionBox, searchSectionLocked && UI_STYLES.sectionDisabled)}
+        inert={searchSectionLocked}
+      >
         <h2 className="text-lg font-bold">
           <span className={cn(!hasVideo && UI_STYLES.missing)}>YouTubeで探して投稿するなら</span>
         </h2>
@@ -93,7 +100,10 @@ export function PostForm() {
 
       <p className="text-center text-sm font-bold text-foreground/75">または</p>
 
-      <section className={UI_STYLES.sectionBox}>
+      <section
+        className={cn(UI_STYLES.sectionBox, urlSectionLocked && UI_STYLES.sectionDisabled)}
+        inert={urlSectionLocked}
+      >
         <h2 className="text-lg font-bold">
           <span className={cn(!hasVideo && UI_STYLES.missing)}>YouTubeのURLを貼って投稿するなら</span>
         </h2>
