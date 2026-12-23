@@ -3,3 +3,6 @@ npm run check
 
 # ui-styles.ts を rails-toolbox へコピーし忘れていないか
 scripts/check-web-ui-sync.sh
+
+# src/ を変えたのに design.md が未変更なら警告（止めへん・記録だけ）
+scripts/check-design-drift.sh

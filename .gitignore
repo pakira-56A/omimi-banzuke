@@ -12,3 +12,6 @@ next-env.d.ts
 .vercel
 *.pem
 npm-debug.log*
+
+# ハーネスの記録
+/.harness-log/

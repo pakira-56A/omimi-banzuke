@@ -2,6 +2,7 @@
 
 仕様の正本は [docs/design.md](docs/design.md)。仕様が変わったら design.md と README.md を直す。
 オーナーが決めた事は [docs/decisions.md](docs/decisions.md) に1行ずつ残す。レビュー・提案の前に先に読み、ぶつかる案は「決定済みと衝突」と書く。
+サブエージェントに作業を渡すときは [docs/delegate-template.md](docs/delegate-template.md) の3点（範囲・終わりの条件・止める条件）を付ける。
 
 ## コードの書き方（後で直すのではなく、最初からこう書く）
 - 部門名・推しポイント・上限値（検索回数、再生回数、文字数など）は定数ファイル1か所（`src/lib/constants.ts`）にまとめる。画面に直接書かない
