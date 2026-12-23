@@ -12,7 +12,7 @@ export function OshiCheckboxes({ value, onChange }: Props) {
     onChange(checked ? [...value, id] : value.filter((selected) => selected !== id));
 
   return (
-    <div role="group" aria-label="これのどこ推し？" className="flex flex-wrap gap-2">
+    <div role="group" aria-label="これのどこ推し？" className="flex gap-1 sm:flex-wrap sm:gap-2">
       {OSHI_POINTS.map((point) => (
         <label key={point.id} className={UI_STYLES.selectCheckbox}>
           <input

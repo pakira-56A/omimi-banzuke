@@ -15,12 +15,22 @@ import { Textarea } from "@/components/ui/textarea";
 import { UI_STYLES } from "@/lib/ui-styles";
 import { cn } from "@/lib/utils";
 import { LIMITS, type CategoryId, type OshiPointId } from "@/lib/constants";
-import { extractVideoId, isYoutubeVideoUrl } from "@/lib/youtube-url";
-import { fetchViewCount, searchCandidates, type Candidate } from "@/lib/dummy-candidates";
+import {
+  extractVideoId,
+  isYoutubeVideoUrl,
+  stripStartTime,
+} from "@/lib/youtube-url";
+import {
+  fetchViewCount,
+  searchCandidates,
+  type Candidate,
+} from "@/lib/dummy-candidates";
 
 export function PostForm() {
   const [keyword, setKeyword] = useState("");
-  const [remaining, setRemaining] = useState<number>(LIMITS.searchesPerUserPerDay);
+  const [remaining, setRemaining] = useState<number>(
+    LIMITS.searchesPerUserPerDay,
+  );
   const [candidates, setCandidates] = useState<Candidate[]>([]);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [url, setUrl] = useState("");
@@ -30,7 +40,9 @@ export function PostForm() {
   const [posted, setPosted] = useState(false);
   const [urlFocused, setUrlFocused] = useState(false);
   const [searched, setSearched] = useState(false);
-  const [checked, setChecked] = useState<{ url: string; count: number } | null>(null);
+  const [checked, setChecked] = useState<{ url: string; count: number } | null>(
+    null,
+  );
 
   const query = keyword.trim();
   const youtubeHref = query
@@ -40,8 +52,12 @@ export function PostForm() {
   const urlInvalid = urlTrimmed !== "" && !isYoutubeVideoUrl(url);
   const urlValid = urlTrimmed !== "" && !urlInvalid;
   const urlChecking = urlValid && checked?.url !== urlTrimmed;
-  const urlOver = urlValid && checked?.url === urlTrimmed && checked.count > LIMITS.maxViewCount;
-  const hasVideo = selectedId !== null || (urlValid && !urlChecking && !urlOver);
+  const urlOver =
+    urlValid &&
+    checked?.url === urlTrimmed &&
+    checked.count > LIMITS.maxViewCount;
+  const hasVideo =
+    selectedId !== null || (urlValid && !urlChecking && !urlOver);
   const searchDone = selectedId !== null;
   const urlDone = urlValid && !urlChecking && !urlOver;
   const searchSectionLocked = urlDone && !searchDone;
@@ -62,7 +78,9 @@ export function PostForm() {
   if (posted) {
     return (
       <div className="space-y-4">
-        <p className="font-medium">投稿した（モックなので、実際には保存していない）。</p>
+        <p className="font-medium">
+          投稿した（モックなので、実際には保存していない）。
+        </p>
         <Link href="/" className="inline-flex min-h-11 items-center underline">
           番付を見る
         </Link>
@@ -73,11 +91,16 @@ export function PostForm() {
   return (
     <div className="space-y-4">
       <section
-        className={cn(UI_STYLES.sectionBox, searchSectionLocked && UI_STYLES.sectionDisabled)}
+        className={cn(
+          UI_STYLES.sectionBox,
+          searchSectionLocked && UI_STYLES.sectionDisabled,
+        )}
         inert={searchSectionLocked}
       >
         <h2 className="text-lg font-bold">
-          <span className={cn(!hasVideo && UI_STYLES.missing)}>YouTubeで探して投稿するなら</span>
+          <span className={cn(!hasVideo && UI_STYLES.missing)}>
+            YouTubeで探して投稿するなら
+          </span>
         </h2>
         <SearchForm
           keyword={keyword}
@@ -92,12 +115,20 @@ export function PostForm() {
         />
         {candidates.length > 0 ? (
           <>
-            <p className="text-sm text-foreground/75">動画タイトルが投稿タイトルに反映されるよ</p>
-            <CandidateList candidates={candidates} selectedId={selectedId} onSelect={setSelectedId} />
+            <p className="text-sm text-foreground/75">
+              動画タイトルが投稿タイトルに反映されるよ
+            </p>
+            <CandidateList
+              candidates={candidates}
+              selectedId={selectedId}
+              onSelect={setSelectedId}
+            />
           </>
         ) : null}
         {searched && candidates.length === 0 ? (
-          <p className="text-sm text-foreground/75">再生回数300万回以下では見つからなかった。URLを入力する方法でも投稿できるよ</p>
+          <p className="text-sm text-foreground/75">
+            再生回数300万回以下では見つからなかった。URLを入力する方法でも投稿できるよ
+          </p>
         ) : null}
       </section>
 
@@ -111,11 +142,16 @@ export function PostForm() {
       </p>
 
       <section
-        className={cn(UI_STYLES.sectionBox, urlSectionLocked && UI_STYLES.sectionDisabled)}
+        className={cn(
+          UI_STYLES.sectionBox,
+          urlSectionLocked && UI_STYLES.sectionDisabled,
+        )}
         inert={urlSectionLocked}
       >
         <h2 className="text-lg font-bold">
-          <span className={cn(!hasVideo && UI_STYLES.missing)}>YouTubeのURLで投稿するなら</span>
+          <span className={cn(!hasVideo && UI_STYLES.missing)}>
+            YouTubeのURLで投稿するなら
+          </span>
         </h2>
         <div
           className={cn(
@@ -160,24 +196,32 @@ export function PostForm() {
             placeholder="https://www.youtube.com/watch?v=..."
             onChange={(event) => setUrl(event.target.value)}
             onFocus={() => setUrlFocused(true)}
-            onBlur={() => setUrlFocused(false)}
+            onBlur={() => {
+              setUrlFocused(false);
+              setUrl(stripStartTime(url));
+            }}
             aria-invalid={urlInvalid || urlOver}
             aria-describedby="url-hint"
-            className={cn(UI_STYLES.textInput, "h-11")} />
+            className={cn(UI_STYLES.textInput, "h-11")}
+          />
         </div>
       </section>
 
       <section className={UI_STYLES.sectionBox}>
         <div className="space-y-1">
           <p className={UI_STYLES.formLabel}>
-            <span className={cn(!category && UI_STYLES.missing)}>これを聞くと何が出る？</span>
+            <span className={cn(!category && UI_STYLES.missing)}>
+              これを聞くと何が出る？
+            </span>
             <RequiredMark />
           </p>
           <CategoryPicker value={category} onChange={setCategory} />
         </div>
         <div className="space-y-1">
           <p className={UI_STYLES.formLabel}>
-            <span className={cn(oshiPoints.length === 0 && UI_STYLES.missing)}>これのどこ推し？</span>
+            <span className={cn(oshiPoints.length === 0 && UI_STYLES.missing)}>
+              これのどこ推し？
+            </span>
             <RequiredMark />
           </p>
           <OshiCheckboxes value={oshiPoints} onChange={setOshiPoints} />
@@ -203,7 +247,15 @@ export function PostForm() {
       </section>
 
       <div className="space-y-2">
-        <Button className={cn(UI_STYLES.primaryButton, UI_STYLES.submitButton, "min-h-11 px-6")} disabled={!canPost} onClick={() => setPosted(true)}>
+        <Button
+          className={cn(
+            UI_STYLES.primaryButton,
+            UI_STYLES.submitButton,
+            "min-h-11 px-6",
+          )}
+          disabled={!canPost}
+          onClick={() => setPosted(true)}
+        >
           この曲を投稿する
         </Button>
       </div>

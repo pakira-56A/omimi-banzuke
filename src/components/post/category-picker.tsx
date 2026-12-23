@@ -14,7 +14,7 @@ export function CategoryPicker({ value, onChange }: Props) {
       value={value ? [value] : []}
       onValueChange={(next) => onChange((next[0] as CategoryId | undefined) ?? null)}
       aria-label="これを聞くと何が出る？"
-      className="flex-wrap"
+      className="flex-nowrap gap-1 sm:flex-wrap sm:gap-2"
     >
       {CATEGORIES.map((category) => (
         <ToggleGroupItem

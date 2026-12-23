@@ -1,4 +1,9 @@
-const YOUTUBE_HOSTS = new Set(["youtube.com", "www.youtube.com", "m.youtube.com", "music.youtube.com"]);
+const YOUTUBE_HOSTS = new Set([
+  "youtube.com",
+  "www.youtube.com",
+  "m.youtube.com",
+  "music.youtube.com",
+]);
 
 // 動画を指す YouTube の URL かを調べる（watch?v=・youtu.be/・shorts/・live/）
 export function isYoutubeVideoUrl(input: string): boolean {
@@ -26,4 +31,14 @@ export function extractVideoId(input: string): string {
 // サムネイル画像の URL（動画 ID から作る）
 export function thumbnailUrl(videoId: string): string {
   return `https://i.ytimg.com/vi/${videoId}/mqdefault.jpg`;
+}
+
+// 再生地点の指定（t・start・time_continue）を取り除いた URL にする（動画 URL でなければそのまま返す）
+export function stripStartTime(input: string): string {
+  if (!isYoutubeVideoUrl(input)) return input;
+  const url = new URL(input.trim());
+  for (const key of ["t", "start", "time_continue"])
+    url.searchParams.delete(key);
+  url.hash = url.hash.replace(/^#t=.*/, "");
+  return url.toString();
 }
