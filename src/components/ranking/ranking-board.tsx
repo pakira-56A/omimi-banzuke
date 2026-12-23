@@ -15,6 +15,12 @@ export function RankingBoard({ songs }: { songs: Song[] }) {
 
   return (
     <Tabs defaultValue={CATEGORIES[0].id} className="gap-4">
+      <OshiFilter value={oshiPoints} onChange={setOshiPoints} />
+
+      <div className="flex flex-wrap items-center gap-2">
+        <ListenDialog songs={songs} />
+      </div>
+
       <TabsList className={UI_STYLES.tabList}>
         {CATEGORIES.map((category) => (
           <TabsTrigger key={category.id} value={category.id} className={UI_STYLES.tabTrigger}>
@@ -22,12 +28,6 @@ export function RankingBoard({ songs }: { songs: Song[] }) {
           </TabsTrigger>
         ))}
       </TabsList>
-
-      <OshiFilter value={oshiPoints} onChange={setOshiPoints} />
-
-      <div className="flex flex-wrap items-center gap-2">
-        <ListenDialog songs={songs} />
-      </div>
 
       {CATEGORIES.map((category) => (
         <TabsContent key={category.id} value={category.id} className={UI_STYLES.recordBox}>
