@@ -1,0 +1,38 @@
+import type { ReactNode } from "react";
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
+
+type Option<T extends string> = { id: T; label: string };
+
+// 複数選べるボタンの並び（部門・推しポイントの絞り込み）
+export function MultiToggleGroup<T extends string, O extends Option<T>>({
+  label,
+  options,
+  value,
+  onChange,
+  itemClassName,
+  renderLabel = (option) => option.label,
+}: {
+  label: string;
+  options: readonly O[];
+  value: T[];
+  onChange: (value: T[]) => void;
+  itemClassName: string;
+  renderLabel?: (option: O) => ReactNode;
+}) {
+  return (
+    <ToggleGroup
+      multiple
+      variant="outline"
+      value={value}
+      onValueChange={(next) => onChange(next as T[])}
+      aria-label={label}
+      className="flex-wrap"
+    >
+      {options.map((option) => (
+        <ToggleGroupItem key={option.id} value={option.id} className={itemClassName}>
+          {renderLabel(option)}
+        </ToggleGroupItem>
+      ))}
+    </ToggleGroup>
+  );
+}

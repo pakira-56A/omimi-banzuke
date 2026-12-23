@@ -1,6 +1,6 @@
-import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
+import { MultiToggleGroup } from "@/components/common/multi-toggle-group";
 import { UI_STYLES } from "@/lib/ui-styles";
-import { OSHI_POINTS, type OshiPointId } from "@/lib/constants";
+import { OSHI_POINTS, RANKING_TEXT, type OshiPointId } from "@/lib/constants";
 
 type Props = {
   value: OshiPointId[];
@@ -8,21 +8,14 @@ type Props = {
   label?: string;
 };
 
-export function OshiFilter({ value, onChange, label = "推しポイントで絞り込む" }: Props) {
+export function OshiFilter({ value, onChange, label = RANKING_TEXT.oshiFilterLabel }: Props) {
   return (
-    <ToggleGroup
-      multiple
-      variant="outline"
+    <MultiToggleGroup
+      label={label}
+      options={OSHI_POINTS}
       value={value}
-      onValueChange={(next) => onChange(next as OshiPointId[])}
-      aria-label={label}
-      className="flex-wrap"
-    >
-      {OSHI_POINTS.map((point) => (
-        <ToggleGroupItem key={point.id} value={point.id} className={UI_STYLES.selectButtonCompact}>
-          {point.label}
-        </ToggleGroupItem>
-      ))}
-    </ToggleGroup>
+      onChange={onChange}
+      itemClassName={UI_STYLES.selectButtonCompact}
+    />
   );
 }

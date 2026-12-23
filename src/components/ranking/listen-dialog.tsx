@@ -2,33 +2,18 @@
 
 import { useState } from "react";
 import { Play } from "lucide-react";
+import { ChoiceOption } from "@/components/common/choice-option";
+import { ModalActionFooter, ModalHeader } from "@/components/common/modal-parts";
+import { MultiToggleGroup } from "@/components/common/multi-toggle-group";
 import { usePlayer } from "@/components/player/player-provider";
+import { ListenGroup, RadioGroup } from "@/components/ranking/listen-options";
 import { Button } from "@/components/ui/button";
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
-import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
-import { CATEGORIES, LISTEN, MOCK_LOGIN_USER, MOCK_SONG_SECONDS, OSHI_POINTS, type CategoryId, type ListenOrderId, type ListenTargetId, type OshiPointId } from "@/lib/constants";
+import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
+import { CATEGORIES, LISTEN, MOCK_LOGIN_USER, MOCK_SONG_SECONDS, OSHI_POINTS, type ListenOrderId, type ListenTargetId } from "@/lib/constants";
 import { DEFAULT_LISTEN_FILTER, pickListenSongs, type ListenFilter } from "@/lib/listen-filter";
 import type { Song } from "@/lib/songs";
 import { UI_STYLES } from "@/lib/ui-styles";
 import { formatDuration } from "@/lib/utils";
-
-function RadioGroup<T extends string>({ name, options, value, onChange }: {
-  name: string;
-  options: readonly { id: T; label: string }[];
-  value: T;
-  onChange: (value: T) => void;
-}) {
-  return (
-    <div className="flex flex-wrap gap-2">
-      {options.map((option) => (
-        <label key={option.id} className={UI_STYLES.selectCheckbox}>
-          <input type="radio" name={name} checked={value === option.id} onChange={() => onChange(option.id)} className={UI_STYLES.checkbox} />
-          {option.label}
-        </label>
-      ))}
-    </div>
-  );
-}
 
 export function ListenDialog({ songs }: { songs: Song[] }) {
   const [open, setOpen] = useState(false);
@@ -51,62 +36,51 @@ export function ListenDialog({ songs }: { songs: Song[] }) {
           <Play aria-hidden fill="currentColor" /> {LISTEN.buttonLabel}
         </DialogTrigger>
         <DialogContent>
-          <DialogHeader className={UI_STYLES.listenHeader}>
-            <DialogTitle className={UI_STYLES.listenTitle}>{LISTEN.title}</DialogTitle>
-            <DialogDescription>{LISTEN.description}</DialogDescription>
-          </DialogHeader>
+          <ModalHeader title={LISTEN.title} description={LISTEN.description} />
 
-          <div>
-            <p className={UI_STYLES.listenGroupTitle}>{LISTEN.categoryLabel}</p>
-            <ToggleGroup multiple variant="outline" value={filter.categories} onValueChange={(next) => update({ categories: next as CategoryId[] })} aria-label={LISTEN.categoryLabel} className="flex-wrap">
-              {CATEGORIES.map((category) => (
-                <ToggleGroupItem key={category.id} value={category.id} className={UI_STYLES.selectButton}>
-                  {category.emoji} {category.label}
-                </ToggleGroupItem>
-              ))}
-            </ToggleGroup>
-          </div>
+          <ListenGroup title={LISTEN.categoryLabel}>
+            <MultiToggleGroup
+              label={LISTEN.categoryLabel}
+              options={CATEGORIES}
+              value={filter.categories}
+              onChange={(categories) => update({ categories })}
+              itemClassName={UI_STYLES.selectButton}
+              renderLabel={(category) => <>{category.emoji} {category.label}</>}
+            />
+          </ListenGroup>
 
-          <div>
-            <p className={UI_STYLES.listenGroupTitle}>{LISTEN.oshiLabel}</p>
-            <ToggleGroup multiple variant="outline" value={filter.oshiPoints} onValueChange={(next) => update({ oshiPoints: next as OshiPointId[] })} aria-label={LISTEN.oshiLabel} className="flex-wrap">
-              {OSHI_POINTS.map((point) => (
-                <ToggleGroupItem key={point.id} value={point.id} className={UI_STYLES.selectButton}>
-                  {point.label}
-                </ToggleGroupItem>
-              ))}
-            </ToggleGroup>
-          </div>
+          <ListenGroup title={LISTEN.oshiLabel}>
+            <MultiToggleGroup
+              label={LISTEN.oshiLabel}
+              options={OSHI_POINTS}
+              value={filter.oshiPoints}
+              onChange={(oshiPoints) => update({ oshiPoints })}
+              itemClassName={UI_STYLES.selectButton}
+            />
+          </ListenGroup>
 
-          <div>
-            <p className={UI_STYLES.listenGroupTitle}>{LISTEN.targetLabel}</p>
+          <ListenGroup title={LISTEN.targetLabel}>
             <RadioGroup<ListenTargetId> name="listen-target" options={LISTEN.targets} value={filter.target} onChange={(target) => update({ target })} />
-          </div>
+          </ListenGroup>
 
-          <div>
-            <p className={UI_STYLES.listenGroupTitle}>{LISTEN.excludeLabel}</p>
+          <ListenGroup title={LISTEN.excludeLabel}>
             <div className="flex flex-wrap gap-2">
-              <label className={UI_STYLES.selectCheckbox}>
-                <input type="checkbox" checked={filter.excludeMine} onChange={(e) => update({ excludeMine: e.target.checked })} className={UI_STYLES.checkbox} />
+              <ChoiceOption type="checkbox" checked={filter.excludeMine} onChange={(excludeMine) => update({ excludeMine })}>
                 {LISTEN.excludeMine}
-              </label>
-              <label className={UI_STYLES.selectCheckbox}>
-                <input type="checkbox" checked={filter.excludeFavorites} onChange={(e) => update({ excludeFavorites: e.target.checked })} className={UI_STYLES.checkbox} />
+              </ChoiceOption>
+              <ChoiceOption type="checkbox" checked={filter.excludeFavorites} onChange={(excludeFavorites) => update({ excludeFavorites })}>
                 {LISTEN.excludeFavorites}
-              </label>
+              </ChoiceOption>
             </div>
-          </div>
+          </ListenGroup>
 
-          <div>
-            <p className={UI_STYLES.listenGroupTitle}>{LISTEN.orderLabel}</p>
+          <ListenGroup title={LISTEN.orderLabel}>
             <RadioGroup<ListenOrderId> name="listen-order" options={LISTEN.orders} value={filter.order} onChange={(order) => update({ order })} />
-          </div>
+          </ListenGroup>
 
-          <DialogFooter className="items-center justify-center bg-transparent sm:justify-center">
-            <Button className={`${UI_STYLES.primaryButton} ${UI_STYLES.listenPlay}`} disabled={count === 0} onClick={handlePlay}>
-              <Play aria-hidden fill="currentColor" /> <span className="font-bold sm:text-base">{count}曲（{formatDuration(count * MOCK_SONG_SECONDS)}）{LISTEN.submitLabel}</span>
-            </Button>
-          </DialogFooter>
+          <ModalActionFooter disabled={count === 0} onClick={handlePlay}>
+            <Play aria-hidden fill="currentColor" /> <span className="font-bold sm:text-base">{count}曲（{formatDuration(count * MOCK_SONG_SECONDS)}）{LISTEN.submitLabel}</span>
+          </ModalActionFooter>
         </DialogContent>
       </Dialog>
   );

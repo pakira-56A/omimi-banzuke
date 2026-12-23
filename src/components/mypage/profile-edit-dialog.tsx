@@ -2,9 +2,10 @@
 
 import { useState } from "react";
 import { GearIcon } from "@phosphor-icons/react/ssr";
+import { ModalActionFooter, ModalHeader } from "@/components/common/modal-parts";
 import { ProfileForm } from "@/components/mypage/profile-form";
 import { Button } from "@/components/ui/button";
-import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
 import { PROFILE_EDIT } from "@/lib/constants";
 import { UI_STYLES } from "@/lib/ui-styles";
 
@@ -35,20 +36,16 @@ export function ProfileEditDialog({ profile, onSave }: { profile: Profile; onSav
         <GearIcon weight="fill" className="size-6 sm:size-7" aria-hidden />
       </DialogTrigger>
       <DialogContent className="mypage-cyan">
-        <DialogHeader className={UI_STYLES.listenHeader}>
-          <DialogTitle className={UI_STYLES.listenTitle}>{PROFILE_EDIT.title}</DialogTitle>
-        </DialogHeader>
+        <ModalHeader title={PROFILE_EDIT.title} />
         <ProfileForm
           name={draft.name}
           iconUrl={draft.iconUrl}
           onNameChange={(name) => setDraft((prev) => ({ ...prev, name }))}
           onIconChange={handleIconChange}
         />
-        <DialogFooter className="items-center justify-center bg-transparent sm:justify-center">
-          <Button className={`${UI_STYLES.primaryButton} ${UI_STYLES.listenPlay}`} onClick={handleSave}>
-            <span className="font-bold sm:text-base">{PROFILE_EDIT.save}</span>
-          </Button>
-        </DialogFooter>
+        <ModalActionFooter onClick={handleSave}>
+          <span className="font-bold sm:text-base">{PROFILE_EDIT.save}</span>
+        </ModalActionFooter>
       </DialogContent>
     </Dialog>
   );

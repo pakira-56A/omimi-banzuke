@@ -198,6 +198,7 @@ export const POST_EDIT = {
 export const RANKING_TEXT = {
   rankSuffix: "位",
   oshiListLabel: "推しポイント",
+  oshiFilterLabel: "推しポイントで絞り込む",
   empty: "当てはまる曲はまだないで",
   postFirst: "曲を投稿する",
 } as const;
