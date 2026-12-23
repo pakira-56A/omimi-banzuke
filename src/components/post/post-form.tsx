@@ -115,7 +115,7 @@ export function PostForm() {
         inert={urlSectionLocked}
       >
         <h2 className="text-lg font-bold">
-          <span className={cn(!hasVideo && UI_STYLES.missing)}>YouTubeのURLを貼って投稿するなら</span>
+          <span className={cn(!hasVideo && UI_STYLES.missing)}>YouTubeのURLで投稿するなら</span>
         </h2>
         <div
           className={cn(
