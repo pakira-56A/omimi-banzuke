@@ -85,11 +85,11 @@ export const UI_STYLES = {
   // ページの説明文（深緑の細字）
   pageText: "text-sm font-light text-green-900",
   // 部門タブの並び（箱の上の帯。横スクロールだけ。縦スクロールは出さない）
-  viewToggle: "inline-flex self-start overflow-hidden rounded-full border-2 border-green-900 bg-white",
+  viewToggle: "inline-flex self-end overflow-hidden rounded-full border-2 border-green-900 bg-white",
   viewToggleButton:
     "px-4 py-1.5 text-sm font-bold text-green-900 transition-colors aria-pressed:bg-green-900 aria-pressed:text-white",
   // 人気順にホバー／選択中のときの切替UI（お気に入りと同じピンク）
-  viewToggleHot: "inline-flex self-start overflow-hidden rounded-full border-2 border-pink-500 bg-white",
+  viewToggleHot: "inline-flex self-end overflow-hidden rounded-full border-2 border-pink-500 bg-white",
   viewToggleButtonHot:
     "px-4 py-1.5 text-sm font-bold text-pink-500 transition-colors aria-pressed:bg-pink-500 aria-pressed:text-white",
   tabList:
