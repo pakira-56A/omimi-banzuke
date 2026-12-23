@@ -183,3 +183,9 @@
   .mini-player-gauge::-webkit-slider-thumb { width: 1.75rem; height: 1.75rem; }
   .mini-player-gauge::-moz-range-thumb { width: 1.75rem; height: 1.75rem; }
 }
+
+/* 投稿者ごとの一覧ページ：深緑を少し明るい緑に差し替える（この中の green-900 / green-700 だけ） */
+.user-page-green {
+  --color-green-900: var(--color-green-600);
+  --color-green-700: var(--color-green-500);
+}

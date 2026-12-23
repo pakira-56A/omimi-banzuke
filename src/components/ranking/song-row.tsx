@@ -5,24 +5,25 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { OSHI_POINTS } from "@/lib/constants";
 import { userPath } from "@/lib/user-path";
-import type { Song } from "@/lib/songs";
+import type { RowVariant, Song } from "@/lib/songs";
 import { UI_STYLES } from "@/lib/ui-styles";
 import { cn } from "@/lib/utils";
 
 export function SongRow({
   rank,
   queue,
-  showRank = true,
+  variant = "ranking",
 }: {
   rank: number;
   queue: Song[];
-  showRank?: boolean;
+  variant?: RowVariant;
 }) {
+  const isRanking = variant === "ranking";
   const song = queue[rank - 1];
   return (
     <Card size="sm" className={UI_STYLES.songCard}>
       <CardContent className="flex flex-wrap items-start gap-x-3 gap-y-2 sm:flex-nowrap">
-        {showRank && (
+        {isRanking && (
           <span className={UI_STYLES.rankNumber}>
             {rank}
             <span className="sr-only">位</span>
@@ -32,6 +33,7 @@ export function SongRow({
         <div className="order-4 min-w-0 basis-full space-y-1.5 sm:order-none sm:basis-0 sm:flex-1">
           <h2 className={UI_STYLES.songTitle}>{song.title}</h2>
           <div className={UI_STYLES.bylineRow}>
+            {isRanking && (
             <p className={UI_STYLES.byline}>
               by{" "}
               <Link
@@ -45,6 +47,7 @@ export function SongRow({
                 {song.postedBy}
               </Link>
             </p>
+            )}
             <ul className={UI_STYLES.oshiList} aria-label="推しポイント">
               {OSHI_POINTS.filter((point) =>
                 song.oshiPoints.includes(point.id),
@@ -58,7 +61,7 @@ export function SongRow({
             </ul>
           </div>
         </div>
-        <p className={UI_STYLES.votes}>{song.votes}票</p>
+        {isRanking && <p className={UI_STYLES.votes}>{song.votes}票</p>}
       </CardContent>
     </Card>
   );

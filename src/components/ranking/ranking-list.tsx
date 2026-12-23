@@ -1,7 +1,7 @@
 import { SongRow } from "@/components/ranking/song-row";
-import type { Song } from "@/lib/songs";
+import type { RowVariant, Song } from "@/lib/songs";
 
-export function RankingList({ songs, showRank = true }: { songs: Song[]; showRank?: boolean }) {
+export function RankingList({ songs, variant = "ranking" }: { songs: Song[]; variant?: RowVariant }) {
   if (songs.length === 0) {
     return <p className="py-8 text-center text-muted-foreground">当てはまる曲はまだないで</p>;
   }
@@ -10,7 +10,7 @@ export function RankingList({ songs, showRank = true }: { songs: Song[]; showRan
     <ol className="space-y-2">
       {songs.map((song, index) => (
         <li key={song.id}>
-          <SongRow rank={index + 1} queue={songs} showRank={showRank} />
+          <SongRow rank={index + 1} queue={songs} variant={variant} />
         </li>
       ))}
     </ol>

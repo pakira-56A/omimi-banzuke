@@ -11,3 +11,6 @@ export type Song = {
   votes: number;
   postedAt: string; // ISO 8601
 };
+
+// 曲カードの見せ方。ranking=順位・投稿者・票数つき、user=投稿者ごとの一覧（順位・投稿者・票数を出さない）
+export type RowVariant = "ranking" | "user";

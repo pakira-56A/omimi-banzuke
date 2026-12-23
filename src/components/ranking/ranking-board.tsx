@@ -8,9 +8,9 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { UI_STYLES } from "@/lib/ui-styles";
 import { CATEGORIES, type OshiPointId } from "@/lib/constants";
 import { rankSongs } from "@/lib/ranking";
-import type { Song } from "@/lib/songs";
+import type { RowVariant, Song } from "@/lib/songs";
 
-export function RankingBoard({ songs }: { songs: Song[] }) {
+export function RankingBoard({ songs, variant = "ranking" }: { songs: Song[]; variant?: RowVariant }) {
   const [oshiPoints, setOshiPoints] = useState<OshiPointId[]>([]);
 
   return (
@@ -31,7 +31,7 @@ export function RankingBoard({ songs }: { songs: Song[] }) {
 
       {CATEGORIES.map((category) => (
         <TabsContent key={category.id} value={category.id} className={UI_STYLES.recordBox}>
-          <RankingList songs={rankSongs(songs, category.id, oshiPoints)} />
+          <RankingList songs={rankSongs(songs, category.id, oshiPoints)} variant={variant} />
         </TabsContent>
       ))}
     </Tabs>
