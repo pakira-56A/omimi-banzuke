@@ -70,6 +70,9 @@ export function MiniPlayer() {
   const [collapsed, setCollapsed] = useState(true);
   if (!current) return null;
   const hideWhenCollapsed = collapsed ? "max-sm:hidden" : "";
+  // 縮小表示のときだけ、スマホの操作ボタンと縮小ボタンを少し小さくする
+  const buttonSize = collapsed ? UI_STYLES.miniPlayerButtonCompact : "";
+  const iconSize = collapsed ? "size-4 sm:size-4" : "size-5 sm:size-4";
 
   return (
     <>
@@ -83,18 +86,16 @@ export function MiniPlayer() {
       />
       <section
         aria-label={PLAYER.label}
-        className={`${UI_STYLES.miniPlayer} ${collapsed ? "max-sm:flex max-sm:items-center max-sm:gap-2 max-sm:space-y-0" : ""}`}
+        className={UI_STYLES.miniPlayer}
       >
-        <div
-          className={`flex items-center gap-2 ${collapsed ? "max-sm:contents" : ""}`}
-        >
+        <div className="flex items-center gap-2">
           <p
-            className={`${UI_STYLES.miniPlayerTitle} max-sm:order-1`}
+            className={UI_STYLES.miniPlayerTitle}
             title={current.title}
           >
             <span className="mini-player-marquee">{current.title}</span>
           </p>
-          <div className="ml-auto flex items-center gap-1 max-sm:order-3">
+          <div className="ml-auto flex items-center gap-1">
             <button
               type="button"
               aria-label={collapsed ? PLAYER.expand : PLAYER.collapse}
@@ -103,9 +104,9 @@ export function MiniPlayer() {
               className={`${UI_STYLES.miniPlayerClose} sm:hidden`}
             >
               {collapsed ? (
-                <ChevronUp className="size-6" aria-hidden />
+                <ChevronUp className="size-5 sm:size-6" aria-hidden />
               ) : (
-                <ChevronDown className="size-6" aria-hidden />
+                <ChevronDown className="size-5 sm:size-6" aria-hidden />
               )}
             </button>
             <button
@@ -118,15 +119,15 @@ export function MiniPlayer() {
             </button>
           </div>
         </div>
-        <div className="flex items-center justify-center gap-3 max-sm:order-2">
+        <div className="flex items-center justify-center gap-3">
           <button
             type="button"
             aria-label={PLAYER.prev}
             onClick={prev}
-            className={`${UI_STYLES.miniPlayerButton} ${hideWhenCollapsed}`}
+            className={`${UI_STYLES.miniPlayerButton} ${buttonSize} ${hideWhenCollapsed}`}
           >
             <SkipBack
-              className="size-5 sm:size-4"
+              className={iconSize}
               fill="currentColor"
               aria-hidden
             />
@@ -135,17 +136,17 @@ export function MiniPlayer() {
             type="button"
             aria-label={playing ? PLAYER.pause : PLAYER.play}
             onClick={toggle}
-            className={UI_STYLES.miniPlayerButton}
+            className={`${UI_STYLES.miniPlayerButton} ${buttonSize}`}
           >
             {playing ? (
               <Pause
-                className="size-5 sm:size-4"
+                className={iconSize}
                 fill="currentColor"
                 aria-hidden
               />
             ) : (
               <Play
-                className="size-5 sm:size-4"
+                className={iconSize}
                 fill="currentColor"
                 aria-hidden
               />
@@ -155,10 +156,10 @@ export function MiniPlayer() {
             type="button"
             aria-label={PLAYER.next}
             onClick={next}
-            className={UI_STYLES.miniPlayerButton}
+            className={`${UI_STYLES.miniPlayerButton} ${buttonSize}`}
           >
             <SkipForward
-              className="size-5 sm:size-4"
+              className={iconSize}
               fill="currentColor"
               aria-hidden
             />

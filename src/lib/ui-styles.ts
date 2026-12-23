@@ -123,7 +123,7 @@ export const UI_STYLES = {
   miniPlayer:
     "fixed inset-x-0 bottom-[calc(4rem+1px+env(safe-area-inset-bottom))] z-50 space-y-3 border-white bg-orange-400 p-3 shadow-lg max-sm:rounded-t-xl max-sm:border-t-4 sm:inset-x-auto sm:right-3 sm:bottom-20 sm:w-64 sm:space-y-2 sm:rounded-xl sm:border-4",
   // スマホで小窓が出ている間、本文が隠れんようにする下の余白（縮小時／展開時）
-  miniPlayerSpacerCollapsed: "h-16 shrink-0 sm:hidden",
+  miniPlayerSpacerCollapsed: "h-28 shrink-0 sm:hidden",
   miniPlayerSpacerExpanded: "h-64 shrink-0 sm:hidden",
   // 小窓の曲名（深緑の太字・1行省略）
   miniPlayerTitle:
@@ -131,6 +131,8 @@ export const UI_STYLES = {
   // 小窓の丸いボタン（再生・停止・前後・閉じる。ホバー前は影つき・ホバー後は影なし）
   miniPlayerButton:
     "inline-flex size-12 cursor-pointer items-center justify-center rounded-full bg-white sm:size-8 text-green-900 shadow-md hover:bg-green-100 hover:shadow-none",
+  // 縮小表示のスマホ用に、丸ボタンを少し小さくする
+  miniPlayerButtonCompact: "max-sm:size-10",
   // 小窓の閉じるボタン（白地の小さい×）
   miniPlayerClose:
     "inline-flex size-10 shrink-0 cursor-pointer sm:size-6 items-center justify-center rounded-full text-green-900 hover:bg-orange-300",
