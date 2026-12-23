@@ -124,6 +124,9 @@ export const UI_STYLES = {
   // ホバー前後でアイコンを切り替える（片方を隠す）
   iconBeforeHover: "size-5 group-hover:hidden",
   iconAfterHover: "hidden size-5 group-hover:block",
+  // お気に入り登録ボタン（ランキング一覧用。Xシェアの左隣。スマホでは票数の右・Xシェアの左に並べる）
+  favoriteButton:
+    "group order-2 inline-flex size-9 shrink-0 sm:absolute sm:right-12 sm:bottom-3 sm:order-none cursor-pointer items-center justify-center rounded-lg text-pink-500 hover:bg-pink-500 hover:text-white",
   // Xシェアボタン（票数がある一覧用。スマホでは票数の右隣に並べる）
   xShareButtonBesideVotes:
     "group order-2 inline-flex size-9 shrink-0 sm:absolute sm:right-3 sm:bottom-3 sm:order-none cursor-pointer items-center justify-center rounded-lg hover:bg-gray-600",

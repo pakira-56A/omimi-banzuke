@@ -133,6 +133,7 @@ export const SONG_DETAIL = {
 // 一覧の各行にあるボタンの読み上げ名
 export const SONG_ROW_ACTIONS = {
   unfavorite: "お気に入りを解除する",
+  favorite: "お気に入りに登録する",
   edit: "投稿を編集する",
   remove: "投稿を削除する",
 } as const;

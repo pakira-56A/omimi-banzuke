@@ -2,6 +2,7 @@ import Link from "next/link";
 import { UserAvatar } from "@/components/common/user-avatar";
 import { SongThumbnailButton } from "@/components/ranking/song-thumbnail-button";
 import {
+  HeartIcon,
   HeartbeatIcon,
   HeartBreakIcon,
   PencilSimpleIcon,
@@ -12,7 +13,7 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { XShareButton } from "@/components/ranking/x-share-button";
 import { Card, CardContent } from "@/components/ui/card";
-import { OSHI_POINTS, SONG_ROW_ACTIONS } from "@/lib/constants";
+import { MOCK_FAVORITE_SONG_IDS, OSHI_POINTS, SONG_ROW_ACTIONS } from "@/lib/constants";
 import { userPath } from "@/lib/user-path";
 import type { RowVariant, Song } from "@/lib/songs";
 import { UI_STYLES } from "@/lib/ui-styles";
@@ -29,6 +30,7 @@ export function SongRow({
 }) {
   const isRanking = variant === "ranking";
   const song = queue[rank - 1];
+  const isFavorite = (MOCK_FAVORITE_SONG_IDS as readonly string[]).includes(song.id);
   return (
     <Card size="sm" className={UI_STYLES.songCard}>
       <CardContent className="flex flex-wrap items-start gap-x-3 gap-y-2 sm:flex-nowrap">
@@ -71,6 +73,22 @@ export function SongRow({
           </div>
         </div>
         {isRanking && <p className={UI_STYLES.votes}>{song.votes}票</p>}
+        {isRanking && (
+          <button
+            type="button"
+            aria-label={
+              isFavorite ? SONG_ROW_ACTIONS.unfavorite : SONG_ROW_ACTIONS.favorite
+            }
+            className={UI_STYLES.favoriteButton}
+          >
+            <HeartIcon
+              weight={isFavorite ? "fill" : "regular"}
+              className={UI_STYLES.iconBeforeHover}
+              aria-hidden
+            />
+            <HeartbeatIcon weight="fill" className={UI_STYLES.iconAfterHover} aria-hidden />
+          </button>
+        )}
         {variant === "favorites" && (
           <button type="button" aria-label={SONG_ROW_ACTIONS.unfavorite} className={UI_STYLES.songActionButton}>
             <HeartbeatIcon weight="fill" className={UI_STYLES.iconBeforeHover} aria-hidden />
