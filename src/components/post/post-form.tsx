@@ -167,7 +167,7 @@ export function PostForm() {
         </div>
       </section>
 
-      <section className="space-y-4 pt-4">
+      <section className={UI_STYLES.sectionBox}>
         <div className="space-y-1">
           <p className={UI_STYLES.formLabel}>
             <span className={cn(!category && UI_STYLES.missing)}>これを聞くと何が出る？</span>

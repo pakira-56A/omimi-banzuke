@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function PostPage() {
   return (
-    <main className="mx-auto w-full max-w-3xl flex-1 space-y-8 px-4 py-6">
+    <main className="mx-auto w-full max-w-3xl flex-1 space-y-8 bg-amber-100 px-4 py-6">
       <div className="space-y-1 text-center">
         <h1 className="text-xl font-bold">曲を投稿する</h1>
         <p className={UI_STYLES.hintText}>
