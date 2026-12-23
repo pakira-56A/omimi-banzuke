@@ -34,7 +34,7 @@ export function ProfileEditDialog({ profile, onSave }: { profile: Profile; onSav
       <DialogTrigger render={<Button variant="outline" aria-label={PROFILE_EDIT.button} className={UI_STYLES.gearButton} />}>
         <GearIcon weight="fill" className="size-6 sm:size-7" aria-hidden />
       </DialogTrigger>
-      <DialogContent>
+      <DialogContent className="mypage-cyan">
         <DialogHeader className={UI_STYLES.listenHeader}>
           <DialogTitle className={UI_STYLES.listenTitle}>{PROFILE_EDIT.title}</DialogTitle>
         </DialogHeader>
