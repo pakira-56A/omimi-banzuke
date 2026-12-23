@@ -8,6 +8,8 @@ import { SearchForm } from "@/components/post/search-form";
 import { OshiFilter } from "@/components/ranking/oshi-filter";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { UI_STYLES } from "@/lib/ui-styles";
+import { cn } from "@/lib/utils";
 import { LIMITS, type CategoryId, type OshiPointId } from "@/lib/constants";
 import { searchCandidates, type Candidate } from "@/lib/dummy-candidates";
 
@@ -63,10 +65,10 @@ export function PostForm() {
       <section className="space-y-2">
         <h2 className="text-lg font-bold">URLを貼って投稿する</h2>
         <p className="text-sm text-foreground/75">探せる回数は減らない。タイトルは YouTube の動画タイトルをそのまま使う。</p>
-        <label htmlFor="url" className="block text-sm font-medium">
+        <label htmlFor="url" className={UI_STYLES.formLabel}>
           YouTube の URL（任意）
         </label>
-        <Input id="url" value={url} onChange={(event) => setUrl(event.target.value)} className="h-11" />
+        <Input id="url" value={url} onChange={(event) => setUrl(event.target.value)} className={cn(UI_STYLES.textInput, "h-11")} />
       </section>
 
       <section className="space-y-4">
@@ -80,7 +82,7 @@ export function PostForm() {
           <OshiFilter value={oshiPoints} onChange={setOshiPoints} label="これのどこ推し？" />
         </div>
         <div className="space-y-1">
-          <label htmlFor="comment" className="block text-sm font-medium">
+          <label htmlFor="comment" className={UI_STYLES.formLabel}>
             推し文（任意・{LIMITS.oshiCommentMaxLength}文字まで）
           </label>
           <Input
@@ -88,16 +90,16 @@ export function PostForm() {
             value={comment}
             maxLength={LIMITS.oshiCommentMaxLength}
             onChange={(event) => setComment(event.target.value)}
-            className="h-11"
+            className={cn(UI_STYLES.textInput, "h-11")}
           />
-          <p className="text-sm text-foreground/75 tabular-nums">
+          <p className={cn(UI_STYLES.counter, "tabular-nums")}>
             {comment.length} / {LIMITS.oshiCommentMaxLength}
           </p>
         </div>
       </section>
 
       <div className="space-y-2">
-        <Button className="min-h-11 px-6" disabled={missing.length > 0} onClick={() => setPosted(true)}>
+        <Button className={cn(UI_STYLES.submitButton, "min-h-11 px-6")} disabled={missing.length > 0} onClick={() => setPosted(true)}>
           この曲を投稿する
         </Button>
         {missing.length > 0 ? <p className="text-sm text-foreground/75">あと選ぶもの：{missing.join("、")}</p> : null}

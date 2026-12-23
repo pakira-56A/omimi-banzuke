@@ -1,9 +1,12 @@
 import { SearchIcon } from "lucide-react";
 import Link from "next/link";
 import { HeaderMenu } from "@/components/layout/header-menu";
+import { GoogleLoginButton } from "@/components/layout/google-login-button";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { APP_NAME } from "@/lib/constants";
+import { UI_STYLES } from "@/lib/ui-styles";
+import { cn } from "@/lib/utils";
 
 export function SiteHeader() {
   return (
@@ -14,14 +17,13 @@ export function SiteHeader() {
           <span className="hidden md:inline">👂 {APP_NAME}</span>
         </Link>
         {/* ログインは未実装 */}
-        <Button variant="outline" aria-label="Googleでログイン">
-          <span className="sm:hidden">ログイン</span>
-          <span className="hidden sm:inline">Googleログイン</span>
-        </Button>
+        <GoogleLoginButton />
         {/* 検索は未実装 */}
-        <div role="search" className="relative min-w-0 flex-1">
-          <SearchIcon className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground" />
-          <Input type="search" placeholder="曲名・歌手名" aria-label="投稿済みの曲を探す" className="pl-8" />
+        <div role="search" className="flex min-w-0 flex-1 gap-0.5">
+          <Input type="search" placeholder="曲名・歌手名" aria-label="投稿済みの曲を探す" className={UI_STYLES.searchInput} />
+          <Button type="submit" variant="outline" aria-label="探す" className={cn(UI_STYLES.searchButton, "shrink-0")}>
+            <SearchIcon className="size-5" />
+          </Button>
         </div>
         <HeaderMenu />
       </div>

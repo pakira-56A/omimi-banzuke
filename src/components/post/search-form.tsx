@@ -1,6 +1,8 @@
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { LIMITS } from "@/lib/constants";
+import { UI_STYLES } from "@/lib/ui-styles";
+import { cn } from "@/lib/utils";
 
 type Props = {
   artist: string;
@@ -16,22 +18,22 @@ export function SearchForm({ artist, song, remaining, onArtistChange, onSongChan
   return (
     <div className="space-y-4">
       <div className="space-y-1">
-        <label htmlFor="artist" className="text-sm font-medium">
+        <label htmlFor="artist" className={UI_STYLES.formLabel}>
           アーティスト名
         </label>
-        <Input id="artist" value={artist} onChange={(event) => onArtistChange(event.target.value)} className="h-11" />
+        <Input id="artist" value={artist} onChange={(event) => onArtistChange(event.target.value)} className={cn(UI_STYLES.textInput, "h-11")} />
       </div>
       <div className="space-y-1">
-        <label htmlFor="song" className="text-sm font-medium">
+        <label htmlFor="song" className={UI_STYLES.formLabel}>
           曲名
         </label>
-        <Input id="song" value={song} onChange={(event) => onSongChange(event.target.value)} className="h-11" />
+        <Input id="song" value={song} onChange={(event) => onSongChange(event.target.value)} className={cn(UI_STYLES.textInput, "h-11")} />
       </div>
       <div className="flex flex-wrap items-center gap-4">
-        <Button variant="outline" className="min-h-11 px-6" disabled={!canSearch} onClick={onSearch}>
+        <Button variant="outline" className={cn(UI_STYLES.searchButton, "min-h-11 px-6")} disabled={!canSearch} onClick={onSearch}>
           YouTube で探す
         </Button>
-        <p className="text-sm tabular-nums" aria-live="polite">
+        <p className={cn(UI_STYLES.counter, "tabular-nums")} aria-live="polite">
           今日はあと{remaining}回探せる（1日{LIMITS.searchesPerUserPerDay}回まで）
         </p>
       </div>
