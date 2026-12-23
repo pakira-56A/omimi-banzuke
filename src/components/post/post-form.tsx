@@ -1,6 +1,7 @@
 "use client";
 
 import { ExternalLinkIcon } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { CandidateList } from "@/components/post/candidate-list";
@@ -128,9 +129,10 @@ export function PostForm() {
             href={youtubeHref}
             target="_blank"
             rel="noopener noreferrer"
-            className={cn(buttonVariants(), UI_STYLES.primaryButton, "min-h-11 gap-1 px-5")}
+            className={cn(buttonVariants(), UI_STYLES.youtubeButton, "min-h-11 gap-2 px-5")}
+            aria-label="YouTube で探す（別のタブで開く）"
           >
-            YouTube
+            <Image src="/yt-logo-white.png" alt="" width={68} height={23} />
             <ExternalLinkIcon aria-hidden="true" />
           </a>
         </div>

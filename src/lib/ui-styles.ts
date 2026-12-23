@@ -11,6 +11,9 @@ export const UI_STYLES = {
   // 投稿フォームのボタン（入力欄の枠と同じオレンジ）。ホバー前は影つき＋少し薄い、ホバー後は影なし＋濃い
   primaryButton:
     "cursor-pointer bg-orange-400 text-white shadow-md hover:bg-orange-600 hover:shadow-none",
+  // YouTube へ遷移するボタン（YouTube の赤。ホバーの動きは primaryButton と同じ）
+  youtubeButton:
+    "cursor-pointer bg-[#ff0000] text-white shadow-md hover:bg-[#cc0000] hover:shadow-none",
   // ヘッダーの検索ボタン（ピンク）。ホバーの動きは primaryButton と同じ
   headerButton:
     "cursor-pointer bg-pink-400 text-white shadow-md hover:bg-pink-600 hover:shadow-none",
