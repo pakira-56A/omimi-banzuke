@@ -128,13 +128,13 @@ export function PostForm() {
             href={youtubeHref}
             target="_blank"
             rel="noopener noreferrer"
-            className={cn(buttonVariants(), UI_STYLES.youtubeButton, "min-h-11 gap-0 pl-0 pr-3")}
+            className={cn(buttonVariants(), UI_STYLES.youtubeButton)}
             aria-label="YouTube で探す（別のタブで開く）"
           >
             <Image src="/yt-logo-white.png" alt="" width={84} height={28} />
             <ExternalLinkIcon aria-hidden="true" />
           </a>
-          <p className="text-sm font-light text-orange-600">URL をコピーして貼ってね</p>
+          <p className={UI_STYLES.hintText}>URL をコピーして貼ってね</p>
         </div>
         <div className="relative">
           {urlInvalid ? (
