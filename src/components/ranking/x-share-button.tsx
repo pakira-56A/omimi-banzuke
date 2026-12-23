@@ -6,9 +6,11 @@ import { UI_STYLES } from "@/lib/ui-styles";
 export function XShareButton({
   title,
   videoId,
+  besideVotes = false,
 }: {
   title: string;
   videoId: string;
+  besideVotes?: boolean;
 }) {
   const params = new URLSearchParams({
     text: `${title} | ${APP_NAME}`,
@@ -20,7 +22,9 @@ export function XShareButton({
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Xでシェアする"
-      className={UI_STYLES.xShareButton}
+      className={
+        besideVotes ? UI_STYLES.xShareButtonBesideVotes : UI_STYLES.xShareButton
+      }
     >
       <Image
         src="/x-logo-black.png"

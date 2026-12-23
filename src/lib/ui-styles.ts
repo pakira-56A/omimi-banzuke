@@ -93,6 +93,9 @@ export const UI_STYLES = {
     "flex size-5 shrink-0 items-center justify-center overflow-hidden rounded-full bg-orange-300 text-[10px] font-bold text-white",
   // Xシェアボタン（カード右下。ふだんは背景なし・薄い黒ロゴ・影あり、ホバーでグレー背景・白ロゴ・影なし）
   xShareButton:
+    "group absolute right-3 bottom-3 inline-flex size-9 cursor-pointer items-center justify-center rounded-full hover:bg-gray-600",
+  // Xシェアボタン（票数がある一覧用。スマホでは票数の右隣に並べる）
+  xShareButtonBesideVotes:
     "group order-2 inline-flex size-9 shrink-0 sm:absolute sm:right-3 sm:bottom-3 sm:order-none cursor-pointer items-center justify-center rounded-full hover:bg-gray-600",
   // 票数（ピンク）
   votes:
