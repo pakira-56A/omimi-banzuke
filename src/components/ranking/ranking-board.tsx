@@ -15,7 +15,7 @@ export function RankingBoard({ songs, variant = "ranking" }: { songs: Song[]; va
 
   return (
     <Tabs defaultValue={CATEGORIES[0].id} className="gap-4">
-      <div className="flex flex-wrap items-center gap-2">
+      <div className={UI_STYLES.listenTriggerRow}>
         <ListenDialog songs={songs} />
       </div>
 
