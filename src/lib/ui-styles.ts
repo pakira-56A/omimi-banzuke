@@ -50,7 +50,7 @@ export const UI_STYLES = {
   // 部門ボタン（選択式のボタン。選択済みは深緑背景・太字白文字）
   selectButton: `${SELECT_BASE} px-2 py-2 sm:px-4 sm:py-4 aria-pressed:bg-green-900 aria-pressed:font-bold aria-pressed:text-white aria-pressed:hover:bg-green-700 aria-pressed:hover:text-white`,
   // 絞り込み用の推しポイントボタン（スマホだけ上下の余白を縮める）
-  selectButtonCompact: `${SELECT_BASE} px-2 py-1 max-sm:min-h-8 sm:px-4 sm:py-4 aria-pressed:bg-green-900 aria-pressed:font-bold aria-pressed:text-white aria-pressed:hover:bg-green-700 aria-pressed:hover:text-white`,
+  selectButtonCompact: `${SELECT_BASE} bg-white font-bold shadow-md px-2 py-1 max-sm:min-h-8 sm:px-4 sm:py-4 aria-pressed:bg-green-900 aria-pressed:font-bold aria-pressed:text-white aria-pressed:hover:bg-green-700 aria-pressed:hover:text-white`,
   // 推しポイントのチェックボックス（選択済みは部門ボタンと同じ見た目）
   selectCheckbox: `flex cursor-pointer items-center gap-1 rounded-lg border px-2 sm:gap-2 sm:px-3 ${SELECT_BASE} has-[:not(:checked)]:hover:bg-green-100 has-[:checked]:bg-green-900 has-[:checked]:hover:bg-green-700 has-[:checked]:font-bold has-[:checked]:text-white`,
   // チェックボックス本体
@@ -86,7 +86,7 @@ export const UI_STYLES = {
     "inline-flex cursor-pointer items-center gap-1 rounded-full px-2 py-0.5 drop-shadow-md hover:bg-amber-100 hover:font-bold hover:no-underline hover:drop-shadow-none",
   // 推しポイントと投稿者の行（同じ行の左右。推しポイントが左端、投稿者名が右端）
   bylineRow: "flex items-center justify-between gap-2",
-  oshiList: "flex flex-wrap justify-end gap-1",
+  oshiList: "flex flex-wrap justify-start gap-1",
   byline: "flex items-center gap-1 text-xs font-light text-green-900",
   // 投稿者のアイコン（丸・画像が無いときは頭文字）
   avatar:

@@ -34,6 +34,17 @@ export function SongRow({
         <div className="order-4 min-w-0 basis-full space-y-1.5 sm:order-none sm:basis-0 sm:flex-1">
           <h2 className={UI_STYLES.songTitle}>{song.title}</h2>
           <div className={UI_STYLES.bylineRow}>
+            <ul className={UI_STYLES.oshiList} aria-label="推しポイント">
+              {OSHI_POINTS.filter((point) =>
+                song.oshiPoints.includes(point.id),
+              ).map((point) => (
+                <li key={point.id}>
+                  <Badge variant="secondary" className={cn(UI_STYLES.badge)}>
+                    {point.label}
+                  </Badge>
+                </li>
+              ))}
+            </ul>
             {isRanking && (
               <p className={UI_STYLES.byline}>
                 by{" "}
@@ -49,17 +60,6 @@ export function SongRow({
                 </Link>
               </p>
             )}
-            <ul className={UI_STYLES.oshiList} aria-label="推しポイント">
-              {OSHI_POINTS.filter((point) =>
-                song.oshiPoints.includes(point.id),
-              ).map((point) => (
-                <li key={point.id}>
-                  <Badge variant="secondary" className={cn(UI_STYLES.badge)}>
-                    {point.label}
-                  </Badge>
-                </li>
-              ))}
-            </ul>
           </div>
         </div>
         {isRanking && <p className={UI_STYLES.votes}>{song.votes}票</p>}
