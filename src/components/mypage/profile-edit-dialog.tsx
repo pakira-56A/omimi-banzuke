@@ -32,7 +32,7 @@ export function ProfileEditDialog({ profile, onSave }: { profile: Profile; onSav
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogTrigger render={<Button variant="outline" aria-label={PROFILE_EDIT.button} className={UI_STYLES.gearButton} />}>
-        <GearIcon weight="fill" className="size-5 sm:size-6" aria-hidden />
+        <GearIcon weight="fill" className="size-6 sm:size-7" aria-hidden />
       </DialogTrigger>
       <DialogContent>
         <DialogHeader className={UI_STYLES.listenHeader}>

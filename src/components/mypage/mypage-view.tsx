@@ -12,8 +12,13 @@ export function MyPageView({ songs }: { songs: Song[] }) {
   const [profile, setProfile] = useState<Profile>({ name: MOCK_LOGIN_USER, iconUrl: null });
   return (
     <>
-      <h1 className={`${UI_STYLES.pageTitle} text-center`}>{profile.name}</h1>
-      <RankingBoard songs={songs} variant="user" actions={<ProfileEditDialog profile={profile} onSave={setProfile} />} />
+      <div className="relative flex items-center justify-center px-12">
+        <h1 className={`${UI_STYLES.pageTitle} text-center`}>{profile.name}</h1>
+        <div className="absolute right-0">
+          <ProfileEditDialog profile={profile} onSave={setProfile} />
+        </div>
+      </div>
+      <RankingBoard songs={songs} variant="user" />
     </>
   );
 }

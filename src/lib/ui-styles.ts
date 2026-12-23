@@ -67,7 +67,7 @@ export const UI_STYLES = {
   listenPlay: "h-10 px-6 text-base sm:h-11 sm:px-7",
   // 絞り込みモーダルの見出しと説明（中央揃え。見出しは太字）
   // マイページの歯車ボタン（絞り込んで再生するボタンの右隣）
-  gearButton: "size-10 shrink-0 cursor-pointer rounded-full border-2 border-green-900 bg-white text-green-900 hover:bg-green-100 sm:size-12",
+  gearButton: "size-10 shrink-0 cursor-pointer rounded-full border-0 bg-transparent text-green-900 hover:bg-cyan-600 hover:text-white sm:size-12",
   // プロフィール編集のアイコンのプレビュー（丸）
   profileIconPreview: "flex size-20 items-center justify-center overflow-hidden rounded-full border-2 border-green-900 bg-green-100 text-green-900",
   listenHeader: "text-center",
