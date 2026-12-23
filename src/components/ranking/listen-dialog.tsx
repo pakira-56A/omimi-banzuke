@@ -20,7 +20,7 @@ function RadioGroup<T extends string>({ name, options, value, onChange }: {
   return (
     <div className="flex flex-wrap gap-2">
       {options.map((option) => (
-        <label key={option.id} className={UI_STYLES.selectCheckbox}>
+        <label key={option.id} className={`${UI_STYLES.selectCheckbox} ${UI_STYLES.listenCompact}`}>
           <input type="radio" name={name} checked={value === option.id} onChange={() => onChange(option.id)} className={UI_STYLES.checkbox} />
           {option.label}
         </label>
@@ -59,7 +59,7 @@ export function ListenDialog({ songs }: { songs: Song[] }) {
             <p className={UI_STYLES.listenGroupTitle}>{LISTEN.categoryLabel}</p>
             <ToggleGroup multiple variant="outline" value={filter.categories} onValueChange={(next) => update({ categories: next as CategoryId[] })} aria-label={LISTEN.categoryLabel} className="flex-wrap">
               {CATEGORIES.map((category) => (
-                <ToggleGroupItem key={category.id} value={category.id} className={UI_STYLES.selectButton}>
+                <ToggleGroupItem key={category.id} value={category.id} className={`${UI_STYLES.selectButton} ${UI_STYLES.listenCompact}`}>
                   {category.emoji} {category.label}
                 </ToggleGroupItem>
               ))}
@@ -70,7 +70,7 @@ export function ListenDialog({ songs }: { songs: Song[] }) {
             <p className={UI_STYLES.listenGroupTitle}>{LISTEN.oshiLabel}</p>
             <ToggleGroup multiple variant="outline" value={filter.oshiPoints} onValueChange={(next) => update({ oshiPoints: next as OshiPointId[] })} aria-label={LISTEN.oshiLabel} className="flex-wrap">
               {OSHI_POINTS.map((point) => (
-                <ToggleGroupItem key={point.id} value={point.id} className={UI_STYLES.selectButton}>
+                <ToggleGroupItem key={point.id} value={point.id} className={`${UI_STYLES.selectButton} ${UI_STYLES.listenCompact}`}>
                   {point.label}
                 </ToggleGroupItem>
               ))}
@@ -87,7 +87,7 @@ export function ListenDialog({ songs }: { songs: Song[] }) {
             <RadioGroup<ListenOrderId> name="listen-order" options={LISTEN.orders} value={filter.order} onChange={(order) => update({ order })} />
           </div>
 
-          <label className={`${UI_STYLES.selectCheckbox} w-fit`}>
+          <label className={`${UI_STYLES.selectCheckbox} ${UI_STYLES.listenCompact} w-fit`}>
             <input type="checkbox" checked={filter.excludeMine} onChange={(e) => update({ excludeMine: e.target.checked })} className={UI_STYLES.checkbox} />
             {LISTEN.excludeMine}
           </label>
