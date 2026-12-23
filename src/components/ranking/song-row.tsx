@@ -81,12 +81,17 @@ export function SongRow({
             }
             className={UI_STYLES.favoriteButton}
           >
-            <HeartIcon
-              weight={isFavorite ? "fill" : "regular"}
-              className={UI_STYLES.iconBeforeHover}
-              aria-hidden
-            />
-            <HeartbeatIcon weight="fill" className={UI_STYLES.iconAfterHover} aria-hidden />
+            {isFavorite ? (
+              <>
+                <HeartbeatIcon weight="fill" className={UI_STYLES.iconBeforeHover} aria-hidden />
+                <HeartBreakIcon weight="fill" className={UI_STYLES.iconAfterHover} aria-hidden />
+              </>
+            ) : (
+              <>
+                <HeartIcon weight="regular" className={UI_STYLES.iconBeforeHover} aria-hidden />
+                <HeartIcon weight="fill" className={UI_STYLES.iconAfterHover} aria-hidden />
+              </>
+            )}
           </button>
         )}
         {variant === "favorites" && (
