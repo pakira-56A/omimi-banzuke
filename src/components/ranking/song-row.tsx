@@ -14,7 +14,11 @@ import {
 import { XShareButton } from "@/components/ranking/x-share-button";
 import { SongCard } from "@/components/ranking/song-card";
 import { CardContent } from "@/components/ui/card";
-import { MOCK_FAVORITE_SONG_IDS, OSHI_POINTS, SONG_ROW_ACTIONS } from "@/lib/constants";
+import {
+  MOCK_FAVORITE_SONG_IDS,
+  OSHI_POINTS,
+  SONG_ROW_ACTIONS,
+} from "@/lib/constants";
 import { userPath } from "@/lib/user-path";
 import type { RowVariant, Song } from "@/lib/songs";
 import { UI_STYLES } from "@/lib/ui-styles";
@@ -32,7 +36,9 @@ export function SongRow({
 }) {
   const isRanking = variant === "ranking";
   const song = queue[rank - 1];
-  const isFavorite = (MOCK_FAVORITE_SONG_IDS as readonly string[]).includes(song.id);
+  const isFavorite = (MOCK_FAVORITE_SONG_IDS as readonly string[]).includes(
+    song.id,
+  );
   return (
     <SongCard songId={song.id}>
       <CardContent className="flex flex-wrap items-start gap-x-3 gap-y-2 sm:flex-nowrap">
@@ -50,7 +56,10 @@ export function SongRow({
         <SongThumbnailButton queue={queue} index={rank - 1} />
         <div className="order-4 min-w-0 basis-full space-y-1.5 sm:order-none sm:basis-0 sm:flex-1">
           <h2 className={UI_STYLES.songTitle}>
-            <Link href={`/songs/${song.id}`} className={UI_STYLES.songTitleLink}>
+            <Link
+              href={`/songs/${song.id}`}
+              className={UI_STYLES.songTitleLink}
+            >
               {song.title}
             </Link>
           </h2>
@@ -64,6 +73,8 @@ export function SongRow({
                 </li>
               ))}
             </ul>
+          </div>
+          <div className={UI_STYLES.songFooter}>
             {variant !== "user" && variant !== "mine" && (
               <p className={UI_STYLES.byline}>
                 by{" "}
@@ -79,59 +90,108 @@ export function SongRow({
                 </Link>
               </p>
             )}
+            <div className={UI_STYLES.songActions}>
+              <XShareButton title={song.title} songId={song.id} />
+              {(isRanking || variant === "user") && (
+                <button
+                  type="button"
+                  aria-label={
+                    isFavorite
+                      ? SONG_ROW_ACTIONS.unfavorite
+                      : SONG_ROW_ACTIONS.favorite
+                  }
+                  className={
+                    isRanking
+                      ? UI_STYLES.favoriteButton
+                      : UI_STYLES.songFavoriteButton
+                  }
+                >
+                  {isFavorite ? (
+                    <>
+                      <HeartbeatIcon
+                        weight="fill"
+                        className={UI_STYLES.iconBeforeHover}
+                        aria-hidden
+                      />
+                      <HeartBreakIcon
+                        weight="fill"
+                        className={UI_STYLES.iconAfterHover}
+                        aria-hidden
+                      />
+                    </>
+                  ) : (
+                    <>
+                      <HeartIcon
+                        weight="regular"
+                        className={UI_STYLES.iconBeforeHover}
+                        aria-hidden
+                      />
+                      <HeartbeatIcon
+                        weight="fill"
+                        className={UI_STYLES.iconAfterHover}
+                        aria-hidden
+                      />
+                    </>
+                  )}
+                </button>
+              )}
+              {variant === "favorites" && (
+                <button
+                  type="button"
+                  aria-label={SONG_ROW_ACTIONS.unfavorite}
+                  className={UI_STYLES.songActionButton}
+                >
+                  <HeartbeatIcon
+                    weight="fill"
+                    className={UI_STYLES.iconBeforeHover}
+                    aria-hidden
+                  />
+                  <HeartBreakIcon
+                    weight="fill"
+                    className={UI_STYLES.iconAfterHover}
+                    aria-hidden
+                  />
+                </button>
+              )}
+              {variant === "mine" && (
+                <>
+                  <Link
+                    href={`/post/edit?id=${song.id}`}
+                    aria-label={SONG_ROW_ACTIONS.edit}
+                    className={UI_STYLES.songEditButton}
+                  >
+                    <PencilSimpleIcon
+                      weight="fill"
+                      className={UI_STYLES.iconBeforeHover}
+                      aria-hidden
+                    />
+                    <PencilSimpleLineIcon
+                      weight="fill"
+                      className={UI_STYLES.iconAfterHover}
+                      aria-hidden
+                    />
+                  </Link>
+                  <button
+                    type="button"
+                    aria-label={SONG_ROW_ACTIONS.remove}
+                    className={UI_STYLES.songDeleteButton}
+                  >
+                    <TrashSimpleIcon
+                      weight="fill"
+                      className={UI_STYLES.iconBeforeHover}
+                      aria-hidden
+                    />
+                    <TrashIcon
+                      weight="fill"
+                      className={UI_STYLES.iconAfterHover}
+                      aria-hidden
+                    />
+                  </button>
+                </>
+              )}
+            </div>
           </div>
         </div>
-        <XShareButton
-          title={song.title}
-          songId={song.id}
-          besideCount={isRanking}
-          className={
-            variant === "mine"
-              ? "right-[6.25rem]"
-              : variant === "favorites" || variant === "user"
-                ? "right-14"
-                : undefined
-          }
-        />
-        {(isRanking || variant === "user") && (
-          <button
-            type="button"
-            aria-label={
-              isFavorite ? SONG_ROW_ACTIONS.unfavorite : SONG_ROW_ACTIONS.favorite
-            }
-            className={isRanking ? UI_STYLES.favoriteButton : UI_STYLES.songFavoriteButton}
-          >
-            {isFavorite ? (
-              <>
-                <HeartbeatIcon weight="fill" className={UI_STYLES.iconBeforeHover} aria-hidden />
-                <HeartBreakIcon weight="fill" className={UI_STYLES.iconAfterHover} aria-hidden />
-              </>
-            ) : (
-              <>
-                <HeartIcon weight="regular" className={UI_STYLES.iconBeforeHover} aria-hidden />
-                <HeartbeatIcon weight="fill" className={UI_STYLES.iconAfterHover} aria-hidden />
-              </>
-            )}
-          </button>
-        )}
-        {variant === "favorites" && (
-          <button type="button" aria-label={SONG_ROW_ACTIONS.unfavorite} className={UI_STYLES.songActionButton}>
-            <HeartbeatIcon weight="fill" className={UI_STYLES.iconBeforeHover} aria-hidden />
-            <HeartBreakIcon weight="fill" className={UI_STYLES.iconAfterHover} aria-hidden />
-          </button>
-        )}
-        {variant === "mine" && (
-          <>
-            <button type="button" aria-label={SONG_ROW_ACTIONS.remove} className={UI_STYLES.songDeleteButton}>
-              <TrashSimpleIcon weight="fill" className={UI_STYLES.iconBeforeHover} aria-hidden />
-              <TrashIcon weight="fill" className={UI_STYLES.iconAfterHover} aria-hidden />
-            </button>
-            <Link href={`/post/edit?id=${song.id}`} aria-label={SONG_ROW_ACTIONS.edit} className={UI_STYLES.songEditButton}>
-              <PencilSimpleIcon weight="fill" className={UI_STYLES.iconBeforeHover} aria-hidden />
-              <PencilSimpleLineIcon weight="fill" className={UI_STYLES.iconAfterHover} aria-hidden />
-            </Link>
-          </>
-        )}
       </CardContent>
     </SongCard>
   );

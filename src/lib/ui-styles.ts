@@ -115,37 +115,37 @@ export const UI_STYLES = {
   // 投稿者名のリンク（アイコン＋名前。ふだんは影つき、ホバーで影を消して太字・クリーム色の背景）
   userLink:
     "inline-flex cursor-pointer items-center gap-1 rounded-full px-2 py-0.5 drop-shadow-md hover:bg-amber-100 hover:font-bold hover:no-underline hover:drop-shadow-none",
+  // カード最下段（左に投稿者、右にボタン群。全画面共通・重ならない）
+  songFooter: "flex items-center justify-between gap-2",
+  songActions: "ml-auto flex shrink-0 items-center gap-2",
   // 推しポイントと投稿者の行（同じ行の左右。推しポイントが左端、投稿者名が右端）
-  bylineRow: "flex items-center justify-between gap-2",
+  bylineRow: "flex flex-wrap items-center gap-2",
   oshiList: "flex flex-wrap justify-start gap-1",
   byline: "flex items-center gap-1 text-xs font-light text-green-900",
   // 投稿者のアイコン（丸・画像が無いときは頭文字）
   avatar:
     "flex size-5 shrink-0 items-center justify-center overflow-hidden rounded-full bg-orange-300 text-[10px] font-bold text-white",
-  // Xシェアボタン（カード右下。ふだんは背景なし・薄い黒ロゴ・影あり、ホバーでグレー背景・白ロゴ・影なし）
+  // Xシェアボタン（カード最下段のボタン群。ふだんは背景なし・薄い黒ロゴ・影あり、ホバーでグレー背景・白ロゴ・影なし）
   xShareButton:
-    "group absolute right-3 bottom-3 inline-flex size-9 cursor-pointer items-center justify-center rounded-lg hover:bg-gray-600",
+    "group inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-lg hover:bg-gray-600",
   // 右端のボタン（お気に入り解除）。ふだんは背景なし、ホバーでページの基調色の背景・白アイコン
   songActionButton:
-    "group absolute right-3 bottom-3 inline-flex size-9 cursor-pointer items-center justify-center rounded-lg text-green-900 hover:bg-green-900 hover:text-white",
+    "group inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-lg text-green-900 hover:bg-green-900 hover:text-white",
   // 他の人の投稿一覧の右端（お気に入り登録/解除。ピンク）
   songFavoriteButton:
-    "group absolute right-3 bottom-3 inline-flex size-9 cursor-pointer items-center justify-center rounded-lg text-pink-500 hover:bg-pink-500 hover:text-white",
+    "group inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-lg text-pink-500 hover:bg-pink-500 hover:text-white",
   // 編集ボタン（削除の左隣）
   songEditButton:
-    "group absolute right-14 bottom-3 inline-flex size-9 cursor-pointer items-center justify-center rounded-lg text-green-900 hover:bg-green-900 hover:text-white",
+    "group inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-lg text-green-900 hover:bg-green-900 hover:text-white",
   // 削除ボタン（右端。左へ 編集・Xシェア の順。ボタン同士は 0.5rem あける）
   songDeleteButton:
-    "group absolute right-3 bottom-3 inline-flex size-9 cursor-pointer items-center justify-center rounded-lg text-green-900 hover:bg-green-900 hover:text-white",
+    "group inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-lg text-green-900 hover:bg-green-900 hover:text-white",
   // ホバー前後でアイコンを切り替える（片方を隠す）
   iconBeforeHover: "size-5 group-hover:hidden",
   iconAfterHover: "hidden size-5 group-hover:block",
   // お気に入り登録ボタン（ランキング一覧用。Xシェアの左隣。スマホでは件数の右・Xシェアの左に並べる）
   favoriteButton:
-    "group order-2 inline-flex size-9 shrink-0 sm:absolute sm:right-3 sm:bottom-3 sm:order-none cursor-pointer items-center justify-center rounded-lg text-pink-500 hover:bg-pink-500 hover:text-white",
-  // Xシェアボタン（お気に入り数がある一覧用。スマホでは件数の右隣に並べる）
-  xShareButtonBesideCount:
-    "group order-2 max-sm:ml-auto inline-flex size-9 shrink-0 sm:absolute sm:right-14 sm:bottom-3 sm:order-none cursor-pointer items-center justify-center rounded-lg hover:bg-gray-600",
+    "group inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-lg text-pink-500 hover:bg-pink-500 hover:text-white",
   // お気に入り数（ピンク。スマホでは順位の右隣に横並び）
   favoriteCount:
     "inline-flex items-center gap-1 whitespace-nowrap max-sm:flex-row sm:flex-col sm:gap-0 shrink-0 text-sm font-bold tabular-nums text-pink-500",
