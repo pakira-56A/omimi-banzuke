@@ -133,6 +133,9 @@ export const UI_STYLES = {
   // 票数（ピンク）
   votes:
     "order-2 ml-auto max-sm:self-center shrink-0 sm:order-none sm:ml-0 text-sm font-bold tabular-nums text-pink-500",
+  // アイコンだけのボタンにホバーしたとき出る機能名の吹き出し（対象ボタンの真上に固定表示）
+  iconTooltip:
+    "pointer-events-none fixed z-[9999] -translate-x-1/2 -translate-y-full -mt-2 whitespace-nowrap rounded-md bg-gray-700 px-2 py-1 text-xs font-bold text-white shadow-md",
   // 推しポイントの小さいバッジ
   badge: "bg-green-100 text-green-900",
   // 副ボタン（白地・オレンジ枠）

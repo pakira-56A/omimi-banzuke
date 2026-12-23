@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { IconTooltip } from "@/components/common/icon-tooltip";
 import { MockAuthProvider } from "@/components/layout/mock-auth";
 import { MiniPlayer } from "@/components/player/mini-player";
 import { PlayerProvider } from "@/components/player/player-provider";
@@ -26,6 +27,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             {children}
             <SiteFooter />
             <MiniPlayer />
+            <IconTooltip />
             <Toaster position="top-right" richColors />
           </PlayerProvider>
         </MockAuthProvider>
