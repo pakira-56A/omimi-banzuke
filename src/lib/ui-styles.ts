@@ -64,7 +64,7 @@ export const UI_STYLES = {
     "group-data-horizontal/tabs:h-auto w-full items-end justify-start gap-1 rounded-none bg-transparent p-0 pt-1",
   // 部門タブ1枚=仕切り板（深緑・等幅ラベル。選択中は深緑に白文字で、下の箱の上帯とつながる）
   tabTrigger:
-    "group/count h-auto min-w-0 flex-1 cursor-pointer rounded-t-xl rounded-b-none border-2 border-b-0 border-green-900 bg-white px-2 py-1 font-mono text-sm font-extrabold tracking-wide text-green-900 transition-colors duration-200 hover:bg-green-100 hover:text-green-900 data-active:z-10 data-active:py-2.5 data-active:bg-green-900 data-active:text-white data-active:hover:bg-green-900 data-active:hover:text-green-100",
+    "group/count max-sm:flex-col h-auto min-w-0 flex-1 cursor-pointer rounded-t-xl rounded-b-none border-2 border-b-0 border-green-900 bg-white px-2 py-1 font-mono text-sm font-extrabold tracking-wide text-green-900 transition-colors duration-200 hover:bg-green-100 hover:text-green-900 data-active:z-10 data-active:py-2.5 data-active:bg-green-900 data-active:text-white data-active:hover:bg-green-900 data-active:hover:text-green-100",
   // 仕切り板の下の箱（上の深緑の帯が選択中タブと一続き。枠も影も深緑系。フォーカス時だけ控えめな緑の輪）
   recordBox:
     "-mt-4 rounded-b-xl border-2 border-t-[10px] border-green-900 bg-amber-100 p-3 shadow-none outline-none focus-visible:ring-2 focus-visible:ring-green-700/40",
@@ -73,9 +73,9 @@ export const UI_STYLES = {
   // 順位の数字（オレンジ）
   rankNumber:
     "order-1 w-7 sm:order-none shrink-0 text-center text-lg font-bold tabular-nums text-orange-600",
-  // タブ名の左の件数バッジ（選択中は白地・緑文字に反転）
+  // タブ名の件数バッジ（スマホはタブ名の下、それ以外は右隣）（選択中は白地・緑文字に反転）
   tabCount:
-    "mr-1 inline-flex min-w-5 items-center justify-center rounded-full bg-green-900 px-1.5 text-xs font-bold text-white group-data-active/count:bg-white group-data-active/count:text-green-900",
+    "ml-1 max-sm:ml-0 inline-flex min-w-5 items-center justify-center rounded-full bg-green-900 px-1.5 text-xs font-bold text-white group-data-active/count:bg-white group-data-active/count:text-green-900",
   // 曲名（深緑の太字）
   songTitle: "line-clamp-2 font-bold break-words text-green-900",
   // 「by アイコン 名前」の投稿者表示
