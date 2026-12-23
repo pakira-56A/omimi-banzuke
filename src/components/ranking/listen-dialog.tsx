@@ -79,6 +79,11 @@ export function ListenDialog({ songs }: { songs: Song[] }) {
           </div>
 
           <div>
+            <p className={UI_STYLES.listenGroupTitle}>{LISTEN.targetLabel}</p>
+            <RadioGroup<ListenTargetId> name="listen-target" options={LISTEN.targets} value={filter.target} onChange={(target) => update({ target })} />
+          </div>
+
+          <div>
             <p className={UI_STYLES.listenGroupTitle}>{LISTEN.excludeLabel}</p>
             <div className="flex flex-wrap gap-2">
               <label className={UI_STYLES.selectCheckbox}>
@@ -90,11 +95,6 @@ export function ListenDialog({ songs }: { songs: Song[] }) {
                 {LISTEN.excludeFavorites}
               </label>
             </div>
-          </div>
-
-          <div>
-            <p className={UI_STYLES.listenGroupTitle}>{LISTEN.targetLabel}</p>
-            <RadioGroup<ListenTargetId> name="listen-target" options={LISTEN.targets} value={filter.target} onChange={(target) => update({ target })} />
           </div>
 
           <div>
