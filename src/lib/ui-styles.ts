@@ -77,6 +77,15 @@ export const UI_STYLES = {
   // 副ボタン（白地・オレンジ枠）
   secondaryButton:
     "cursor-pointer border-orange-300 bg-white text-orange-600 shadow-md hover:bg-orange-50 hover:text-orange-600 hover:shadow-none",
+  // ヘッダー検索の候補リスト（白・角丸・影つき。入力欄の下に重ねる）
+  suggestList: "absolute left-0 right-0 top-full z-50 mt-1 max-h-72 overflow-y-auto rounded-lg border border-pink-200 bg-white py-1 shadow-lg",
+  // 候補の1行（深緑・1行省略。ホバー／キーボード選択は薄いピンク背景＋オレンジ文字）
+  suggestItem: "cursor-pointer truncate px-3 py-2 text-sm text-green-900 hover:bg-pink-100 hover:text-orange-600 aria-selected:bg-pink-100 aria-selected:text-orange-600",
+  // 候補が無いときの案内文（グレー・中央寄せ）
+  suggestEmpty: "px-3 pt-3 text-center text-sm text-gray-500",
+  // 「自分で曲を投稿」ボタン（オレンジ。ホバー前は影つき・ホバー後は影なし）
+  newPostButton:
+    `${BUTTON_BASE} mx-auto my-3 flex w-fit items-center rounded-lg bg-orange-400 px-4 py-2 text-sm font-semibold hover:bg-orange-600`,
   // 送信ボタン
   submitButton: "rounded-lg font-semibold",
 } as const;

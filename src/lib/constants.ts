@@ -41,3 +41,6 @@ export const FOOTER_NAV = [
 ] as const;
 
 export const MENU_ITEMS = ["利用規約", "プライバシーポリシー", "ログアウト"] as const;
+
+export const SEARCH_EMPTY_MESSAGE = "まだないよ！投稿しよう！";
+export const SEARCH_NEW_POST_LABEL = "自分で曲を投稿";
