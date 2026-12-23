@@ -72,7 +72,7 @@ export function MiniPlayer() {
   const hideWhenCollapsed = collapsed ? "max-sm:hidden" : "";
   // 縮小表示のときだけ、スマホの操作ボタンと縮小ボタンを少し小さくする
   const buttonSize = collapsed ? UI_STYLES.miniPlayerButtonCompact : "";
-  const iconSize = collapsed ? "size-4 sm:size-4" : "size-5 sm:size-4";
+  const iconSize = collapsed ? "size-5 sm:size-4" : "size-6 sm:size-4";
 
   return (
     <>
@@ -98,7 +98,7 @@ export function MiniPlayer() {
               aria-label={collapsed ? PLAYER.expand : PLAYER.collapse}
               aria-expanded={!collapsed}
               onClick={() => setCollapsed((prev) => !prev)}
-              className={`${UI_STYLES.miniPlayerClose} sm:hidden`}
+              className={`${UI_STYLES.miniPlayerClose} sm:hidden ${collapsed ? "max-sm:size-7" : ""}`}
             >
               {collapsed ? (
                 <ChevronUp className="size-5 sm:size-6" aria-hidden />
@@ -110,13 +110,13 @@ export function MiniPlayer() {
               type="button"
               aria-label={PLAYER.close}
               onClick={stop}
-              className={UI_STYLES.miniPlayerClose}
+              className={`${UI_STYLES.miniPlayerClose} max-sm:hidden`}
             >
               <X className="size-6 sm:size-4" aria-hidden />
             </button>
           </div>
         </div>
-        <div className="flex items-center justify-center gap-3">
+        <div className="flex items-center justify-center gap-6 sm:gap-3">
           <button
             type="button"
             aria-label={PLAYER.prev}
