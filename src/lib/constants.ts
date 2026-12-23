@@ -75,7 +75,9 @@ export const LISTEN = {
   oshiLabel: "推しポイント",
   targetLabel: "対象",
   orderLabel: "再生順",
-  excludeMine: "自分が投稿した曲は除外",
+  excludeLabel: "除外",
+  excludeMine: "自分が投稿した曲",
+  excludeFavorites: "お気に入りにした曲",
   submitLabel: "を再生",
   targets: [
     { id: "all", label: "全投稿曲" },
