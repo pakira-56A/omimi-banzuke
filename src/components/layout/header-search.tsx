@@ -82,7 +82,7 @@ export function HeaderSearch({ titles }: { titles: Suggestion[] }) {
         onFocus={() => setOpen(true)}
         onKeyDown={onKeyDown}
       />
-      <Button type="submit" aria-label="探す" className={cn(UI_STYLES.headerButton, UI_STYLES.searchButton, "shrink-0")}>
+      <Button type="submit" aria-label="探す" data-tip-below className={cn(UI_STYLES.headerButton, UI_STYLES.searchButton, "shrink-0")}>
         <SearchIcon className="size-5" />
       </Button>
       {showList && (

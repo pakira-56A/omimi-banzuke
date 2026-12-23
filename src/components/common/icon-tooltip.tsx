@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { UI_STYLES } from "@/lib/ui-styles";
 
-type Tip = { text: string; x: number; y: number };
+type Tip = { text: string; x: number; y: number; below: boolean };
 
 // 文字のないボタン・リンク（aria-label だけ付いている物）にホバー／フォーカスしたとき、
 // 上に吹き出しで機能名を出す。アプリ全体に1つだけ置き、各ボタンには手を入れない。
@@ -23,10 +23,13 @@ export function IconTooltip() {
       const el = findIconOnlyTarget(event.target);
       if (!el) return;
       const rect = el.getBoundingClientRect();
+      // data-tip-below が付いたボタン（虫眼鏡）だけ、吹き出しを下に出す
+      const below = el.hasAttribute("data-tip-below");
       setTip({
         text: el.getAttribute("aria-label") ?? "",
         x: rect.left + rect.width / 2,
-        y: rect.top,
+        y: below ? rect.bottom : rect.top,
+        below,
       });
     };
     const hide = () => setTip(null);
@@ -50,7 +53,7 @@ export function IconTooltip() {
   return (
     <div
       role="presentation"
-      className={UI_STYLES.iconTooltip}
+      className={tip.below ? UI_STYLES.iconTooltipBelow : UI_STYLES.iconTooltip}
       style={{ left: tip.x, top: tip.y }}
     >
       {tip.text}
