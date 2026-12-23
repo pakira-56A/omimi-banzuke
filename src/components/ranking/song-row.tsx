@@ -89,7 +89,7 @@ export function SongRow({
             ) : (
               <>
                 <HeartIcon weight="regular" className={UI_STYLES.iconBeforeHover} aria-hidden />
-                <HeartIcon weight="fill" className={UI_STYLES.iconAfterHover} aria-hidden />
+                <HeartbeatIcon weight="fill" className={UI_STYLES.iconAfterHover} aria-hidden />
               </>
             )}
           </button>
