@@ -3,7 +3,7 @@ import { SongRow } from "@/components/ranking/song-row";
 import { UI_STYLES } from "@/lib/ui-styles";
 import type { RowVariant, Song } from "@/lib/songs";
 
-export function RankingList({ songs, variant = "ranking" }: { songs: Song[]; variant?: RowVariant }) {
+export function RankingList({ songs, variant = "ranking", showRank = true }: { songs: Song[]; variant?: RowVariant; showRank?: boolean }) {
   if (songs.length === 0) {
     return (
       <div className="py-8 text-center">
@@ -21,7 +21,7 @@ export function RankingList({ songs, variant = "ranking" }: { songs: Song[]; var
     <ol className="space-y-2">
       {songs.map((song, index) => (
         <li key={song.id}>
-          <SongRow rank={index + 1} queue={songs} variant={variant} />
+          <SongRow rank={index + 1} queue={songs} variant={variant} showRank={showRank} />
         </li>
       ))}
     </ol>

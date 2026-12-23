@@ -90,6 +90,13 @@ export const LISTEN = {
   ],
 } as const;
 
+// ホームの表示切り替え（人気順 / 投稿一覧）
+export const HOME_VIEWS = [
+  { id: "popular", label: "人気順" },
+  { id: "posted", label: "投稿一覧" },
+] as const;
+export type HomeViewId = (typeof HOME_VIEWS)[number]["id"];
+
 export type ListenTargetId = (typeof LISTEN.targets)[number]["id"];
 export type ListenOrderId = (typeof LISTEN.orders)[number]["id"];
 

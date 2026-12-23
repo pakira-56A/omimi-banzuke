@@ -6,12 +6,18 @@ import { OshiFilter } from "@/components/ranking/oshi-filter";
 import { RankingList } from "@/components/ranking/ranking-list";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { UI_STYLES } from "@/lib/ui-styles";
-import { CATEGORIES, type OshiPointId } from "@/lib/constants";
-import { rankSongs } from "@/lib/ranking";
+import { CATEGORIES, HOME_VIEWS, type HomeViewId, type OshiPointId } from "@/lib/constants";
+import { rankSongs, sortByNewest } from "@/lib/ranking";
 import type { RowVariant, Song } from "@/lib/songs";
 
 export function RankingBoard({ songs, variant = "ranking", actions }: { songs: Song[]; variant?: RowVariant; actions?: ReactNode }) {
   const [oshiPoints, setOshiPoints] = useState<OshiPointId[]>([]);
+  const [view, setView] = useState<HomeViewId>("popular");
+  const isRanking = variant === "ranking";
+  const listFor = (categoryId: (typeof CATEGORIES)[number]["id"]) => {
+    const ranked = rankSongs(songs, categoryId, oshiPoints);
+    return isRanking && view === "posted" ? sortByNewest(ranked) : ranked;
+  };
 
   return (
     <Tabs defaultValue={CATEGORIES[0].id} className="gap-4">
@@ -19,6 +25,22 @@ export function RankingBoard({ songs, variant = "ranking", actions }: { songs: S
         <ListenDialog songs={songs} />
         {actions}
       </div>
+
+      {isRanking && (
+        <div className={UI_STYLES.viewToggle} role="group" aria-label="表示の切り替え">
+          {HOME_VIEWS.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              aria-pressed={view === item.id}
+              onClick={() => setView(item.id)}
+              className={UI_STYLES.viewToggleButton}
+            >
+              {item.label}
+            </button>
+          ))}
+        </div>
+      )}
 
       <TabsList className={UI_STYLES.tabList}>
         {CATEGORIES.map((category) => (
@@ -36,7 +58,7 @@ export function RankingBoard({ songs, variant = "ranking", actions }: { songs: S
           <div className="mb-3">
             <OshiFilter value={oshiPoints} onChange={setOshiPoints} />
           </div>
-          <RankingList songs={rankSongs(songs, category.id, oshiPoints)} variant={variant} />
+          <RankingList songs={listFor(category.id)} variant={variant} showRank={!isRanking || view === "popular"} />
         </TabsContent>
       ))}
     </Tabs>

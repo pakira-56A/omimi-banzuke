@@ -23,10 +23,12 @@ export function SongRow({
   rank,
   queue,
   variant = "ranking",
+  showRank = true,
 }: {
   rank: number;
   queue: Song[];
   variant?: RowVariant;
+  showRank?: boolean;
 }) {
   const isRanking = variant === "ranking";
   const song = queue[rank - 1];
@@ -36,10 +38,12 @@ export function SongRow({
       <CardContent className="flex flex-wrap items-start gap-x-3 gap-y-2 sm:flex-nowrap">
         {isRanking && (
           <div className={UI_STYLES.rankColumn}>
-            <span className={UI_STYLES.rankNumber}>
-              {rank}
-              <span className="text-sm">位</span>
-            </span>
+            {showRank && (
+              <span className={UI_STYLES.rankNumber}>
+                {rank}
+                <span className="text-sm">位</span>
+              </span>
+            )}
             <FavoriteCount count={song.favoriteCount} />
           </div>
         )}

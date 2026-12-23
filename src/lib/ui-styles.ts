@@ -85,6 +85,9 @@ export const UI_STYLES = {
   // ページの説明文（深緑の細字）
   pageText: "text-sm font-light text-green-900",
   // 部門タブの並び（箱の上の帯。横スクロールだけ。縦スクロールは出さない）
+  viewToggle: "inline-flex self-start overflow-hidden rounded-full border-2 border-green-900 bg-white",
+  viewToggleButton:
+    "px-4 py-1.5 text-sm font-bold text-green-900 transition-colors aria-pressed:bg-green-900 aria-pressed:text-white",
   tabList:
     "group-data-horizontal/tabs:h-auto w-full items-end justify-start gap-1 rounded-none bg-transparent p-0 pt-1",
   // 部門タブ1枚=仕切り板（深緑・等幅ラベル。選択中は深緑に白文字で、下の箱の上帯とつながる）
