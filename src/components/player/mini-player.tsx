@@ -111,7 +111,7 @@ export function MiniPlayer() {
             </button>
           </div>
         </div>
-        <div className="flex items-center justify-center gap-6 sm:gap-3">
+        <div className="relative flex items-center justify-center gap-6 sm:gap-3">
           <button
             type="button"
             aria-label={PLAYER.prev}
@@ -147,9 +147,9 @@ export function MiniPlayer() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={PLAYER.share}
-              className={UI_STYLES.miniPlayerButton}
+              className={UI_STYLES.miniPlayerShare}
             >
-              <Image src="/x-logo-white.png" alt="" width={16} height={16} />
+              <Image src="/x-logo-black.png" alt="" width={14} height={14} />
             </a>
           )}
         </div>

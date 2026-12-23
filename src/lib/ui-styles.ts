@@ -66,6 +66,10 @@ export const UI_STYLES = {
   // 絞り込みモーダルの「N曲を再生」ボタン
   listenPlay: "h-10 px-6 text-base sm:h-11 sm:px-7",
   // 絞り込みモーダルの見出しと説明（中央揃え。見出しは太字）
+  // マイページの歯車ボタン（絞り込んで再生するボタンの右隣）
+  gearButton: "size-10 shrink-0 cursor-pointer rounded-full border-2 border-green-900 bg-white text-green-900 hover:bg-green-100 sm:size-12",
+  // プロフィール編集のアイコンのプレビュー（丸）
+  profileIconPreview: "flex size-20 items-center justify-center overflow-hidden rounded-full border-2 border-green-900 bg-green-100 text-green-900",
   listenHeader: "text-center",
   listenTitle: "font-bold",
   // 推しポイントのチェックボックス（選択済みは部門ボタンと同じ見た目）
@@ -152,6 +156,9 @@ export const UI_STYLES = {
   miniPlayerButtonCompact: "max-sm:size-10",
   miniPlayerCompact: "max-sm:space-y-0 max-sm:px-3 max-sm:py-1",
   // 小窓の閉じるボタン（白地の小さい×）
+  // 拡大表示の X シェアボタン（白地に黒アイコン。縮小ボタンと同じ右端に置く）
+  miniPlayerShare:
+    "absolute right-0 inline-flex size-10 cursor-pointer items-center justify-center rounded-full bg-white hover:bg-orange-300 sm:size-6",
   miniPlayerClose:
     "inline-flex size-10 shrink-0 cursor-pointer sm:size-6 items-center justify-center rounded-full text-green-900 hover:bg-orange-300",
   // 音量スライダー（つまみと軌道をオレンジに）

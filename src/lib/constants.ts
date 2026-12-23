@@ -45,6 +45,16 @@ export const MOCK_FAVORITE_SONG_IDS = ["s01", "s03", "d01", "d03", "d04", "l01",
 // マイページのモックで「自分の投稿曲」にする曲の id（本実装では DB の投稿に差し替える）
 export const MOCK_MY_SONG_IDS = ["s01", "s04", "d01", "d03", "l02"] as const;
 
+// マイページのプロフィール編集モーダルの文言
+export const PROFILE_EDIT = {
+  button: "プロフィールを編集",
+  title: "プロフィールを編集",
+  description: "ユーザーアイコンとユーザー名を変えられます。",
+  iconLabel: "ユーザーアイコン",
+  nameLabel: "ユーザー名",
+  save: "保存する",
+} as const;
+
 export const MENU_ITEMS = [
   "利用規約",
   "プライバシーポリシー",
