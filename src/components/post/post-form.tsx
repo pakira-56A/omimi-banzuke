@@ -95,6 +95,7 @@ export function PostForm() {
           <SearchForm
             keyword={keyword}
             remaining={remaining}
+            notFound={searched && candidates.length === 0}
             onKeywordChange={setKeyword}
             onSearch={() => {
               setRemaining((value) => value - 1);
@@ -114,13 +115,6 @@ export function PostForm() {
                 onSelect={(id) => setSelectedId(id === selectedId ? null : id)}
               />
             </>
-          ) : null}
-          {searched && candidates.length === 0 ? (
-            <p className="text-sm text-foreground/75">
-              再生回数300万回以下では見つからなかった。
-              <br />
-              隣のURL指定する方法でも投稿できるよ
-            </p>
           ) : null}
         </section>
 
