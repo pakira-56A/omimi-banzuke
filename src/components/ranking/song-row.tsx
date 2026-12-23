@@ -148,7 +148,7 @@ export function SongRow({
   return (
     <SongCard songId={song.id}>
       <CardContent className="flex flex-wrap items-start gap-x-3 gap-y-2 sm:flex-nowrap">
-        {isRanking && showRank && (
+        {showRank && (
           <div className={UI_STYLES.rankColumn}>
             <span className={UI_STYLES.rankNumber}>
               {rank}

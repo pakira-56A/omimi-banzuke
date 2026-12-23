@@ -65,7 +65,7 @@ export function RankingBoard({ songs, variant = "ranking", actions }: { songs: S
           <div className="mb-3">
             <OshiFilter value={oshiPoints} onChange={setOshiPoints} />
           </div>
-          <RankingList songs={listFor(category.id)} variant={variant} showRank={!hasToggle || view === "popular"} />
+          <RankingList songs={listFor(category.id)} variant={variant} showRank={hasToggle && view === "popular"} />
         </TabsContent>
       ))}
     </Tabs>
