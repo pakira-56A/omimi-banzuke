@@ -1,0 +1,43 @@
+"use client";
+
+// モック：実際の音は鳴らさず、曲・再生/停止・音量の状態だけ動かす。本実装で YouTube IFrame Player に差し替える。
+import { Pause, Play, SkipBack, SkipForward, X } from "lucide-react";
+import { usePlayer } from "@/components/player/player-provider";
+import { PLAYER } from "@/lib/constants";
+import { UI_STYLES } from "@/lib/ui-styles";
+
+export function MiniPlayer() {
+  const { current, playing, volume, toggle, next, prev, setVolume, stop } = usePlayer();
+  if (!current) return null;
+
+  return (
+    <section aria-label={PLAYER.label} className={UI_STYLES.miniPlayer}>
+      <div className="flex items-center gap-2">
+        <p className={UI_STYLES.miniPlayerTitle} title={current.title}>{current.title}</p>
+        <button type="button" aria-label={PLAYER.close} onClick={stop} className={`${UI_STYLES.miniPlayerClose} ml-auto`}>
+          <X className="size-4" aria-hidden />
+        </button>
+      </div>
+      <div className="flex items-center justify-center gap-3">
+        <button type="button" aria-label={PLAYER.prev} onClick={prev} className={UI_STYLES.miniPlayerButton}>
+          <SkipBack className="size-4" fill="currentColor" aria-hidden />
+        </button>
+        <button type="button" aria-label={playing ? PLAYER.pause : PLAYER.play} onClick={toggle} className={UI_STYLES.miniPlayerButton}>
+          {playing ? <Pause className="size-4" fill="currentColor" aria-hidden /> : <Play className="size-4" fill="currentColor" aria-hidden />}
+        </button>
+        <button type="button" aria-label={PLAYER.next} onClick={next} className={UI_STYLES.miniPlayerButton}>
+          <SkipForward className="size-4" fill="currentColor" aria-hidden />
+        </button>
+      </div>
+      <input
+        type="range"
+        min={0}
+        max={100}
+        value={volume}
+        aria-label={PLAYER.volume}
+        onChange={(e) => setVolume(Number(e.target.value))}
+        className={UI_STYLES.miniPlayerVolume}
+      />
+    </section>
+  );
+}

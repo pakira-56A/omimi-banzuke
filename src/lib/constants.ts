@@ -47,7 +47,7 @@ export const SEARCH_NEW_POST_LABEL = "自分で曲を投稿";
 
 // 「視聴する」モーダルの文言・選択肢
 export const LISTEN = {
-  buttonLabel: "視聴する",
+  buttonLabel: "絞り込んで再生する",
   title: "視聴する曲を絞り込む",
   description: "なにも選ばなければ、すべての曲が対象になるよ",
   categoryLabel: "部門",
@@ -72,3 +72,14 @@ export type ListenOrderId = (typeof LISTEN.orders)[number]["id"];
 
 // ログイン機能ができるまでの、モックのログインユーザー名
 export const MOCK_LOGIN_USER = "こたつ番長";
+
+// 再生中の小窓の文言
+export const PLAYER = {
+  label: "再生中",
+  play: "再生",
+  pause: "停止",
+  prev: "前の曲",
+  next: "次の曲",
+  volume: "音量",
+  close: "再生を終了",
+} as const;

@@ -57,15 +57,15 @@ export const UI_STYLES = {
   pageTitle: "text-xl font-bold text-green-900",
   // ページの説明文（深緑の細字）
   pageText: "text-sm font-light text-green-900",
-  // 部門タブの並び（レコード箱の仕切り板が並ぶ帯。スマホは横スクロールでスナップ）
+  // 部門タブの並び（箱の上の帯。横スクロールだけ。縦スクロールは出さない）
   tabList:
-    "group-data-horizontal/tabs:h-auto w-full snap-x snap-mandatory justify-start gap-1 overflow-x-auto rounded-none bg-transparent p-0 px-1 pt-3",
-  // 部門タブ1枚=仕切り板（黒白・等幅ラベル。選択中は持ち上がって白黒反転。ホバーでも少し持ち上がる）
+    "group-data-horizontal/tabs:h-auto w-full snap-x snap-mandatory items-end justify-start gap-1 overflow-x-auto overflow-y-hidden rounded-none bg-transparent p-0 px-1 pt-1",
+  // 部門タブ1枚=仕切り板（深緑・等幅ラベル。選択中は深緑に白文字で、下の箱の上帯とつながる）
   tabTrigger:
-    "h-auto min-w-24 flex-none shrink-0 translate-y-1.5 -rotate-1 cursor-pointer snap-start rounded-t-xl rounded-b-none border-2 border-b-0 border-black bg-white px-3 py-2 font-mono text-[11px] font-bold tracking-wide text-black transition-transform duration-200 hover:-translate-y-0.5 hover:bg-white hover:text-black data-active:z-10 data-active:-translate-y-1 data-active:rotate-0 data-active:bg-black data-active:py-3 data-active:text-white",
-  // 仕切り板の下の箱（段ボール色の枠。ランキングが入る）
+    "h-auto min-w-24 flex-none shrink-0 cursor-pointer snap-start rounded-t-xl rounded-b-none border-2 border-b-0 border-green-900 bg-white px-3 py-1 font-mono text-[11px] font-bold tracking-wide text-green-900 transition-colors duration-200 hover:bg-green-100 hover:text-green-900 data-active:z-10 data-active:bg-green-900 data-active:text-white data-active:hover:bg-green-900",
+  // 仕切り板の下の箱（上の深緑の帯が選択中タブと一続き。枠も影も深緑系。フォーカス時だけ控えめな緑の輪）
   recordBox:
-    "rounded-b-xl border-4 border-amber-700 bg-amber-100 p-3 shadow-[inset_0_6px_0_0_rgba(120,53,15,0.25)]",
+    "-mt-4 rounded-b-xl border-2 border-t-[10px] border-green-900 bg-amber-100 p-3 shadow-none outline-none focus-visible:ring-2 focus-visible:ring-green-700/40",
   // ランキングの1曲の枠（オレンジの細枠）
   songCard: "border border-orange-300 bg-white",
   // 順位の数字（オレンジ）
@@ -96,8 +96,19 @@ export const UI_STYLES = {
   listenGroupTitle: "mb-2 text-sm font-bold text-green-900",
   // 視聴モーダルの注意文（該当曲なし。赤）
   listenEmpty: "text-sm font-bold text-red-700",
-  // 視聴モーダルの結果文（深緑）
-  listenResult: "text-sm text-green-900",
+  // 再生中の小窓（画面右下に固定。白地・オレンジ枠・影つき）
+  miniPlayer:
+    "fixed right-3 bottom-20 z-50 w-64 space-y-2 rounded-xl border border-orange-300 bg-white p-3 shadow-lg",
+  // 小窓の曲名（深緑の太字・1行省略）
+  miniPlayerTitle: "truncate text-xs font-bold text-green-900",
+  // 小窓の丸いボタン（再生・停止・前後・閉じる。ホバー前は影つき・ホバー後は影なし）
+  miniPlayerButton:
+    "inline-flex size-8 cursor-pointer items-center justify-center rounded-full bg-orange-400 text-white shadow-md hover:bg-orange-600 hover:shadow-none",
+  // 小窓の閉じるボタン（白地の小さい×）
+  miniPlayerClose:
+    "inline-flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-full text-green-900 hover:bg-green-100",
+  // 音量スライダー（つまみと軌道をオレンジに）
+  miniPlayerVolume: "h-1 w-full cursor-pointer accent-orange-400",
   // 送信ボタン
   submitButton: "rounded-lg font-semibold",
 } as const;

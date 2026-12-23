@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Play } from "lucide-react";
+import { usePlayer } from "@/components/player/player-provider";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
@@ -31,23 +32,22 @@ function RadioGroup<T extends string>({ name, options, value, onChange }: {
 export function ListenDialog({ songs }: { songs: Song[] }) {
   const [open, setOpen] = useState(false);
   const [filter, setFilter] = useState<ListenFilter>(DEFAULT_LISTEN_FILTER);
-  const [playedCount, setPlayedCount] = useState<number | null>(null);
+  const { start } = usePlayer();
 
   // 画面描画中は乱数を使えんので、曲数は投稿順で数える（順番で数は変わらん）
   const count = pickListenSongs(songs, { ...filter, order: "posted" }, MOCK_LOGIN_USER).length;
   const update = (patch: Partial<ListenFilter>) => setFilter((prev) => ({ ...prev, ...patch }));
 
   function handlePlay() {
-    // 再生は未実装（本実装で行う）。モックでは曲数を出して閉じるだけ
-    setPlayedCount(count);
+    // 絞り込んだ曲を、選んだ再生順で小窓のプレイヤーに渡して再生を始める
+    start(pickListenSongs(songs, filter, MOCK_LOGIN_USER));
     setOpen(false);
   }
 
   return (
-    <>
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogTrigger render={<Button className={UI_STYLES.primaryButton} />}>
-          <Play aria-hidden /> {LISTEN.buttonLabel}
+          <Play aria-hidden fill="currentColor" /> {LISTEN.buttonLabel}
         </DialogTrigger>
         <DialogContent>
           <DialogHeader>
@@ -100,7 +100,5 @@ export function ListenDialog({ songs }: { songs: Song[] }) {
           </DialogFooter>
         </DialogContent>
       </Dialog>
-      {playedCount !== null && <p className={UI_STYLES.listenResult}>{playedCount}曲が対象になったよ（再生は準備中）</p>}
-    </>
   );
 }
