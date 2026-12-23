@@ -87,7 +87,7 @@ export function ListenDialog({ songs }: { songs: Song[] }) {
             <RadioGroup<ListenOrderId> name="listen-order" options={LISTEN.orders} value={filter.order} onChange={(order) => update({ order })} />
           </div>
 
-          <label className={`${UI_STYLES.selectCheckbox} ${UI_STYLES.listenCompact} w-fit`}>
+          <label className={UI_STYLES.listenPlainCheckbox}>
             {LISTEN.excludeMine}
             <input type="checkbox" checked={filter.excludeMine} onChange={(e) => update({ excludeMine: e.target.checked })} className={UI_STYLES.checkbox} />
           </label>

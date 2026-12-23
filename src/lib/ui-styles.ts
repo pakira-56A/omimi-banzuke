@@ -54,6 +54,8 @@ export const UI_STYLES = {
   // 「絞り込んで再生する」ボタンの行（中央寄せ）とボタン（PCだけ大きめ）
   listenTriggerRow: "flex flex-wrap items-center justify-center gap-2",
   listenTrigger: "font-bold sm:h-11 sm:px-6 sm:text-base",
+  // 絞り込みモーダルの「除外」項目（ボタンでなく、文字＋右隣にチェックボックス）
+  listenPlainCheckbox: "flex w-fit cursor-pointer items-center gap-2 text-xs text-green-900",
   // 絞り込みモーダルの見出しと説明（中央揃え。見出しは太字）
   listenHeader: "text-center",
   listenTitle: "font-bold",
