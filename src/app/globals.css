@@ -157,7 +157,7 @@
 /* 小窓のゲージ：進んだ分は深緑、空の分は白（--gauge-percent は入力側から渡す） */
 .mini-player-gauge {
   appearance: none;
-  height: 0.5rem;
+  height: 0.375rem;
   border-radius: 9999px;
   background: linear-gradient(to right, #14532d var(--gauge-percent), #fff var(--gauge-percent));
 }
@@ -179,9 +179,9 @@
 
 /* スマホ幅：小窓のゲージとつまみを大きくして指で操作しやすくする */
 @media (max-width: 639px) {
-  .mini-player-gauge { height: 0.875rem; }
-  .mini-player-gauge::-webkit-slider-thumb { width: 1.75rem; height: 1.75rem; }
-  .mini-player-gauge::-moz-range-thumb { width: 1.75rem; height: 1.75rem; }
+  .mini-player-gauge { height: 0.5rem; }
+  .mini-player-gauge::-webkit-slider-thumb { width: 1.25rem; height: 1.25rem; }
+  .mini-player-gauge::-moz-range-thumb { width: 1.25rem; height: 1.25rem; }
 }
 
 /* 投稿者ごとの一覧ページ：深緑を少し明るい緑に差し替える（この中の green-900 / green-700 だけ） */

@@ -154,13 +154,13 @@ export function MiniPlayer() {
         >
           {volume === 0 ? (
             <VolumeX
-              className="size-7 shrink-0 sm:size-5"
+              className="size-5 shrink-0 sm:size-4"
               strokeWidth={1.5}
               aria-hidden
             />
           ) : (
             <Volume2
-              className="size-7 shrink-0 sm:size-5"
+              className="size-5 shrink-0 sm:size-4"
               strokeWidth={1.5}
               aria-hidden
             />
