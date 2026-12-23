@@ -93,7 +93,7 @@ export const UI_STYLES = {
     "flex size-5 shrink-0 items-center justify-center overflow-hidden rounded-full bg-orange-300 text-[10px] font-bold text-white",
   // Xシェアボタン（カード右下。ふだんは背景なし・薄い黒ロゴ・影あり、ホバーでグレー背景・白ロゴ・影なし）
   xShareButton:
-    "group absolute right-3 bottom-3 inline-flex size-9 cursor-pointer items-center justify-center rounded-full hover:bg-gray-600",
+    "group order-2 inline-flex size-9 shrink-0 sm:absolute sm:right-3 sm:bottom-3 sm:order-none cursor-pointer items-center justify-center rounded-full hover:bg-gray-600",
   // 票数（ピンク）
   votes:
     "order-2 ml-auto shrink-0 sm:order-none sm:ml-0 text-sm font-bold tabular-nums text-pink-500",
@@ -118,7 +118,10 @@ export const UI_STYLES = {
   listenEmpty: "text-sm font-bold text-red-700",
   // 再生中の小窓（画面右下に固定。白地・オレンジ枠・影つき）
   miniPlayer:
-    "fixed right-3 bottom-20 left-3 z-50 space-y-3 sm:left-auto sm:w-64 sm:space-y-2 rounded-xl border-4 border-white bg-orange-400 p-3 shadow-lg",
+    "fixed inset-x-0 bottom-[calc(4rem+1px+env(safe-area-inset-bottom))] z-50 space-y-3 border-white bg-orange-400 p-3 shadow-lg max-sm:rounded-t-xl max-sm:border-t-4 sm:inset-x-auto sm:right-3 sm:bottom-20 sm:w-64 sm:space-y-2 sm:rounded-xl sm:border-4",
+  // スマホで小窓が出ている間、本文が隠れんようにする下の余白（縮小時／展開時）
+  miniPlayerSpacerCollapsed: "h-16 shrink-0 sm:hidden",
+  miniPlayerSpacerExpanded: "h-64 shrink-0 sm:hidden",
   // 小窓の曲名（深緑の太字・1行省略）
   miniPlayerTitle:
     "min-w-0 flex-1 overflow-hidden text-sm font-extrabold sm:text-xs text-green-900",

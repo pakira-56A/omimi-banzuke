@@ -87,6 +87,8 @@ export const PLAYER = {
   volume: "音量",
   seek: "再生位置",
   close: "再生を終了",
+  collapse: "小さく表示",
+  expand: "大きく表示",
 } as const;
 
 // 投稿できたときのフラッシュメッセージ
