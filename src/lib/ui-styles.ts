@@ -55,9 +55,7 @@ export const UI_STYLES = {
   listenTriggerRow: "flex flex-wrap items-center justify-center gap-2",
   listenTrigger: "h-10 px-5 font-bold sm:h-12 sm:px-7 sm:text-base",
   // 絞り込みモーダルの「N曲を再生」ボタン
-  listenPlay: "h-10 px-6 sm:h-11 sm:px-7",
-  // 絞り込みモーダルの「除外」項目（ボタンでなく、文字＋右隣にチェックボックス）
-  listenPlainCheckbox: "flex w-fit cursor-pointer items-center gap-2 text-xs text-green-900",
+  listenPlay: "h-10 px-6 text-base sm:h-11 sm:px-7",
   // 絞り込みモーダルの見出しと説明（中央揃え。見出しは太字）
   listenHeader: "text-center",
   listenTitle: "font-bold",

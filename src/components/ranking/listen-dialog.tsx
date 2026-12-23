@@ -87,15 +87,15 @@ export function ListenDialog({ songs }: { songs: Song[] }) {
             <RadioGroup<ListenOrderId> name="listen-order" options={LISTEN.orders} value={filter.order} onChange={(order) => update({ order })} />
           </div>
 
-          <label className={UI_STYLES.listenPlainCheckbox}>
-            {LISTEN.excludeMine}
+          <label className={`${UI_STYLES.selectCheckbox} w-fit`}>
             <input type="checkbox" checked={filter.excludeMine} onChange={(e) => update({ excludeMine: e.target.checked })} className={UI_STYLES.checkbox} />
+            {LISTEN.excludeMine}
           </label>
 
           <DialogFooter className="items-center justify-center sm:justify-center">
             {count === 0 && <p className={UI_STYLES.listenEmpty}>{LISTEN.emptyMessage}</p>}
             <Button className={`${UI_STYLES.primaryButton} ${UI_STYLES.listenPlay}`} disabled={count === 0} onClick={handlePlay}>
-              <Play aria-hidden fill="currentColor" /> {count}曲{LISTEN.submitLabel}
+              <Play aria-hidden fill="currentColor" /> <span className="font-bold sm:text-base">{count}曲{LISTEN.submitLabel}</span>
             </Button>
           </DialogFooter>
         </DialogContent>
