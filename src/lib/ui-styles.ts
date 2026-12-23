@@ -62,7 +62,7 @@ export const UI_STYLES = {
     "group-data-horizontal/tabs:h-auto w-full snap-x snap-mandatory items-end justify-start gap-1 overflow-x-auto overflow-y-hidden rounded-none bg-transparent p-0 px-1 pt-1",
   // 部門タブ1枚=仕切り板（深緑・等幅ラベル。選択中は深緑に白文字で、下の箱の上帯とつながる）
   tabTrigger:
-    "h-auto min-w-24 flex-none shrink-0 cursor-pointer snap-start rounded-t-xl rounded-b-none border-2 border-b-0 border-green-900 bg-white px-3 py-1 font-mono text-[11px] font-bold tracking-wide text-green-900 transition-colors duration-200 hover:bg-green-100 hover:text-green-900 data-active:z-10 data-active:bg-green-900 data-active:text-white data-active:hover:bg-green-900",
+    "h-auto min-w-24 flex-none shrink-0 cursor-pointer snap-start rounded-t-xl rounded-b-none border-2 border-b-0 border-green-900 bg-white px-3 py-1 font-mono text-[11px] font-bold tracking-wide text-green-900 transition-colors duration-200 hover:bg-green-100 hover:text-green-900 data-active:z-10 data-active:py-2.5 data-active:bg-green-900 data-active:text-white data-active:hover:bg-green-900",
   // 仕切り板の下の箱（上の深緑の帯が選択中タブと一続き。枠も影も深緑系。フォーカス時だけ控えめな緑の輪）
   recordBox:
     "-mt-4 rounded-b-xl border-2 border-t-[10px] border-green-900 bg-amber-100 p-3 shadow-none outline-none focus-visible:ring-2 focus-visible:ring-green-700/40",
