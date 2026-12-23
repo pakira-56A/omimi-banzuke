@@ -117,7 +117,13 @@ export const UI_STYLES = {
     "group absolute right-3 bottom-3 inline-flex size-9 cursor-pointer items-center justify-center rounded-lg hover:bg-gray-600",
   // Xシェアの左隣のボタン（お気に入り解除・投稿編集）。ふだんは背景なし、ホバーでページの基調色の背景・白アイコン
   songActionButton:
-    "absolute right-12 bottom-3 inline-flex size-9 cursor-pointer items-center justify-center rounded-lg text-green-900 hover:bg-green-900 hover:text-white",
+    "group absolute right-12 bottom-3 inline-flex size-9 cursor-pointer items-center justify-center rounded-lg text-green-900 hover:bg-green-900 hover:text-white",
+  // 削除ボタン（編集ボタンのさらに左隣）
+  songDeleteButton:
+    "group absolute right-[5.25rem] bottom-3 inline-flex size-9 cursor-pointer items-center justify-center rounded-lg text-green-900 hover:bg-green-900 hover:text-white",
+  // ホバー前後でアイコンを切り替える（片方を隠す）
+  iconBeforeHover: "size-5 group-hover:hidden",
+  iconAfterHover: "hidden size-5 group-hover:block",
   // Xシェアボタン（票数がある一覧用。スマホでは票数の右隣に並べる）
   xShareButtonBesideVotes:
     "group order-2 inline-flex size-9 shrink-0 sm:absolute sm:right-3 sm:bottom-3 sm:order-none cursor-pointer items-center justify-center rounded-lg hover:bg-gray-600",

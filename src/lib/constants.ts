@@ -134,4 +134,5 @@ export const SONG_DETAIL = {
 export const SONG_ROW_ACTIONS = {
   unfavorite: "お気に入りを解除する",
   edit: "投稿を編集する",
+  remove: "投稿を削除する",
 } as const;

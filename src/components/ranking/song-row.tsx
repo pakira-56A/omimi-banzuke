@@ -1,7 +1,14 @@
 import Link from "next/link";
 import { UserAvatar } from "@/components/common/user-avatar";
 import { SongThumbnailButton } from "@/components/ranking/song-thumbnail-button";
-import { HeartHalfIcon, PencilSimpleIcon } from "@phosphor-icons/react/ssr";
+import {
+  HeartbeatIcon,
+  HeartBreakIcon,
+  PencilSimpleIcon,
+  PencilSimpleLineIcon,
+  TrashIcon,
+  TrashSimpleIcon,
+} from "@phosphor-icons/react/ssr";
 import { Badge } from "@/components/ui/badge";
 import { XShareButton } from "@/components/ranking/x-share-button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -66,13 +73,21 @@ export function SongRow({
         {isRanking && <p className={UI_STYLES.votes}>{song.votes}票</p>}
         {variant === "favorites" && (
           <button type="button" aria-label={SONG_ROW_ACTIONS.unfavorite} className={UI_STYLES.songActionButton}>
-            <HeartHalfIcon weight="fill" className="size-5" aria-hidden />
+            <HeartbeatIcon weight="fill" className={UI_STYLES.iconBeforeHover} aria-hidden />
+            <HeartBreakIcon weight="fill" className={UI_STYLES.iconAfterHover} aria-hidden />
           </button>
         )}
         {variant === "mine" && (
-          <button type="button" aria-label={SONG_ROW_ACTIONS.edit} className={UI_STYLES.songActionButton}>
-            <PencilSimpleIcon weight="fill" className="size-5" aria-hidden />
-          </button>
+          <>
+            <button type="button" aria-label={SONG_ROW_ACTIONS.remove} className={UI_STYLES.songDeleteButton}>
+              <TrashSimpleIcon weight="fill" className={UI_STYLES.iconBeforeHover} aria-hidden />
+              <TrashIcon weight="fill" className={UI_STYLES.iconAfterHover} aria-hidden />
+            </button>
+            <button type="button" aria-label={SONG_ROW_ACTIONS.edit} className={UI_STYLES.songActionButton}>
+              <PencilSimpleIcon weight="fill" className={UI_STYLES.iconBeforeHover} aria-hidden />
+              <PencilSimpleLineIcon weight="fill" className={UI_STYLES.iconAfterHover} aria-hidden />
+            </button>
+          </>
         )}
         <XShareButton
           title={song.title}
