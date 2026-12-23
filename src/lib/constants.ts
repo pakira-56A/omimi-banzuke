@@ -32,12 +32,15 @@ export type OshiPointId = (typeof OSHI_POINTS)[number]["id"];
 export const APP_CATCHPHRASE = "なーんかリピートしちゃう曲を投稿・お気に入りしよう！";
 
 export const FOOTER_NAV = [
-  { id: "home", label: "ホーム", href: "/" },
+  { id: "home", label: "ホーム", href: "/", needsLogin: false },
   // 画面を作ったら href を足す
-  { id: "post", label: "投稿", href: "/post/create" },
-  { id: "favorites", label: "お気に入り", href: "/favorites" },
-  { id: "mypage", label: "マイページ", href: "/mypage" },
+  { id: "post", label: "投稿", href: "/post/create", needsLogin: true },
+  { id: "favorites", label: "お気に入り", href: "/favorites", needsLogin: true },
+  { id: "mypage", label: "マイページ", href: "/mypage", needsLogin: true },
 ] as const;
+
+// 未ログインでログイン後のメニューを押したときのメッセージ（あるある神経衰弱と同じ）
+export const LOGIN_REQUIRED_MESSAGE = "Googleログインが必要だよ〜！";
 
 // お気に入り一覧のモックで「お気に入り済み」にする曲の id（本実装では DB のお気に入りに差し替える）
 export const MOCK_FAVORITE_SONG_IDS = ["s01", "s03", "d01", "d03", "d04", "l01", "l02"] as const;

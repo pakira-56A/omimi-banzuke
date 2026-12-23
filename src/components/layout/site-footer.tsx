@@ -1,3 +1,5 @@
+"use client";
+
 import {
   ChatCenteredDotsIcon,
   ChatCenteredIcon,
@@ -9,7 +11,10 @@ import {
   UserCircleIcon,
 } from "@phosphor-icons/react/ssr";
 import Link from "next/link";
-import { FOOTER_NAV } from "@/lib/constants";
+import { useRouter } from "next/navigation";
+import { toast } from "sonner";
+import { useMockAuth } from "@/components/layout/mock-auth";
+import { FOOTER_NAV, LOGIN_REQUIRED_MESSAGE } from "@/lib/constants";
 import { UI_STYLES } from "@/lib/ui-styles";
 
 // あるある神経衰弱と同じ：メニュー名は太字、アイコンは常に塗りつぶし、ホバーで背景色と文字・アイコン色を反転
@@ -37,6 +42,15 @@ const ITEM_STYLES = {
 } as const;
 
 export function SiteFooter() {
+  const { loggedIn } = useMockAuth();
+  const router = useRouter();
+  // あるある神経衰弱と同じ：未ログインでログイン後のメニューを押したら、メッセージを出してホームへ戻す
+  const guard = (needsLogin: boolean) => (e: React.MouseEvent) => {
+    if (!needsLogin || loggedIn) return;
+    e.preventDefault();
+    toast.error(LOGIN_REQUIRED_MESSAGE);
+    router.push("/");
+  };
   return (
     <footer className="fixed inset-x-0 bottom-0 z-40 border-t bg-background pb-[env(safe-area-inset-bottom)]">
       <nav className="mx-auto max-w-3xl px-4 py-1">
@@ -62,7 +76,7 @@ export function SiteFooter() {
             return (
               <li key={item.id}>
                 {item.href ? (
-                  <Link href={item.href} className={className}>
+                  <Link href={item.href} className={className} onClick={guard(item.needsLogin)}>
                     {content}
                   </Link>
                 ) : (
