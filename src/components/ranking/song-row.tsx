@@ -11,6 +11,7 @@ import {
   TrashIcon,
   TrashSimpleIcon,
 } from "@phosphor-icons/react/ssr";
+import { FavoriteGate } from "@/components/ranking/favorite-gate";
 import { XShareButton } from "@/components/ranking/x-share-button";
 import { SongCard } from "@/components/ranking/song-card";
 import { CardContent } from "@/components/ui/card";
@@ -44,43 +45,49 @@ export function SongRow({
     <div className={UI_STYLES.songActions}>
       <XShareButton title={song.title} songId={song.id} />
       {(isRanking || variant === "user") && (
-        <button
-          type="button"
-          aria-label={
-            isFavorite ? SONG_ROW_ACTIONS.unfavorite : SONG_ROW_ACTIONS.favorite
-          }
-          className={
-            isRanking ? UI_STYLES.favoriteButton : UI_STYLES.songFavoriteButton
-          }
-        >
-          {isFavorite ? (
-            <>
-              <HeartbeatIcon
-                weight="fill"
-                className={UI_STYLES.iconBeforeHover}
-                aria-hidden
-              />
-              <HeartBreakIcon
-                weight="fill"
-                className={UI_STYLES.iconAfterHover}
-                aria-hidden
-              />
-            </>
-          ) : (
-            <>
-              <HeartIcon
-                weight="regular"
-                className={UI_STYLES.iconBeforeHover}
-                aria-hidden
-              />
-              <HeartbeatIcon
-                weight="fill"
-                className={UI_STYLES.iconAfterHover}
-                aria-hidden
-              />
-            </>
-          )}
-        </button>
+        <FavoriteGate postedBy={song.postedBy}>
+          <button
+            type="button"
+            aria-label={
+              isFavorite
+                ? SONG_ROW_ACTIONS.unfavorite
+                : SONG_ROW_ACTIONS.favorite
+            }
+            className={
+              isRanking
+                ? UI_STYLES.favoriteButton
+                : UI_STYLES.songFavoriteButton
+            }
+          >
+            {isFavorite ? (
+              <>
+                <HeartbeatIcon
+                  weight="fill"
+                  className={UI_STYLES.iconBeforeHover}
+                  aria-hidden
+                />
+                <HeartBreakIcon
+                  weight="fill"
+                  className={UI_STYLES.iconAfterHover}
+                  aria-hidden
+                />
+              </>
+            ) : (
+              <>
+                <HeartIcon
+                  weight="regular"
+                  className={UI_STYLES.iconBeforeHover}
+                  aria-hidden
+                />
+                <HeartbeatIcon
+                  weight="fill"
+                  className={UI_STYLES.iconAfterHover}
+                  aria-hidden
+                />
+              </>
+            )}
+          </button>
+        </FavoriteGate>
       )}
       {variant === "favorites" && (
         <button
