@@ -10,13 +10,18 @@ import {
   VolumeX,
   X,
 } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import { usePlayer } from "@/components/player/player-provider";
 import { PLAYER } from "@/lib/constants";
 import { UI_STYLES } from "@/lib/ui-styles";
 
 // モック：再生中は1秒ごとに進む。本実装で YouTube の再生位置に差し替える。
 const MOCK_SONG_SECONDS = 200;
+
+// ゲージの「進んだ分」の割合を CSS 変数で渡す
+function gaugeStyle(percent: number): CSSProperties {
+  return { "--gauge-percent": `${percent}%` } as CSSProperties;
+}
 
 function SeekGauge({ playing }: { playing: boolean }) {
   const [seconds, setSeconds] = useState(0);
@@ -34,6 +39,7 @@ function SeekGauge({ playing }: { playing: boolean }) {
       min={0}
       max={MOCK_SONG_SECONDS}
       value={seconds}
+      style={gaugeStyle((seconds / MOCK_SONG_SECONDS) * 100)}
       aria-label={PLAYER.seek}
       onChange={(e) => setSeconds(Number(e.target.value))}
       className={UI_STYLES.miniPlayerVolume}
@@ -50,7 +56,7 @@ export function MiniPlayer() {
     <section aria-label={PLAYER.label} className={UI_STYLES.miniPlayer}>
       <div className="flex items-center gap-2">
         <p className={UI_STYLES.miniPlayerTitle} title={current.title}>
-          {current.title}
+          <span className="mini-player-marquee">{current.title}</span>
         </p>
         <button
           type="button"
@@ -103,6 +109,7 @@ export function MiniPlayer() {
           min={0}
           max={100}
           value={volume}
+          style={gaugeStyle(volume)}
           aria-label={PLAYER.volume}
           onChange={(e) => setVolume(Number(e.target.value))}
           className={`${UI_STYLES.miniPlayerVolume} flex-1`}
