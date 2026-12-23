@@ -98,7 +98,14 @@ export function PostForm() {
         ) : null}
       </section>
 
-      <p className="text-center text-sm font-bold text-foreground/75">または</p>
+      <p
+        className={cn(
+          "text-center text-sm font-bold text-foreground/75",
+          (searchSectionLocked || urlSectionLocked) && "opacity-40",
+        )}
+      >
+        または
+      </p>
 
       <section
         className={cn(UI_STYLES.sectionBox, urlSectionLocked && UI_STYLES.sectionDisabled)}
@@ -107,7 +114,13 @@ export function PostForm() {
         <h2 className="text-lg font-bold">
           <span className={cn(!hasVideo && UI_STYLES.missing)}>YouTubeのURLを貼って投稿するなら</span>
         </h2>
-        <div className="flex flex-col items-start gap-2 sm:flex-row sm:items-center sm:gap-3">
+        <div
+          className={cn(
+            "flex flex-col items-start gap-2 sm:flex-row sm:items-center sm:gap-3",
+            urlDone && UI_STYLES.sectionDisabled,
+          )}
+          inert={urlDone}
+        >
           <p className="text-sm font-light text-orange-600">URL をコピーして貼ってね</p>
           <a
             href={youtubeHref}
