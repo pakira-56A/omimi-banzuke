@@ -83,18 +83,18 @@ export function SongRow({
           className={
             variant === "mine"
               ? "right-[6.25rem]"
-              : variant === "favorites"
+              : variant === "favorites" || variant === "user"
                 ? "right-14"
                 : undefined
           }
         />
-        {isRanking && (
+        {(isRanking || variant === "user") && (
           <button
             type="button"
             aria-label={
               isFavorite ? SONG_ROW_ACTIONS.unfavorite : SONG_ROW_ACTIONS.favorite
             }
-            className={UI_STYLES.favoriteButton}
+            className={isRanking ? UI_STYLES.favoriteButton : UI_STYLES.songFavoriteButton}
           >
             {isFavorite ? (
               <>

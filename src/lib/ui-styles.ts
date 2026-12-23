@@ -121,6 +121,9 @@ export const UI_STYLES = {
   // 右端のボタン（お気に入り解除）。ふだんは背景なし、ホバーでページの基調色の背景・白アイコン
   songActionButton:
     "group absolute right-3 bottom-3 inline-flex size-9 cursor-pointer items-center justify-center rounded-lg text-green-900 hover:bg-green-900 hover:text-white",
+  // 他の人の投稿一覧の右端（お気に入り登録/解除。ピンク）
+  songFavoriteButton:
+    "group absolute right-3 bottom-3 inline-flex size-9 cursor-pointer items-center justify-center rounded-lg text-pink-500 hover:bg-pink-500 hover:text-white",
   // 編集ボタン（削除の左隣）
   songEditButton:
     "group absolute right-14 bottom-3 inline-flex size-9 cursor-pointer items-center justify-center rounded-lg text-green-900 hover:bg-green-900 hover:text-white",
