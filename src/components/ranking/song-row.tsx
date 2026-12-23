@@ -65,7 +65,7 @@ export function SongRow({
         {isRanking && <p className={UI_STYLES.votes}>{song.votes}票</p>}
         <XShareButton
           title={song.title}
-          videoId={song.videoId}
+          songId={song.id}
           besideVotes={isRanking}
         />
       </CardContent>

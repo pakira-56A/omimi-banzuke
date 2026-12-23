@@ -2,6 +2,9 @@
 
 export const APP_NAME = "お耳がヤクチュー番付";
 
+// アプリの公開URL（Xシェアの投稿詳細URLに使う）。モックは手元のURL。本実装で本番URLに差し替える
+export const SITE_URL = "http://localhost:3000";
+
 export const CATEGORIES = [
   { id: "serotonin", emoji: "😌", label: "セロトニン" },
   { id: "dopamine", emoji: "🤯", label: "ドーパミン" },
