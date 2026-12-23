@@ -128,6 +128,13 @@ export const SONG_DETAIL = {
   reportButton: "問題を通報する",
 } as const;
 
+// 投稿の削除（aruaru-game と同じ文言）
+export const DELETE_POST = {
+  confirm: "えぇ〜 消しちゃうの？",
+  cancel: "やめる",
+  done: "消したよ〜 また投稿してね！",
+} as const;
+
 // 一覧の各行にあるボタンの読み上げ名
 export const SONG_ROW_ACTIONS = {
   unfavorite: "解除",

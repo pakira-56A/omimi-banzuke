@@ -3,7 +3,7 @@
 import { useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { toast } from "sonner";
-import { DeleteButton } from "@/components/song-detail/owner-buttons";
+import { DeleteButton } from "@/components/song-detail/delete-button";
 import { PostFields } from "@/components/post/post-fields";
 import { Button } from "@/components/ui/button";
 import { POST_EDIT, type CategoryId, type OshiPointId } from "@/lib/constants";
