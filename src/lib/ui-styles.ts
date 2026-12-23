@@ -221,6 +221,8 @@ export const UI_STYLES = {
   detailActionBase:
     "group inline-flex cursor-pointer items-center justify-center gap-1 rounded-lg border bg-white px-1 py-2 text-sm font-bold hover:text-white",
   detailActionFavorite: "border-pink-500 text-pink-500 hover:bg-pink-500",
+  // 自分の投稿の編集・削除（一覧の mine と同じ深緑）
+  detailActionOwner: "border-green-900 text-green-900 hover:bg-green-900",
   // Xシェア（詳細用）：グレー枠、ホバーでグレー背景に反転（ロゴは group-hover で白に差し替え）
   xShareButtonDetail:
     "group inline-flex cursor-pointer items-center justify-center rounded-lg border border-gray-400 bg-white px-1 py-2 hover:bg-gray-600",

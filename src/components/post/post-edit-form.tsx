@@ -3,6 +3,7 @@
 import { useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { toast } from "sonner";
+import { DeleteButton } from "@/components/song-detail/owner-buttons";
 import { PostFields } from "@/components/post/post-fields";
 import { Button } from "@/components/ui/button";
 import { POST_EDIT, type CategoryId, type OshiPointId } from "@/lib/constants";
@@ -39,7 +40,8 @@ export function PostEditForm() {
         comment={comment}
         onCommentChange={setComment}
       />
-      <div className="flex justify-end">
+      <div className="flex items-center justify-between gap-2">
+        <DeleteButton />
         <Button
           className={cn(UI_STYLES.primaryButton, UI_STYLES.submitButton, "min-h-11 px-6")}
           disabled={category === null || oshiPoints.length === 0}
