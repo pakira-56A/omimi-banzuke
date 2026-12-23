@@ -34,7 +34,7 @@ export const APP_CATCHPHRASE = "なーんかリピートしちゃう曲を投稿
 export const FOOTER_NAV = [
   { id: "home", label: "ホーム", href: "/" },
   // 画面を作ったら href を足す
-  { id: "post", label: "投稿", href: "/post" },
+  { id: "post", label: "投稿", href: "/post/create" },
   { id: "favorites", label: "お気に入り", href: "/favorites" },
   { id: "mypage", label: "マイページ", href: "/mypage" },
 ] as const;
@@ -134,4 +134,12 @@ export const SONG_ROW_ACTIONS = {
   favorite: "登録",
   edit: "編集",
   remove: "削除",
+} as const;
+
+// 投稿の編集画面（/post/edit）の文言
+export const POST_EDIT = {
+  title: "投稿を編集する",
+  videoNote: "動画は変更できないよ",
+  submit: "この内容で更新する",
+  updatedMessage: "投稿を更新したよ",
 } as const;

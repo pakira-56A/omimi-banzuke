@@ -9,7 +9,7 @@ export function RankingList({ songs, variant = "ranking" }: { songs: Song[]; var
       <div className="py-8 text-center">
         <p className="text-muted-foreground">当てはまる曲はまだないで</p>
         {(variant === "user" || variant === "mine") && (
-          <Link href="/post" className={UI_STYLES.newPostButton}>
+          <Link href="/post/create" className={UI_STYLES.newPostButton}>
             曲を投稿する
           </Link>
         )}

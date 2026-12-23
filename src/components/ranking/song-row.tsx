@@ -115,10 +115,10 @@ export function SongRow({
               <TrashSimpleIcon weight="fill" className={UI_STYLES.iconBeforeHover} aria-hidden />
               <TrashIcon weight="fill" className={UI_STYLES.iconAfterHover} aria-hidden />
             </button>
-            <button type="button" aria-label={SONG_ROW_ACTIONS.edit} className={UI_STYLES.songEditButton}>
+            <Link href={`/post/edit?id=${song.id}`} aria-label={SONG_ROW_ACTIONS.edit} className={UI_STYLES.songEditButton}>
               <PencilSimpleIcon weight="fill" className={UI_STYLES.iconBeforeHover} aria-hidden />
               <PencilSimpleLineIcon weight="fill" className={UI_STYLES.iconAfterHover} aria-hidden />
-            </button>
+            </Link>
           </>
         )}
       </CardContent>

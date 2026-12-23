@@ -106,7 +106,7 @@ export function HeaderSearch({ titles }: { titles: Suggestion[] }) {
           ) : (
             <div id={listId}>
               <p className={UI_STYLES.suggestEmpty}>{SEARCH_EMPTY_MESSAGE}</p>
-              <Link href="/post" className={UI_STYLES.newPostButton}>
+              <Link href="/post/create" className={UI_STYLES.newPostButton}>
                 {SEARCH_NEW_POST_LABEL}
               </Link>
             </div>

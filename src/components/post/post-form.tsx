@@ -6,13 +6,10 @@ import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { useEffect, useState } from "react";
 import { CandidateList } from "@/components/post/candidate-list";
-import { CategoryPicker } from "@/components/post/category-picker";
+import { PostFields } from "@/components/post/post-fields";
 import { SearchForm } from "@/components/post/search-form";
-import { OshiCheckboxes } from "@/components/post/oshi-checkboxes";
 import { Button, buttonVariants } from "@/components/ui/button";
-import { RequiredMark } from "@/components/post/required-mark";
 import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
 import { UI_STYLES } from "@/lib/ui-styles";
 import { cn } from "@/lib/utils";
 import { LIMITS, MOCK_LOGIN_USER, POSTED_MESSAGE, type CategoryId, type OshiPointId } from "@/lib/constants";
@@ -212,44 +209,14 @@ export function PostForm() {
         </section>
       </div>
 
-      <section className={UI_STYLES.sectionBox}>
-        <div className="space-y-1">
-          <p className={UI_STYLES.formLabel}>
-            <span className={cn(!category && UI_STYLES.missing)}>
-              これを聞くと何が出る？
-            </span>
-            <RequiredMark />
-          </p>
-          <CategoryPicker value={category} onChange={setCategory} />
-        </div>
-        <div className="space-y-1">
-          <p className={UI_STYLES.formLabel}>
-            <span className={cn(oshiPoints.length === 0 && UI_STYLES.missing)}>
-              これのどこ推し？
-            </span>
-            <RequiredMark />
-          </p>
-          <OshiCheckboxes value={oshiPoints} onChange={setOshiPoints} />
-        </div>
-        <div className="space-y-1">
-          <label htmlFor="comment" className={UI_STYLES.formLabel}>
-            推し文
-          </label>
-          <div className="relative">
-            <Textarea
-              id="comment"
-              value={comment}
-              placeholder="なんでリピートしちゃうのか...一言で！"
-              maxLength={LIMITS.oshiCommentMaxLength}
-              onChange={(event) => setComment(event.target.value)}
-              className={cn(UI_STYLES.textInput, "min-h-[4.5rem] pb-7")}
-            />
-            <p className={cn(UI_STYLES.counter, "tabular-nums")}>
-              {comment.length} / {LIMITS.oshiCommentMaxLength}
-            </p>
-          </div>
-        </div>
-      </section>
+      <PostFields
+        category={category}
+        onCategoryChange={setCategory}
+        oshiPoints={oshiPoints}
+        onOshiPointsChange={setOshiPoints}
+        comment={comment}
+        onCommentChange={setComment}
+      />
 
       <div className="flex justify-end">
         <Button
