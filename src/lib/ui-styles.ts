@@ -53,6 +53,30 @@ export const UI_STYLES = {
   checkbox: "size-4 accent-green-900",
   // 入力欄の横の補足文（オレンジの小さい文字）
   hintText: "text-sm font-light text-orange-600",
+  // ページの見出し（深緑の太字）
+  pageTitle: "text-xl font-bold text-green-900",
+  // ページの説明文（深緑の細字）
+  pageText: "text-sm font-light text-green-900",
+  // 部門タブ（選択中は深緑背景・太字白文字。ホバーは薄い緑）
+  tabTrigger:
+    "h-9 cursor-pointer text-xs text-green-900 hover:bg-green-100 data-active:bg-green-900 data-active:font-bold data-active:text-white",
+  // ランキングの1曲の枠（オレンジの細枠）
+  songCard: "border border-orange-300 bg-white",
+  // 順位の数字（オレンジ）
+  rankNumber: "w-7 shrink-0 text-center text-lg font-bold tabular-nums text-orange-600",
+  // 曲名（深緑の太字）
+  songTitle: "line-clamp-2 font-bold break-words text-green-900",
+  // 「by アイコン 名前」の投稿者表示
+  byline: "flex items-center gap-1 text-xs font-light text-green-900",
+  // 投稿者のアイコン（丸・画像が無いときは頭文字）
+  avatar: "flex size-5 shrink-0 items-center justify-center overflow-hidden rounded-full bg-orange-300 text-[10px] font-bold text-white",
+  // 票数（ピンク）
+  votes: "shrink-0 text-sm font-bold tabular-nums text-pink-500",
+  // 推しポイントの小さいバッジ
+  badge: "bg-green-100 text-green-900",
+  // 副ボタン（白地・オレンジ枠）
+  secondaryButton:
+    "cursor-pointer border-orange-300 bg-white text-orange-600 shadow-md hover:bg-orange-50 hover:text-orange-600 hover:shadow-none",
   // 送信ボタン
   submitButton: "rounded-lg font-semibold",
 } as const;
