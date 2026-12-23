@@ -5,6 +5,11 @@
 const BUTTON_BASE = "cursor-pointer text-white shadow-md hover:shadow-none";
 const BUBBLE_BASE =
   "pointer-events-none absolute -top-10 right-0 z-10 whitespace-nowrap rounded-lg px-3 py-1 text-xs after:absolute after:-bottom-[7px] after:right-6 after:size-3 after:rotate-45 after:content-['']";
+// 一覧カードの右下のアイコンボタン共通。色は各ボタンで足す
+const SONG_ICON_BUTTON =
+  "group inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-lg";
+const SONG_ICON_GREEN = `${SONG_ICON_BUTTON} text-green-900 hover:bg-green-900 hover:text-white`;
+const SONG_ICON_PINK = `${SONG_ICON_BUTTON} text-pink-500 hover:bg-pink-500 hover:text-white`;
 const SELECT_BASE =
   "min-h-8 text-xs text-green-900 hover:bg-green-100 hover:text-green-900";
 
@@ -23,7 +28,6 @@ export const UI_STYLES = {
   youtubeButton: `${BUTTON_BASE} min-h-11 gap-0 bg-[#ff4d4d] pl-0 pr-2 hover:bg-[#ff0000]`,
   // ヘッダーの検索ボタン（ピンク）。ホバーの動きは primaryButton と同じ
   headerButton: `${BUTTON_BASE} bg-pink-400 hover:bg-pink-600`,
-  // 検索ボタン
   // フッターのメニュー：通常は色文字＋色アイコン、ホバーで背景色と文字・アイコン色を反転（アイコンは常に塗りつぶし）
   footerItem:
     "group flex h-14 w-full cursor-pointer flex-col items-center justify-center gap-0.5 rounded-lg text-xs font-bold drop-shadow-md hover:text-white hover:drop-shadow-none",
@@ -67,7 +71,6 @@ export const UI_STYLES = {
   listenTrigger: "h-10 px-5 font-bold sm:h-12 sm:px-7 sm:text-base",
   // 絞り込みモーダルの「N曲を再生」ボタン
   listenPlay: "h-10 px-6 text-base sm:h-11 sm:px-7",
-  // 絞り込みモーダルの見出しと説明（中央揃え。見出しは太字）
   // マイページの歯車ボタン（絞り込んで再生するボタンの右隣）
   gearButton: "size-10 shrink-0 cursor-pointer rounded-full border-0 bg-transparent text-green-900 hover:bg-cyan-600 hover:text-white sm:size-12",
   // プロフィール編集のアイコンのプレビュー（丸）
@@ -84,7 +87,7 @@ export const UI_STYLES = {
   pageTitle: "text-xl font-bold text-green-900",
   // ページの説明文（深緑の細字）
   pageText: "text-sm font-light text-green-900",
-  // 部門タブの並び（箱の上の帯。横スクロールだけ。縦スクロールは出さない）
+  // 人気順／投稿一覧の切替UI（丸い枠・深緑）
   viewToggle: "inline-flex self-end overflow-hidden rounded-full border-2 border-green-900 bg-white",
   viewToggleButton:
     "px-4 py-1.5 text-sm font-bold text-green-900 transition-colors aria-pressed:bg-green-900 aria-pressed:text-white",
@@ -92,6 +95,7 @@ export const UI_STYLES = {
   viewToggleHot: "inline-flex self-end overflow-hidden rounded-full border-2 border-pink-500 bg-white",
   viewToggleButtonHot:
     "px-4 py-1.5 text-sm font-bold text-pink-500 transition-colors aria-pressed:bg-pink-500 aria-pressed:text-white",
+  // 部門タブの並び（箱の上の帯。横スクロールだけ。縦スクロールは出さない）
   tabList:
     "group-data-horizontal/tabs:h-auto w-full items-end justify-start gap-1 rounded-none bg-transparent p-0 pt-1",
   // 部門タブ1枚=仕切り板（深緑・等幅ラベル。選択中は深緑に白文字で、下の箱の上帯とつながる）
@@ -118,7 +122,6 @@ export const UI_STYLES = {
     "ml-1 max-sm:ml-0 inline-flex min-w-5 items-center justify-center rounded-full bg-green-900 px-1.5 text-xs font-bold text-white group-data-active/count:bg-white group-data-active/count:text-green-900",
   // 曲名（深緑の太字）
   songTitle: "line-clamp-2 font-bold break-words text-green-900",
-  // 「by アイコン 名前」の投稿者表示
   // 投稿者名のリンク（アイコン＋名前。ふだんは影つき、ホバーで影を消して太字・クリーム色の背景）
   userLink:
     "inline-flex cursor-pointer items-center gap-1 rounded-full px-2 py-0.5 drop-shadow-md hover:bg-amber-100 hover:font-bold hover:no-underline hover:drop-shadow-none",
@@ -136,23 +139,21 @@ export const UI_STYLES = {
   xShareButton:
     "group inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-lg hover:bg-gray-600",
   // 右端のボタン（お気に入り解除）。ふだんは背景なし、ホバーでページの基調色の背景・白アイコン
-  songActionButton:
-    "group inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-lg text-green-900 hover:bg-green-900 hover:text-white",
+  songActionButton: SONG_ICON_GREEN,
   // 他の人の投稿一覧の右端（お気に入り登録/解除。ピンク）
-  songFavoriteButton:
-    "group inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-lg text-pink-500 hover:bg-pink-500 hover:text-white",
+  songFavoriteButton: SONG_ICON_PINK,
   // 編集ボタン（削除の左隣）
-  songEditButton:
-    "group inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-lg text-green-900 hover:bg-green-900 hover:text-white",
+  songEditButton: SONG_ICON_GREEN,
   // 削除ボタン（右端。左へ 編集・Xシェア の順。ボタン同士は 0.5rem あける）
-  songDeleteButton:
-    "group inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-lg text-green-900 hover:bg-green-900 hover:text-white",
+  songDeleteButton: SONG_ICON_GREEN,
   // ホバー前後でアイコンを切り替える（片方を隠す）
   iconBeforeHover: "size-5 group-hover:hidden",
   iconAfterHover: "hidden size-5 group-hover:block",
+  // 詳細画面の操作ボタン用（アイコンが小さい）
+  detailIconBeforeHover: "size-4 group-hover:hidden",
+  detailIconAfterHover: "size-4 hidden group-hover:block",
   // お気に入り登録ボタン（ランキング一覧用。Xシェアの左隣。スマホでは件数の右・Xシェアの左に並べる）
-  favoriteButton:
-    "group inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-lg text-pink-500 hover:bg-pink-500 hover:text-white",
+  favoriteButton: SONG_ICON_PINK,
   // お気に入り数（ピンク。スマホでは順位の右隣に横並び）
   favoriteCount:
     "inline-flex items-center gap-1 whitespace-nowrap max-sm:flex-row sm:flex-col sm:gap-0 shrink-0 text-sm font-bold tabular-nums text-pink-500",
@@ -179,7 +180,6 @@ export const UI_STYLES = {
   newPostButton: `${BUTTON_BASE} mx-auto my-3 flex w-fit items-center rounded-lg bg-orange-400 px-4 py-2 text-sm font-semibold hover:bg-orange-600`,
   // 視聴モーダルの項目名（深緑の太字の小見出し）
   listenGroupTitle: "mb-2 text-sm font-bold text-green-900",
-  // 視聴モーダルの注意文（該当曲なし。赤）
   // 再生中の小窓（画面右下に固定。白地・オレンジ枠・影つき）
   miniPlayer:
     "fixed inset-x-0 bottom-[calc(4rem+1px+env(safe-area-inset-bottom))] z-50 space-y-3 border-white bg-orange-400 p-3 max-sm:rounded-t-xl max-sm:border-t-4 sm:inset-x-auto sm:right-3 sm:bottom-20 sm:w-64 sm:space-y-2 sm:rounded-xl sm:border-4 sm:shadow-lg",
@@ -195,7 +195,6 @@ export const UI_STYLES = {
   // 縮小表示のスマホ用に、ボタンと余白を小さくする
   miniPlayerButtonCompact: "max-sm:size-10",
   miniPlayerCompact: "max-sm:space-y-0 max-sm:px-3 max-sm:py-1",
-  // 小窓の閉じるボタン（白地の小さい×）
   // 拡大表示の X シェアボタン（白地に黒アイコン。縮小ボタンと同じ右端に置く）
   miniPlayerShare:
     "absolute right-0 inline-flex size-10 cursor-pointer items-center justify-center rounded-full bg-white hover:bg-orange-300 sm:size-6",

@@ -4,6 +4,7 @@ import { TrashIcon, TrashSimpleIcon } from "@phosphor-icons/react/ssr";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { toast } from "sonner";
+import { HoverIconSwap } from "@/components/common/hover-icon-swap";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -16,8 +17,6 @@ import {
 import { DELETE_POST, SONG_ROW_ACTIONS } from "@/lib/constants";
 import { UI_STYLES } from "@/lib/ui-styles";
 import { cn } from "@/lib/utils";
-
-const ICON = UI_STYLES.detailActionIcon;
 
 // 削除ボタン。押すと確認モーダル→「削除」で完了メッセージを出してマイページへ（モックなので実際には消えない）
 export function DeleteButton() {
@@ -40,8 +39,7 @@ export function DeleteButton() {
           />
         }
       >
-        <TrashSimpleIcon weight="fill" className={`${ICON} group-hover:hidden`} aria-hidden />
-        <TrashIcon weight="fill" className={`${ICON} hidden group-hover:block`} aria-hidden />
+        <HoverIconSwap before={TrashSimpleIcon} after={TrashIcon} detail />
         {SONG_ROW_ACTIONS.remove}
       </DialogTrigger>
       <DialogContent>

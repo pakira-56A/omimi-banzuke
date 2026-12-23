@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { SongRow } from "@/components/ranking/song-row";
+import { RANKING_TEXT } from "@/lib/constants";
 import { UI_STYLES } from "@/lib/ui-styles";
 import type { RowVariant, Song } from "@/lib/songs";
 
@@ -7,10 +8,10 @@ export function RankingList({ songs, variant = "ranking", showRank = true }: { s
   if (songs.length === 0) {
     return (
       <div className="py-8 text-center">
-        <p className="text-muted-foreground">当てはまる曲はまだないで</p>
+        <p className="text-muted-foreground">{RANKING_TEXT.empty}</p>
         {(variant === "user" || variant === "mine") && (
           <Link href="/post/create" className={UI_STYLES.newPostButton}>
-            曲を投稿する
+            {RANKING_TEXT.postFirst}
           </Link>
         )}
       </div>

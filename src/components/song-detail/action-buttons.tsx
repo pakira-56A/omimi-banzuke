@@ -1,4 +1,5 @@
 import { HeartIcon, HeartbeatIcon } from "@phosphor-icons/react/ssr";
+import { HoverIconSwap } from "@/components/common/hover-icon-swap";
 import { OwnerButtons } from "@/components/song-detail/owner-buttons";
 import { XShareButton } from "@/components/ranking/x-share-button";
 import { MOCK_LOGIN_USER, SONG_DETAIL } from "@/lib/constants";
@@ -19,16 +20,7 @@ export function ActionButtons({ song }: { song: Song }) {
             UI_STYLES.detailActionFavorite,
           )}
         >
-          <HeartIcon
-            weight="fill"
-            className={`${UI_STYLES.detailActionIcon} group-hover:hidden`}
-            aria-hidden
-          />
-          <HeartbeatIcon
-            weight="fill"
-            className={`${UI_STYLES.detailActionIcon} hidden group-hover:block`}
-            aria-hidden
-          />
+          <HoverIconSwap before={HeartIcon} after={HeartbeatIcon} detail />
           {SONG_DETAIL.favorite}
         </button>
         <XShareButton title={song.title} songId={song.id} detail />

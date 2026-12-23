@@ -96,6 +96,7 @@ export const HOME_VIEWS = [
   { id: "popular", label: "人気順" },
 ] as const;
 export type HomeViewId = (typeof HOME_VIEWS)[number]["id"];
+export const HOME_VIEW_LABEL = "表示の切り替え";
 
 export type ListenTargetId = (typeof LISTEN.targets)[number]["id"];
 export type ListenOrderId = (typeof LISTEN.orders)[number]["id"];
@@ -161,4 +162,12 @@ export const POST_EDIT = {
   videoNote: "動画は変更できないよ",
   submit: "この内容で更新する",
   updatedMessage: "投稿を更新したよ",
+} as const;
+
+// 一覧（ランキング）の文言
+export const RANKING_TEXT = {
+  rankSuffix: "位",
+  oshiListLabel: "推しポイント",
+  empty: "当てはまる曲はまだないで",
+  postFirst: "曲を投稿する",
 } as const;
