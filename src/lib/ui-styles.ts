@@ -71,7 +71,7 @@ export const UI_STYLES = {
   recordBox:
     "-mt-4 rounded-b-xl border-2 border-t-[10px] border-green-900 bg-amber-100 p-3 shadow-none outline-none focus-visible:ring-2 focus-visible:ring-green-700/40",
   // ランキングの1曲の枠（オレンジの細枠）
-  songCard: "bg-white",
+  songCard: "relative bg-white",
   // 順位の数字（オレンジ）
   rankNumber:
     "order-1 w-7 sm:order-none shrink-0 text-center text-lg font-bold tabular-nums text-orange-600",
@@ -86,7 +86,7 @@ export const UI_STYLES = {
     "inline-flex cursor-pointer items-center gap-1 rounded-full px-2 py-0.5 drop-shadow-md hover:bg-amber-100 hover:font-bold hover:no-underline hover:drop-shadow-none",
   // 推しポイントと投稿者の行（同じ行の左右。推しポイントが左端、投稿者名が右端）
   bylineRow: "flex items-center justify-between gap-2",
-  oshiList: "flex flex-wrap justify-start gap-1",
+  oshiList: "flex flex-wrap justify-end gap-1",
   byline: "flex items-center gap-1 text-xs font-light text-green-900",
   // 投稿者のアイコン（丸・画像が無いときは頭文字）
   avatar:
