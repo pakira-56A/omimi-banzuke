@@ -5,7 +5,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import { SearchIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { SEARCH_EMPTY_MESSAGE, SEARCH_NEW_POST_LABEL } from "@/lib/constants";
+import { HEADER, SEARCH_EMPTY_MESSAGE, SEARCH_NEW_POST_LABEL } from "@/lib/constants";
 import { normalizeForSearch } from "@/lib/search-text";
 import { UI_STYLES } from "@/lib/ui-styles";
 import { cn } from "@/lib/utils";
@@ -70,8 +70,8 @@ export function HeaderSearch({ titles }: { titles: Suggestion[] }) {
         aria-autocomplete="list"
         aria-activedescendant={showList && active >= 0 ? `${listId}-${active}` : undefined}
         autoComplete="off"
-        placeholder="曲名・歌手名"
-        aria-label="投稿済みの曲を探す"
+        placeholder={HEADER.searchPlaceholder}
+        aria-label={HEADER.searchLabel}
         className={UI_STYLES.searchInput}
         value={value}
         onChange={(event) => {
@@ -82,13 +82,13 @@ export function HeaderSearch({ titles }: { titles: Suggestion[] }) {
         onFocus={() => setOpen(true)}
         onKeyDown={onKeyDown}
       />
-      <Button type="submit" aria-label="探す" data-tip-below className={cn(UI_STYLES.headerButton, UI_STYLES.searchButton, "shrink-0")}>
+      <Button type="submit" aria-label={HEADER.searchButton} data-tip-below className={cn(UI_STYLES.headerButton, UI_STYLES.searchButton, "shrink-0")}>
         <SearchIcon className="size-5" />
       </Button>
       {showList && (
         <div className={UI_STYLES.suggestList}>
           {hits.length > 0 ? (
-            <ul id={listId} role="listbox" aria-label="曲の候補">
+            <ul id={listId} role="listbox" aria-label={HEADER.suggestLabel}>
               {hits.map((song, index) => (
                 <li
                   key={song.id}
