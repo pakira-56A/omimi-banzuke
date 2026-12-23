@@ -20,7 +20,7 @@ function RadioGroup<T extends string>({ name, options, value, onChange }: {
   return (
     <div className="flex flex-wrap gap-2">
       {options.map((option) => (
-        <label key={option.id} className={`${UI_STYLES.selectCheckbox} ${UI_STYLES.listenCompact}`}>
+        <label key={option.id} className={UI_STYLES.selectCheckbox}>
           <input type="radio" name={name} checked={value === option.id} onChange={() => onChange(option.id)} className={UI_STYLES.checkbox} />
           {option.label}
         </label>
@@ -59,7 +59,7 @@ export function ListenDialog({ songs }: { songs: Song[] }) {
             <p className={UI_STYLES.listenGroupTitle}>{LISTEN.categoryLabel}</p>
             <ToggleGroup multiple variant="outline" value={filter.categories} onValueChange={(next) => update({ categories: next as CategoryId[] })} aria-label={LISTEN.categoryLabel} className="flex-wrap">
               {CATEGORIES.map((category) => (
-                <ToggleGroupItem key={category.id} value={category.id} className={`${UI_STYLES.selectButton} ${UI_STYLES.listenCompact}`}>
+                <ToggleGroupItem key={category.id} value={category.id} className={UI_STYLES.selectButton}>
                   {category.emoji} {category.label}
                 </ToggleGroupItem>
               ))}
@@ -70,7 +70,7 @@ export function ListenDialog({ songs }: { songs: Song[] }) {
             <p className={UI_STYLES.listenGroupTitle}>{LISTEN.oshiLabel}</p>
             <ToggleGroup multiple variant="outline" value={filter.oshiPoints} onValueChange={(next) => update({ oshiPoints: next as OshiPointId[] })} aria-label={LISTEN.oshiLabel} className="flex-wrap">
               {OSHI_POINTS.map((point) => (
-                <ToggleGroupItem key={point.id} value={point.id} className={`${UI_STYLES.selectButton} ${UI_STYLES.listenCompact}`}>
+                <ToggleGroupItem key={point.id} value={point.id} className={UI_STYLES.selectButton}>
                   {point.label}
                 </ToggleGroupItem>
               ))}
@@ -94,7 +94,7 @@ export function ListenDialog({ songs }: { songs: Song[] }) {
 
           <DialogFooter className="items-center justify-center sm:justify-center">
             {count === 0 && <p className={UI_STYLES.listenEmpty}>{LISTEN.emptyMessage}</p>}
-            <Button className={UI_STYLES.primaryButton} disabled={count === 0} onClick={handlePlay}>
+            <Button className={`${UI_STYLES.primaryButton} ${UI_STYLES.listenPlay}`} disabled={count === 0} onClick={handlePlay}>
               <Play aria-hidden fill="currentColor" /> {count}曲{LISTEN.submitLabel}
             </Button>
           </DialogFooter>

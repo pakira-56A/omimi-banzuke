@@ -6,7 +6,7 @@ const BUTTON_BASE = "cursor-pointer text-white shadow-md hover:shadow-none";
 const BUBBLE_BASE =
   "pointer-events-none absolute -top-10 right-0 z-10 whitespace-nowrap rounded-lg px-3 py-1 text-xs after:absolute after:-bottom-[7px] after:right-6 after:size-3 after:rotate-45 after:content-['']";
 const SELECT_BASE =
-  "min-h-11 text-xs text-green-900 hover:bg-green-100 hover:text-green-900";
+  "min-h-8 text-xs text-green-900 hover:bg-green-100 hover:text-green-900";
 
 export const UI_STYLES = {
   // Google ログインのボタン（白い丸ボタン・影つき・ホバーでオレンジ枠）
@@ -22,7 +22,7 @@ export const UI_STYLES = {
   // ヘッダーの検索ボタン（ピンク）。ホバーの動きは primaryButton と同じ
   headerButton: `${BUTTON_BASE} bg-pink-400 hover:bg-pink-600`,
   // 検索ボタン
-  searchButton: "h-8 px-3",
+  searchButton: "h-8 min-h-8 px-3 py-0",
   // 入力フォームの入力欄（選択中は枠より薄い色の輪・オレンジの太枠・深緑の太字・影なし）
   textInput:
     "rounded-md border-2 border-orange-300 focus-visible:border-orange-300 focus-visible:ring-orange-200 text-sm font-bold text-green-900 shadow-none placeholder:font-normal placeholder:text-gray-400",
@@ -48,21 +48,21 @@ export const UI_STYLES = {
   // 必須マーク（赤）
   requiredMark: "ml-1 text-xs font-bold text-destructive",
   // 部門ボタン（選択式のボタン。選択済みは深緑背景・太字白文字）
-  selectButton: `${SELECT_BASE} px-2 py-2 sm:px-4 sm:py-4 aria-pressed:bg-green-900 aria-pressed:font-bold aria-pressed:text-white aria-pressed:hover:bg-green-700 aria-pressed:hover:text-white`,
-  // 絞り込み用の推しポイントボタン（スマホだけ上下の余白を縮める）
-  selectButtonCompact: `${SELECT_BASE} bg-white font-bold shadow-md px-2 py-1 max-sm:min-h-8 sm:px-4 sm:py-4 aria-pressed:bg-green-900 aria-pressed:font-bold aria-pressed:text-white aria-pressed:hover:bg-green-700 aria-pressed:hover:text-white`,
-  // 「絞り込んで再生する」ボタンの行（中央寄せ）とボタン（PCだけ大きめ）
+  selectButton: `${SELECT_BASE} px-2 py-1 sm:px-4 aria-pressed:bg-green-900 aria-pressed:font-bold aria-pressed:text-white aria-pressed:hover:bg-green-700 aria-pressed:hover:text-white`,
+  // 絞り込み用の推しポイントボタン（上下の余白を縮める）
+  selectButtonCompact: `${SELECT_BASE} bg-white font-bold shadow-md px-2 py-1 sm:px-4 aria-pressed:bg-green-900 aria-pressed:font-bold aria-pressed:text-white aria-pressed:hover:bg-green-700 aria-pressed:hover:text-white`,
+  // 「絞り込んで再生する」ボタンの行（中央寄せ）とボタン（スマホもPCも大きめ）
   listenTriggerRow: "flex flex-wrap items-center justify-center gap-2",
-  listenTrigger: "font-bold sm:h-11 sm:px-6 sm:text-base",
+  listenTrigger: "h-10 px-5 font-bold sm:h-12 sm:px-7 sm:text-base",
+  // 絞り込みモーダルの「N曲を再生」ボタン
+  listenPlay: "h-10 px-6 sm:h-11 sm:px-7",
   // 絞り込みモーダルの「除外」項目（ボタンでなく、文字＋右隣にチェックボックス）
   listenPlainCheckbox: "flex w-fit cursor-pointer items-center gap-2 text-xs text-green-900",
   // 絞り込みモーダルの見出しと説明（中央揃え。見出しは太字）
   listenHeader: "text-center",
   listenTitle: "font-bold",
-  // 絞り込みモーダルの選択肢（スマホだけ上下の余白を推しポイントボタンと同じにする）
-  listenCompact: "max-sm:min-h-8 max-sm:py-1",
   // 推しポイントのチェックボックス（選択済みは部門ボタンと同じ見た目）
-  selectCheckbox: `flex cursor-pointer items-center gap-1 rounded-lg border px-2 sm:gap-2 sm:px-3 ${SELECT_BASE} has-[:not(:checked)]:hover:bg-green-100 has-[:checked]:bg-green-900 has-[:checked]:hover:bg-green-700 has-[:checked]:font-bold has-[:checked]:text-white`,
+  selectCheckbox: `flex cursor-pointer items-center gap-1 rounded-lg border px-2 py-1 sm:gap-2 sm:px-3 ${SELECT_BASE} has-[:not(:checked)]:hover:bg-green-100 has-[:checked]:bg-green-900 has-[:checked]:hover:bg-green-700 has-[:checked]:font-bold has-[:checked]:text-white`,
   // チェックボックス本体
   checkbox: "size-4 accent-green-900",
   // 入力欄の横の補足文（オレンジの小さい文字）
