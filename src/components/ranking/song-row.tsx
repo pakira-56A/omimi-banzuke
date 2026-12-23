@@ -12,7 +12,8 @@ import {
   TrashSimpleIcon,
 } from "@phosphor-icons/react/ssr";
 import { XShareButton } from "@/components/ranking/x-share-button";
-import { Card, CardContent } from "@/components/ui/card";
+import { SongCard } from "@/components/ranking/song-card";
+import { CardContent } from "@/components/ui/card";
 import { MOCK_FAVORITE_SONG_IDS, OSHI_POINTS, SONG_ROW_ACTIONS } from "@/lib/constants";
 import { userPath } from "@/lib/user-path";
 import type { RowVariant, Song } from "@/lib/songs";
@@ -31,7 +32,7 @@ export function SongRow({
   const song = queue[rank - 1];
   const isFavorite = (MOCK_FAVORITE_SONG_IDS as readonly string[]).includes(song.id);
   return (
-    <Card size="sm" className={UI_STYLES.songCard}>
+    <SongCard songId={song.id}>
       <CardContent className="flex flex-wrap items-start gap-x-3 gap-y-2 sm:flex-nowrap">
         {isRanking && (
           <div className={UI_STYLES.rankColumn}>
@@ -128,6 +129,6 @@ export function SongRow({
           </>
         )}
       </CardContent>
-    </Card>
+    </SongCard>
   );
 }

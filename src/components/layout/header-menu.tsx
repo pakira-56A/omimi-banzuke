@@ -23,7 +23,7 @@ export function HeaderMenu() {
     <div ref={ref} className="relative">
       <button
         type="button"
-        aria-label="メニュー"
+        aria-label="その他"
         data-tip-below
         aria-expanded={open}
         onClick={() => setOpen((value) => !value)}
