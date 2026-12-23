@@ -247,7 +247,7 @@ export function PostForm() {
             <Textarea
               id="comment"
               value={comment}
-              placeholder="この曲のどこがいいか、ひとことで"
+              placeholder="なんでリピートしちゃうのか...一言で！"
               maxLength={LIMITS.oshiCommentMaxLength}
               onChange={(event) => setComment(event.target.value)}
               className={cn(UI_STYLES.textInput, "min-h-24 pb-7")}
