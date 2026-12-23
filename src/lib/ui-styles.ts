@@ -46,7 +46,7 @@ export const UI_STYLES = {
   // もう一方のセクションで入力が済んだとき、操作できなくして薄く見せる
   sectionDisabled: "pointer-events-none opacity-40",
   // 入力欄の名前（オレンジの小さい文字）
-  formLabel: "block text-xs font-bold text-orange-600",
+  formLabel: "block text-xs font-bold text-black",
   // 入力欄の文字数表示（グレー・入力欄の右下に重ねる）
   counter:
     "pointer-events-none absolute bottom-2 right-3 text-xs text-gray-400",

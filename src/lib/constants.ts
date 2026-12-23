@@ -84,8 +84,9 @@ export const LISTEN = {
     { id: "top5", label: "人気順TOP5" },
   ],
   orders: [
-    { id: "shuffle", label: "シャッフル再生" },
-    { id: "posted", label: "投稿順再生" },
+    { id: "shuffle", label: "シャッフル" },
+    { id: "posted", label: "投稿順" },
+    { id: "newest", label: "新着順" },
   ],
 } as const;
 

@@ -43,5 +43,6 @@ export function pickListenSongs(songs: Song[], filter: ListenFilter, myName: str
     .filter((song) => !filter.excludeFavorites || !(MOCK_FAVORITE_SONG_IDS as readonly string[]).includes(song.id));
   const targets = filter.target === "top5" ? [...matched].sort(byFavoriteCount).slice(0, TOP_COUNT) : matched;
   if (filter.order === "shuffle") return shuffle(targets);
-  return [...targets].sort((a, b) => Date.parse(a.postedAt) - Date.parse(b.postedAt));
+  const oldestFirst = [...targets].sort((a, b) => Date.parse(a.postedAt) - Date.parse(b.postedAt));
+  return filter.order === "newest" ? oldestFirst.reverse() : oldestFirst;
 }
