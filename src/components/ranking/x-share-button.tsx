@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { APP_NAME, SITE_URL } from "@/lib/constants";
+import { buildXShareUrl } from "@/lib/x-share";
 import { UI_STYLES } from "@/lib/ui-styles";
 
 // Xのシェア画面（投稿画面）を新しいタブで開くボタン。
@@ -15,12 +15,9 @@ export function XShareButton({
   besideVotes?: boolean;
   detail?: boolean; // 詳細画面用の見た目（グレー枠・横幅いっぱい）
 }) {
-  const params = new URLSearchParams({
-    text: `\n#${APP_NAME}\n${title}\n${SITE_URL}/songs/${songId}`,
-  });
   return (
     <a
-      href={`https://x.com/intent/post?${params}`}
+      href={buildXShareUrl(title, songId)}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Xでシェアする"

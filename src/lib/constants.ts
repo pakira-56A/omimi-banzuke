@@ -36,11 +36,14 @@ export const FOOTER_NAV = [
   // 画面を作ったら href を足す
   { id: "post", label: "投稿", href: "/post" },
   { id: "favorites", label: "お気に入り", href: "/favorites" },
-  { id: "mypage", label: "マイページ", href: null },
+  { id: "mypage", label: "マイページ", href: "/mypage" },
 ] as const;
 
 // お気に入り一覧のモックで「お気に入り済み」にする曲の id（本実装では DB のお気に入りに差し替える）
 export const MOCK_FAVORITE_SONG_IDS = ["s01", "s03", "d01", "d03", "d04", "l01", "l02"] as const;
+
+// マイページのモックで「自分の投稿曲」にする曲の id（本実装では DB の投稿に差し替える）
+export const MOCK_MY_SONG_IDS = ["s01", "s04", "d01", "d03", "l02"] as const;
 
 export const MENU_ITEMS = [
   "利用規約",
@@ -96,6 +99,7 @@ export const PLAYER = {
   close: "再生を終了",
   collapse: "小さく表示",
   expand: "大きく表示",
+  share: "再生中の曲をXでシェアする",
 } as const;
 
 // 投稿できたときのフラッシュメッセージ

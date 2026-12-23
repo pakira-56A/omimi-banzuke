@@ -196,3 +196,10 @@
   --color-green-700: var(--color-pink-600);
   --color-green-100: var(--color-pink-100);
 }
+
+/* マイページ：緑の部分を水色（cyan-600）に差し替える */
+.mypage-cyan {
+  --color-green-900: var(--color-cyan-600);
+  --color-green-700: var(--color-cyan-700);
+  --color-green-100: var(--color-cyan-100);
+}

@@ -12,11 +12,13 @@ import {
   VolumeX,
   X,
 } from "lucide-react";
+import Image from "next/image";
 import { useEffect, useState, type CSSProperties } from "react";
 import { usePlayer } from "@/components/player/player-provider";
 import { MOCK_SONG_SECONDS, PLAYER } from "@/lib/constants";
 import { UI_STYLES } from "@/lib/ui-styles";
 import { formatDuration } from "@/lib/utils";
+import { buildXShareUrl } from "@/lib/x-share";
 
 // モック：再生中は1秒ごとに進む。本実装で YouTube の再生位置に差し替える。
 // ゲージの「進んだ分」の割合を CSS 変数で渡す
@@ -138,6 +140,18 @@ export function MiniPlayer() {
           >
             <SkipForward className={iconSize} fill="currentColor" aria-hidden />
           </button>
+          {/* 拡大表示のときだけ、今再生中の投稿を X でシェアする */}
+          {!collapsed && (
+            <a
+              href={buildXShareUrl(current.title, current.id)}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={PLAYER.share}
+              className={UI_STYLES.miniPlayerButton}
+            >
+              <Image src="/x-logo-white.png" alt="" width={16} height={16} />
+            </a>
+          )}
         </div>
         <div className={hideWhenCollapsed}>
           <SeekGauge key={current.id} playing={playing} />
