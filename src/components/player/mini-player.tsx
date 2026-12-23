@@ -42,7 +42,7 @@ function SeekGauge({ playing }: { playing: boolean }) {
     return () => clearInterval(timer);
   }, [playing]);
   return (
-    <div className="flex items-center gap-2">
+    <div className="flex items-center gap-1">
       <input
         type="range"
         min={0}
@@ -54,7 +54,7 @@ function SeekGauge({ playing }: { playing: boolean }) {
         className={`${UI_STYLES.miniPlayerVolume} min-w-0 flex-1`}
       />
       <p
-        className="shrink-0 text-sm font-light text-green-900 tabular-nums sm:text-xs"
+        className="shrink-0 text-sm font-bold text-green-900 tabular-nums sm:text-xs"
         aria-hidden
       >
         -{remainingText(seconds)}
@@ -121,7 +121,7 @@ export function MiniPlayer() {
             type="button"
             aria-label={PLAYER.prev}
             onClick={prev}
-            className={`${UI_STYLES.miniPlayerButton} ${buttonSize} ${hideWhenCollapsed}`}
+            className={`${UI_STYLES.miniPlayerButton} ${buttonSize}`}
           >
             <SkipBack className={iconSize} fill="currentColor" aria-hidden />
           </button>
@@ -176,7 +176,7 @@ export function MiniPlayer() {
             className={`${UI_STYLES.miniPlayerVolume} flex-1`}
           />
           <span
-            className="w-8 shrink-0 text-right text-sm font-light tabular-nums sm:text-xs"
+            className="w-8 shrink-0 text-right text-sm font-bold tabular-nums sm:text-xs"
             aria-hidden
           >
             {volume}
