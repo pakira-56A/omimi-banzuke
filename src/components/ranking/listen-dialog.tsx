@@ -93,13 +93,13 @@ export function ListenDialog({ songs }: { songs: Song[] }) {
           </div>
 
           <div>
-            <p className={UI_STYLES.listenGroupTitle}>{LISTEN.orderLabel}</p>
-            <RadioGroup<ListenOrderId> name="listen-order" options={LISTEN.orders} value={filter.order} onChange={(order) => update({ order })} />
+            <p className={UI_STYLES.listenGroupTitle}>{LISTEN.targetLabel}</p>
+            <RadioGroup<ListenTargetId> name="listen-target" options={LISTEN.targets} value={filter.target} onChange={(target) => update({ target })} />
           </div>
 
           <div>
-            <p className={UI_STYLES.listenGroupTitle}>{LISTEN.targetLabel}</p>
-            <RadioGroup<ListenTargetId> name="listen-target" options={LISTEN.targets} value={filter.target} onChange={(target) => update({ target })} />
+            <p className={UI_STYLES.listenGroupTitle}>{LISTEN.orderLabel}</p>
+            <RadioGroup<ListenOrderId> name="listen-order" options={LISTEN.orders} value={filter.order} onChange={(order) => update({ order })} />
           </div>
 
           <DialogFooter className="items-center justify-center bg-transparent sm:justify-center">
