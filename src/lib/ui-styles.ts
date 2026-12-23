@@ -48,7 +48,7 @@ export const UI_STYLES = {
   // 必須マーク（赤）
   requiredMark: "ml-1 text-xs font-bold text-destructive",
   // 部門ボタン（選択式のボタン。選択済みは深緑背景・太字白文字）
-  selectButton: `${SELECT_BASE} px-2 sm:px-4 aria-pressed:bg-green-900 aria-pressed:font-bold aria-pressed:text-white aria-pressed:hover:bg-green-700 aria-pressed:hover:text-white`,
+  selectButton: `${SELECT_BASE} px-2 py-2 sm:px-4 sm:py-4 aria-pressed:bg-green-900 aria-pressed:font-bold aria-pressed:text-white aria-pressed:hover:bg-green-700 aria-pressed:hover:text-white`,
   // 推しポイントのチェックボックス（選択済みは部門ボタンと同じ見た目）
   selectCheckbox: `flex cursor-pointer items-center gap-1 rounded-lg border px-2 sm:gap-2 sm:px-3 ${SELECT_BASE} has-[:not(:checked)]:hover:bg-green-100 has-[:checked]:bg-green-900 has-[:checked]:hover:bg-green-700 has-[:checked]:font-bold has-[:checked]:text-white`,
   // チェックボックス本体
