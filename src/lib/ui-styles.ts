@@ -102,7 +102,7 @@ export const UI_STYLES = {
     "-mt-4 rounded-b-xl border-2 border-t-[10px] border-green-900 bg-amber-100 p-3 shadow-none outline-none focus-visible:ring-2 focus-visible:ring-green-700/40",
   // 人気順にホバー／選択中のときの箱（背景だけ薄いピンク）
   recordBoxHot:
-    "-mt-4 rounded-b-xl border-2 border-t-[10px] border-green-900 bg-pink-50 p-3 shadow-none outline-none focus-visible:ring-2 focus-visible:ring-green-700/40",
+    "-mt-4 rounded-b-xl border-2 border-t-[10px] border-green-900 bg-pink-100 p-3 shadow-none outline-none focus-visible:ring-2 focus-visible:ring-green-700/40",
   // ランキングの1曲の枠（白地・外枠なし）
   songCard: "relative bg-white ring-0",
   // 再生中の投稿カードの縁（オレンジ）
