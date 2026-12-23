@@ -129,7 +129,9 @@ export function PostForm() {
           ) : null}
           {searched && candidates.length === 0 ? (
             <p className="text-sm text-foreground/75">
-              再生回数300万回以下では見つからなかった。URLを入力する方法でも投稿できるよ
+              再生回数300万回以下では見つからなかった。
+              <br />
+              隣のURL指定する方法でも投稿できるよ
             </p>
           ) : null}
         </section>
