@@ -92,7 +92,12 @@ export function PostForm() {
             setSearched(true);
           }}
         />
-        {candidates.length > 0 ? <CandidateList candidates={candidates} selectedId={selectedId} onSelect={setSelectedId} /> : null}
+        {candidates.length > 0 ? (
+          <>
+            <p className="text-sm text-foreground/75">動画タイトルが投稿タイトルに反映されるよ</p>
+            <CandidateList candidates={candidates} selectedId={selectedId} onSelect={setSelectedId} />
+          </>
+        ) : null}
         {searched && candidates.length === 0 ? (
           <p className="text-sm text-foreground/75">再生回数300万回以下では見つからなかった。URLを入力する方法でも投稿できるよ</p>
         ) : null}
