@@ -86,13 +86,10 @@ export function MiniPlayer() {
       />
       <section
         aria-label={PLAYER.label}
-        className={UI_STYLES.miniPlayer}
+        className={`${UI_STYLES.miniPlayer} ${collapsed ? UI_STYLES.miniPlayerCompact : ""}`}
       >
         <div className="flex items-center gap-2">
-          <p
-            className={UI_STYLES.miniPlayerTitle}
-            title={current.title}
-          >
+          <p className={UI_STYLES.miniPlayerTitle} title={current.title}>
             <span className="mini-player-marquee">{current.title}</span>
           </p>
           <div className="ml-auto flex items-center gap-1">
@@ -126,11 +123,7 @@ export function MiniPlayer() {
             onClick={prev}
             className={`${UI_STYLES.miniPlayerButton} ${buttonSize} ${hideWhenCollapsed}`}
           >
-            <SkipBack
-              className={iconSize}
-              fill="currentColor"
-              aria-hidden
-            />
+            <SkipBack className={iconSize} fill="currentColor" aria-hidden />
           </button>
           <button
             type="button"
@@ -139,17 +132,9 @@ export function MiniPlayer() {
             className={`${UI_STYLES.miniPlayerButton} ${buttonSize}`}
           >
             {playing ? (
-              <Pause
-                className={iconSize}
-                fill="currentColor"
-                aria-hidden
-              />
+              <Pause className={iconSize} fill="currentColor" aria-hidden />
             ) : (
-              <Play
-                className={iconSize}
-                fill="currentColor"
-                aria-hidden
-              />
+              <Play className={iconSize} fill="currentColor" aria-hidden />
             )}
           </button>
           <button
@@ -158,11 +143,7 @@ export function MiniPlayer() {
             onClick={next}
             className={`${UI_STYLES.miniPlayerButton} ${buttonSize}`}
           >
-            <SkipForward
-              className={iconSize}
-              fill="currentColor"
-              aria-hidden
-            />
+            <SkipForward className={iconSize} fill="currentColor" aria-hidden />
           </button>
         </div>
         <div className={hideWhenCollapsed}>
