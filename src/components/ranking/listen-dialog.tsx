@@ -92,10 +92,10 @@ export function ListenDialog({ songs }: { songs: Song[] }) {
             <input type="checkbox" checked={filter.excludeMine} onChange={(e) => update({ excludeMine: e.target.checked })} className={UI_STYLES.checkbox} />
           </label>
 
-          <DialogFooter className="items-center">
+          <DialogFooter className="items-center justify-center sm:justify-center">
             {count === 0 && <p className={UI_STYLES.listenEmpty}>{LISTEN.emptyMessage}</p>}
             <Button className={UI_STYLES.primaryButton} disabled={count === 0} onClick={handlePlay}>
-              {LISTEN.submitLabel}（{count}曲）
+              <Play aria-hidden fill="currentColor" /> {count}曲{LISTEN.submitLabel}
             </Button>
           </DialogFooter>
         </DialogContent>

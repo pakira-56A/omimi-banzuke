@@ -51,13 +51,13 @@ export const SEARCH_NEW_POST_LABEL = "自分で曲を投稿";
 export const LISTEN = {
   buttonLabel: "絞り込んで再生する",
   title: "視聴する曲を絞り込む",
-  description: "なにも選ばなければ、すべての曲が対象になるよ",
+  description: "未選択なら全曲が対象",
   categoryLabel: "部門",
   oshiLabel: "推しポイント",
   targetLabel: "対象",
   orderLabel: "再生順",
   excludeMine: "自分が投稿した曲を除外",
-  submitLabel: "再生する",
+  submitLabel: "を再生",
   emptyMessage: "該当する曲がないよ",
   targets: [
     { id: "all", label: "全投稿曲" },
