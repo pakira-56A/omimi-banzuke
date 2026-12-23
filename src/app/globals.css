@@ -176,3 +176,10 @@
   background: #14532d;
   border: 2px solid #fff;
 }
+
+/* スマホ幅：小窓のゲージとつまみを大きくして指で操作しやすくする */
+@media (max-width: 639px) {
+  .mini-player-gauge { height: 0.875rem; }
+  .mini-player-gauge::-webkit-slider-thumb { width: 1.75rem; height: 1.75rem; }
+  .mini-player-gauge::-moz-range-thumb { width: 1.75rem; height: 1.75rem; }
+}

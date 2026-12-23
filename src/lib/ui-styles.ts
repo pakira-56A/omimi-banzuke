@@ -105,16 +105,16 @@ export const UI_STYLES = {
   listenEmpty: "text-sm font-bold text-red-700",
   // 再生中の小窓（画面右下に固定。白地・オレンジ枠・影つき）
   miniPlayer:
-    "fixed right-3 bottom-20 z-50 w-64 space-y-2 rounded-xl border-4 border-white bg-orange-400 p-3 shadow-lg",
+    "fixed right-3 bottom-20 left-3 z-50 space-y-3 sm:left-auto sm:w-64 sm:space-y-2 rounded-xl border-4 border-white bg-orange-400 p-3 shadow-lg",
   // 小窓の曲名（深緑の太字・1行省略）
   miniPlayerTitle:
-    "min-w-0 flex-1 overflow-hidden text-xs font-extrabold text-green-900",
+    "min-w-0 flex-1 overflow-hidden text-sm font-extrabold sm:text-xs text-green-900",
   // 小窓の丸いボタン（再生・停止・前後・閉じる。ホバー前は影つき・ホバー後は影なし）
   miniPlayerButton:
-    "inline-flex size-8 cursor-pointer items-center justify-center rounded-full bg-white text-green-900 shadow-md hover:bg-green-100 hover:shadow-none",
+    "inline-flex size-12 cursor-pointer items-center justify-center rounded-full bg-white sm:size-8 text-green-900 shadow-md hover:bg-green-100 hover:shadow-none",
   // 小窓の閉じるボタン（白地の小さい×）
   miniPlayerClose:
-    "inline-flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-full text-green-900 hover:bg-orange-300",
+    "inline-flex size-10 shrink-0 cursor-pointer sm:size-6 items-center justify-center rounded-full text-green-900 hover:bg-orange-300",
   // 音量スライダー（つまみと軌道をオレンジに）
   miniPlayerVolume: "mini-player-gauge w-full cursor-pointer",
   // サムネイルボタン（16:9・角丸・読み込み前は薄いグレー。ホバーで少し拡大）

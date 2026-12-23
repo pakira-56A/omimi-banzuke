@@ -41,7 +41,10 @@ function SeekGauge({ playing }: { playing: boolean }) {
   }, [playing]);
   return (
     <div className="space-y-0.5">
-      <p className="text-right text-xs font-light tabular-nums" aria-hidden>
+      <p
+        className="text-right text-sm font-light text-green-900 tabular-nums sm:text-xs"
+        aria-hidden
+      >
         -{remainingText(seconds)}
       </p>
       <input
@@ -75,7 +78,7 @@ export function MiniPlayer() {
           onClick={stop}
           className={`${UI_STYLES.miniPlayerClose} ml-auto`}
         >
-          <X className="size-4" aria-hidden />
+          <X className="size-6 sm:size-4" aria-hidden />
         </button>
       </div>
       <div className="flex items-center justify-center gap-3">
@@ -85,7 +88,11 @@ export function MiniPlayer() {
           onClick={prev}
           className={UI_STYLES.miniPlayerButton}
         >
-          <SkipBack className="size-4" fill="currentColor" aria-hidden />
+          <SkipBack
+            className="size-5 sm:size-4"
+            fill="currentColor"
+            aria-hidden
+          />
         </button>
         <button
           type="button"
@@ -94,9 +101,17 @@ export function MiniPlayer() {
           className={UI_STYLES.miniPlayerButton}
         >
           {playing ? (
-            <Pause className="size-4" fill="currentColor" aria-hidden />
+            <Pause
+              className="size-5 sm:size-4"
+              fill="currentColor"
+              aria-hidden
+            />
           ) : (
-            <Play className="size-4" fill="currentColor" aria-hidden />
+            <Play
+              className="size-5 sm:size-4"
+              fill="currentColor"
+              aria-hidden
+            />
           )}
         </button>
         <button
@@ -105,15 +120,27 @@ export function MiniPlayer() {
           onClick={next}
           className={UI_STYLES.miniPlayerButton}
         >
-          <SkipForward className="size-4" fill="currentColor" aria-hidden />
+          <SkipForward
+            className="size-5 sm:size-4"
+            fill="currentColor"
+            aria-hidden
+          />
         </button>
       </div>
       <SeekGauge key={current.id} playing={playing} />
       <div className="flex items-center gap-2 text-green-900">
         {volume === 0 ? (
-          <VolumeX className="size-5 shrink-0" strokeWidth={1.5} aria-hidden />
+          <VolumeX
+            className="size-7 shrink-0 sm:size-5"
+            strokeWidth={1.5}
+            aria-hidden
+          />
         ) : (
-          <Volume2 className="size-5 shrink-0" strokeWidth={1.5} aria-hidden />
+          <Volume2
+            className="size-7 shrink-0 sm:size-5"
+            strokeWidth={1.5}
+            aria-hidden
+          />
         )}
         <input
           type="range"
@@ -126,7 +153,7 @@ export function MiniPlayer() {
           className={`${UI_STYLES.miniPlayerVolume} flex-1`}
         />
         <span
-          className="w-8 shrink-0 text-right text-xs font-light tabular-nums"
+          className="w-8 shrink-0 text-right text-sm font-light tabular-nums sm:text-xs"
           aria-hidden
         >
           {volume}
