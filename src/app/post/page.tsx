@@ -13,7 +13,7 @@ export default function PostPage() {
       <div className="space-y-1 text-center">
         <h1 className="text-xl font-bold">曲を投稿する</h1>
         <p className={UI_STYLES.hintText}>
-          再生回数<strong>{LIMITS.maxViewCount / 10_000}万回以下しか投稿できないよ！</strong>マイナー曲を布教しよう💃
+          再生回数<strong className="font-bold">{LIMITS.maxViewCount / 10_000}万回以下しか投稿できないよ！</strong>マイナー曲を布教しよう💃
         </p>
       </div>
       <PostForm />
