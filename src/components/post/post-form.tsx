@@ -14,6 +14,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { UI_STYLES } from "@/lib/ui-styles";
 import { cn } from "@/lib/utils";
 import { LIMITS, type CategoryId, type OshiPointId } from "@/lib/constants";
+import { isYoutubeVideoUrl } from "@/lib/youtube-url";
 import { searchCandidates, type Candidate } from "@/lib/dummy-candidates";
 
 export function PostForm() {
@@ -34,7 +35,8 @@ export function PostForm() {
   const youtubeHref = query
     ? `https://www.youtube.com/results?search_query=${encodeURIComponent(query)}`
     : "https://www.youtube.com/";
-  const hasVideo = selectedId !== null || url.trim() !== "";
+  const urlInvalid = url.trim() !== "" && !isYoutubeVideoUrl(url);
+  const hasVideo = selectedId !== null || (url.trim() !== "" && !urlInvalid);
   const canPost = hasVideo && category !== null && oshiPoints.length > 0;
 
   if (posted) {
@@ -92,7 +94,11 @@ export function PostForm() {
           </a>
         </div>
         <div className="relative">
-          {urlFocused ? (
+          {urlInvalid ? (
+            <p id="url-hint" role="alert" className={UI_STYLES.bubbleError}>
+              YouTube の動画の URL を貼ってね
+            </p>
+          ) : urlFocused ? (
             <p id="url-hint" role="status" className={UI_STYLES.bubble}>
               動画タイトルが投稿タイトルに反映するよ
             </p>
@@ -104,6 +110,7 @@ export function PostForm() {
             onChange={(event) => setUrl(event.target.value)}
             onFocus={() => setUrlFocused(true)}
             onBlur={() => setUrlFocused(false)}
+            aria-invalid={urlInvalid}
             aria-describedby="url-hint"
             className={cn(UI_STYLES.textInput, "h-11")} />
         </div>

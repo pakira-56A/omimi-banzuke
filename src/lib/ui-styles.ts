@@ -28,6 +28,9 @@ export const UI_STYLES = {
   // 吹き出し（入力欄の右上に、手前のボタンに被って出す。下向きのしっぽ付き）
   bubble:
     "pointer-events-none absolute -top-10 right-0 z-10 whitespace-nowrap rounded-lg bg-orange-300 px-3 py-1 text-xs font-light text-green-900 after:absolute after:-bottom-[7px] after:right-6 after:size-3 after:rotate-45 after:bg-orange-300 after:content-['']",
+  // 入力エラーの吹き出し（bubble と同じ形で、色だけ赤系）
+  bubbleError:
+    "pointer-events-none absolute -top-10 right-0 z-10 whitespace-nowrap rounded-lg bg-red-100 px-3 py-1 text-xs font-bold text-red-700 after:absolute after:-bottom-[7px] after:right-6 after:size-3 after:rotate-45 after:bg-red-100 after:content-['']",
   // 未入力の必須項目のラベルのハイライト（黄色の背景）
   missing: "rounded bg-yellow-200 px-1",
   // 必須マーク（赤）
