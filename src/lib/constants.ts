@@ -44,3 +44,31 @@ export const MENU_ITEMS = ["利用規約", "プライバシーポリシー", "�
 
 export const SEARCH_EMPTY_MESSAGE = "まだないよ！投稿しよう！";
 export const SEARCH_NEW_POST_LABEL = "自分で曲を投稿";
+
+// 「視聴する」モーダルの文言・選択肢
+export const LISTEN = {
+  buttonLabel: "視聴する",
+  title: "視聴する曲を絞り込む",
+  description: "なにも選ばなければ、すべての曲が対象になるよ",
+  categoryLabel: "部門",
+  oshiLabel: "推しポイント",
+  targetLabel: "対象",
+  orderLabel: "再生順",
+  excludeMine: "自分が投稿した曲を除外する",
+  submitLabel: "再生する",
+  emptyMessage: "該当する曲がないよ",
+  targets: [
+    { id: "all", label: "全投稿曲" },
+    { id: "top5", label: "投票順位TOP5" },
+  ],
+  orders: [
+    { id: "shuffle", label: "シャッフル再生" },
+    { id: "posted", label: "投稿順再生" },
+  ],
+} as const;
+
+export type ListenTargetId = (typeof LISTEN.targets)[number]["id"];
+export type ListenOrderId = (typeof LISTEN.orders)[number]["id"];
+
+// ログイン機能ができるまでの、モックのログインユーザー名
+export const MOCK_LOGIN_USER = "こたつ番長";

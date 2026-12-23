@@ -86,6 +86,12 @@ export const UI_STYLES = {
   // 「自分で曲を投稿」ボタン（オレンジ。ホバー前は影つき・ホバー後は影なし）
   newPostButton:
     `${BUTTON_BASE} mx-auto my-3 flex w-fit items-center rounded-lg bg-orange-400 px-4 py-2 text-sm font-semibold hover:bg-orange-600`,
+  // 視聴モーダルの項目名（深緑の太字の小見出し）
+  listenGroupTitle: "mb-2 text-sm font-bold text-green-900",
+  // 視聴モーダルの注意文（該当曲なし。赤）
+  listenEmpty: "text-sm font-bold text-red-700",
+  // 視聴モーダルの結果文（深緑）
+  listenResult: "text-sm text-green-900",
   // 送信ボタン
   submitButton: "rounded-lg font-semibold",
 } as const;

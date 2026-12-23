@@ -1,9 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import { ListenDialog } from "@/components/ranking/listen-dialog";
 import { OshiFilter } from "@/components/ranking/oshi-filter";
 import { RankingList } from "@/components/ranking/ranking-list";
-import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { UI_STYLES } from "@/lib/ui-styles";
 import { CATEGORIES, type OshiPointId } from "@/lib/constants";
@@ -25,10 +25,8 @@ export function RankingBoard({ songs }: { songs: Song[] }) {
 
       <OshiFilter value={oshiPoints} onChange={setOshiPoints} />
 
-      {/* 再生は未実装。モックではボタンだけ置く */}
-      <div className="flex flex-wrap gap-2">
-        <Button className={UI_STYLES.primaryButton}>ここに出てる曲を流す</Button>
-        <Button variant="outline" className={UI_STYLES.secondaryButton}>全曲シャッフル</Button>
+      <div className="flex flex-wrap items-center gap-2">
+        <ListenDialog songs={songs} />
       </div>
 
       {CATEGORIES.map((category) => (
