@@ -90,135 +90,143 @@ export function PostForm() {
 
   return (
     <div className="space-y-4">
-      <section
-        className={cn(
-          UI_STYLES.sectionBox,
-          searchSectionLocked && UI_STYLES.sectionDisabled,
-        )}
-        inert={searchSectionLocked}
-      >
-        <h2 className="text-lg font-bold">
-          <span className={cn(!hasVideo && UI_STYLES.missing)}>
-            YouTubeで探して投稿するなら
-          </span>
-        </h2>
-        <SearchForm
-          keyword={keyword}
-          remaining={remaining}
-          onKeywordChange={setKeyword}
-          onSearch={() => {
-            setRemaining((value) => value - 1);
-            setCandidates(searchCandidates(keyword));
-            setSelectedId(null);
-            setSearched(true);
-          }}
-        />
-        {candidates.length > 0 ? (
-          <>
-            <p className="text-sm text-foreground/75">
-              動画タイトルが投稿タイトルに反映されるよ
-            </p>
-            <CandidateList
-              candidates={candidates}
-              selectedId={selectedId}
-              onSelect={setSelectedId}
-            />
-          </>
-        ) : null}
-        {searched && candidates.length === 0 ? (
-          <p className="text-sm text-foreground/75">
-            再生回数300万回以下では見つからなかった。URLを入力する方法でも投稿できるよ
-          </p>
-        ) : null}
-      </section>
-
-      <p
-        className={cn(
-          "-my-2 text-center text-sm font-light text-foreground/75",
-          (searchSectionLocked || urlSectionLocked) && "opacity-40",
-        )}
-      >
-        または
-      </p>
-
-      <section
-        className={cn(
-          UI_STYLES.sectionBox,
-          urlSectionLocked && UI_STYLES.sectionDisabled,
-        )}
-        inert={urlSectionLocked}
-      >
-        <h2 className="text-lg font-bold">
-          <span className={cn(!hasVideo && UI_STYLES.missing)}>
-            YouTubeのURLで投稿するなら
-          </span>
-        </h2>
-        <div
+      <div className="flex flex-col gap-4 md:flex-row md:items-stretch">
+        <section
           className={cn(
-            "flex flex-wrap items-center gap-3",
-            urlDone && UI_STYLES.sectionDisabled,
+            UI_STYLES.sectionBox,
+            "md:min-w-0 md:flex-1",
+            searchSectionLocked && UI_STYLES.sectionDisabled,
           )}
-          inert={urlDone}
+          inert={searchSectionLocked}
         >
-          <a
-            href={youtubeHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={cn(buttonVariants(), UI_STYLES.youtubeButton)}
-            aria-label="YouTube で探す（別のタブで開く）"
-          >
-            <Image src="/yt-logo-white.png" alt="" width={84} height={28} />
-            <ExternalLinkIcon aria-hidden="true" />
-          </a>
-          <p className={UI_STYLES.hintText}>URL をコピーして貼ってね</p>
-        </div>
-        <div className="relative">
-          {urlInvalid ? (
-            <p id="url-hint" role="alert" className={UI_STYLES.bubbleError}>
-              YouTube の動画の URL を貼ってね
-            </p>
-          ) : urlOver ? (
-            <p id="url-hint" role="alert" className={UI_STYLES.bubbleError}>
-              300万回以上再生されてる有名曲やから、投稿できへんわｺﾞﾒﾝ
-            </p>
-          ) : urlChecking ? (
-            <p id="url-hint" role="status" className={UI_STYLES.bubble}>
-              再生回数を確認中…
-            </p>
-          ) : urlFocused ? (
-            <p id="url-hint" role="status" className={UI_STYLES.bubble}>
-              動画タイトルが投稿タイトルに反映するよ
-            </p>
-          ) : null}
-          <Input
-            id="url"
-            value={url}
-            placeholder="https://www.youtube.com/watch?v=..."
-            onChange={(event) => setUrl(event.target.value)}
-            onFocus={() => setUrlFocused(true)}
-            onBlur={() => {
-              setUrlFocused(false);
-              setUrl(stripStartTime(url));
+          <h2 className="text-lg font-bold">
+            <span className={cn(!hasVideo && UI_STYLES.missing)}>
+              YouTubeで探して投稿するなら
+            </span>
+          </h2>
+          <SearchForm
+            keyword={keyword}
+            remaining={remaining}
+            onKeywordChange={setKeyword}
+            onSearch={() => {
+              setRemaining((value) => value - 1);
+              setCandidates(searchCandidates(keyword));
+              setSelectedId(null);
+              setSearched(true);
             }}
-            aria-invalid={urlInvalid || urlOver}
-            aria-describedby="url-hint"
-            className={cn(UI_STYLES.textInput, UI_STYLES.inputWithClear, "h-11")}
           />
-          {url !== "" ? (
-            <button
-              type="button"
-              aria-label="URLを消す"
-              className={UI_STYLES.clearButton}
-              onClick={() => {
-                setUrl("");
-                setChecked(null);
-              }}
-            >
-              <XIcon aria-hidden="true" className="size-4" />
-            </button>
+          {candidates.length > 0 ? (
+            <>
+              <p className="text-sm text-foreground/75">
+                動画タイトルが投稿タイトルに反映されるよ
+              </p>
+              <CandidateList
+                candidates={candidates}
+                selectedId={selectedId}
+                onSelect={setSelectedId}
+              />
+            </>
           ) : null}
-        </div>
-      </section>
+          {searched && candidates.length === 0 ? (
+            <p className="text-sm text-foreground/75">
+              再生回数300万回以下では見つからなかった。URLを入力する方法でも投稿できるよ
+            </p>
+          ) : null}
+        </section>
+
+        <p
+          className={cn(
+            "-my-2 text-center text-sm font-light text-foreground/75 md:my-0 md:flex md:flex-none md:items-center",
+            (searchSectionLocked || urlSectionLocked) && "opacity-40",
+          )}
+        >
+          or
+        </p>
+
+        <section
+          className={cn(
+            UI_STYLES.sectionBox,
+            "md:min-w-0 md:flex-1",
+            urlSectionLocked && UI_STYLES.sectionDisabled,
+          )}
+          inert={urlSectionLocked}
+        >
+          <h2 className="text-lg font-bold">
+            <span className={cn(!hasVideo && UI_STYLES.missing)}>
+              YouTubeのURLで投稿するなら
+            </span>
+          </h2>
+          <div
+            className={cn(
+              "flex flex-wrap items-center gap-3",
+              urlDone && UI_STYLES.sectionDisabled,
+            )}
+            inert={urlDone}
+          >
+            <a
+              href={youtubeHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={cn(buttonVariants(), UI_STYLES.youtubeButton)}
+              aria-label="YouTube で探す（別のタブで開く）"
+            >
+              <Image src="/yt-logo-white.png" alt="" width={84} height={28} />
+              <ExternalLinkIcon aria-hidden="true" />
+            </a>
+            <p className={UI_STYLES.hintText}>URL をコピーして貼ってね</p>
+          </div>
+          <div className="relative">
+            {urlInvalid ? (
+              <p id="url-hint" role="alert" className={UI_STYLES.bubbleError}>
+                YouTube の動画の URL を貼ってね
+              </p>
+            ) : urlOver ? (
+              <p id="url-hint" role="alert" className={UI_STYLES.bubbleError}>
+                300万回以上再生されてる有名曲やから、投稿できへんわｺﾞﾒﾝ
+              </p>
+            ) : urlChecking ? (
+              <p id="url-hint" role="status" className={UI_STYLES.bubble}>
+                再生回数を確認中…
+              </p>
+            ) : urlFocused ? (
+              <p id="url-hint" role="status" className={UI_STYLES.bubble}>
+                動画タイトルが投稿タイトルに反映するよ
+              </p>
+            ) : null}
+            <Input
+              id="url"
+              value={url}
+              placeholder="https://www.youtube.com/watch?v=..."
+              onChange={(event) => setUrl(event.target.value)}
+              onFocus={() => setUrlFocused(true)}
+              onBlur={() => {
+                setUrlFocused(false);
+                setUrl(stripStartTime(url));
+              }}
+              aria-invalid={urlInvalid || urlOver}
+              aria-describedby="url-hint"
+              className={cn(
+                UI_STYLES.textInput,
+                UI_STYLES.inputWithClear,
+                "h-11",
+              )}
+            />
+            {url !== "" ? (
+              <button
+                type="button"
+                aria-label="URLを消す"
+                className={UI_STYLES.clearButton}
+                onClick={() => {
+                  setUrl("");
+                  setChecked(null);
+                }}
+              >
+                <XIcon aria-hidden="true" className="size-4" />
+              </button>
+            ) : null}
+          </div>
+        </section>
+      </div>
 
       <section className={UI_STYLES.sectionBox}>
         <div className="space-y-1">
