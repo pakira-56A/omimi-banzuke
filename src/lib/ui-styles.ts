@@ -12,6 +12,8 @@ export const UI_STYLES = {
   // Google ログインのボタン（白い丸ボタン・影つき・ホバーでオレンジ枠）
   googleLoginButton:
     "h-8 gap-1 rounded-full border border-input bg-white px-3 font-semibold text-gray-400 drop-shadow-md hover:border-orange-500 hover:bg-white hover:drop-shadow-none",
+  // 検索フォーム全体（あるある神経衰弱と同じく横長にせず、入力欄＋ボタンで 11rem 程度。ヘッダー内では中央寄せ）
+  searchRoot: "relative flex w-44 min-w-0 gap-0.5",
   // 検索フォームの入力欄（選択中は枠より薄い色の輪・ピンクの枠・深緑の太字）
   searchInput:
     "h-8 w-full rounded-md border-pink-300 focus-visible:border-pink-300 focus-visible:ring-pink-200 pl-2 text-green-900 font-bold shadow-none placeholder:text-xs placeholder:font-normal placeholder:text-gray-400",

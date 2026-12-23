@@ -61,7 +61,7 @@ export function HeaderSearch({ titles }: { titles: Suggestion[] }) {
   };
 
   return (
-    <div ref={rootRef} role="search" className="relative flex min-w-0 flex-1 gap-0.5">
+    <div ref={rootRef} role="search" className={UI_STYLES.searchRoot}>
       <Input
         type="search"
         role="combobox"
