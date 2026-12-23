@@ -13,7 +13,7 @@ export const UI_STYLES = {
     "cursor-pointer bg-orange-400 text-white shadow-md hover:bg-orange-600 hover:shadow-none",
   // YouTube へ遷移するボタン（YouTube の赤。ホバーの動きは primaryButton と同じ）
   youtubeButton:
-    "cursor-pointer bg-[#ff0000] text-white shadow-md hover:bg-[#cc0000] hover:shadow-none",
+    "cursor-pointer bg-[#ff4d4d] text-white shadow-md hover:bg-[#ff0000] hover:shadow-none",
   // ヘッダーの検索ボタン（ピンク）。ホバーの動きは primaryButton と同じ
   headerButton:
     "cursor-pointer bg-pink-400 text-white shadow-md hover:bg-pink-600 hover:shadow-none",
