@@ -2,7 +2,8 @@
 
 import { ExternalLinkIcon, XIcon } from "lucide-react";
 import Image from "next/image";
-import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { toast } from "sonner";
 import { useEffect, useState } from "react";
 import { CandidateList } from "@/components/post/candidate-list";
 import { CategoryPicker } from "@/components/post/category-picker";
@@ -14,7 +15,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { UI_STYLES } from "@/lib/ui-styles";
 import { cn } from "@/lib/utils";
-import { LIMITS, type CategoryId, type OshiPointId } from "@/lib/constants";
+import { LIMITS, MOCK_LOGIN_USER, POSTED_MESSAGE, type CategoryId, type OshiPointId } from "@/lib/constants";
 import {
   extractVideoId,
   isYoutubeVideoUrl,
@@ -37,7 +38,7 @@ export function PostForm() {
   const [comment, setComment] = useState("");
   const [category, setCategory] = useState<CategoryId | null>(null);
   const [oshiPoints, setOshiPoints] = useState<OshiPointId[]>([]);
-  const [posted, setPosted] = useState(false);
+  const router = useRouter();
   const [urlFocused, setUrlFocused] = useState(false);
   const [searched, setSearched] = useState(false);
   const [checked, setChecked] = useState<{ url: string; count: number } | null>(
@@ -74,19 +75,6 @@ export function PostForm() {
       cancelled = true;
     };
   }, [urlTrimmed]);
-
-  if (posted) {
-    return (
-      <div className="space-y-4">
-        <p className="font-medium">
-          投稿した（モックなので、実際には保存していない）。
-        </p>
-        <Link href="/" className="inline-flex min-h-11 items-center underline">
-          番付を見る
-        </Link>
-      </div>
-    );
-  }
 
   return (
     <div className="space-y-4">
@@ -277,7 +265,10 @@ export function PostForm() {
             "min-h-11 px-6",
           )}
           disabled={!canPost}
-          onClick={() => setPosted(true)}
+          onClick={() => {
+            toast.success(POSTED_MESSAGE);
+            router.push(`/users/${encodeURIComponent(MOCK_LOGIN_USER)}`);
+          }}
         >
           この曲を投稿する
         </Button>

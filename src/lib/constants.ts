@@ -88,3 +88,6 @@ export const PLAYER = {
   seek: "再生位置",
   close: "再生を終了",
 } as const;
+
+// 投稿できたときのフラッシュメッセージ
+export const POSTED_MESSAGE = "投稿できたよ！";

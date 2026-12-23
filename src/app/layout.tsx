@@ -5,6 +5,7 @@ import { PlayerProvider } from "@/components/player/player-provider";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { APP_NAME } from "@/lib/constants";
+import { Toaster } from "sonner";
 import "./globals.css";
 import { Geist } from "next/font/google";
 import { cn } from "@/lib/utils";
@@ -25,6 +26,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             {children}
             <SiteFooter />
             <MiniPlayer />
+            <Toaster position="top-right" richColors />
           </PlayerProvider>
         </MockAuthProvider>
       </body>
