@@ -123,7 +123,7 @@ export function PostForm() {
               <CandidateList
                 candidates={candidates}
                 selectedId={selectedId}
-                onSelect={setSelectedId}
+                onSelect={(id) => setSelectedId(id === selectedId ? null : id)}
               />
             </>
           ) : null}
@@ -258,7 +258,7 @@ export function PostForm() {
               placeholder="なんでリピートしちゃうのか...一言で！"
               maxLength={LIMITS.oshiCommentMaxLength}
               onChange={(event) => setComment(event.target.value)}
-              className={cn(UI_STYLES.textInput, "min-h-24 pb-7")}
+              className={cn(UI_STYLES.textInput, "min-h-[4.5rem] pb-7")}
             />
             <p className={cn(UI_STYLES.counter, "tabular-nums")}>
               {comment.length} / {LIMITS.oshiCommentMaxLength}
