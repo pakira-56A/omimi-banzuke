@@ -128,7 +128,7 @@ export function PostForm() {
             href={youtubeHref}
             target="_blank"
             rel="noopener noreferrer"
-            className={cn(buttonVariants(), UI_STYLES.youtubeButton, "min-h-11 gap-1 px-3")}
+            className={cn(buttonVariants(), UI_STYLES.youtubeButton, "min-h-11 gap-0 pl-0 pr-3")}
             aria-label="YouTube で探す（別のタブで開く）"
           >
             <Image src="/yt-logo-white.png" alt="" width={84} height={28} />
