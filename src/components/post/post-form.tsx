@@ -134,7 +134,7 @@ export function PostForm() {
 
       <p
         className={cn(
-          "text-center text-sm font-bold text-foreground/75",
+          "-my-2 text-center text-sm font-light text-foreground/75",
           (searchSectionLocked || urlSectionLocked) && "opacity-40",
         )}
       >
@@ -259,7 +259,7 @@ export function PostForm() {
         </div>
       </section>
 
-      <div className="space-y-2">
+      <div className="flex justify-end">
         <Button
           className={cn(
             UI_STYLES.primaryButton,
