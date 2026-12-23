@@ -1,2 +1,5 @@
 # push の前に、CI と同じ確認を手元で回す
 npm run check
+
+# ui-styles.ts を rails-toolbox へコピーし忘れていないか
+scripts/check-web-ui-sync.sh
