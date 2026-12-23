@@ -94,7 +94,7 @@ export function PostForm() {
         />
         {candidates.length > 0 ? <CandidateList candidates={candidates} selectedId={selectedId} onSelect={setSelectedId} /> : null}
         {searched && candidates.length === 0 ? (
-          <p className="text-sm text-foreground/75">見つからなかった。下の「URLを貼って投稿」なら投稿できる。</p>
+          <p className="text-sm text-foreground/75">再生回数300万回以下では見つからなかった。URLを入力する方法でも投稿できるよ</p>
         ) : null}
       </section>
 

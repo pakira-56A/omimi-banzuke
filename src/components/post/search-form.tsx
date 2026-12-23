@@ -46,7 +46,7 @@ export function SearchForm({ artist, song, remaining, onArtistChange, onSongChan
         </div>
       </div>
       <Button className={cn(UI_STYLES.primaryButton, UI_STYLES.searchButton, "min-h-11 px-6")} disabled={!canSearch} onClick={onSearch}>
-        検索(残り{remaining}回)
+        検索（残り{remaining}回）
       </Button>
       {remaining === 0 ? (
         <p className="text-sm text-destructive">今日の探せる回数を使い切った。下の「URLを貼る」なら、回数に関係なく投稿できる。</p>
