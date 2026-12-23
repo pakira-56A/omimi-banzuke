@@ -168,10 +168,12 @@ export const UI_STYLES = {
   detailPage: "w-full flex-1 bg-amber-100",
   detailInner: "mx-auto flex w-full max-w-3xl flex-col gap-4 px-4 py-6",
   // 曲情報の白い枠
-  detailCard: "flex flex-col gap-4 rounded-lg border border-green-900/20 bg-white p-4",
+  detailCard:
+    "flex flex-col gap-4 rounded-lg border border-green-900/20 bg-white p-4",
   detailBadgeRow: "flex flex-wrap items-center gap-2",
   // 部門バッジ（深緑地・白文字）
-  detailCategoryBadge: "rounded-full bg-green-900 px-3 py-0.5 text-xs font-bold text-white",
+  detailCategoryBadge:
+    "rounded-full bg-green-900 px-3 py-0.5 text-xs font-bold text-white",
   detailTitle: "text-xl font-bold text-green-900",
   // サムネイルを横いっぱい・16:9にする（thumbButton の上書き）
   thumbDetail: "order-none sm:w-full",
@@ -180,7 +182,7 @@ export const UI_STYLES = {
   detailActions: "grid grid-cols-3 gap-2",
   // 詳細画面の操作ボタン共通（白地・色枠・ホバーで背景色・文字白に反転。アイコンは文字色に追従）
   detailActionBase:
-    "inline-flex cursor-pointer items-center justify-center gap-1 rounded-lg border bg-white px-1 py-2 text-sm font-bold hover:text-white",
+    "group inline-flex cursor-pointer items-center justify-center gap-1 rounded-lg border bg-white px-1 py-2 text-sm font-bold hover:text-white",
   detailActionFavorite: "border-pink-500 text-pink-500 hover:bg-pink-500",
   detailActionVote: "border-orange-500 text-orange-500 hover:bg-orange-500",
   // Xシェア（詳細用）：グレー枠、ホバーでグレー背景に反転（ロゴは group-hover で白に差し替え）
@@ -188,7 +190,8 @@ export const UI_STYLES = {
     "group inline-flex cursor-pointer items-center justify-center rounded-lg border border-gray-400 bg-white px-1 py-2 hover:bg-gray-600",
   detailActionIcon: "size-4",
   // 通報セクション（薄いクリーム地・枠線）
-  reportBox: "flex flex-col gap-2 rounded-lg border border-orange-200 bg-orange-50 p-3",
+  reportBox:
+    "flex flex-col gap-2 rounded-lg border border-orange-200 bg-orange-50 p-3",
   reportText: "text-xs text-gray-600",
   reportButton:
     "w-full cursor-pointer gap-1 border-gray-300 bg-white text-gray-600 hover:bg-gray-100 hover:text-gray-700",
