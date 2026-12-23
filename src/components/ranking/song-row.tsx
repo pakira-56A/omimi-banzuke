@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { PosterLink } from "@/components/common/poster-link";
 import { UserAvatar } from "@/components/common/user-avatar";
 import { FavoriteCount } from "@/components/ranking/favorite-count";
 import { SongThumbnailButton } from "@/components/ranking/song-thumbnail-button";
@@ -6,7 +7,6 @@ import { SongActions } from "@/components/ranking/song-actions";
 import { SongCard } from "@/components/ranking/song-card";
 import { CardContent } from "@/components/ui/card";
 import { OSHI_POINTS, RANKING_TEXT } from "@/lib/constants";
-import { userPath } from "@/lib/user-path";
 import type { RowVariant, Song } from "@/lib/songs";
 import { UI_STYLES } from "@/lib/ui-styles";
 
@@ -62,16 +62,13 @@ export function SongRow({
             <div className={UI_STYLES.songFooter}>
               <p className={UI_STYLES.byline}>
                 by{" "}
-                <Link
-                  href={userPath(song.postedBy)}
-                  className={UI_STYLES.userLink}
-                >
+                <PosterLink name={song.postedBy}>
                   <UserAvatar
                     name={song.postedBy}
                     iconUrl={song.postedByIconUrl}
                   />
                   {song.postedBy}
-                </Link>
+                </PosterLink>
               </p>
               {actions}
             </div>

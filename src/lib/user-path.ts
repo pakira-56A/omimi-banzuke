@@ -1,4 +1,10 @@
-// 投稿者の投稿一覧ページのパス。モックでは投稿者名で引く（本実装でユーザー ID に変える）
+import { getUserIdByName } from "@/lib/mock-users";
+
+// 投稿者の投稿一覧ページのパス。URL は名前でなくユーザーID（名前を変えてもシェアしたリンクが切れない）
 export function userPath(name: string): string {
-  return `/users/${encodeURIComponent(name)}`;
+  return userPathById(getUserIdByName(name) ?? "");
+}
+
+export function userPathById(id: string): string {
+  return `/users/${encodeURIComponent(id)}`;
 }
