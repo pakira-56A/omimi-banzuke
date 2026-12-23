@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { POST_FORM } from "@/lib/constants";
 import { UI_STYLES } from "@/lib/ui-styles";
 import { cn } from "@/lib/utils";
 
@@ -17,27 +18,27 @@ export function SearchForm({ keyword, remaining, notFound, onKeywordChange, onSe
     <div className="relative space-y-4">
       {remaining === 0 ? (
         <p role="alert" className={cn(UI_STYLES.bubbleError, "-top-14")}>
-          今日の探せる回数を使い切ったよ。
+          {POST_FORM.searchUsedUp[0]}
           <br />
-          URLを貼る方法なら投稿できるよ
+          {POST_FORM.searchUsedUp[1]}
         </p>
       ) : notFound ? (
         <p role="status" className={cn(UI_STYLES.bubble, "-top-14")}>
-          再生回数300万回以下では見つからなかった。
+          {POST_FORM.searchNotFound[0]}
           <br />
-          隣のURL指定する方法でも投稿できるよ
+          {POST_FORM.searchNotFound[1]}
         </p>
       ) : null}
       <Input
-        aria-label="曲名・歌手名"
+        aria-label={POST_FORM.searchPlaceholder}
         value={keyword}
-        placeholder="曲名・歌手名"
+        placeholder={POST_FORM.searchPlaceholder}
         onChange={(event) => onKeywordChange(event.target.value)}
         className={cn(UI_STYLES.textInput, "h-11")}
       />
       <div>
         <Button className={cn(UI_STYLES.primaryButton, UI_STYLES.searchButton, "min-h-11 px-6")} disabled={!canSearch} onClick={onSearch}>
-          探す（残り{remaining}回）
+          {POST_FORM.searchButton(remaining)}
         </Button>
       </div>
     </div>

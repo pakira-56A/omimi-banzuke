@@ -28,6 +28,13 @@ export function extractVideoId(input: string): string {
   return url.pathname.split("/")[2] ?? "";
 }
 
+// YouTube の検索結果の URL（キーワードが空ならトップページ）
+export function youtubeSearchUrl(query: string): string {
+  return query
+    ? `https://www.youtube.com/results?search_query=${encodeURIComponent(query)}`
+    : "https://www.youtube.com/";
+}
+
 // サムネイル画像の URL（動画 ID から作る）
 export function thumbnailUrl(videoId: string): string {
   return `https://i.ytimg.com/vi/${videoId}/mqdefault.jpg`;

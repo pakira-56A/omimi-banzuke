@@ -5,11 +5,10 @@ import { useState } from "react";
 import { toast } from "sonner";
 import { DeleteButton } from "@/components/song-detail/delete-button";
 import { PostFields } from "@/components/post/post-fields";
-import { Button } from "@/components/ui/button";
+import { SubmitButton } from "@/components/post/submit-button";
 import { POST_EDIT, type CategoryId, type OshiPointId } from "@/lib/constants";
 import { getSongById } from "@/lib/dummy-songs";
 import { UI_STYLES } from "@/lib/ui-styles";
-import { cn } from "@/lib/utils";
 import { thumbnailUrl } from "@/lib/youtube-url";
 
 const DEFAULT_SONG_ID = "s01";
@@ -42,8 +41,7 @@ export function PostEditForm() {
       />
       <div className="flex items-center justify-between gap-2">
         <DeleteButton />
-        <Button
-          className={cn(UI_STYLES.primaryButton, UI_STYLES.submitButton, "min-h-11 px-6")}
+        <SubmitButton
           disabled={category === null || oshiPoints.length === 0}
           onClick={() => {
             toast.success(POST_EDIT.updatedMessage);
@@ -51,7 +49,7 @@ export function PostEditForm() {
           }}
         >
           {POST_EDIT.submit}
-        </Button>
+        </SubmitButton>
       </div>
     </>
   );

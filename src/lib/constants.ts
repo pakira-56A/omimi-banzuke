@@ -127,6 +127,36 @@ export const PLAYER = {
 // 投稿できたときのフラッシュメッセージ
 export const POSTED_MESSAGE = "投稿できたよ！";
 
+// 投稿画面（/post/create）と編集画面の入力欄の文言
+export const POST_FORM = {
+  categoryLabel: "これを聞くと何が出る？",
+  oshiLabel: "これのどこ推し？",
+  commentLabel: "推し文",
+  commentPlaceholder: "なんでリピートしちゃうのか...一言で！",
+  searchHeading: "YouTubeで探して投稿するなら",
+  searchTitleNote: "動画タイトルが投稿タイトルに反映されるよ",
+  searchPlaceholder: "曲名・歌手名",
+  searchButton: (remaining: number) => `探す（残り${remaining}回）`,
+  searchUsedUp: ["今日の探せる回数を使い切ったよ。", "URLを貼る方法なら投稿できるよ"],
+  searchNotFound: ["再生回数300万回以下では見つからなかった。", "隣のURL指定する方法でも投稿できるよ"],
+  candidatesLabel: "見つかった動画",
+  candidatePlayerBox: "再生の小窓",
+  candidateViews: (count: number) => `再生 ${count.toLocaleString("ja-JP")}回`,
+  candidateSelected: "この動画を選んでいる",
+  candidateSelect: "この動画を選ぶ",
+  or: "or",
+  urlHeading: "YouTubeのURLで投稿するなら",
+  youtubeLinkLabel: "YouTube で探す（別のタブで開く）",
+  urlPasteHint: "URL をコピーして貼ってね",
+  urlPlaceholder: "https://www.youtube.com/watch?v=...",
+  urlInvalid: "YouTube の動画の URL を貼ってね",
+  urlOver: "300万回以上再生されてる有名曲やから、投稿できへんわｺﾞﾒﾝ",
+  urlChecking: "再生回数を確認中…",
+  urlTitleNote: "動画タイトルが投稿タイトルに反映するよ",
+  urlClear: "URLを消す",
+  submit: "この曲を投稿する",
+} as const;
+
 // モック用の1曲の長さ（秒）。本実装では YouTube の動画情報に差し替える
 export const MOCK_SONG_SECONDS = 200;
 

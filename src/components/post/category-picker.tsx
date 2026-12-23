@@ -1,6 +1,6 @@
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { UI_STYLES } from "@/lib/ui-styles";
-import { CATEGORIES, type CategoryId } from "@/lib/constants";
+import { CATEGORIES, POST_FORM, type CategoryId } from "@/lib/constants";
 
 type Props = {
   value: CategoryId | null;
@@ -13,7 +13,7 @@ export function CategoryPicker({ value, onChange }: Props) {
       variant="outline"
       value={value ? [value] : []}
       onValueChange={(next) => onChange((next[0] as CategoryId | undefined) ?? null)}
-      aria-label="これを聞くと何が出る？"
+      aria-label={POST_FORM.categoryLabel}
       className="flex-nowrap gap-1 sm:flex-wrap sm:gap-2"
     >
       {CATEGORIES.map((category) => (

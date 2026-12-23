@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { LIMITS } from "@/lib/constants";
+import { LIMITS, POST_FORM } from "@/lib/constants";
 import type { Candidate } from "@/lib/dummy-candidates";
 
 type Props = {
@@ -11,7 +11,7 @@ type Props = {
 
 export function CandidateList({ candidates, selectedId, onSelect }: Props) {
   return (
-    <ul className="space-y-3" aria-label="見つかった動画">
+    <ul className="space-y-3" aria-label={POST_FORM.candidatesLabel}>
       {candidates.map((candidate) => {
         const selected = candidate.id === selectedId;
         return (
@@ -23,19 +23,19 @@ export function CandidateList({ candidates, selectedId, onSelect }: Props) {
                   className="flex shrink-0 items-center justify-center bg-muted text-sm text-foreground/75"
                   style={{ width: LIMITS.playerSizePx, height: LIMITS.playerSizePx }}
                 >
-                  再生の小窓
+                  {POST_FORM.candidatePlayerBox}
                 </div>
                 <div className="min-w-0 flex-1 space-y-1">
                   <h3 className="font-medium break-words">{candidate.title}</h3>
                   <p className="text-sm text-foreground/75">{candidate.channel}</p>
-                  <p className="text-sm text-foreground/75 tabular-nums">再生 {candidate.viewCount.toLocaleString("ja-JP")}回</p>
+                  <p className="text-sm text-foreground/75 tabular-nums">{POST_FORM.candidateViews(candidate.viewCount)}</p>
                   <Button
                     variant={selected ? "secondary" : "outline"}
                     className="mt-2 min-h-11"
                     aria-pressed={selected}
                     onClick={() => onSelect(candidate.id)}
                   >
-                    {selected ? "この動画を選んでいる" : "この動画を選ぶ"}
+                    {selected ? POST_FORM.candidateSelected : POST_FORM.candidateSelect}
                   </Button>
                 </div>
               </CardContent>
