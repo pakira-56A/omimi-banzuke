@@ -35,7 +35,11 @@ export const FOOTER_NAV = [
   { id: "mypage", emoji: "👤", label: "マイページ", href: null },
 ] as const;
 
-export const MENU_ITEMS = ["利用規約", "プライバシーポリシー", "ログアウト"] as const;
+export const MENU_ITEMS = [
+  "利用規約",
+  "プライバシーポリシー",
+  "ログアウト",
+] as const;
 
 export const SEARCH_EMPTY_MESSAGE = "まだないよ！投稿しよう！";
 export const SEARCH_NEW_POST_LABEL = "自分で曲を投稿";
@@ -81,5 +85,6 @@ export const PLAYER = {
   prev: "前の曲",
   next: "次の曲",
   volume: "音量",
+  seek: "再生位置",
   close: "再生を終了",
 } as const;

@@ -10,9 +10,36 @@ import {
   VolumeX,
   X,
 } from "lucide-react";
+import { useEffect, useState } from "react";
 import { usePlayer } from "@/components/player/player-provider";
 import { PLAYER } from "@/lib/constants";
 import { UI_STYLES } from "@/lib/ui-styles";
+
+// モック：再生中は1秒ごとに進む。本実装で YouTube の再生位置に差し替える。
+const MOCK_SONG_SECONDS = 200;
+
+function SeekGauge({ playing }: { playing: boolean }) {
+  const [seconds, setSeconds] = useState(0);
+  useEffect(() => {
+    if (!playing) return;
+    const timer = setInterval(
+      () => setSeconds((prev) => Math.min(prev + 1, MOCK_SONG_SECONDS)),
+      1000,
+    );
+    return () => clearInterval(timer);
+  }, [playing]);
+  return (
+    <input
+      type="range"
+      min={0}
+      max={MOCK_SONG_SECONDS}
+      value={seconds}
+      aria-label={PLAYER.seek}
+      onChange={(e) => setSeconds(Number(e.target.value))}
+      className={UI_STYLES.miniPlayerVolume}
+    />
+  );
+}
 
 export function MiniPlayer() {
   const { current, playing, volume, toggle, next, prev, setVolume, stop } =
@@ -64,7 +91,8 @@ export function MiniPlayer() {
           <SkipForward className="size-4" fill="currentColor" aria-hidden />
         </button>
       </div>
-      <div className="flex items-center gap-2 text-orange-600">
+      <SeekGauge key={current.id} playing={playing} />
+      <div className="flex items-center gap-2 text-white">
         {volume === 0 ? (
           <VolumeX className="size-5 shrink-0" aria-hidden />
         ) : (

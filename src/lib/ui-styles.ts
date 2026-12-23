@@ -16,14 +16,11 @@ export const UI_STYLES = {
   searchInput:
     "h-8 w-full rounded-md border-pink-300 focus-visible:border-pink-300 focus-visible:ring-pink-200 pl-2 text-green-900 font-bold shadow-none placeholder:text-xs placeholder:font-normal placeholder:text-gray-400",
   // 投稿フォームのボタン（入力欄の枠と同じオレンジ）。ホバー前は影つき＋少し薄い、ホバー後は影なし＋濃い
-  primaryButton:
-    `${BUTTON_BASE} bg-orange-400 hover:bg-orange-600`,
+  primaryButton: `${BUTTON_BASE} bg-orange-400 hover:bg-orange-600`,
   // YouTube へ遷移するボタン（YouTube の赤＋白ロゴ＋外部リンクアイコン。素材は templates/assets/youtube-brand。余白もここに含む）
-  youtubeButton:
-    `${BUTTON_BASE} min-h-11 gap-0 bg-[#ff4d4d] pl-0 pr-2 hover:bg-[#ff0000]`,
+  youtubeButton: `${BUTTON_BASE} min-h-11 gap-0 bg-[#ff4d4d] pl-0 pr-2 hover:bg-[#ff0000]`,
   // ヘッダーの検索ボタン（ピンク）。ホバーの動きは primaryButton と同じ
-  headerButton:
-    `${BUTTON_BASE} bg-pink-400 hover:bg-pink-600`,
+  headerButton: `${BUTTON_BASE} bg-pink-400 hover:bg-pink-600`,
   // 検索ボタン
   searchButton: "h-8 px-3",
   // 入力フォームの入力欄（選択中は枠より薄い色の輪・オレンジの太枠・深緑の太字・影なし）
@@ -36,7 +33,8 @@ export const UI_STYLES = {
   // 入力欄の名前（オレンジの小さい文字）
   formLabel: "block text-xs font-bold text-orange-600",
   // 入力欄の文字数表示（グレー・入力欄の右下に重ねる）
-  counter: "pointer-events-none absolute bottom-2 right-3 text-xs text-gray-400",
+  counter:
+    "pointer-events-none absolute bottom-2 right-3 text-xs text-gray-400",
   // 吹き出し（入力欄の右上に、手前のボタンに被って出す。下向きのしっぽ付き）
   bubble: `${BUBBLE_BASE} bg-orange-300 font-light text-green-900 after:bg-orange-300`,
   // 入力エラーの吹き出し（bubble と同じ形で、色だけ赤系）
@@ -69,7 +67,8 @@ export const UI_STYLES = {
   // ランキングの1曲の枠（オレンジの細枠）
   songCard: "bg-white",
   // 順位の数字（オレンジ）
-  rankNumber: "order-1 w-7 sm:order-none shrink-0 text-center text-lg font-bold tabular-nums text-orange-600",
+  rankNumber:
+    "order-1 w-7 sm:order-none shrink-0 text-center text-lg font-bold tabular-nums text-orange-600",
   // 曲名（深緑の太字）
   songTitle: "line-clamp-2 font-bold break-words text-green-900",
   // 「by アイコン 名前」の投稿者表示
@@ -80,46 +79,52 @@ export const UI_STYLES = {
   oshiList: "flex flex-wrap justify-end gap-1 sm:justify-start",
   byline: "flex items-center gap-1 text-xs font-light text-green-900",
   // 投稿者のアイコン（丸・画像が無いときは頭文字）
-  avatar: "flex size-5 shrink-0 items-center justify-center overflow-hidden rounded-full bg-orange-300 text-[10px] font-bold text-white",
+  avatar:
+    "flex size-5 shrink-0 items-center justify-center overflow-hidden rounded-full bg-orange-300 text-[10px] font-bold text-white",
   // 票数（ピンク）
-  votes: "order-2 ml-auto shrink-0 sm:order-none sm:ml-0 text-sm font-bold tabular-nums text-pink-500",
+  votes:
+    "order-2 ml-auto shrink-0 sm:order-none sm:ml-0 text-sm font-bold tabular-nums text-pink-500",
   // 推しポイントの小さいバッジ
   badge: "bg-green-100 text-green-900",
   // 副ボタン（白地・オレンジ枠）
   secondaryButton:
     "cursor-pointer border-orange-300 bg-white text-orange-600 shadow-md hover:bg-orange-50 hover:text-orange-600 hover:shadow-none",
   // ヘッダー検索の候補リスト（白・角丸・影つき。入力欄の下に重ねる）
-  suggestList: "absolute left-0 right-0 top-full z-50 mt-1 max-h-72 overflow-y-auto rounded-lg border border-pink-200 bg-white py-1 shadow-lg",
+  suggestList:
+    "absolute left-0 right-0 top-full z-50 mt-1 max-h-72 overflow-y-auto rounded-lg border border-pink-200 bg-white py-1 shadow-lg",
   // 候補の1行（深緑・1行省略。ホバー／キーボード選択は薄いピンク背景＋オレンジ文字）
-  suggestItem: "cursor-pointer truncate px-3 py-2 text-sm text-green-900 hover:bg-pink-100 hover:text-orange-600 aria-selected:bg-pink-100 aria-selected:text-orange-600",
+  suggestItem:
+    "cursor-pointer truncate px-3 py-2 text-sm text-green-900 hover:bg-pink-100 hover:text-orange-600 aria-selected:bg-pink-100 aria-selected:text-orange-600",
   // 候補が無いときの案内文（グレー・中央寄せ）
   suggestEmpty: "px-3 pt-3 text-center text-sm text-gray-500",
   // 「自分で曲を投稿」ボタン（オレンジ。ホバー前は影つき・ホバー後は影なし）
-  newPostButton:
-    `${BUTTON_BASE} mx-auto my-3 flex w-fit items-center rounded-lg bg-orange-400 px-4 py-2 text-sm font-semibold hover:bg-orange-600`,
+  newPostButton: `${BUTTON_BASE} mx-auto my-3 flex w-fit items-center rounded-lg bg-orange-400 px-4 py-2 text-sm font-semibold hover:bg-orange-600`,
   // 視聴モーダルの項目名（深緑の太字の小見出し）
   listenGroupTitle: "mb-2 text-sm font-bold text-green-900",
   // 視聴モーダルの注意文（該当曲なし。赤）
   listenEmpty: "text-sm font-bold text-red-700",
   // 再生中の小窓（画面右下に固定。白地・オレンジ枠・影つき）
   miniPlayer:
-    "fixed right-3 bottom-20 z-50 w-64 space-y-2 rounded-xl border border-orange-300 bg-white p-3 shadow-lg",
+    "fixed right-3 bottom-20 z-50 w-64 space-y-2 rounded-xl border-4 border-white bg-orange-400 p-3 shadow-lg",
   // 小窓の曲名（深緑の太字・1行省略）
-  miniPlayerTitle: "truncate text-xs font-bold text-green-900",
+  miniPlayerTitle: "truncate text-xs font-bold text-white",
   // 小窓の丸いボタン（再生・停止・前後・閉じる。ホバー前は影つき・ホバー後は影なし）
   miniPlayerButton:
-    "inline-flex size-8 cursor-pointer items-center justify-center rounded-full bg-orange-400 text-white shadow-md hover:bg-orange-600 hover:shadow-none",
+    "inline-flex size-8 cursor-pointer items-center justify-center rounded-full bg-white text-orange-600 shadow-md hover:bg-orange-100 hover:shadow-none",
   // 小窓の閉じるボタン（白地の小さい×）
   miniPlayerClose:
-    "inline-flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-full text-green-900 hover:bg-green-100",
+    "inline-flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-full text-white hover:bg-orange-500",
   // 音量スライダー（つまみと軌道をオレンジに）
-  miniPlayerVolume: "h-1 w-full cursor-pointer accent-orange-400",
+  miniPlayerVolume: "h-1 w-full cursor-pointer accent-white",
   // サムネイルボタン（16:9・角丸・読み込み前は薄いグレー。ホバーで少し拡大）
-  thumbButton: "group relative order-3 block aspect-video w-full shrink-0 sm:order-none cursor-pointer overflow-hidden rounded-lg bg-gray-200 sm:w-36",
+  thumbButton:
+    "group relative order-3 block aspect-video w-full shrink-0 sm:order-none cursor-pointer overflow-hidden rounded-lg bg-gray-200 sm:w-36",
   // サムネイル画像（ホバーで少し明るく・拡大）
-  thumbImage: "size-full object-cover transition duration-200 group-hover:scale-105 group-hover:brightness-110",
+  thumbImage:
+    "size-full object-cover transition duration-200 group-hover:scale-105 group-hover:brightness-110",
   // サムネイルの上の再生アイコンの丸（中央・半透明の黒丸）
-  thumbPlayCircle: "absolute inset-0 m-auto flex size-9 items-center justify-center rounded-full bg-black/50 text-white transition group-hover:scale-110 group-hover:bg-black/60",
+  thumbPlayCircle:
+    "absolute inset-0 m-auto flex size-9 items-center justify-center rounded-full bg-black/50 text-white transition group-hover:scale-110 group-hover:bg-black/60",
   // 送信ボタン
   submitButton: "rounded-lg font-semibold",
 } as const;
