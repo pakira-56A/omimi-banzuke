@@ -51,6 +51,9 @@ export const UI_STYLES = {
   selectButton: `${SELECT_BASE} px-2 py-2 sm:px-4 sm:py-4 aria-pressed:bg-green-900 aria-pressed:font-bold aria-pressed:text-white aria-pressed:hover:bg-green-700 aria-pressed:hover:text-white`,
   // 絞り込み用の推しポイントボタン（スマホだけ上下の余白を縮める）
   selectButtonCompact: `${SELECT_BASE} bg-white font-bold shadow-md px-2 py-1 max-sm:min-h-8 sm:px-4 sm:py-4 aria-pressed:bg-green-900 aria-pressed:font-bold aria-pressed:text-white aria-pressed:hover:bg-green-700 aria-pressed:hover:text-white`,
+  // 絞り込みモーダルの見出しと説明（中央揃え。見出しは太字）
+  listenHeader: "text-center",
+  listenTitle: "font-bold",
   // 絞り込みモーダルの選択肢（スマホだけ上下の余白を推しポイントボタンと同じにする）
   listenCompact: "max-sm:min-h-8 max-sm:py-1",
   // 推しポイントのチェックボックス（選択済みは部門ボタンと同じ見た目）

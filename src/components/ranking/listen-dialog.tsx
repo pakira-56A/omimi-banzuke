@@ -50,8 +50,8 @@ export function ListenDialog({ songs }: { songs: Song[] }) {
           <Play aria-hidden fill="currentColor" /> {LISTEN.buttonLabel}
         </DialogTrigger>
         <DialogContent>
-          <DialogHeader>
-            <DialogTitle>{LISTEN.title}</DialogTitle>
+          <DialogHeader className={UI_STYLES.listenHeader}>
+            <DialogTitle className={UI_STYLES.listenTitle}>{LISTEN.title}</DialogTitle>
             <DialogDescription>{LISTEN.description}</DialogDescription>
           </DialogHeader>
 
