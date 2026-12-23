@@ -40,4 +40,4 @@ export const FOOTER_NAV = [
   { id: "mypage", emoji: "👤", label: "マイページ", href: null },
 ] as const;
 
-export const MENU_ITEMS = ["マイページ", "利用規約・プライバシーポリシー", "ログアウト"] as const;
+export const MENU_ITEMS = ["利用規約", "プライバシーポリシー", "ログアウト"] as const;
