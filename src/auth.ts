@@ -12,10 +12,14 @@ export const { handlers, auth } = NextAuth({
   // メールアドレスは使わないので、もらわない（openid＝本人の番号、profile＝アイコン。名前は受け取っても保存しない）
   providers: [Google({ authorization: { params: { scope: "openid profile" } } })],
   session: { strategy: "jwt" },
+  // ログインに失敗したら、Auth.js の英語のエラー画面でなくホームへ戻す（メッセージは login-state.tsx が出す）
+  pages: { error: "/" },
   callbacks: {
     // account と profile が入るのはログインした瞬間だけ。そこで users に登録（2回目以降は同じ行）して、自分の DB の ID をクッキーに入れる
     async jwt({ token, account, profile }) {
-      if (account?.provider !== "google" || !profile?.sub) return token;
+      if (!account) return token;
+      // ログインの瞬間なのに Google の番号が無ければ、ログインさせない（Google の登録名が入ったままのクッキーを作らない）
+      if (account.provider !== "google" || !profile?.sub) throw new Error("Google の本人の番号（sub）が取れませんでした");
       const user = await findOrCreateUser(getDb(), {
         googleSub: profile.sub,
         // Google の登録名（本名のことがある）は保存しない。本人がニックネームを決めるまでは仮の名前

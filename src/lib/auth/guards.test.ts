@@ -29,9 +29,18 @@ describe("サーバー側の本人確認", () => {
   });
 
   it("ログイン中なら、自分の DB の ID を返す", async () => {
-    auth.mockResolvedValue({ user: { id: "user-1" }, expires: "" });
+    const db = await createTestDb();
+    const user = await findOrCreateUser(db, { googleSub: "sub-1", name: "テスト", iconUrl: null });
+    auth.mockResolvedValue({ user: { id: user.id }, expires: "" });
 
-    await expect(requireUser()).resolves.toEqual({ id: "user-1" });
+    await expect(requireUser(db)).resolves.toEqual({ id: user.id });
+  });
+
+  it("クッキーに ID があっても、users に行が無ければ断る（401）", async () => {
+    const db = await createTestDb();
+    auth.mockResolvedValue({ user: { id: "deleted-user" }, expires: "" });
+
+    await expect(requireUser(db)).rejects.toMatchObject({ status: 401 });
   });
 });
 

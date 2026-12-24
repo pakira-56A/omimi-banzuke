@@ -2,24 +2,38 @@
 
 import { useRouter } from "next/navigation";
 import { SessionProvider, signIn, signOut, useSession } from "next-auth/react";
-import type { MouseEvent, ReactNode } from "react";
+import { useEffect, type MouseEvent, type ReactNode } from "react";
 import { toast } from "sonner";
-import { LOGIN_REQUIRED_MESSAGE } from "@/lib/constants";
+import { LOGIN_ERROR_MESSAGE, LOGIN_REQUIRED_MESSAGE, MOCK_LOGIN_USER_ID } from "@/lib/constants";
 import { getUserIdByName } from "@/lib/mock-users";
 
 // 画面側のログイン状態はここ1か所（中身は Auth.js）。ここは表示の出し分けだけ。
 // 書き込みを受けるサーバー側の本人確認は src/lib/auth/guards.ts で別に行う
 export function LoginStateProvider({ children }: { children: ReactNode }) {
+  useLoginErrorToast();
   return <SessionProvider>{children}</SessionProvider>;
 }
 
+// ログインに失敗すると Auth.js が /?error=... に戻す（src/auth.ts の pages.error）。そこでメッセージを出し、URL から error を消す
+function useLoginErrorToast() {
+  useEffect(() => {
+    const url = new URL(window.location.href);
+    if (!url.searchParams.has("error")) return;
+    toast.error(LOGIN_ERROR_MESSAGE);
+    url.searchParams.delete("error");
+    window.history.replaceState(null, "", url);
+  }, []);
+}
+
 export function useLoginState() {
-  const { data, status } = useSession();
+  const { status } = useSession();
   return {
     // 確かめ終わるまでは loading（ヘッダーは、どちらの表示も出さずに待つ）
     loading: status === "loading",
     loggedIn: status === "authenticated",
-    userId: data?.user?.id,
+    // 一覧がまだモックのデータなので、ログイン中の本人はモックの「こたつ番長」として扱う（マイページ・投稿後の行き先と同じ人）。
+    // 一覧を DB から出すときに、本物の ID（useSession の user.id）に替える
+    userId: status === "authenticated" ? MOCK_LOGIN_USER_ID : undefined,
     login: () => signIn("google"),
     logout: () => signOut({ redirectTo: "/" }),
   };
@@ -28,10 +42,11 @@ export function useLoginState() {
 // ログインの確かめはここ1か所。ログインが要るリンク・ボタンの onClick に渡す。
 // あるある神経衰弱と同じ：未ログインなら止めて「Googleログインが必要だよ〜！」を出し、ホームへ戻す
 export function useRequireLogin() {
-  const { loggedIn } = useLoginState();
+  const { loggedIn, loading } = useLoginState();
   const router = useRouter();
   return (event: MouseEvent) => {
-    if (loggedIn) return;
+    // 確かめ中（ページを開いた直後）は止めない。ログイン済みの人を未ログイン扱いで追い返さないため
+    if (loggedIn || loading) return;
     event.preventDefault();
     toast.error(LOGIN_REQUIRED_MESSAGE);
     router.push("/");

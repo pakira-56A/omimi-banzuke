@@ -1,6 +1,7 @@
 import { eq } from "drizzle-orm";
 
 import { auth } from "@/auth";
+import { getDb } from "@/db/client";
 import * as schema from "@/db/schema";
 import { AUTH_ERRORS } from "@/lib/constants";
 
@@ -19,12 +20,16 @@ export class AuthError extends Error {
   }
 }
 
-// ログイン中の本人（DB の users.id）を返す。未ログインなら断る
-export async function requireUser(): Promise<{ id: string }> {
+// ログイン中の本人（DB の users.id）を返す。未ログインなら断る。
+// クッキーは30日有効なので、クッキーの ID をそのまま信じず、users に今も行があるかを毎回確かめる（消したユーザーを通さない）
+export async function requireUser(db?: AppDb): Promise<{ id: string }> {
   const session = await auth();
   const id = session?.user?.id;
   if (!id) throw new AuthError(AUTH_ERRORS.loginRequired, 401);
-  return { id };
+  const [user] = await (db ?? getDb())
+    .select({ id: schema.users.id }).from(schema.users).where(eq(schema.users.id, id));
+  if (!user) throw new AuthError(AUTH_ERRORS.loginRequired, 401);
+  return user;
 }
 
 // 投稿の持ち主だけを通す（編集・削除の処理の最初で呼ぶ）。他人の投稿・無い投稿は断る

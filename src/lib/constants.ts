@@ -44,6 +44,9 @@ export const FOOTER_NAV = [
 export const LOGIN_REQUIRED_MESSAGE = "Googleログインが必要だよ〜！";
 
 // サーバー側の本人確認で断るときの文言（src/lib/auth/guards.ts）
+// ログインに失敗してホームへ戻ったときに出す
+export const LOGIN_ERROR_MESSAGE = "ログインできなかったよ〜！もう一度ためしてね";
+
 export const AUTH_ERRORS = {
   loginRequired: "ログインが必要です",
   notOwner: "自分の投稿ではありません",
