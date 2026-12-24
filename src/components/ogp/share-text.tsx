@@ -1,4 +1,4 @@
-import { commonShareImage, renderShareImage } from "@/components/ogp/share-image";
+import { commonShareImage, renderShareImage, ShareLine } from "@/components/ogp/share-image";
 import { SHARE_IMAGE, type CategoryId } from "@/lib/constants";
 import { hitokotoLines, userNameLine } from "@/lib/share-image-text";
 
@@ -26,13 +26,13 @@ export function songShareImage(song: { comment?: string; category: CategoryId } 
   return renderShareImage(
     { ...SONG_DESIGN, fonts: [...new Set([SONG_FONTS[song.category], ...SONG_FALLBACK_FONTS])] },
     lines.join(""),
-    <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", marginTop: 50, fontSize }}>
-      {lines.map((line, index) => (
-        <div key={index} style={{ display: "flex", whiteSpace: "nowrap" }}>
-          {line}
-        </div>
-      ))}
-    </div>,
+    (emojis) => (
+      <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", marginTop: 50 }}>
+        {lines.map((line, index) => (
+          <ShareLine key={index} text={line} fontSize={fontSize} emojis={emojis} />
+        ))}
+      </div>
+    ),
   );
 }
 
@@ -43,9 +43,11 @@ export function userShareImage(name: string | undefined): Promise<Response> {
   return renderShareImage(
     USER_DESIGN,
     text + SHARE_IMAGE.userCatch,
-    <div style={{ display: "flex", flexDirection: "column", alignItems: "center", whiteSpace: "nowrap" }}>
-      <div style={{ display: "flex", fontSize }}>{text}</div>
-      <div style={{ display: "flex", fontSize: 88 }}>{SHARE_IMAGE.userCatch}</div>
-    </div>,
+    (emojis) => (
+      <div style={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
+        <ShareLine text={text} fontSize={fontSize} emojis={emojis} />
+        <ShareLine text={SHARE_IMAGE.userCatch} fontSize={88} emojis={emojis} />
+      </div>
+    ),
   );
 }
