@@ -85,7 +85,6 @@ export const SEARCH_NEW_POST_LABEL = "自分で曲を投稿";
 export const LISTEN = {
   buttonLabel: "絞り込んで再生する",
   title: "再生する曲を絞り込む",
-  description: "未選択なら全曲が対象",
   categoryLabel: "何を出したい？",
   oshiLabel: "中毒ポイント",
   targetLabel: "対象",
@@ -101,7 +100,8 @@ export const LISTEN = {
   ],
   targets: [
     { id: "all", label: "全投稿" },
-    { id: "favorites", label: "お気に入りだけ" },
+    { id: "favorites", label: "お気に入り" },
+    { id: "mine", label: "自分の投稿" },
   ],
 } as const;
 

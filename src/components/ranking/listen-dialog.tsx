@@ -17,10 +17,27 @@ import { formatDuration } from "@/lib/utils";
 
 // categories・oshiPoints は、開いた画面で今選んでいる部門と中毒ポイント（空なら未選択＝すべて）。
 // order は、切替UIで選んでいる並び（人気順／新着順）。切替UIが無い画面では渡さない（前に選んだ再生順のまま）
-export function ListenDialog({ songs, categories, oshiPoints, order }: { songs: Song[]; categories: CategoryId[]; oshiPoints: OshiPointId[]; order?: ListenOrderId }) {
+// showTarget・showExcludeMine・showExcludeFavorites は、その欄・チェックを出すか。一覧そのものが対象を決めている画面では出さない
+export function ListenDialog({ songs, categories, oshiPoints, order, showTarget, showExcludeMine, showExcludeFavorites }: {
+  songs: Song[];
+  categories: CategoryId[];
+  oshiPoints: OshiPointId[];
+  order?: ListenOrderId;
+  showTarget: boolean;
+  showExcludeMine: boolean;
+  showExcludeFavorites: boolean;
+}) {
   const [open, setOpen] = useState(false);
-  const [filter, setFilter] = useState<ListenFilter>(DEFAULT_LISTEN_FILTER);
+  const [selected, setFilter] = useState<ListenFilter>(DEFAULT_LISTEN_FILTER);
   const { start } = usePlayer();
+
+  // 出していない欄・チェックは、選んでいない扱い（対象は全投稿、除外は無し）にする
+  const filter: ListenFilter = {
+    ...selected,
+    target: showTarget ? selected.target : "all",
+    excludeMine: showExcludeMine && selected.excludeMine,
+    excludeFavorites: showExcludeFavorites && selected.excludeFavorites,
+  };
 
   // 画面描画中は乱数を使えんので、曲数は新着順で数える（順番で数は変わらん）
   const count = pickListenSongs(songs, { ...filter, order: "newest" }, MOCK_LOGIN_USER).length;
@@ -32,13 +49,18 @@ export function ListenDialog({ songs, categories, oshiPoints, order }: { songs: 
     setOpen(next);
   }
 
-  // 対象「お気に入りだけ」と除外「お気に入り」は同時に選ぶと0曲になるので、片方を選んだらもう片方を外す
+  // 対象と同じものを除外すると0曲になるので、片方を選んだらもう片方を外す
+  // （対象「お気に入り」と除外「お気に入り」、対象「自分の投稿」と除外「自分が投稿した曲」）
   function handleTargetChange(target: ListenTargetId) {
-    update(target === "favorites" ? { target, excludeFavorites: false } : { target });
+    update({ target, ...(target === "favorites" ? { excludeFavorites: false } : {}), ...(target === "mine" ? { excludeMine: false } : {}) });
+  }
+
+  function handleExcludeMineChange(excludeMine: boolean) {
+    update(excludeMine && filter.target === "mine" ? { excludeMine, target: "all" } : { excludeMine });
   }
 
   function handleExcludeFavoritesChange(excludeFavorites: boolean) {
-    update(excludeFavorites ? { excludeFavorites, target: "all" } : { excludeFavorites });
+    update(excludeFavorites && filter.target === "favorites" ? { excludeFavorites, target: "all" } : { excludeFavorites });
   }
 
   function handlePlay() {
@@ -53,7 +75,7 @@ export function ListenDialog({ songs, categories, oshiPoints, order }: { songs: 
           <Play aria-hidden fill="currentColor" /> {LISTEN.buttonLabel}
         </DialogTrigger>
         <DialogContent>
-          <ModalHeader title={LISTEN.title} description={LISTEN.description} />
+          <ModalHeader title={LISTEN.title} />
 
           <ListenGroup title={LISTEN.categoryLabel}>
             <MultiToggleGroup
@@ -76,20 +98,28 @@ export function ListenDialog({ songs, categories, oshiPoints, order }: { songs: 
             />
           </ListenGroup>
 
-          <ListenGroup title={LISTEN.targetLabel}>
-            <RadioGroup<ListenTargetId> name="listen-target" options={LISTEN.targets} value={filter.target} onChange={handleTargetChange} />
-          </ListenGroup>
+          {showTarget && (
+            <ListenGroup title={LISTEN.targetLabel}>
+              <RadioGroup<ListenTargetId> name="listen-target" options={LISTEN.targets} value={filter.target} onChange={handleTargetChange} />
+            </ListenGroup>
+          )}
 
-          <ListenGroup title={LISTEN.excludeLabel}>
-            <div className="flex flex-wrap gap-2">
-              <ChoiceOption type="checkbox" checked={filter.excludeMine} onChange={(excludeMine) => update({ excludeMine })}>
-                {LISTEN.excludeMine}
-              </ChoiceOption>
-              <ChoiceOption type="checkbox" checked={filter.excludeFavorites} onChange={handleExcludeFavoritesChange}>
-                {LISTEN.excludeFavorites}
-              </ChoiceOption>
-            </div>
-          </ListenGroup>
+          {(showExcludeMine || showExcludeFavorites) && (
+            <ListenGroup title={LISTEN.excludeLabel}>
+              <div className="flex flex-wrap gap-2">
+                {showExcludeMine && (
+                  <ChoiceOption type="checkbox" checked={filter.excludeMine} onChange={handleExcludeMineChange}>
+                    {LISTEN.excludeMine}
+                  </ChoiceOption>
+                )}
+                {showExcludeFavorites && (
+                  <ChoiceOption type="checkbox" checked={filter.excludeFavorites} onChange={handleExcludeFavoritesChange}>
+                    {LISTEN.excludeFavorites}
+                  </ChoiceOption>
+                )}
+              </div>
+            </ListenGroup>
+          )}
 
           <ListenGroup title={LISTEN.orderLabel}>
             <RadioGroup<ListenOrderId> name="listen-order" options={LISTEN.orders} value={filter.order} onChange={(order) => update({ order })} />

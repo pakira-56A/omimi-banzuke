@@ -5,9 +5,10 @@ export type ListenFilter = {
   categories: CategoryId[]; // 空ならすべて
   oshiPoints: OshiPointId[]; // 空ならすべて（どれかに当てはまれば対象）
   order: ListenOrderId;
-  target: ListenTargetId; // all=全投稿／favorites=お気に入りだけ
+  target: ListenTargetId; // all=全投稿／favorites=お気に入りだけ／mine=自分の投稿だけ
+  // 対象と同じものを除外すると0曲になるので、target が mine なら excludeMine、favorites なら excludeFavorites は false にしておく
   excludeMine: boolean;
-  excludeFavorites: boolean; // target が favorites のときは false にしておく（同時に選ぶと0曲になる）
+  excludeFavorites: boolean;
 };
 
 export const DEFAULT_LISTEN_FILTER: ListenFilter = {
@@ -41,7 +42,8 @@ export function pickListenSongs(songs: Song[], filter: ListenFilter, myName: str
   const matched = songs
     .filter((song) => filter.categories.length === 0 || filter.categories.includes(song.category))
     .filter((song) => filter.oshiPoints.length === 0 || song.oshiPoints.some((point) => filter.oshiPoints.includes(point)))
-    .filter((song) => filter.target === "all" || isFavorite(song))
+    .filter((song) => filter.target !== "favorites" || isFavorite(song))
+    .filter((song) => filter.target !== "mine" || song.postedBy === myName)
     .filter((song) => !filter.excludeMine || song.postedBy !== myName)
     .filter((song) => !filter.excludeFavorites || !isFavorite(song));
   if (filter.order === "shuffle") return shuffle(matched);

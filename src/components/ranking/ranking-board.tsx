@@ -39,6 +39,9 @@ export function RankingBoard({ songs, variant = "ranking", actions }: { songs: S
           categories={tabChanged ? [tab] : []}
           oshiPoints={oshiPoints}
           order={hasToggle ? (view === "popular" ? "popular" : "newest") : undefined}
+          showTarget={variant === "ranking"}
+          showExcludeMine={variant !== "mine"}
+          showExcludeFavorites={variant !== "favorites"}
         />
         {actions}
       </div>
