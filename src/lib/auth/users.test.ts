@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it } from "vitest";
 import * as schema from "@/db/schema";
 import { createTestDb, type TestDb } from "@/db/test-db";
 
-import { findOrCreateUser } from "./users";
+import { findOrCreateUser, initialUserName } from "./users";
 
 
 describe("ログインした人の登録", () => {
@@ -37,5 +37,21 @@ describe("ログインした人の登録", () => {
 
     expect(other.id).not.toBe(first.id);
     expect(await db.select().from(schema.users)).toHaveLength(2);
+  });
+});
+
+describe("最初のユーザー名", () => {
+  it("Google の登録名をそのまま使う", () => {
+    expect(initialUserName("こたつ番長")).toBe("こたつ番長");
+  });
+
+  it("10文字を超える名前は、10文字で切る（絵文字も1文字と数える）", () => {
+    expect(initialUserName("あいうえおかきくけこさしす")).toBe("あいうえおかきくけこ");
+    expect(Array.from(initialUserName("🎧".repeat(12)))).toHaveLength(10);
+  });
+
+  it("名前が無い・空白だけなら、仮の名前にする", () => {
+    expect(initialUserName(undefined)).toBe("ななしさん");
+    expect(initialUserName("   ")).toBe("ななしさん");
   });
 });
