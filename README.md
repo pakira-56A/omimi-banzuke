@@ -99,8 +99,13 @@ Vercel の Node は `package.json` の `engines` で決まる（22系に固定�
 |---|---|
 | `npm install` | 依存を入れる。push 前の確認（git フック）もここで有効になる |
 | `npm run dev` | 手元で画面を開く |
-| `npm run check` | lint・型チェック・未使用コード・重複・build をまとめて回す |
+| `npm run check` | 次をまとめて回す<br>・lint<br>・型チェック<br>・未使用コード<br>・重複<br>・テスト<br>・build |
+| `npm test` | テストだけ回す（DB のきまりは、メモリ上の Postgres に `drizzle/` の SQL を流して確かめる。本物の DB にはつながない） |
+| `npm run db:generate` | `src/db/schema.ts` を変えたあと、テーブルを作る・変える SQL を `drizzle/` に作る（DB にはつながない） |
+| `npm run db:migrate` | `drizzle/` の SQL を、`DATABASE_URL` の DB に流す |
 
+- 環境変数の名前は `.env.example` にある。手元では `.env.local` を作って値を書く（git 管理外）。公開先は Vercel の環境変数に入れる。
+- `DATABASE_URL` が無くても `npm run check` は通る（DB への接続は、使うときまで作らない）。
 - push の前に `npm run check` が自動で回る。
 - CI は下書きでない PR だけで回る。文書だけの変更では回らない。
 - 部門名・中毒ポイント・上限値は `src/lib/constants.ts` にまとめる。

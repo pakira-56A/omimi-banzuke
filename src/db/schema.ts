@@ -1,0 +1,72 @@
+import { index, pgEnum, pgTable, primaryKey, text, timestamp } from "drizzle-orm/pg-core";
+
+import { CATEGORIES, OSHI_POINTS, type CategoryId, type OshiPointId } from "@/lib/constants";
+
+import { createId } from "./id";
+
+// 部門・中毒ポイントの値は constants.ts を正にする（ここに値を書かない）。値を足したら db:generate でマイグレーションを作る
+function idsOf<T extends string>(items: readonly { id: T }[]): [T, ...T[]] {
+  return items.map((item) => item.id) as [T, ...T[]];
+}
+
+export const categoryEnum = pgEnum("category", idsOf<CategoryId>(CATEGORIES));
+export const oshiPointEnum = pgEnum("oshi_point", idsOf<OshiPointId>(OSHI_POINTS));
+
+const createdAt = () => timestamp("created_at", { withTimezone: true }).notNull().defaultNow();
+
+export const users = pgTable("users", {
+  id: text("id").primaryKey().$defaultFn(createId),
+  // Google アカウントの変わらない番号（ID トークンの sub）。同じ人を2行にしない
+  googleSub: text("google_sub").notNull().unique(),
+  name: text("name").notNull(),
+  iconUrl: text("icon_url"),
+  createdAt: createdAt(),
+});
+
+export const songs = pgTable(
+  "songs",
+  {
+    id: text("id").primaryKey().$defaultFn(createId),
+    // 同じ動画は2回投稿できない
+    youtubeVideoId: text("youtube_video_id").notNull().unique(),
+    title: text("title").notNull(),
+    category: categoryEnum("category").notNull(),
+    comment: text("comment"),
+    userId: text("user_id")
+      .notNull()
+      .references(() => users.id),
+    createdAt: createdAt(),
+    // YouTube から取った情報（曲名など）を最後に取り直した日時。規約の30日以内の取り直しに使う
+    fetchedAt: timestamp("fetched_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [index("songs_user_id_idx").on(table.userId)],
+);
+
+export const songOshiPoints = pgTable(
+  "song_oshi_points",
+  {
+    songId: text("song_id")
+      .notNull()
+      .references(() => songs.id, { onDelete: "cascade" }),
+    oshiPoint: oshiPointEnum("oshi_point").notNull(),
+  },
+  (table) => [primaryKey({ columns: [table.songId, table.oshiPoint] })],
+);
+
+// 「誰が・どの曲を」で1件（1人1曲1回）
+export const favorites = pgTable(
+  "favorites",
+  {
+    userId: text("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    songId: text("song_id")
+      .notNull()
+      .references(() => songs.id, { onDelete: "cascade" }),
+    createdAt: createdAt(),
+  },
+  (table) => [
+    primaryKey({ columns: [table.userId, table.songId] }),
+    index("favorites_song_id_idx").on(table.songId),
+  ],
+);

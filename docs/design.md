@@ -128,6 +128,24 @@
 お気に入りは「誰が・どの曲を」を1件として数える（1人1曲1回）。
 連打は画面側でまとめて送り、短時間の大量のお気に入り操作は受け付けへん。
 
+### データの形（Neon の Postgres）
+
+テーブルの定義は `src/db/schema.ts`、作る SQL は `drizzle/` にある（Drizzle ORM。`npm run db:generate` で SQL を作り、`npm run db:migrate` で流す）。
+つなぎ先は環境変数 `DATABASE_URL` から読む（手元は `.env.local`、公開先は Vercel の環境変数。リポジトリには入れない）。
+
+| テーブル | 列 | DB で止めること |
+|---|---|---|
+| `users`（ユーザー） | ・`id`<br>・`google_sub`<br>・`name`<br>・`icon_url`<br>・`created_at` | 同じ Google アカウントは1行だけ（`google_sub` が重複禁止） |
+| `songs`（曲＝投稿） | ・`id`<br>・`youtube_video_id`<br>・`title`<br>・`category`<br>・`comment`<br>・`user_id`<br>・`created_at`<br>・`fetched_at` | ・同じ動画は1回だけ（`youtube_video_id` が重複禁止）<br>・`category` は部門の値だけ |
+| `song_oshi_points`（曲の中毒ポイント） | ・`song_id`<br>・`oshi_point` | ・同じ曲に同じ中毒ポイントは1回だけ（2列で主キー）<br>・`oshi_point` は中毒ポイントの値だけ |
+| `favorites`（お気に入り） | ・`user_id`<br>・`song_id`<br>・`created_at` | 同じ人が同じ曲をお気に入りできるのは1回だけ（2列で主キー） |
+
+- `users.id` と `songs.id` は、連番でなくランダムな英数字12文字（URL に出るため）。
+- 部門と中毒ポイントの値は `src/lib/constants.ts` から作る。値を足したら `npm run db:generate` で SQL を作り直す。
+- `fetched_at` は、YouTube から取った情報を最後に取り直した日時（30日以内の取り直しに使う）。
+- 曲を消すと、その曲のお気に入りと中毒ポイントも消える。ユーザーを消すと、その人のお気に入りも消える。投稿が残っているユーザーは DB では消せない（アカウントを消すときの投稿の扱いは、その機能を作るときに決める）。
+- 順位に使うお気に入り数は、列に持たず `favorites` の件数を数える。
+
 ## 守り
 
 - YouTube の鍵はサーバー側だけに置く。
