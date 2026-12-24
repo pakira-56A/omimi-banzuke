@@ -123,6 +123,10 @@
   }
   body {
     @apply bg-background text-foreground;
+    /* 薄紫の地に、同じ色みの水しぶき模様を敷く（上下左右がつながる1枚の繰り返し） */
+    background-image: url("/bg-splash.png");
+    background-size: 1200px 1200px;
+    background-position: top center;
   }
   html {
     @apply font-sans;
