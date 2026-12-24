@@ -57,8 +57,8 @@ export const AUTH_ERRORS = {
 // Google の登録名が空のときに入れる仮の名前
 export const DEFAULT_USER_NAME = "ななしさん";
 
-// 最初のユーザー名（Google の登録名）を切る字数。ユーザー名の上限（10文字）と同じ値にする
-export const INITIAL_USER_NAME_MAX_LENGTH = 10;
+// 最初のユーザー名（Google の登録名）を切る字数。ユーザー名の上限（15文字）と同じ値にする
+export const INITIAL_USER_NAME_MAX_LENGTH = 15;
 
 // お気に入り一覧の画面の見出し
 export const FAVORITES_TITLE = "お気に入り";

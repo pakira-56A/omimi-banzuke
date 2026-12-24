@@ -45,9 +45,9 @@ describe("最初のユーザー名", () => {
     expect(initialUserName("こたつ番長")).toBe("こたつ番長");
   });
 
-  it("10文字を超える名前は、10文字で切る（絵文字も1文字と数える）", () => {
-    expect(initialUserName("あいうえおかきくけこさしす")).toBe("あいうえおかきくけこ");
-    expect(Array.from(initialUserName("🎧".repeat(12)))).toHaveLength(10);
+  it("15文字を超える名前は、15文字で切る（絵文字も1文字と数える）", () => {
+    expect(initialUserName("あいうえおかきくけこさしすせそたちつ")).toBe("あいうえおかきくけこさしすせそ");
+    expect(Array.from(initialUserName("🎧".repeat(20)))).toHaveLength(15);
   });
 
   it("名前が無い・空白だけなら、仮の名前にする", () => {
