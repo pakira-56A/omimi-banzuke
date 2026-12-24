@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { PencilSimpleIcon, UserCircleIcon } from "@phosphor-icons/react/ssr";
+import { CharCounter } from "@/components/common/char-counter";
 import { Input } from "@/components/ui/input";
 import { LIMITS, PROFILE_EDIT } from "@/lib/constants";
 import { UI_STYLES } from "@/lib/ui-styles";
@@ -51,9 +52,7 @@ export function ProfileForm({
           onChange={(e) => onNameChange(e.target.value)}
           className="h-10 text-center font-bold text-green-900"
         />
-        <p className="text-right text-xs text-green-900 tabular-nums">
-          {name.length} / {LIMITS.userNameMaxLength}
-        </p>
+        <CharCounter count={name.length} max={LIMITS.userNameMaxLength} className="text-right text-xs text-green-900" />
       </div>
     </div>
   );
