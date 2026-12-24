@@ -1,28 +1,31 @@
 # 文字色・地色の組み合わせ表。scripts/check-contrast.mjs が読む（npm run check の一部）。
 # 書き方: 文字色 地色 必要な比 メモ（色名は Tailwind の名前か #rrggbb。3 = アイコン・大きい文字、4.5 = 本文）
 # 新しい text-◯◯ の色を使ったら、ここに行を足す（足さないと check が落ちる）。
-# 例外として残した組み合わせ: pink-500 on white 3（一覧カードのハート＝アイコンだけ。基準3は満たす）
+# 例外として残した組み合わせ: fuchsia-500 on white 3（一覧カードのハート＝アイコンだけ。基準3は満たす）
 green-700 white 4.5 a
 green-800 amber-100 4.5 a
-pink-700 amber-100 4.5 a
-pink-700 pink-100 4.5 a
+fuchsia-700 amber-100 4.5 a
+fuchsia-700 fuchsia-100 4.5 a
+fuchsia-700 fuchsia-50 4.5 a
+fuchsia-700 white 4.5 a
+white fuchsia-800 4.5 a
 cyan-700 amber-100 4.5 a
 cyan-700 cyan-100 4.5 a
 cyan-800 cyan-100 4.5 a
 orange-700 amber-100 4.5 a
-orange-800 pink-100 4.5 a
+orange-800 fuchsia-100 4.5 a
 orange-700 yellow-50 4.5 a
 red-700 yellow-50 4.5 a
 gray-500 yellow-50 4.5 a
 white #cc0000 4.5 a
 green-900 orange-300 3 a
 gray-500 white 3 a
-pink-500 white 3 a
+fuchsia-500 white 3 a
 orange-600 white 3 a
 orange-600 amber-100 3 a
 green-700 amber-100 3 a
 white orange-700 3 a
-white pink-600 3 a
+white fuchsia-600 3 a
 gray-600 white 4.5 a
 gray-700 gray-100 4.5 a
 green-100 green-900 4.5 a

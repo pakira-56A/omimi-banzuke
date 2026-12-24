@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: FAVORITES_TITLE };
 
 export default function FavoritesPage() {
   return (
-    <main className={`favorites-page-pink ${UI_STYLES.pageMain}`}>
+    <main className={`favorites-page-fuchsia ${UI_STYLES.pageMain}`}>
       <h1 className={UI_STYLES.pageTitleCenter}>{FAVORITES_TITLE}</h1>
       <RankingBoard songs={getFavoriteSongs()} variant="favorites" />
     </main>
