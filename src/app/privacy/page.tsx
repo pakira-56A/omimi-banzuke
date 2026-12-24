@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-import { ExternalLink, LegalList, LegalPage, LegalSection } from "@/components/legal/legal-parts";
+import { ContactSection, ExternalLink, LegalList, LegalPage, LegalSection } from "@/components/legal/legal-parts";
 import { APP_NAME, INITIAL_USER_NAME_MAX_LENGTH, LEGAL } from "@/lib/constants";
 
 export const metadata: Metadata = { title: `${LEGAL.privacy.label} | ${APP_NAME}` };
@@ -82,10 +82,9 @@ export default function PrivacyPage() {
         <p>情報の使い道を増やすときは、使い始める前にお知らせして、あらためて同意をもらいます。</p>
       </LegalSection>
 
-      <LegalSection title="8. 問い合わせ先">
+      <ContactSection title="8. 問い合わせ先">
         <p>情報の扱いについての質問・苦情・消してほしいという依頼を受け付けています。</p>
-        <p><ExternalLink href={LEGAL.contact.href}>{LEGAL.contact.label}</ExternalLink>から連絡してください。</p>
-      </LegalSection>
+      </ContactSection>
     </LegalPage>
   );
 }

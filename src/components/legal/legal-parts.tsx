@@ -42,3 +42,12 @@ export function ExternalLink({ href, children }: { href: string; children: React
     </a>
   );
 }
+
+export function ContactSection({ title, children }: { title: string; children?: ReactNode }) {
+  return (
+    <LegalSection title={title}>
+      {children}
+      <p><ExternalLink href={LEGAL.contact.href}>{LEGAL.contact.label}</ExternalLink>から連絡してください。</p>
+    </LegalSection>
+  );
+}

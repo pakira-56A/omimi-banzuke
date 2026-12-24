@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import { ExternalLink, LegalList, LegalPage, LegalSection } from "@/components/legal/legal-parts";
+import { ContactSection, ExternalLink, LegalList, LegalPage, LegalSection } from "@/components/legal/legal-parts";
 import { APP_NAME, LEGAL } from "@/lib/constants";
 import { UI_STYLES } from "@/lib/ui-styles";
 
@@ -61,9 +61,7 @@ export default function TermsPage() {
         <p>大きな変更は、このアプリの中でもお知らせします。</p>
       </LegalSection>
 
-      <LegalSection title="7. 問い合わせ先">
-        <p><ExternalLink href={LEGAL.contact.href}>{LEGAL.contact.label}</ExternalLink>から連絡してください。</p>
-      </LegalSection>
+      <ContactSection title="7. 問い合わせ先" />
     </LegalPage>
   );
 }
