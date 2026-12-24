@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { useIsOwner } from "@/components/layout/mock-auth";
+import { useIsOwner } from "@/components/layout/login-state";
 import { UI_STYLES } from "@/lib/ui-styles";
 import { userPath } from "@/lib/user-path";
 

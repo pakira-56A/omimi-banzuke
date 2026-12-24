@@ -12,7 +12,7 @@ import {
 } from "@phosphor-icons/react/ssr";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useRequireLogin } from "@/components/layout/mock-auth";
+import { useRequireLogin } from "@/components/layout/login-state";
 import { FOOTER_NAV } from "@/lib/constants";
 import { UI_STYLES } from "@/lib/ui-styles";
 
@@ -43,7 +43,7 @@ const ITEM_STYLES = {
 export function SiteFooter() {
   const requireLogin = useRequireLogin();
   const pathname = usePathname();
-  // ログイン後のメニューだけ、未ログインなら止める（確かめ方は mock-auth の1か所）
+  // ログイン後のメニューだけ、未ログインなら止める（確かめ方は login-state の1か所）
   const guard = (needsLogin: boolean) => (needsLogin ? requireLogin : undefined);
   return (
     <footer className="fixed inset-x-0 bottom-0 z-40 border-t bg-background pb-[env(safe-area-inset-bottom)]">

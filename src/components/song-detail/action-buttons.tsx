@@ -1,6 +1,6 @@
 import { HeartIcon, HeartbeatIcon } from "@phosphor-icons/react/ssr";
 import { HoverIconSwap } from "@/components/common/hover-icon-swap";
-import { OwnerGate } from "@/components/layout/mock-auth";
+import { OwnerGate } from "@/components/layout/login-state";
 import { FavoriteGate } from "@/components/ranking/favorite-gate";
 import { OwnerButtons } from "@/components/song-detail/owner-buttons";
 import { SONG_DETAIL } from "@/lib/constants";
