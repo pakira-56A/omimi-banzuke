@@ -18,8 +18,13 @@ describe("cleanHitokoto", () => {
     expect(cleanHitokoto("あ".repeat(MAX + 1))).toBe("あ".repeat(MAX));
   });
 
-  it("上限の所で絵文字が半分に切れたら、その絵文字ごと外す", () => {
-    expect(cleanHitokoto(`${"あ".repeat(MAX - 1)}🤯`)).toBe("あ".repeat(MAX - 1));
+  it.each(["🤯", "👨‍👩‍👧", "🇯🇵", "👍🏽", "❤️"])("上限の所で %s が入りきらなければ、途中で切らずに丸ごと外す", (emoji) => {
+    for (let short = 1; short < emoji.length; short++) {
+      const text = "あ".repeat(MAX - short);
+      expect(cleanHitokoto(`${text}${emoji}`)).toBe(text);
+    }
+    const fits = `${"あ".repeat(MAX - emoji.length)}${emoji}`;
+    expect(cleanHitokoto(`${fits}あ`)).toBe(fits);
   });
 });
 
@@ -36,5 +41,10 @@ describe("cleanHitokotoInput", () => {
   it("残りの文字数の分だけ、足した文が入る", () => {
     const rest = "あ".repeat(MAX - 2);
     expect(cleanHitokotoInput(`い う え${rest}`, 5)).toEqual({ text: `いう${rest}`, caret: 2 });
+  });
+
+  it("上限の近くで途中に絵文字を入れても、入りきらなければ丸ごと入らず、元の文は残る", () => {
+    const rest = "あ".repeat(MAX - 4);
+    expect(cleanHitokotoInput(`い👨‍👩‍👧${rest}`, 1 + "👨‍👩‍👧".length)).toEqual({ text: `い${rest}`, caret: 1 });
   });
 });
