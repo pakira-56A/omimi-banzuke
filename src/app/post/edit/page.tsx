@@ -33,5 +33,5 @@ async function EditTarget({ searchParams }: Props) {
   const { id } = await searchParams;
   const song = typeof id === "string" ? await getSong(id) : undefined;
   if (song?.postedById !== viewer.id) notFound();
-  return <PostEditForm song={song} />;
+  return <PostEditForm key={song.id} song={song} />;
 }

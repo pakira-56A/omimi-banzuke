@@ -2,7 +2,8 @@
 
 import { ExternalLinkIcon, XIcon } from "lucide-react";
 import Image from "next/image";
-import { useState } from "react";
+import Link from "next/link";
+import { useState, type ReactNode } from "react";
 import type { UrlCheck } from "@/components/post/use-url-check";
 import { buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -23,10 +24,19 @@ type Props = {
 
 // URL 入力欄の上の吹き出し（エラー → 確認中 → 入力中の案内 の順に1つだけ出す）
 function UrlHint({ check, focused }: { check: Props["check"]; focused: boolean }) {
+  // 理由の文は長いことがあるので、枠の幅で折り返す。投稿済みのときはリンクを押せるようにする
+  const errorClassName = cn(UI_STYLES.bubbleError, "top-auto bottom-full mb-2 max-w-full whitespace-normal", check.duplicateId && "pointer-events-auto");
+  const error: ReactNode = check.duplicateId ? (
+    <Link href={`/songs/${check.duplicateId}`} className="underline hover:no-underline">
+      {POST_FORM.urlPosted}
+    </Link>
+  ) : (
+    check.error
+  );
   const hint = check.invalid
     ? { role: "alert", className: UI_STYLES.bubbleError, text: POST_FORM.urlInvalid }
-    : check.over
-      ? { role: "alert", className: UI_STYLES.bubbleError, text: POST_FORM.urlOver }
+    : error
+      ? { role: "alert", className: errorClassName, text: error }
       : check.checking
         ? { role: "status", className: UI_STYLES.bubble, text: POST_FORM.urlChecking }
         : focused
@@ -73,7 +83,7 @@ export function UrlSection({ url, onUrlChange, check, keyword, hasVideo, locked 
             setFocused(false);
             onUrlChange(stripStartTime(url));
           }}
-          aria-invalid={check.invalid || check.over}
+          aria-invalid={check.invalid || Boolean(check.error ?? check.duplicateId)}
           aria-describedby="url-hint"
           className={cn(UI_STYLES.textInput, UI_STYLES.inputWithClear, "h-11")}
         />

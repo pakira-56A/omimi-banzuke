@@ -46,7 +46,7 @@ export function SongActions({ song, variant }: { song: Song; variant: RowVariant
           <Link href={`/post/edit?id=${song.id}`} aria-label={SONG_ROW_ACTIONS.edit} className={UI_STYLES.songEditButton}>
             <HoverIconSwap before={PencilSimpleIcon} after={PencilSimpleLineIcon} />
           </Link>
-          <DeleteButton songTitle={song.title} iconOnly />
+          <DeleteButton songId={song.id} songTitle={song.title} iconOnly />
         </>
       )}
     </div>

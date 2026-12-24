@@ -3,6 +3,7 @@ import { cache } from "react";
 
 import { auth } from "@/auth";
 import { getDb } from "@/db/client";
+import { selectSearchesLeft } from "@/db/searches";
 import { selectSongById, selectSongs } from "@/db/songs";
 import { selectUserProfile } from "@/db/users";
 
@@ -35,3 +36,9 @@ export const getSong = cache(async (id: string) => {
   const viewerId = await getViewerId();
   return selectSongById(getDb(), id, viewerId);
 });
+
+// 今日、YouTube をあと何回探せるか（投稿画面のボタンに出す）
+export async function getSearchesLeft(userId: string) {
+  await connection();
+  return selectSearchesLeft(getDb(), userId, new Date());
+}
