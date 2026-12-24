@@ -50,7 +50,7 @@ export const UI_STYLES = {
   headerMenuItem: "w-full rounded-lg px-3 py-2 text-left text-sm font-bold hover:bg-yellow-50 text-orange-700 hover:text-red-700",
   headerMenuLogout: "w-full rounded-lg px-3 py-2 text-left text-sm font-bold hover:bg-yellow-50 text-gray-500",
   // トップのキャッチコピー（オレンジの太字・1行）
-  catchphrase: "whitespace-nowrap text-[clamp(11px,3.6vw,16px)] font-bold text-orange-700 sm:text-base",
+  catchphrase: "whitespace-nowrap text-[clamp(11px,3.6vw,16px)] font-medium text-orange-700 sm:text-base sm:font-bold",
   // 入力フォームの入力欄（オレンジの太枠・深緑の太字・影なし。選択中の輪は globals.css の共通の輪）
   textInput:
     "rounded-md border-2 bg-white border-orange-600 focus-visible:border-orange-600 focus-visible:ring-0 text-sm font-bold text-green-900 shadow-none placeholder:font-normal placeholder:text-gray-500",
