@@ -4,8 +4,8 @@ import type { Song } from "@/lib/songs";
 // 画面モック用の架空の曲。DB につないだら、このファイルと getSongs の呼び出し元を差し替える
 const SONGS: Song[] = [
   { id: "s01", videoId: "dummys01", title: "【MV】ねむり電波塔 - ゼリー色の終電（Official Music Video）", postedBy: "こたつ番長", category: "serotonin", oshiPoints: ["voice", "sound"], favoriteCount: 128, postedAt: "2026-12-01", comment: "息遣いと静かなコード進行が心地よくて、気づいたら朝まで永遠にリピートしていました。" },
-  { id: "s02", videoId: "dummys02", title: "まどろみ商店街「午後三時のぬるい風」Official Audio", postedBy: "豆腐の角", category: "serotonin", oshiPoints: ["lyrics"], favoriteCount: 97, postedAt: "2026-11-22" },
-  { id: "s03", videoId: "dummys03", title: "湯気とラジオ / ふとんの国境 [Lyric Video]", postedBy: "みかん係長", category: "serotonin", oshiPoints: ["voice", "lyrics"], favoriteCount: 97, postedAt: "2026-12-08" },
+  { id: "s02", videoId: "dummys02", title: "まどろみ商店街「午後三時のぬるい風」Official Audio", postedBy: "豆腐の角", category: "serotonin", oshiPoints: ["lyrics"], favoriteCount: 97, postedAt: "2026-11-22", comment: "朝まで😌ずっと👨‍👩‍👧聴いてる🔥👍🏽🇯🇵" },
+  { id: "s03", videoId: "dummys03", title: "湯気とラジオ / ふとんの国境 [Lyric Video]", postedBy: "みかん係長", category: "serotonin", oshiPoints: ["voice", "lyrics"], favoriteCount: 97, postedAt: "2026-12-08", comment: "🩷すき" },
   { id: "s04", videoId: "dummys04", title: "雨宿りペンギンズ - しずかな踏切 (Official Video)", postedBy: "ねぐせ三号", category: "serotonin", oshiPoints: ["sound", "rhythm"], favoriteCount: 41, postedAt: "2026-12-10" },
   { id: "d01", videoId: "dummyd01", title: "爆音たまご研究所 - 脳内ジェットコースター【Official MV】", postedBy: "深夜の麦茶", category: "dopamine", oshiPoints: ["rhythm", "sound"], favoriteCount: 215, postedAt: "2026-11-18", comment: "サビの前の溜めで毎回鳥肌が立つ。通勤の電車で聴くと一駅ぶん早く感じます。" },
   { id: "d02", videoId: "dummyd02", title: "ギラギラ回覧板「無限サビ地獄」MUSIC VIDEO", postedBy: "押し入れの主", category: "dopamine", oshiPoints: ["rhythm"], favoriteCount: 164, postedAt: "2026-12-03" },
