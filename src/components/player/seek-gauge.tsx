@@ -27,7 +27,7 @@ export function SeekGauge({ playing }: { playing: boolean }) {
         className="min-w-0 flex-1"
       />
       <p
-        className="shrink-0 text-sm font-bold text-green-900 tabular-nums sm:text-xs"
+        className="shrink-0 text-sm font-bold text-green-900 tabular-nums"
         aria-hidden
       >
         -{formatDuration(MOCK_SONG_SECONDS - seconds)}

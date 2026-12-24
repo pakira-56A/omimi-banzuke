@@ -206,26 +206,28 @@ export const UI_STYLES = {
   newPostButton: `${BUTTON_BASE} mx-auto my-3 flex w-fit items-center rounded-lg bg-orange-700 px-4 py-2 text-sm font-semibold hover:bg-orange-700/85`,
   // 視聴モーダルの項目名（深緑の太字の小見出し）
   listenGroupTitle: "mb-2 text-sm font-bold text-green-900",
-  // 再生中の小窓（画面右下に固定。薄いオレンジ地・白枠・影つき。文字とアイコンは深緑）
+  // 再生中の小窓（スマホ・PC とも、フッターのすぐ上に横長で固定。薄いオレンジ地・上端に白枠。文字とアイコンは深緑）
   miniPlayer:
-    "fixed inset-x-0 bottom-[calc(4rem+1px+env(safe-area-inset-bottom))] z-50 space-y-3 border-white bg-orange-300 p-3 max-sm:rounded-t-xl max-sm:border-t-4 sm:inset-x-auto sm:right-3 sm:bottom-20 sm:w-64 sm:space-y-2 sm:rounded-xl sm:border-4 sm:shadow-lg",
-  // スマホで小窓が出ている間、本文が隠れんようにする下の余白（縮小時／展開時）
-  miniPlayerSpacerCollapsed: "h-20 shrink-0 sm:hidden",
-  miniPlayerSpacerExpanded: "h-60 shrink-0 sm:hidden",
+    "fixed inset-x-0 bottom-[calc(4rem+1px+env(safe-area-inset-bottom))] z-50 rounded-t-xl border-t-4 border-white bg-orange-300 p-3",
+  // 小窓の中身（PC で横に広がりすぎんよう、本文と同じ幅で中央に寄せる）
+  miniPlayerInner: "mx-auto w-full max-w-3xl space-y-3",
+  // 小窓が出ている間、本文が隠れんようにする下の余白（縮小時／展開時）
+  miniPlayerSpacerCollapsed: "h-20 shrink-0",
+  miniPlayerSpacerExpanded: "h-60 shrink-0",
   // 小窓の曲名（深緑の太字・1行省略）
   miniPlayerTitle:
-    "min-w-0 flex-1 overflow-hidden text-sm font-extrabold sm:text-xs text-green-900",
+    "min-w-0 flex-1 overflow-hidden text-sm font-extrabold text-green-900",
   // 小窓の操作ボタン（再生・停止・前後。深緑のアイコンだけ・背景なし。ホバーで少し明るい丸）
   miniPlayerButton:
-    "inline-flex size-10 cursor-pointer items-center justify-center rounded-full text-green-900 sm:size-8 hover:bg-orange-200",
-  // 縮小表示のスマホ用に、ボタンと余白を小さくする
-  miniPlayerButtonCompact: "max-sm:size-10",
-  miniPlayerCompact: "max-sm:space-y-0 max-sm:px-3 max-sm:py-1",
+    "inline-flex size-10 cursor-pointer items-center justify-center rounded-full text-green-900 hover:bg-orange-200",
+  // 縮小表示のとき、余白を小さくする（外枠と中身）
+  miniPlayerCompact: "px-3 py-1",
+  miniPlayerInnerCompact: "space-y-0",
   // 拡大表示の X シェアボタン（白地に黒アイコン。縮小ボタンと同じ右端に置く）
   miniPlayerShare:
-    "absolute right-0 inline-flex size-10 cursor-pointer items-center justify-center rounded-full bg-white hover:bg-orange-200 sm:size-6",
+    "absolute right-0 inline-flex size-10 cursor-pointer items-center justify-center rounded-full bg-white hover:bg-orange-200",
   miniPlayerClose:
-    "inline-flex size-10 shrink-0 cursor-pointer sm:size-6 items-center justify-center rounded-full text-green-900 hover:bg-orange-200",
+    "inline-flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full text-green-900 hover:bg-orange-200",
   // 音量スライダー（つまみと軌道をオレンジに）
   miniPlayerVolume: "mini-player-gauge w-full cursor-pointer",
   // サムネイルボタン（16:9・角丸・読み込み前は薄いグレー。ホバーで少し拡大）

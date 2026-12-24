@@ -15,10 +15,10 @@ export function VolumeControl({
   const VolumeIcon = volume === 0 ? VolumeX : Volume2;
   return (
     <div className={`flex items-center gap-2 text-green-900 ${className}`}>
-      <VolumeIcon className="size-5 shrink-0 sm:size-4" strokeWidth={1.5} aria-hidden />
+      <VolumeIcon className="size-5 shrink-0" strokeWidth={1.5} aria-hidden />
       <GaugeSlider max={100} value={volume} percent={volume} label={PLAYER.volume} onChange={onChange} className="flex-1" />
       <span
-        className="w-8 shrink-0 text-right text-sm font-bold tabular-nums sm:text-xs"
+        className="w-8 shrink-0 text-right text-sm font-bold tabular-nums"
         aria-hidden
       >
         {volume}

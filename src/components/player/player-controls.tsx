@@ -17,15 +17,14 @@ function ControlButton({
   onClick: () => void;
   collapsed: boolean;
 }) {
-  // 縮小表示のときだけ、スマホの操作ボタンを少し小さくする
-  const buttonSize = collapsed ? UI_STYLES.miniPlayerButtonCompact : "";
-  const iconSize = collapsed ? "size-5 sm:size-4" : "size-6 sm:size-4";
+  // 縮小表示のときだけ、アイコンを少し小さくする
+  const iconSize = collapsed ? "size-5" : "size-6";
   return (
     <button
       type="button"
       aria-label={label}
       onClick={onClick}
-      className={`${UI_STYLES.miniPlayerButton} ${buttonSize}`}
+      className={UI_STYLES.miniPlayerButton}
     >
       <Icon className={iconSize} fill="currentColor" aria-hidden />
     </button>
@@ -44,7 +43,7 @@ type Props = {
 // 小窓の操作ボタンの行。拡大表示のときだけ、今再生中の投稿を X でシェアするボタンも出す
 export function PlayerControls({ current, playing, collapsed, onPrev, onToggle, onNext }: Props) {
   return (
-    <div className="relative flex items-center justify-center gap-6 sm:gap-3">
+    <div className="relative flex items-center justify-center gap-6">
       <ControlButton label={PLAYER.prev} icon={SkipBack} onClick={onPrev} collapsed={collapsed} />
       <ControlButton
         label={playing ? PLAYER.pause : PLAYER.play}
