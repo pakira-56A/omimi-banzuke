@@ -10,7 +10,7 @@ import { UI_STYLES } from "@/lib/ui-styles";
 import { buildXShareUrl } from "@/lib/x-share";
 import { PosterLink } from "@/components/common/poster-link";
 
-// 投稿詳細の白い枠（部門・中毒ポイント・曲名・サムネイル・投稿者・推し文・操作ボタン）
+// 投稿詳細の白い枠（部門・中毒ポイント・曲名・サムネイル・投稿者・ひとこと・操作ボタン）
 export function SongDetailCard({ song }: { song: Song }) {
   const category = CATEGORIES.find((c) => c.id === song.category);
   return (

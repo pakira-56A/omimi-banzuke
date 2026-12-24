@@ -1,10 +1,11 @@
-import type { ReactNode } from "react";
+import type { KeyboardEvent, ReactNode } from "react";
 import { CategoryPicker } from "@/components/post/category-picker";
 import { MissingHighlight } from "@/components/post/missing-highlight";
 import { OshiCheckboxes } from "@/components/post/oshi-checkboxes";
 import { RequiredMark } from "@/components/post/required-mark";
 import { Textarea } from "@/components/ui/textarea";
 import { LIMITS, POST_FORM, type CategoryId, type OshiPointId } from "@/lib/constants";
+import { cleanHitokoto } from "@/lib/hitokoto";
 import { UI_STYLES } from "@/lib/ui-styles";
 import { cn } from "@/lib/utils";
 
@@ -30,7 +31,13 @@ function RequiredField({ label, missing, children }: { label: string; missing: b
   );
 }
 
-// 部門・中毒ポイント・推し文の入力欄（投稿画面と編集画面で共通）
+// Enter と空白を打たせない。日本語の変換に使う Enter・スペース（変換中と、Safari の確定の keyCode 229）は通す
+function blockBreakAndSpace(event: KeyboardEvent<HTMLTextAreaElement>) {
+  if (event.nativeEvent.isComposing || event.keyCode === 229) return;
+  if (event.key === "Enter" || event.key === " ") event.preventDefault();
+}
+
+// 部門・中毒ポイント・ひとことの入力欄（投稿画面と編集画面で共通）
 export function PostFields({ category, onCategoryChange, oshiPoints, onOshiPointsChange, comment, onCommentChange }: Props) {
   return (
     <section className={UI_STYLES.sectionBox}>
@@ -49,8 +56,13 @@ export function PostFields({ category, onCategoryChange, oshiPoints, onOshiPoint
             id="comment"
             value={comment}
             placeholder={POST_FORM.commentPlaceholder}
-            maxLength={LIMITS.oshiCommentMaxLength}
-            onChange={(event) => onCommentChange(event.target.value)}
+            onKeyDown={blockBreakAndSpace}
+            onChange={(event) => {
+              // 変換中に書き換えると変換が壊れるので、確定（onCompositionEnd）してからそろえる
+              const composing = (event.nativeEvent as InputEvent).isComposing;
+              onCommentChange(composing ? event.target.value : cleanHitokoto(event.target.value));
+            }}
+            onCompositionEnd={(event) => onCommentChange(cleanHitokoto(event.currentTarget.value))}
             className={cn(UI_STYLES.textInput, "min-h-[4.5rem] pb-7")}
           />
           <p className={cn(UI_STYLES.counter, "tabular-nums")}>
