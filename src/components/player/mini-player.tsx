@@ -10,14 +10,24 @@ import { VolumeControl } from "@/components/player/volume-control";
 import { PLAYER } from "@/lib/constants";
 import { UI_STYLES } from "@/lib/ui-styles";
 
+// 再生の小窓。スマホ・PC とも、フッターのすぐ上に横長で固定し、拡大／縮小を切り替えられる（#3）
 export function MiniPlayer() {
   const { current, playing, volume, toggle, next, prev, setVolume, stop } =
     usePlayer();
-  // スマホだけの縮小表示（曲名＋再生/停止＋次へ の1行）。PC では使わない
+  // 縮小表示（曲名・前へ・再生/停止・次へ・拡大を1行に並べる。終了は拡大表示だけ）
   const [collapsed, setCollapsed] = useState(true);
   if (!current) return null;
-  const hideWhenCollapsed = collapsed ? "max-sm:hidden" : "";
-  const CollapseIcon = collapsed ? ChevronUp : ChevronDown;
+  const hideWhenCollapsed = collapsed ? "hidden" : "";
+  const controls = (
+    <PlayerControls
+      current={current}
+      playing={playing}
+      collapsed={collapsed}
+      onPrev={prev}
+      onToggle={toggle}
+      onNext={next}
+    />
+  );
 
   return (
     <>
@@ -32,44 +42,57 @@ export function MiniPlayer() {
       <section
         aria-label={PLAYER.label}
         data-mini-player
-        className={`${UI_STYLES.miniPlayer} ${collapsed ? UI_STYLES.miniPlayerCompact : ""}`}
+        className={`${UI_STYLES.miniPlayer} ${collapsed ? UI_STYLES.miniPlayerCompact : UI_STYLES.miniPlayerExpanded}`}
       >
-        <div className="flex items-center gap-2">
-          <p className={UI_STYLES.miniPlayerTitle} title={current.title}>
-            <span className="mini-player-marquee">{current.title}</span>
-          </p>
-          <div className="ml-auto flex items-center gap-1">
-            <button
-              type="button"
-              aria-label={collapsed ? PLAYER.expand : PLAYER.collapse}
-              aria-expanded={!collapsed}
-              onClick={() => setCollapsed((prev) => !prev)}
-              className={`${UI_STYLES.miniPlayerClose} sm:hidden ${collapsed ? "max-sm:size-7" : ""}`}
-            >
-              <CollapseIcon className="size-5 sm:size-6" aria-hidden />
-            </button>
-            <button
-              type="button"
-              aria-label={PLAYER.close}
-              onClick={stop}
-              className={`${UI_STYLES.miniPlayerClose} ${collapsed ? "max-sm:size-7" : ""}`}
-            >
-              <X className="size-6 sm:size-4" aria-hidden />
-            </button>
+        {/* 拡大表示の縮小ボタンは、小窓の外の右上に出す */}
+        {!collapsed && (
+          <button
+            type="button"
+            aria-label={PLAYER.collapse}
+            aria-expanded
+            onClick={() => setCollapsed(true)}
+            className={UI_STYLES.miniPlayerCloseOutside}
+          >
+            <ChevronDown className="size-6" aria-hidden />
+          </button>
+        )}
+        <div className={`${UI_STYLES.miniPlayerInner} ${collapsed ? UI_STYLES.miniPlayerInnerCompact : ""}`}>
+          <div className="flex items-center gap-2">
+            <p className={UI_STYLES.miniPlayerTitle} title={current.title}>
+              <span className="mini-player-marquee">{current.title}</span>
+            </p>
+            {/* 縮小表示は、曲名・操作ボタン・拡大を1行に並べて低くする */}
+            {collapsed && controls}
+            <div className="ml-auto flex items-center gap-1">
+              {/* 縮小表示は拡大ボタン、拡大表示は終了ボタン（縮小表示で誤って止めんよう、終了は拡大表示だけ） */}
+              {collapsed ? (
+                <button
+                  type="button"
+                  aria-label={PLAYER.expand}
+                  aria-expanded={false}
+                  onClick={() => setCollapsed(false)}
+                  className={`${UI_STYLES.miniPlayerClose} size-7`}
+                >
+                  <ChevronUp className="size-5" aria-hidden />
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  aria-label={PLAYER.close}
+                  onClick={stop}
+                  className={UI_STYLES.miniPlayerClose}
+                >
+                  <X className="size-6" aria-hidden />
+                </button>
+              )}
+            </div>
           </div>
+          {!collapsed && controls}
+          <div className={hideWhenCollapsed}>
+            <SeekGauge key={current.id} playing={playing} />
+          </div>
+          <VolumeControl volume={volume} onChange={setVolume} className={hideWhenCollapsed} />
         </div>
-        <PlayerControls
-          current={current}
-          playing={playing}
-          collapsed={collapsed}
-          onPrev={prev}
-          onToggle={toggle}
-          onNext={next}
-        />
-        <div className={hideWhenCollapsed}>
-          <SeekGauge key={current.id} playing={playing} />
-        </div>
-        <VolumeControl volume={volume} onChange={setVolume} className={hideWhenCollapsed} />
       </section>
     </>
   );
