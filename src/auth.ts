@@ -9,7 +9,7 @@ import { DEFAULT_USER_NAME } from "@/lib/constants";
 // 鍵は環境変数から自動で読む（AUTH_SECRET・AUTH_GOOGLE_ID・AUTH_GOOGLE_SECRET。.env.example を見る）。
 // Google から戻る先は /api/auth/callback/google（Google Cloud に登録したパス。変えない）
 export const { handlers, auth } = NextAuth({
-  // メールアドレスは使わないので、もらわない（openid＝本人の番号、profile＝名前とアイコン）
+  // メールアドレスは使わないので、もらわない（openid＝本人の番号、profile＝アイコン。名前は受け取っても保存しない）
   providers: [Google({ authorization: { params: { scope: "openid profile" } } })],
   session: { strategy: "jwt" },
   callbacks: {
@@ -18,7 +18,8 @@ export const { handlers, auth } = NextAuth({
       if (account?.provider !== "google" || !profile?.sub) return token;
       const user = await findOrCreateUser(getDb(), {
         googleSub: profile.sub,
-        name: profile.name ?? DEFAULT_USER_NAME,
+        // Google の登録名（本名のことがある）は保存しない。本人がニックネームを決めるまでは仮の名前
+        name: DEFAULT_USER_NAME,
         iconUrl: typeof profile.picture === "string" ? profile.picture : null,
       });
       return { sub: profile.sub, userId: user.id, name: user.name, picture: user.iconUrl };

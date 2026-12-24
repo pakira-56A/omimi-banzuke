@@ -50,7 +50,7 @@ export const AUTH_ERRORS = {
   songNotFound: "投稿が見つかりません",
 } as const;
 
-// Google の表示名が取れなかったときに入れる名前
+// 本人がニックネームを決めるまでの仮の名前（Google の登録名は保存しない）
 export const DEFAULT_USER_NAME = "ななしさん";
 
 // お気に入り一覧の画面の見出し
