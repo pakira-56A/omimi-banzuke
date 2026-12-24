@@ -32,6 +32,8 @@ export function useUrlCheck(url: string) {
     duplicateId: result?.status === "duplicate" ? result.songId : null,
     // 投稿に使える URL が入った
     done: result?.status === "ok",
+    // 投稿できる動画の曲名（入力欄の下に、サムネイルと一緒に出す）
+    title: result?.status === "ok" ? result.title : null,
     reset: () => setChecked(null),
   };
 }

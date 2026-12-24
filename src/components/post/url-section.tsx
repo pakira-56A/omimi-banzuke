@@ -11,7 +11,7 @@ import { VideoSourceSection } from "@/components/post/video-source-section";
 import { POST_FORM } from "@/lib/constants";
 import { UI_STYLES } from "@/lib/ui-styles";
 import { cn } from "@/lib/utils";
-import { stripStartTime, youtubeSearchUrl } from "@/lib/youtube-url";
+import { stripStartTime, thumbnailUrl, youtubeSearchUrl } from "@/lib/youtube-url";
 
 type Props = {
   url: string;
@@ -101,6 +101,13 @@ export function UrlSection({ url, onUrlChange, check, keyword, hasVideo, locked 
           </button>
         ) : null}
       </div>
+      {check.videoId !== null && check.title !== null ? (
+        <div className="flex items-center gap-3" role="status" aria-label={POST_FORM.urlVideoLabel}>
+          {/* eslint-disable-next-line @next/next/no-img-element -- 外部の YouTube 画像。最適化は不要 */}
+          <img src={thumbnailUrl(check.videoId)} alt="" className="aspect-video w-32 shrink-0 rounded-md bg-muted object-cover" />
+          <p className="min-w-0 font-medium break-words">{check.title}</p>
+        </div>
+      ) : null}
     </VideoSourceSection>
   );
 }

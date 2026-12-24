@@ -19,7 +19,8 @@ export type SearchResult =
   // remaining は、YouTube に聞いたあとで失敗したときの残りの回数
   | (Failure & { remaining?: number });
 
-export type VideoCheckResult = { status: "ok" } | { status: "duplicate"; songId: string } | Failure;
+// title は、貼った URL の動画の曲名（入力欄の下に出して、動画が合っているか見てもらう）
+export type VideoCheckResult = { status: "ok"; title: string } | { status: "duplicate"; songId: string } | Failure;
 export type CreateResult = { status: "done" } | { status: "duplicate"; songId: string } | Failure;
 export type SaveResult = { status: "done" } | Failure;
 

@@ -173,9 +173,9 @@ describe("投稿する", () => {
   });
 
   it("再生回数がちょうど300万回なら投稿できる", async () => {
-    youtube = { [VIDEO_ID]: { viewCount: String(LIMITS.maxViewCount) } };
+    youtube = { [VIDEO_ID]: { title: "ちょうどの曲", viewCount: String(LIMITS.maxViewCount) } };
 
-    expect(await checkVideoAction(VIDEO_ID)).toEqual({ status: "ok" });
+    expect(await checkVideoAction(VIDEO_ID)).toEqual({ status: "ok", title: "ちょうどの曲" });
     expect(await createPostAction(input())).toEqual({ status: "done" });
   });
 
@@ -257,6 +257,15 @@ describe("編集・削除する", () => {
     expect(await deletePostAction(songId)).toEqual({ status: "done" });
     expect((await allSongs()).map((song) => song.id)).toEqual([untouched]);
     expect(mocks.revalidatePath).toHaveBeenCalledTimes(2);
+  });
+
+  it("消した投稿の動画は、だれでももう一度投稿できる", async () => {
+    const songId = await addSong(me, VIDEO_ID);
+
+    expect(await deletePostAction(songId)).toEqual({ status: "done" });
+    expect(await checkVideoAction(VIDEO_ID)).toMatchObject({ status: "ok" });
+    expect(await createPostAction(input())).toEqual({ status: "done" });
+    expect(await allSongs()).toHaveLength(1);
   });
 
   it("AC-4: 他人の投稿は、編集も削除も断る", async () => {
