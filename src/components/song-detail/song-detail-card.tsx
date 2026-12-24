@@ -45,7 +45,7 @@ export function SongDetailCard({ song }: { song: Song }) {
           <XShareButton href={buildXShareUrl(song.title, song.id)} />
         </div>
       </div>
-      {song.comment && <p className={UI_STYLES.detailComment}>{song.comment}</p>}
+      {song.comment && <p className={`${UI_STYLES.detailComment} break-words`}>{song.comment}</p>}
       <ActionButtons song={song} />
     </DetailCardFrame>
   );

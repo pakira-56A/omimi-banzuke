@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { LIMITS } from "@/lib/constants";
-import { cleanHitokoto } from "@/lib/hitokoto";
+import { cleanHitokoto, cleanHitokotoInput } from "@/lib/hitokoto";
 
 const MAX = LIMITS.oshiCommentMaxLength;
 
@@ -20,5 +20,21 @@ describe("cleanHitokoto", () => {
 
   it("上限の所で絵文字が半分に切れたら、その絵文字ごと外す", () => {
     expect(cleanHitokoto(`${"あ".repeat(MAX - 1)}🤯`)).toBe("あ".repeat(MAX - 1));
+  });
+});
+
+describe("cleanHitokotoInput", () => {
+  it("途中に空白入りの文を入れても、カーソルは入れた文の直後に残る", () => {
+    expect(cleanHitokotoInput("最高ほんま にすぎて", 7)).toEqual({ text: "最高ほんまにすぎて", caret: 6 });
+  });
+
+  it("上限いっぱいの文の頭に足すと、元の文は消えず、足した分が入らない", () => {
+    const full = "あ".repeat(MAX);
+    expect(cleanHitokotoInput(`いいい${full}`, 3)).toEqual({ text: full, caret: 0 });
+  });
+
+  it("残りの文字数の分だけ、足した文が入る", () => {
+    const rest = "あ".repeat(MAX - 2);
+    expect(cleanHitokotoInput(`い う え${rest}`, 5)).toEqual({ text: `いう${rest}`, caret: 2 });
   });
 });

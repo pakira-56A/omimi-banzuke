@@ -5,7 +5,7 @@ import { OshiCheckboxes } from "@/components/post/oshi-checkboxes";
 import { RequiredMark } from "@/components/post/required-mark";
 import { Textarea } from "@/components/ui/textarea";
 import { LIMITS, POST_FORM, type CategoryId, type OshiPointId } from "@/lib/constants";
-import { cleanHitokoto } from "@/lib/hitokoto";
+import { cleanHitokotoInput } from "@/lib/hitokoto";
 import { UI_STYLES } from "@/lib/ui-styles";
 import { cn } from "@/lib/utils";
 
@@ -37,6 +37,16 @@ function blockBreakAndSpace(event: KeyboardEvent<HTMLTextAreaElement>) {
   if (event.key === "Enter" || event.key === " ") event.preventDefault();
 }
 
+// 欄の文から改行と空白を取り除く。React に書き換えさせるとカーソルが末尾へ飛ぶので、ここで欄を直してカーソルを戻す
+function tidyField(field: HTMLTextAreaElement): string {
+  const { text, caret } = cleanHitokotoInput(field.value, field.selectionEnd);
+  if (text !== field.value) {
+    field.value = text;
+    field.setSelectionRange(caret, caret);
+  }
+  return text;
+}
+
 // 部門・中毒ポイント・ひとことの入力欄（投稿画面と編集画面で共通）
 export function PostFields({ category, onCategoryChange, oshiPoints, onOshiPointsChange, comment, onCommentChange }: Props) {
   return (
@@ -60,9 +70,9 @@ export function PostFields({ category, onCategoryChange, oshiPoints, onOshiPoint
             onChange={(event) => {
               // 変換中に書き換えると変換が壊れるので、確定（onCompositionEnd）してからそろえる
               const composing = (event.nativeEvent as InputEvent).isComposing;
-              onCommentChange(composing ? event.target.value : cleanHitokoto(event.target.value));
+              onCommentChange(composing ? event.target.value : tidyField(event.target));
             }}
-            onCompositionEnd={(event) => onCommentChange(cleanHitokoto(event.currentTarget.value))}
+            onCompositionEnd={(event) => onCommentChange(tidyField(event.currentTarget))}
             className={cn(UI_STYLES.textInput, "min-h-[4.5rem] pb-7")}
           />
           <p className={cn(UI_STYLES.counter, "tabular-nums")}>
