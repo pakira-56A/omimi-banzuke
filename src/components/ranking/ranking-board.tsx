@@ -63,7 +63,7 @@ export function RankingBoard({ songs, listenSongs = songs, variant = "ranking", 
 
       {CATEGORIES.map((category) => (
         <TabsContent key={category.id} value={category.id} className={listHot ? UI_STYLES.recordBoxHot : UI_STYLES.recordBox}>
-          <div className="mb-3">
+          <div className={UI_STYLES.oshiFilterBox}>
             <p className={UI_STYLES.listenGroupTitle}>{RANKING_TEXT.oshiFilterLabel}</p>
             <OshiFilter value={oshiPoints} onChange={setOshiPoints} />
           </div>

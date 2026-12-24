@@ -118,11 +118,11 @@ export const UI_STYLES = {
   homeLogoImage: "h-auto w-1/2 max-w-[280px] sm:max-w-[320px]",
   // ページの説明文（深緑の細字）
   // 人気順／投稿一覧の切替UI（丸い枠・深緑）
-  viewToggle: "-mb-2 inline-flex self-end overflow-hidden rounded-full border-2 border-green-900 bg-white shadow-md transition-shadow hover:shadow-none",
+  viewToggle: "-mb-2 inline-flex self-center overflow-hidden rounded-full border-2 border-green-900 bg-white shadow-md transition-shadow hover:shadow-none",
   viewToggleButton:
     "px-4 py-1.5 text-sm font-bold text-green-900 transition-colors aria-pressed:bg-green-900 aria-pressed:text-white",
   // 人気順を選んでいるときの切替UI（お気に入りと同じ紫）
-  viewToggleHot: "-mb-2 inline-flex self-end overflow-hidden rounded-full border-2 border-fuchsia-700 bg-white shadow-md transition-shadow hover:shadow-none",
+  viewToggleHot: "-mb-2 inline-flex self-center overflow-hidden rounded-full border-2 border-fuchsia-700 bg-white shadow-md transition-shadow hover:shadow-none",
   viewToggleButtonHot:
     "px-4 py-1.5 text-sm font-bold text-fuchsia-700 transition-colors aria-pressed:bg-fuchsia-700 aria-pressed:text-white",
   // 投稿一覧のボタンに、選ばれてへん状態でホバーしたとき：そのボタンの地だけ投稿一覧の箱と同じクリーム色（amber-100）。文字色と全体の紫はそのまま
@@ -216,6 +216,8 @@ export const UI_STYLES = {
   newPostButton: `${BUTTON_BASE} mx-auto my-3 flex w-fit items-center rounded-lg bg-orange-700 px-4 py-2 text-sm font-semibold hover:bg-orange-100 hover:text-orange-700`,
   // 視聴モーダルの項目名（深緑の太字の小見出し）
   listenGroupTitle: "mb-2 text-sm font-bold text-green-900",
+  // 一覧の上の「中毒ポイントで絞り込む」。見出しと選択肢を中央にそろえる
+  oshiFilterBox: "mb-3 flex flex-col items-center",
   // 再生中の小窓（スマホ・PC とも、フッターのすぐ上に横長で固定。薄いオレンジ地・上端に白枠。文字とアイコンは深緑）
   miniPlayer:
     "fixed inset-x-0 bottom-[calc(4rem+1px+env(safe-area-inset-bottom))] z-50 rounded-t-xl border-t-4 border-white bg-orange-300 p-3",
