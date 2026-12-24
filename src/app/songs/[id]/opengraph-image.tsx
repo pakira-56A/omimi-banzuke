@@ -8,5 +8,5 @@ export const size = SHARE_IMAGE_SIZE;
 export const contentType = "image/png";
 
 export default async function SongImage({ params }: { params: Promise<{ id: string }> }) {
-  return songShareImage(getSongById((await params).id)?.comment);
+  return songShareImage(getSongById((await params).id));
 }

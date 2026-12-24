@@ -1,18 +1,24 @@
 import { commonShareImage, renderShareImage } from "@/components/ogp/share-image";
-import { SHARE_IMAGE } from "@/lib/constants";
+import { SHARE_IMAGE, type CategoryId } from "@/lib/constants";
 import { hitokotoLines, userNameLine } from "@/lib/share-image-text";
 
-// 曲のページは深緑の字にクリーム色の地、投稿者ページは画面と同じ緑（user-page-green）の地にクリーム色の字
-const SONG_DESIGN = { base: "song-base.png", font: "DelaGothicOne-Regular.ttf", color: "#14532d" };
+// 曲のページはお気に入りの画面と同じ紫（fuchsia-700）の地、投稿者ページは画面と同じ緑（user-page-green）の地。字はどちらもクリーム色
+const SONG_DESIGN = { base: "song-base.png", color: "#fef0a8" };
+// ひとことの書体は、部門ごとに変える（OmimiGothic は Dela Gothic One を少し細くしたもの）
+const SONG_FONTS: Record<CategoryId, string> = {
+  serotonin: "HachiMaruPop-Regular.ttf",
+  dopamine: "OmimiGothic-Regular.ttf",
+  laugh: "YuseiMagic-Regular.ttf",
+};
 const USER_DESIGN = { base: "user-base.png", font: "RocknRollOne-Regular.ttf", color: "#fef0a8" };
 
-// 曲のページの画像。ひとこと全文のかたまりを真ん中に置き、文字は左揃えにする。ひとことが無ければ共通の画像
-export function songShareImage(comment: string | undefined): Promise<Response> {
-  if (!comment) return commonShareImage();
-  const { lines, fontSize } = hitokotoLines(comment);
+// 曲のページの画像。ひとこと全文のかたまりを地の真ん中（ロゴを避けて少し下）に置き、文字は左揃えにする。ひとことが無ければ共通の画像
+export function songShareImage(song: { comment?: string; category: CategoryId } | undefined): Promise<Response> {
+  if (!song?.comment) return commonShareImage();
+  const { lines, fontSize } = hitokotoLines(song.comment);
   return renderShareImage(
-    SONG_DESIGN,
-    <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", fontSize }}>
+    { ...SONG_DESIGN, font: SONG_FONTS[song.category] },
+    <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", marginTop: 50, fontSize }}>
       {lines.map((line, index) => (
         <div key={index} style={{ display: "flex", whiteSpace: "nowrap" }}>
           {line}

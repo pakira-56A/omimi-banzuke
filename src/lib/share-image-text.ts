@@ -1,6 +1,6 @@
 // シェア画像（1200×630）に載せる文を、右上のロゴに重ならない大きさと行に分ける。
 // 画像を描く側の自動の折り返しは、「！」が続くと行が増えてロゴに重なるので、ここで行を決める
-const TEXT_WIDTH = 1000;
+const TEXT_WIDTH = 920; // 行の終わりに「、」などを1字足しても、地の色からはみ出さない幅
 const TEXT_HEIGHT = 350;
 export const SHARE_LINE_HEIGHT = 1.35;
 const FONT_SIZES = [96, 88, 76, 64, 56];
@@ -16,8 +16,8 @@ const NOT_AT_LINE_START = /^[、。，．！？!?ー〜～…っゃゅょッャ�
 const segmenter = new Intl.Segmenter("ja", { granularity: "grapheme" });
 const splitChars = (text: string) => Array.from(segmenter.segment(text), ({ segment }) => segment);
 
-// 字の幅（全角1字を1とする）。半角の小文字・数字は細い
-const charWidth = (char: string) => (/^[a-z0-9 -/:;]$/.test(char) ? 0.7 : 1);
+// 字の幅（全角1字を1とする）。3つの書体のうち広いものに合わせる。m・w は全角より広く、数字は全角に近い書体がある
+const charWidth = (char: string) => (/^[mwMW]$/.test(char) ? 1.1 : /^[a-z -/:;]$/.test(char) ? 0.7 : 1);
 
 export function hitokotoLines(text: string): { lines: string[]; fontSize: number } {
   const chars = splitChars(text);

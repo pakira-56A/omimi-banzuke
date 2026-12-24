@@ -9,7 +9,12 @@ const LONG = {
   絵文字: "🤯".repeat(25),
   英語: "NevergonnagiveyouupnevergonnaletyoudowneverRickRol",
   大文字: "W".repeat(50),
+  数字: "2026".repeat(12),
+  幅の広い小文字: "mw".repeat(25),
 };
+
+// 3つの書体のうち、いちばん広い字幅の目安（全角1字を1とする）
+const realWidth = (char: string) => (/[mwMW]/.test(char) ? 1.1 : /[a-z]/.test(char) ? 0.75 : 1);
 
 describe("hitokotoLines", () => {
   it.each(Object.entries(LONG))("%s は、どの長さでも全文がロゴに重ならない高さと幅に収まる", (_, text) => {
@@ -19,8 +24,8 @@ describe("hitokotoLines", () => {
       const { lines, fontSize } = hitokotoLines(part);
       expect(lines.join("")).toBe(part);
       expect(lines.length * fontSize * SHARE_LINE_HEIGHT).toBeLessThanOrEqual(350);
-      const widest = Math.max(...lines.map((line) => Array.from(line).reduce((sum, char) => sum + (/[a-z]/.test(char) ? 0.7 : 1), 0)));
-      expect(widest * fontSize).toBeLessThanOrEqual(1150);
+      const widest = Math.max(...lines.map((line) => Array.from(line).reduce((sum, char) => sum + realWidth(char), 0)));
+      expect(widest * fontSize).toBeLessThanOrEqual(1060);
     }
   });
 
