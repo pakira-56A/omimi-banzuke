@@ -43,6 +43,16 @@ export const FOOTER_NAV = [
 // 未ログインでログイン後のメニューを押したときのメッセージ（あるある神経衰弱と同じ）
 export const LOGIN_REQUIRED_MESSAGE = "Googleログインが必要だよ〜！";
 
+// サーバー側の本人確認で断るときの文言（src/lib/auth/guards.ts）
+export const AUTH_ERRORS = {
+  loginRequired: "ログインが必要です",
+  notOwner: "自分の投稿ではありません",
+  songNotFound: "投稿が見つかりません",
+} as const;
+
+// Google の表示名が取れなかったときに入れる名前
+export const DEFAULT_USER_NAME = "ななしさん";
+
 // お気に入り一覧の画面の見出し
 export const FAVORITES_TITLE = "お気に入り";
 
@@ -120,7 +130,7 @@ export const HOME_VIEW_LABEL = "表示の切り替え";
 export type ListenOrderId = (typeof LISTEN.orders)[number]["id"];
 export type ListenTargetId = (typeof LISTEN.targets)[number]["id"] | typeof LISTEN.userTarget.id;
 
-// ログイン機能ができるまでの、モックのログインユーザー名
+// 一覧がモックのデータの間だけ使う、モックのログインユーザー名（マイページ・投稿者ページの表示用。ログインの判定には使わない）
 export const MOCK_LOGIN_USER = "こたつ番長";
 
 // マイページのシェア・自分のページ判定に使う、モックのログインユーザーID（対応表は mock-users.ts）
