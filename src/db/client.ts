@@ -7,6 +7,8 @@ type Db = NeonHttpDatabase<typeof schema>;
 
 let db: Db | undefined;
 
+// 複数のテーブルへまとめて書くときは db.batch([...]) を使う。この接続（neon-http）は db.transaction() が実行時に必ず例外になる
+// （型では呼べて、テストの PGlite でも通るので、本番でだけ落ちる）
 // 接続は、最初に使うときまで作らない（DATABASE_URL が無い build・CI でも、読み込んだだけでは落ちない）
 export function getDb(): Db {
   if (db) return db;

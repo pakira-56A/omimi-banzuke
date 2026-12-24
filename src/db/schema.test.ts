@@ -3,7 +3,7 @@ import { drizzle } from "drizzle-orm/pglite";
 import { migrate } from "drizzle-orm/pglite/migrator";
 import { beforeEach, describe, expect, it } from "vitest";
 
-import { CATEGORIES, OSHI_POINTS } from "@/lib/constants";
+import { CATEGORIES, OSHI_POINTS, type CategoryId } from "@/lib/constants";
 
 import * as schema from "./schema";
 
@@ -21,10 +21,10 @@ async function addUser(db: TestDb, googleSub: string) {
   return user;
 }
 
-function addSong(db: TestDb, userId: string, youtubeVideoId: string) {
+function addSong(db: TestDb, userId: string, youtubeVideoId: string, category: CategoryId = CATEGORIES[0].id) {
   return db
     .insert(schema.songs)
-    .values({ youtubeVideoId, title: "テストの曲", category: CATEGORIES[0].id, userId })
+    .values({ youtubeVideoId, title: "テストの曲", category, userId })
     .returning();
 }
 
@@ -73,6 +73,16 @@ describe("DB のきまり（マイグレーションを流した結果）", () =
     await addUser(db, "sub-1");
 
     await expect(addUser(db, "sub-1")).rejects.toThrow();
+  });
+
+  it("部門は constants.ts の値を全部入れられる（値を足して db:generate を忘れると落ちる）", async () => {
+    const user = await addUser(db, "sub-1");
+
+    for (const category of CATEGORIES) {
+      await addSong(db, user.id, `video-${category.id}`, category.id);
+    }
+
+    expect(await db.select().from(schema.songs)).toHaveLength(CATEGORIES.length);
   });
 
   it("中毒ポイントは constants.ts の値を全部入れられ、同じ曲に同じ値は2回入らない", async () => {
