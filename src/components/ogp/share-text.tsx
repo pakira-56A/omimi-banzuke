@@ -2,7 +2,7 @@ import { commonShareImage, renderShareImage } from "@/components/ogp/share-image
 import { SHARE_IMAGE } from "@/lib/constants";
 import { hitokotoLines, userNameLine } from "@/lib/share-image-text";
 
-// 曲のページは深緑の字にクリーム色の地、投稿者ページはその逆
+// 曲のページは深緑の字にクリーム色の地、投稿者ページは画面と同じ緑（user-page-green）の地にクリーム色の字
 const SONG_DESIGN = { base: "song-base.png", font: "DelaGothicOne-Regular.ttf", color: "#14532d" };
 const USER_DESIGN = { base: "user-base.png", font: "RocknRollOne-Regular.ttf", color: "#fef0a8" };
 
