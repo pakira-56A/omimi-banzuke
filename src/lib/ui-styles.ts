@@ -22,7 +22,7 @@ export const UI_STYLES = {
   searchRoot: "relative flex w-44 min-w-0 gap-0.5",
   // 検索フォームの入力欄（紫の枠・深緑の太字。選択中の輪は globals.css の共通の輪）
   searchInput:
-    "h-8 w-full rounded-md border-fuchsia-500 focus-visible:border-fuchsia-500 focus-visible:ring-0 pl-2 text-green-900 font-bold shadow-none placeholder:text-xs placeholder:font-normal placeholder:text-gray-500",
+    "h-8 w-full rounded-md bg-white border-fuchsia-500 focus-visible:border-fuchsia-500 focus-visible:ring-0 pl-2 text-green-900 font-bold shadow-none placeholder:text-xs placeholder:font-normal placeholder:text-gray-500",
   // 投稿フォームのボタン（入力欄の枠と同じオレンジ）。ホバー前は影つき＋少し薄い、ホバー後は影なし＋濃い
   primaryButton: `${BUTTON_BASE} bg-orange-700 hover:bg-orange-700/85`,
   // YouTube へ遷移するボタン（YouTube の赤＋白ロゴ＋外部リンクアイコン。素材は templates/assets/youtube-brand。余白もここに含む）
@@ -51,7 +51,7 @@ export const UI_STYLES = {
   catchphrase: "whitespace-nowrap text-[clamp(11px,3.6vw,16px)] font-bold text-orange-700 sm:text-base",
   // 入力フォームの入力欄（オレンジの太枠・深緑の太字・影なし。選択中の輪は globals.css の共通の輪）
   textInput:
-    "rounded-md border-2 border-orange-600 focus-visible:border-orange-600 focus-visible:ring-0 text-sm font-bold text-green-900 shadow-none placeholder:font-normal placeholder:text-gray-500",
+    "rounded-md border-2 bg-white border-orange-600 focus-visible:border-orange-600 focus-visible:ring-0 text-sm font-bold text-green-900 shadow-none placeholder:font-normal placeholder:text-gray-500",
   // 入力欄の右端の×（44px角のタップ領域。文字と重ならんよう入力欄に右余白 inputWithClear を付ける）
   clearButton:
     "absolute right-0 top-0 flex size-11 items-center justify-center rounded-md text-gray-500 hover:text-orange-700",
