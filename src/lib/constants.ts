@@ -257,6 +257,12 @@ export const SONG_DETAIL = {
   reportButton: "問題を通報する",
 } as const;
 
+// 見られない投稿の URL を開いたときの文言。理由（消した・もともと無いなど）の違いは書かない
+export const SONG_NOT_FOUND = {
+  title: "この投稿は見られなくなったよ",
+  home: "ホームへ戻る",
+} as const;
+
 // 投稿の削除（aruaru-game と同じ文言）
 export const DELETE_POST = {
   confirm: "えぇ〜 消しちゃうの？",
