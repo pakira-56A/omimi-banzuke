@@ -2,8 +2,9 @@
 
 import Image from "next/image";
 import { PencilSimpleIcon, UserCircleIcon } from "@phosphor-icons/react/ssr";
+import { CharCounter } from "@/components/common/char-counter";
 import { Input } from "@/components/ui/input";
-import { PROFILE_EDIT } from "@/lib/constants";
+import { LIMITS, PROFILE_EDIT } from "@/lib/constants";
 import { UI_STYLES } from "@/lib/ui-styles";
 
 // ユーザーアイコン（ファイル選択→画面内プレビュー）とユーザー名の入力欄。保存は親が行う
@@ -43,12 +44,14 @@ export function ProfileForm({
           }}
         />
       </label>
-      <Input
-        value={name}
-        aria-label={PROFILE_EDIT.nameLabel}
-        onChange={(e) => onNameChange(e.target.value)}
-        className="h-10 text-center font-bold text-green-900"
-      />
+      <CharCounter count={name.length} max={LIMITS.userNameMaxLength}>
+        <Input
+          value={name}
+          aria-label={PROFILE_EDIT.nameLabel}
+          onChange={(e) => onNameChange(e.target.value)}
+          className="text-center font-bold text-green-900"
+        />
+      </CharCounter>
     </div>
   );
 }

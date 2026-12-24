@@ -33,5 +33,6 @@
 
 ## 除外の決まり
 - 重複の検出は `src/` だけ。`globals.css` は、明るい配色と暗い配色が同じ並びになるので外している
+- フォントの利用条件の文書（`src/assets/fonts/*-OFL.txt`）も、同じ文面が並ぶので重複の検出から外している
 - `src/components/ui/`（shadcn が生成した部品）の未使用 export は `knip.jsonc` で外している
 - `constants.ts` の `LIMITS` はまだ画面で使わへんので `/** @public */` を付けている。使い始めたら消す

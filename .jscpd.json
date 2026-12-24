@@ -1,6 +1,6 @@
 {
   "path": ["src"],
-  "ignore": ["**/globals.css"],
+  "ignore": ["**/globals.css", "**/*-OFL.txt"],
   "minLines": 5,
   "minTokens": 40,
   "threshold": 0,

@@ -23,6 +23,7 @@ export const LIMITS = {
   searchesPerUserPerDay: 5,
   maxViewCount: 3_000_000,
   oshiCommentMaxLength: 50,
+  userNameMaxLength: 10, // シェア画像で「<ユーザー名>が」が、いちばん大きい字のまま1行に収まる長さ
   playerSizePx: 200,
   youtubeDataRetentionDays: 30,
 } as const;
@@ -235,4 +236,12 @@ export const RANKING_TEXT = {
   oshiFilterLabel: "中毒ポイントで絞り込む",
   empty: "当てはまる曲はまだないで",
   postFirst: "曲を投稿する",
+} as const;
+
+// 曲のページ・投稿者ページのシェア画像（OGP）の文言
+export const SHARE_IMAGE = {
+  songAlt: `投稿者のひとことと、${APP_NAME}のロゴ`,
+  userAlt: `投稿者の名前と「中毒中の曲はこれ！？」の文字、${APP_NAME}のロゴ`,
+  userNameSuffix: "が",
+  userCatch: "中毒中の曲はこれ！？",
 } as const;
