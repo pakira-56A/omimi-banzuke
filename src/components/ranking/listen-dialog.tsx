@@ -9,7 +9,7 @@ import { usePlayer } from "@/components/player/player-provider";
 import { ListenGroup, RadioGroup } from "@/components/ranking/listen-options";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
-import { CATEGORIES, LISTEN, MOCK_LOGIN_USER, MOCK_SONG_SECONDS, OSHI_POINTS, type CategoryId, type ListenOrderId, type ListenTargetId, type OshiPointId } from "@/lib/constants";
+import { CATEGORIES, LISTEN, MOCK_SONG_SECONDS, OSHI_POINTS, type CategoryId, type ListenOrderId, type ListenTargetId, type OshiPointId } from "@/lib/constants";
 import { DEFAULT_LISTEN_FILTER, pickListenSongs, type ListenFilter } from "@/lib/listen-filter";
 import type { Song } from "@/lib/songs";
 import { UI_STYLES } from "@/lib/ui-styles";
@@ -33,7 +33,7 @@ export function ListenDialog({ songs, categories, oshiPoints, order, target, use
   const { start } = usePlayer();
 
   // 画面描画中は乱数を使えんので、曲数は新着順で数える（順番で数は変わらん）
-  const count = pickListenSongs(songs, { ...filter, order: "newest" }, MOCK_LOGIN_USER, userName).length;
+  const count = pickListenSongs(songs, { ...filter, order: "newest" }, userName).length;
   const targetOptions = userName ? [...LISTEN.targets, { id: LISTEN.userTarget.id, label: LISTEN.userTarget.label(userName) }] : LISTEN.targets;
   const update = (patch: Partial<ListenFilter>) => setFilter((prev) => ({ ...prev, ...patch }));
 
@@ -60,7 +60,7 @@ export function ListenDialog({ songs, categories, oshiPoints, order, target, use
 
   function handlePlay() {
     // 絞り込んだ曲を、選んだ再生順で小窓のプレイヤーに渡して再生を始める
-    start(pickListenSongs(songs, filter, MOCK_LOGIN_USER, userName));
+    start(pickListenSongs(songs, filter, userName));
     setOpen(false);
   }
 

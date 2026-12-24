@@ -7,7 +7,7 @@ import { RankingList } from "@/components/ranking/ranking-list";
 import { ViewToggle } from "@/components/ranking/view-toggle";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { UI_STYLES } from "@/lib/ui-styles";
-import { CATEGORIES, LISTEN, RANKING_TEXT, type CategoryId, type HomeViewId, type ListenTargetId, type OshiPointId } from "@/lib/constants";
+import { CATEGORIES, LISTEN, MOCK_LOGIN_USER, RANKING_TEXT, type CategoryId, type HomeViewId, type ListenTargetId, type OshiPointId } from "@/lib/constants";
 import { rankSongs, sortByNewest } from "@/lib/ranking";
 import type { RowVariant, Song } from "@/lib/songs";
 
@@ -29,6 +29,10 @@ export function RankingBoard({ songs, listenSongs = songs, userName, variant = "
     return hasToggle && view === "posted" ? sortByNewest(ranked) : ranked;
   };
 
+  // 自分のページを /users/<自分のID> で開いたときは、「<名前>の投稿」を出さず「自分の投稿」を選んでおく（同じ曲の選択肢を2つ並べない）
+  const isOwnUserPage = userName === MOCK_LOGIN_USER;
+  const listenUserName = isOwnUserPage ? undefined : userName;
+
   return (
     <Tabs
       value={tab}
@@ -44,8 +48,8 @@ export function RankingBoard({ songs, listenSongs = songs, userName, variant = "
           categories={tabChanged ? [tab] : []}
           oshiPoints={oshiPoints}
           order={hasToggle ? (view === "popular" ? "popular" : "newest") : undefined}
-          target={userName ? LISTEN.userTarget.id : (LISTEN_TARGET_BY_VARIANT[variant] ?? "all")}
-          userName={userName}
+          target={listenUserName ? LISTEN.userTarget.id : isOwnUserPage ? "mine" : (LISTEN_TARGET_BY_VARIANT[variant] ?? "all")}
+          userName={listenUserName}
         />
         {actions}
       </div>
