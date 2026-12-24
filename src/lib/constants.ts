@@ -80,11 +80,16 @@ export const PROFILE_EDIT = {
 } as const;
 
 export const LOGOUT_LABEL = "ログアウト";
-export const MENU_ITEMS = [
-  "利用規約",
-  "プライバシーポリシー",
-  LOGOUT_LABEL,
-] as const;
+export const LEGAL = {
+  terms: { label: "利用規約", href: "/terms" },
+  privacy: { label: "プライバシーポリシー", href: "/privacy" },
+  updatedAt: "2026年12月24日",
+  // 問い合わせ先は Google フォーム（本名・住所・個人のメールアドレスは書かない）
+  contact: { label: "お問い合わせフォーム", href: "https://forms.gle/FcjhxVNLfZFjMdUGA" },
+} as const;
+
+// 「その他」メニューから移る画面。ログアウトは画面でなく操作なので、header-menu.tsx で別に出す
+export const MENU_LINKS = [LEGAL.terms, LEGAL.privacy] as const;
 
 // ヘッダーの文言（ログイン・検索・メニュー）
 export const HEADER = {

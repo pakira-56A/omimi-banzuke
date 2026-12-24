@@ -1,8 +1,9 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { useLoginState } from "@/components/layout/login-state";
-import { HEADER, LOGOUT_LABEL, MENU_ITEMS } from "@/lib/constants";
+import { HEADER, LOGOUT_LABEL, MENU_LINKS } from "@/lib/constants";
 import { UI_STYLES } from "@/lib/ui-styles";
 
 // あるある神経衰弱と同じ：オレンジの縦3点アイコン（影つき、ホバーで影が消える）→ 白い角丸のドロップダウン
@@ -38,18 +39,22 @@ export function HeaderMenu() {
       </button>
       {open ? (
         <ul className={UI_STYLES.headerMenuList}>
-          {/* 行き先の画面は未実装。モックでは項目だけ置く */}
-          {MENU_ITEMS.map((item) => (
-            <li key={item}>
-              <button
-                type="button"
-                onClick={item === LOGOUT_LABEL ? () => { logout(); setOpen(false); } : undefined}
-                className={item === LOGOUT_LABEL ? UI_STYLES.headerMenuLogout : UI_STYLES.headerMenuItem}
-              >
-                {item}
-              </button>
+          {MENU_LINKS.map(({ label, href }) => (
+            <li key={href}>
+              <Link href={href} onClick={() => setOpen(false)} className={`block ${UI_STYLES.headerMenuItem}`}>
+                {label}
+              </Link>
             </li>
           ))}
+          <li>
+            <button
+              type="button"
+              onClick={() => { logout(); setOpen(false); }}
+              className={UI_STYLES.headerMenuLogout}
+            >
+              {LOGOUT_LABEL}
+            </button>
+          </li>
         </ul>
       ) : null}
     </div>
