@@ -117,8 +117,8 @@ export const UI_STYLES = {
     "px-4 py-1.5 text-sm font-bold text-fuchsia-700 transition-colors aria-pressed:bg-fuchsia-700 aria-pressed:text-white",
   // 投稿一覧のボタンに、選ばれてへん状態でホバーしたとき：そのボタンの地だけ投稿一覧の箱と同じクリーム色（amber-100）。文字色と全体の紫はそのまま
   viewTogglePostedHover: "hover:not-aria-pressed:bg-amber-100",
-  // 人気順のボタンに、選ばれてへん状態でホバーしたとき：そのボタンの地だけ薄い紫（全体は紫にしない）
-  viewTogglePopularHover: "hover:not-aria-pressed:bg-fuchsia-100",
+  // 人気順のボタンに、選ばれてへん状態でホバーしたとき：そのボタンの地だけ箱と同じピンク（pink-200。全体は紫にしない）
+  viewTogglePopularHover: "hover:not-aria-pressed:bg-pink-200",
   // 部門タブの並び（箱の上の帯。横スクロールだけ。縦スクロールは出さない）
   tabList:
     "group-data-horizontal/tabs:h-auto w-full items-end justify-start gap-1 rounded-none bg-transparent p-0 pt-1",
@@ -128,9 +128,9 @@ export const UI_STYLES = {
   // 仕切り板の下の箱（上の深緑の帯が選択中タブと一続き。枠も影も深緑系。フォーカスの輪は globals.css の共通の輪）
   recordBox:
     "-mt-4 rounded-b-xl border-2 border-t-[10px] border-green-900 bg-amber-100 p-3 shadow-none",
-  // 人気順にホバー／選択中のときの箱（背景だけ薄い紫）
+  // 人気順にホバー／選択中のときの箱（背景だけピンク pink-200。新着順の amber-100 と同じ濃さ）
   recordBoxHot:
-    "-mt-4 rounded-b-xl border-2 border-t-[10px] border-green-900 bg-fuchsia-50 p-3 shadow-none",
+    "-mt-4 rounded-b-xl border-2 border-t-[10px] border-green-900 bg-pink-200 p-3 shadow-none",
   // ランキングの1曲の枠（白地・外枠なし）
   songCard: "relative bg-white ring-0",
   // 再生中の投稿カードの縁（濃いオレンジ）と、色以外でも分かる「再生中」の小さいバッジ
