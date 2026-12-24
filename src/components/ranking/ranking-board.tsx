@@ -7,11 +7,15 @@ import { RankingList } from "@/components/ranking/ranking-list";
 import { ViewToggle } from "@/components/ranking/view-toggle";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { UI_STYLES } from "@/lib/ui-styles";
-import { CATEGORIES, RANKING_TEXT, type CategoryId, type HomeViewId, type OshiPointId } from "@/lib/constants";
+import { CATEGORIES, RANKING_TEXT, type CategoryId, type HomeViewId, type ListenTargetId, type OshiPointId } from "@/lib/constants";
 import { rankSongs, sortByNewest } from "@/lib/ranking";
 import type { RowVariant, Song } from "@/lib/songs";
 
-export function RankingBoard({ songs, variant = "ranking", actions }: { songs: Song[]; variant?: RowVariant; actions?: ReactNode }) {
+// 絞り込みモーダルを開いたときの「対象」の初期値（画面ごと。無い画面は全投稿）
+const LISTEN_TARGET_BY_VARIANT: Partial<Record<RowVariant, ListenTargetId>> = { favorites: "favorites", mine: "mine" };
+
+// listenSongs は、絞り込みモーダルが絞り込む元の曲（全投稿）。渡さなければ、この画面の一覧（songs）を元にする
+export function RankingBoard({ songs, listenSongs = songs, variant = "ranking", actions }: { songs: Song[]; listenSongs?: Song[]; variant?: RowVariant; actions?: ReactNode }) {
   const [oshiPoints, setOshiPoints] = useState<OshiPointId[]>([]);
   const [view, setView] = useState<HomeViewId>("posted");
   const [tab, setTab] = useState<CategoryId>(CATEGORIES[0].id);
@@ -35,13 +39,11 @@ export function RankingBoard({ songs, variant = "ranking", actions }: { songs: S
     >
       <div className={UI_STYLES.listenTriggerRow}>
         <ListenDialog
-          songs={songs}
+          songs={listenSongs}
           categories={tabChanged ? [tab] : []}
           oshiPoints={oshiPoints}
           order={hasToggle ? (view === "popular" ? "popular" : "newest") : undefined}
-          showTarget={variant === "ranking"}
-          showExcludeMine={variant !== "mine"}
-          showExcludeFavorites={variant !== "favorites"}
+          target={LISTEN_TARGET_BY_VARIANT[variant] ?? "all"}
         />
         {actions}
       </div>
