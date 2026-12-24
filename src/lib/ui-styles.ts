@@ -257,10 +257,10 @@ export const UI_STYLES = {
   thumbPlayCircle:
     "absolute inset-0 m-auto flex size-9 items-center justify-center rounded-full bg-black/50 text-white transition group-hover:scale-110 group-hover:bg-black/60",
   // --- 投稿詳細画面 ---
-  // 画面の背景（他の画面と同じ薄い黄色）と、中央寄せの幅
-  detailPage: "w-full flex-1 bg-amber-100",
-  // 投稿の編集画面の背景（水色）
-  editPage: "w-full flex-1 bg-cyan-100",
+  // 画面の背景は付けず、他の画面と同じ薄紫の地をそのまま見せる
+  detailPage: "w-full flex-1",
+  // 投稿の編集画面も、背景は付けず薄紫の地のまま
+  editPage: "w-full flex-1",
   // 編集画面の小さいサムネイル（見た目だけ。再生しない）
   thumbSmall: "aspect-video w-40 shrink-0 overflow-hidden rounded-lg bg-black/10",
   detailInner: "mx-auto flex w-full max-w-3xl flex-col gap-4 px-4 py-6",
