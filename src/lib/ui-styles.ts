@@ -141,8 +141,8 @@ export const UI_STYLES = {
     "-mt-4 rounded-b-xl border-2 border-t-[10px] border-green-900 bg-pink-200 p-3 shadow-none",
   // ランキングの1曲の枠（白地・外枠なし）
   songCard: "relative bg-white ring-0",
-  // 再生中の投稿カードの縁（濃いオレンジ）と、色以外でも分かる「再生中」の小さいバッジ（カードの右上。左上の順位に重ねない）
-  songCardPlaying: "ring-2 ring-orange-700",
+  // 再生中の投稿カードの縁（濃いオレンジ）と、色以外でも分かる「再生中」の小さいバッジ（カードの右上。左上の順位に重ねない）。曲のページの灰色の枠線は、再生中は消してオレンジの縁だけにする
+  songCardPlaying: "border-transparent ring-2 ring-orange-700",
   playingBadge:
     "absolute top-0 right-3 z-10 rounded-b-md bg-orange-700 px-2 text-xs font-bold leading-5 text-white",
   // 順位の数字（オレンジ）
