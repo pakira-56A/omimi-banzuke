@@ -8,7 +8,6 @@ import { Textarea } from "@/components/ui/textarea";
 import { LIMITS, POST_FORM, type CategoryId, type OshiPointId } from "@/lib/constants";
 import { cleanHitokotoInput } from "@/lib/hitokoto";
 import { UI_STYLES } from "@/lib/ui-styles";
-import { cn } from "@/lib/utils";
 
 type Props = {
   category: CategoryId | null;
@@ -62,7 +61,7 @@ export function PostFields({ category, onCategoryChange, oshiPoints, onOshiPoint
         <label htmlFor="comment" className={UI_STYLES.formLabel}>
           {POST_FORM.commentLabel}
         </label>
-        <div className="relative">
+        <CharCounter count={comment.length} max={LIMITS.oshiCommentMaxLength} multilineText={comment}>
           <Textarea
             id="comment"
             value={comment}
@@ -74,10 +73,9 @@ export function PostFields({ category, onCategoryChange, oshiPoints, onOshiPoint
               onCommentChange(composing ? event.target.value : tidyField(event.target));
             }}
             onCompositionEnd={(event) => onCommentChange(tidyField(event.currentTarget))}
-            className={cn(UI_STYLES.textInput, "min-h-[4.5rem] pb-7")}
+            className={UI_STYLES.textInput}
           />
-          <CharCounter count={comment.length} max={LIMITS.oshiCommentMaxLength} className={UI_STYLES.counter} />
-        </div>
+        </CharCounter>
       </div>
     </section>
   );
