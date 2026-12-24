@@ -39,6 +39,8 @@ export const UI_STYLES = {
   // あるある神経衰弱のマイページ（#00cee8）に近い水色（白地で読める濃さ）
   footerToneMypage: "text-cyan-700 hover:bg-cyan-700 aria-[current=page]:bg-cyan-700",
   searchButton: "h-auto min-h-8 self-stretch bg-clip-border px-3 py-0",
+  // ヘッダー左の置き場（幅を固定。ロゴとログインボタンが切り替わっても、検索とメニューの位置を動かさない）
+  headerLeftSlot: "flex w-[100px] shrink-0 items-center justify-center",
   // ヘッダー左のロゴ（ログイン後。紫、ホバーでオレンジ）
   headerLogo:
     "flex shrink-0 flex-col items-center font-display text-fuchsia-700 drop-shadow-md hover:text-orange-700 hover:drop-shadow-none",
