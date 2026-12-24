@@ -204,9 +204,9 @@ export const UI_STYLES = {
   // 副ボタン（白地・オレンジ枠）
   secondaryButton:
     "cursor-pointer border-orange-600 bg-white text-orange-700 shadow-md hover:bg-orange-50 hover:text-orange-700 hover:shadow-none",
-  // ヘッダー検索の候補リスト（白・角丸・影つき。入力欄の下に重ねる。スマホは検索フォームと同じ幅、PC は検索フォームの中央にそろえて 32rem まで広げ、画面からはみ出さない）
+  // ヘッダー検索の候補リスト（白・角丸・影つき。入力欄の下に重ねる。スマホはヘッダーのすぐ下に、画面の左右いっぱい（余白 0.5rem）で出す。PC は検索フォームの中央にそろえて 32rem まで広げ、画面からはみ出さない）
   suggestList:
-    "absolute left-0 right-0 top-full z-50 mt-1 max-h-72 overflow-y-auto rounded-lg border border-fuchsia-200 bg-white py-1 shadow-lg sm:left-1/2 sm:right-auto sm:w-[32rem] sm:max-w-[calc(100vw-2rem)] sm:-translate-x-1/2",
+    "fixed inset-x-2 top-14 z-50 mt-1 max-h-72 overflow-y-auto rounded-lg border border-fuchsia-200 bg-white py-1 shadow-lg sm:absolute sm:left-1/2 sm:right-auto sm:top-full sm:w-[32rem] sm:max-w-[calc(100vw-2rem)] sm:-translate-x-1/2",
   // 候補の1行（深緑・1行省略。ホバー／キーボード選択は薄い紫背景＋濃いオレンジ文字）
   suggestItem:
     "cursor-pointer truncate px-3 py-2 text-sm text-green-900 hover:bg-fuchsia-100 hover:text-orange-800 aria-selected:bg-fuchsia-100 aria-selected:text-orange-800",
