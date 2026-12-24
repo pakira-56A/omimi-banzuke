@@ -236,6 +236,7 @@ export const POST_FORM = {
   urlInvalid: "YouTube の動画の URL を貼ってね",
   urlPosted: "もう投稿されてるよ！曲のページを見る",
   urlChecking: "動画を確認中…",
+  urlRetry: "もう一度確かめる",
   urlTitleNote: "動画タイトルが投稿タイトルに反映するよ",
   urlClear: "URLを消す",
   urlVideoLabel: "投稿する動画",

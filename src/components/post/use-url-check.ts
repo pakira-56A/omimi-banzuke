@@ -2,12 +2,14 @@
 
 import { useEffect, useState } from "react";
 import { checkVideoAction } from "@/app/post/actions";
-import { orFailure, type VideoCheckResult } from "@/lib/post-result";
+import { canRetryCheck, orFailure, type VideoCheckResult } from "@/lib/post-result";
 import { videoIdFromUrl } from "@/lib/youtube-url";
 
 // 貼られた URL の動画が投稿できるか（本当にある・再生回数が上限以下・音楽・まだ投稿されていない）を、サーバーに確かめる
 export function useUrlCheck(url: string) {
   const [checked, setChecked] = useState<{ videoId: string; result: VideoCheckResult } | null>(null);
+  // やり直した回数。同じ URL のままでも、増やすともう一度確かめる
+  const [attempt, setAttempt] = useState(0);
   const videoId = videoIdFromUrl(url);
   const result = videoId !== null && checked?.videoId === videoId ? checked.result : null;
 
@@ -20,7 +22,7 @@ export function useUrlCheck(url: string) {
     return () => {
       cancelled = true;
     };
-  }, [videoId]);
+  }, [videoId, attempt]);
 
   return {
     videoId,
@@ -34,6 +36,13 @@ export function useUrlCheck(url: string) {
     done: result?.status === "ok",
     // 投稿できる動画の曲名（入力欄の下に、サムネイルと一緒に出す）
     title: result?.status === "ok" ? result.title : null,
+    // 一時的な失敗のときだけ、同じ URL のまま確かめ直せる（URL を消して貼り直さなくてよい）
+    retry: canRetryCheck(result)
+      ? () => {
+          setChecked(null);
+          setAttempt((count) => count + 1);
+        }
+      : null,
     reset: () => setChecked(null),
   };
 }

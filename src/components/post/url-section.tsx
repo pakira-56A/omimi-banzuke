@@ -25,11 +25,18 @@ type Props = {
 // URL 入力欄の上の吹き出し（エラー → 確認中 → 入力中の案内 の順に1つだけ出す）
 function UrlHint({ check, focused }: { check: Props["check"]; focused: boolean }) {
   // 理由の文は長いことがあるので、枠の幅で折り返す。投稿済みのときはリンクを押せるようにする
-  const errorClassName = cn(UI_STYLES.bubbleError, "top-auto bottom-full mb-2 max-w-full whitespace-normal", check.duplicateId && "pointer-events-auto");
+  const errorClassName = cn(UI_STYLES.bubbleError, "top-auto bottom-full mb-2 max-w-full whitespace-normal", (check.duplicateId || check.retry) && "pointer-events-auto");
   const error: ReactNode = check.duplicateId ? (
     <Link href={`/songs/${check.duplicateId}`} className="underline hover:no-underline">
       {POST_FORM.urlPosted}
     </Link>
+  ) : check.error && check.retry ? (
+    <>
+      {check.error}{" "}
+      <button type="button" className="underline hover:no-underline" onClick={check.retry}>
+        {POST_FORM.urlRetry}
+      </button>
+    </>
   ) : (
     check.error
   );
