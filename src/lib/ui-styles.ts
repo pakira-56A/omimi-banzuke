@@ -212,7 +212,7 @@ export const UI_STYLES = {
   // 小窓の中身（PC で横に広がりすぎんよう、本文と同じ幅で中央に寄せる）
   miniPlayerInner: "mx-auto w-full max-w-3xl space-y-3",
   // 小窓が出ている間、本文が隠れんようにする下の余白（縮小時／展開時）
-  miniPlayerSpacerCollapsed: "h-20 shrink-0",
+  miniPlayerSpacerCollapsed: "h-14 shrink-0",
   miniPlayerSpacerExpanded: "h-60 shrink-0",
   // 小窓の曲名（深緑の太字・1行省略）
   miniPlayerTitle:
@@ -222,12 +222,21 @@ export const UI_STYLES = {
     "inline-flex size-10 cursor-pointer items-center justify-center rounded-full text-green-900 hover:bg-orange-200",
   // 縮小表示のとき、余白を小さくする（外枠と中身）
   miniPlayerCompact: "px-3 py-1",
+  // 拡大表示は、右上の角を丸めない（外のつまみと地続きにして、間に白い隙間を出さない）
+  miniPlayerExpanded: "rounded-tr-none",
+  miniPlayerButtonCompact: "size-9",
   miniPlayerInnerCompact: "space-y-0",
   // 拡大表示の X シェアボタン（白地に黒アイコン。縮小ボタンと同じ右端に置く）
   miniPlayerShare:
     "absolute right-0 inline-flex size-10 cursor-pointer items-center justify-center rounded-full bg-white hover:bg-orange-200",
+  // 拡大表示の「投稿を見る」ボタン（X シェアと左右対称に左端へ置く。白地に深緑のアイコン。ホバーで X シェアと同じ地にして、アイコンを塗りつぶしに）
+  miniPlayerOpenPost:
+    "group absolute left-0 inline-flex size-10 cursor-pointer items-center justify-center rounded-full bg-white text-green-900 hover:bg-orange-200",
   miniPlayerClose:
     "inline-flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full text-green-900 hover:bg-orange-200",
+  // 拡大表示の縮小ボタン（小窓の外の右上に、小窓と同じ薄いオレンジ地のつまみ型で載せる。右側は画面の端で切れて見えるよう、右の角を丸めず右の枠も付けない）
+  miniPlayerCloseOutside:
+    "absolute right-0 -top-11 inline-flex h-11 w-12 cursor-pointer items-center justify-center rounded-tl-xl border-4 border-r-0 border-b-0 border-white bg-orange-300 pr-1 text-green-900 hover:bg-orange-200",
   // 音量スライダー（つまみと軌道をオレンジに）
   miniPlayerVolume: "mini-player-gauge w-full cursor-pointer",
   // サムネイルボタン（16:9・角丸・読み込み前は薄いグレー。ホバーで少し拡大）

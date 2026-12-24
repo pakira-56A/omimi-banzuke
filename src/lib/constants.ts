@@ -147,6 +147,7 @@ export const PLAYER = {
   close: "終了",
   collapse: "縮小",
   expand: "拡大",
+  openPost: "投稿を見る",
 } as const;
 
 // Xシェアボタンの名前（吹き出しと読み上げ）
