@@ -29,7 +29,8 @@ export async function searchVideos(db: AppDb, userId: string, keyword: string): 
   } catch (error) {
     if (!(error instanceof YouTubeError)) throw error;
     console.error(error.message);
-    if (error.kind === "failed") return { status: "error", message: POST_ERRORS.youtubeFailed, remaining };
+    // 検索は通って、そのあとの動画の情報（videos.list）だけ断られたときも、検索は済んでいるので回数は戻さない
+    if (error.kind === "failed" || error.path !== "search") return { status: "error", message: POST_ERRORS.youtubeFailed, remaining };
     // アプリ全体の枠が尽きて検索できていないので、この人の1回分は戻す
     await returnSearch(db, userId, now);
     return { status: "error", message: POST_ERRORS.youtubeQuota, remaining: remaining + 1 };

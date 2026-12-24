@@ -13,13 +13,16 @@ const TIMEOUT_MS = 8_000;
 const QUOTA_REASONS = ["quotaExceeded", "dailyLimitExceeded", "rateLimitExceeded", "userRateLimitExceeded"];
 const QUOTA_STATUS = "RESOURCE_EXHAUSTED";
 
+type ApiPath = "search" | "videos";
+
 export type Video = { id: string; title: string; channel: string; viewCount: number };
 // hiddenCount は、再生回数が上限を超えていて候補から外した数
 export type VideoSearchResult = { videos: Video[]; hiddenCount: number };
 
 export class YouTubeError extends Error {
-  // quota: 枠を使い切った・呼びすぎで断られた／failed: それ以外（通信の失敗、鍵の間違いなど）
-  constructor(readonly kind: "quota" | "failed", detail: string) {
+  // quota: 枠を使い切った・呼びすぎで断られた／failed: それ以外（通信の失敗、鍵の間違いなど）。
+  // path は、どの呼び出しで起きたか（YouTube に聞く前の失敗には無い）
+  constructor(readonly kind: "quota" | "failed", detail: string, readonly path?: ApiPath) {
     super(`YouTube API: ${detail}`);
     this.name = "YouTubeError";
   }
@@ -54,14 +57,14 @@ export function assertYouTubeReady(): void {
 }
 
 // YouTube が断った返事を、理由つきのエラーにする
-function refusal(path: string, httpStatus: number, body: unknown): YouTubeError {
+function refusal(path: ApiPath, httpStatus: number, body: unknown): YouTubeError {
   const error = errorSchema.safeParse(body).data?.error;
   const reason = error?.errors?.[0]?.reason ?? error?.status ?? "unknown";
   const isQuota = httpStatus === 429 || error?.status === QUOTA_STATUS || QUOTA_REASONS.includes(reason);
-  return new YouTubeError(isQuota ? "quota" : "failed", `${path} が ${httpStatus}（${reason}）`);
+  return new YouTubeError(isQuota ? "quota" : "failed", `${path} が ${httpStatus}（${reason}）`, path);
 }
 
-async function callApi<T>(path: "search" | "videos", params: Record<string, string>, schema: z.ZodType<T>): Promise<T> {
+async function callApi<T>(path: ApiPath, params: Record<string, string>, schema: z.ZodType<T>): Promise<T> {
   const headers = { "X-goog-api-key": apiKey() };
   let response: Response;
   let body: unknown;
@@ -74,11 +77,11 @@ async function callApi<T>(path: "search" | "videos", params: Record<string, stri
     // 断られたときは、本文が JSON でなくても HTTP の番号で見分ける
     body = response.ok ? await response.json() : await response.json().catch(() => null);
   } catch {
-    throw new YouTubeError("failed", `${path} の通信に失敗`);
+    throw new YouTubeError("failed", `${path} の通信に失敗`, path);
   }
   if (!response.ok) throw refusal(path, response.status, body);
   const parsed = schema.safeParse(body);
-  if (!parsed.success) throw new YouTubeError("failed", `${path} の返事の形が違う`);
+  if (!parsed.success) throw new YouTubeError("failed", `${path} の返事の形が違う`, path);
   return parsed.data;
 }
 

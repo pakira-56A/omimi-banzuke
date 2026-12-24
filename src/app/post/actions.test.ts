@@ -388,6 +388,16 @@ describe("YouTube の失敗", () => {
     expect(await db.select().from(schema.searchCaches)).toHaveLength(0);
   });
 
+  it("検索は通って、動画の情報の取得だけ枠切れで断られたら、検索は済んでいるので回数は戻さない", async () => {
+    mocks.fetch.mockImplementation(async (url: string) =>
+      new URL(url).pathname.endsWith("/search") ? fakeYouTube(url) : youtubeError(429, "rateLimitExceeded"),
+    );
+
+    expect(await searchVideosAction("言葉")).toEqual({ status: "error", message: POST_ERRORS.youtubeFailed, remaining: 4 });
+    expect(calls("/search")).toBe(1);
+    expect(await selectSearchesLeft(db, me, new Date())).toBe(4);
+  });
+
   it("結果をためる所で失敗しても、見つけた動画は返す。ログには決まった文だけを残す", async () => {
     mocks.fetch.mockImplementation(async (url: string) => {
       await db.execute("drop table if exists search_caches");
