@@ -37,7 +37,7 @@ function blockBreakAndSpace(event: KeyboardEvent<HTMLTextAreaElement>) {
   if (event.key === "Enter" || event.key === " ") event.preventDefault();
 }
 
-// 欄の文から改行と空白を取り除く。React に書き換えさせるとカーソルが末尾へ飛ぶので、ここで欄を直してカーソルを戻す
+// 欄の文から改行と空白を取り除き、上限の文字数に収める。React に書き換えさせるとカーソルが末尾へ飛ぶので、ここで欄を直してカーソルを戻す
 function tidyField(field: HTMLTextAreaElement): string {
   const { text, caret } = cleanHitokotoInput(field.value, field.selectionEnd);
   if (text !== field.value) {
