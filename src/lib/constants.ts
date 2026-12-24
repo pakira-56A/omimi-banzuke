@@ -182,7 +182,7 @@ export const POSTED_MESSAGE = "投稿できたよ！";
 export const POST_FORM = {
   categoryLabel: "これを聞くと何が出る？",
   oshiLabel: "これのどこ推し？",
-  commentLabel: "推し文",
+  commentLabel: "ひとこと",
   commentPlaceholder: "なんでリピートしちゃうのか...一言で！",
   searchHeading: "YouTubeで探して投稿するなら",
   searchTitleNote: "動画タイトルが投稿タイトルに反映されるよ",
