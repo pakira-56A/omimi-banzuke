@@ -42,6 +42,8 @@ export const UI_STYLES = {
   // ヘッダー左のロゴ（ログイン後。紫、ホバーでオレンジ）
   headerLogo:
     "flex shrink-0 flex-col items-center font-display text-fuchsia-700 drop-shadow-md hover:text-orange-700 hover:drop-shadow-none",
+  // ヘッダー左のロゴ画像（イラストだけ。高さは前の絵文字と同じくらいの 36px）
+  headerLogoImage: "h-9 w-auto",
   // ヘッダー右の「メニュー」（縦3点のオレンジのアイコン＋白い角丸のドロップダウン）
   headerMenuButton: "flex size-8 items-center justify-center text-orange-700 drop-shadow-md hover:drop-shadow-none",
   headerMenuList: "absolute right-0 top-full z-10 mt-6 w-[210px] rounded-xl bg-white p-2 shadow-lg",
@@ -106,6 +108,9 @@ export const UI_STYLES = {
   pageTitle: PAGE_TITLE,
   // 中央寄せの見出し（お気に入り・マイページ・投稿者の画面）
   pageTitleCenter: `${PAGE_TITLE} text-center`,
+  // ホームの見出し（合体ロゴの画像を入れる。スマホは画面幅の半分くらい、PC は少し大きめ）
+  homeLogoTitle: "flex justify-center",
+  homeLogoImage: "h-auto w-1/2 max-w-[280px] sm:max-w-[320px]",
   // ページの説明文（深緑の細字）
   // 人気順／投稿一覧の切替UI（丸い枠・深緑）
   viewToggle: "-mb-2 inline-flex self-end overflow-hidden rounded-full border-2 border-green-900 bg-white shadow-md transition-shadow hover:shadow-none",
