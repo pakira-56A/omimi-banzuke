@@ -266,7 +266,7 @@ export const UI_STYLES = {
   detailInner: "mx-auto flex w-full max-w-3xl flex-col gap-4 px-4 py-6",
   // 曲情報の白い枠
   detailCard:
-    "flex flex-col gap-4 rounded-lg border border-green-900/20 bg-white p-4",
+    "relative flex flex-col gap-4 rounded-lg border border-green-900/20 bg-white p-4",
   detailBadgeRow: "flex flex-wrap items-center gap-2",
   // 部門バッジ（深緑地・白文字）
   detailCategoryBadge:
