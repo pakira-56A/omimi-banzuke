@@ -35,7 +35,7 @@ export function ListenDialog({ songs, categories, oshiPoints, order, target }: {
   const update = (patch: Partial<ListenFilter>) => setFilter((prev) => ({ ...prev, ...patch }));
 
   // 対象と同じものを除外すると0曲になるので、対象を決めたら、ぶつかる除外を外す
-  // （対象「お気に入り」と除外「お気に入り」、対象「自分の投稿」と除外「自分が投稿した曲」）
+  // （対象「お気に入り」と除外「お気に入り」、対象「自分の投稿」と除外「自分の投稿」）
   function targetPatch(next: ListenTargetId): Partial<ListenFilter> {
     return { target: next, ...(next === "favorites" ? { excludeFavorites: false } : {}), ...(next === "mine" ? { excludeMine: false } : {}) };
   }
@@ -97,11 +97,11 @@ export function ListenDialog({ songs, categories, oshiPoints, order, target }: {
 
           <ListenGroup title={LISTEN.excludeLabel}>
             <div className="flex flex-wrap gap-2">
-              <ChoiceOption type="checkbox" checked={filter.excludeMine} onChange={handleExcludeMineChange}>
-                {LISTEN.excludeMine}
-              </ChoiceOption>
               <ChoiceOption type="checkbox" checked={filter.excludeFavorites} onChange={handleExcludeFavoritesChange}>
                 {LISTEN.excludeFavorites}
+              </ChoiceOption>
+              <ChoiceOption type="checkbox" checked={filter.excludeMine} onChange={handleExcludeMineChange}>
+                {LISTEN.excludeMine}
               </ChoiceOption>
             </div>
           </ListenGroup>

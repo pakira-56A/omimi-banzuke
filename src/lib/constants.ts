@@ -90,8 +90,8 @@ export const LISTEN = {
   targetLabel: "対象",
   orderLabel: "再生順",
   excludeLabel: "除外するなら",
-  excludeMine: "自分が投稿した曲",
   excludeFavorites: "お気に入り",
+  excludeMine: "自分の投稿",
   submitLabel: "を再生",
   orders: [
     { id: "shuffle", label: "シャッフル" },
