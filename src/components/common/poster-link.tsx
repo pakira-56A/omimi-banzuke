@@ -10,7 +10,7 @@ import { userPath } from "@/lib/user-path";
 export function PosterLink({ userId, children }: { userId: string; children: ReactNode }) {
   const isOwner = useIsOwner(userId);
   return (
-    <Link href={isOwner ? "/mypage" : userPath(userId)} className={UI_STYLES.userLink}>
+    <Link href={isOwner ? "/mypage" : userPath(userId)} className={`${UI_STYLES.userLink} wrap-anywhere`}>
       {children}
     </Link>
   );

@@ -31,7 +31,7 @@ async function UserPosts({ params }: Pick<Props, "params">) {
   const [songs, viewerId] = await Promise.all([getSongs(), getViewerId()]);
   return (
     <>
-      <h1 className={UI_STYLES.pageTitleCenter}>{user.name}の投稿</h1>
+      <h1 className={`wrap-anywhere ${UI_STYLES.pageTitleCenter}`}>{user.name}の投稿</h1>
       <OwnPageLink userId={user.id} />
       <RankingBoard songs={songsPostedBy(songs, user.id)} listenSongs={songs} poster={{ id: user.id, name: user.name }} isOwnUserPage={user.id === viewerId} variant="user" />
     </>

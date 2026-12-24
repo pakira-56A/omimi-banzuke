@@ -23,6 +23,7 @@ export const LIMITS = {
   searchesPerUserPerDay: 5,
   maxViewCount: 3_000_000,
   oshiCommentMaxLength: 50,
+  userNameMaxLength: 15, // 最初の名前は Google の登録名なので、「Taro Yamada」（11文字）などが切れない長さ
   playerSizePx: 200,
   youtubeDataRetentionDays: 30,
 } as const;
@@ -248,4 +249,12 @@ export const RANKING_TEXT = {
   oshiFilterLabel: "中毒ポイントで絞り込む",
   empty: "当てはまる曲はまだないで",
   postFirst: "曲を投稿する",
+} as const;
+
+// 曲のページ・投稿者ページのシェア画像（OGP）の文言
+export const SHARE_IMAGE = {
+  songAlt: `投稿者のひとことと、${APP_NAME}のロゴ`,
+  userAlt: `投稿者の名前と「中毒中の曲はこれ！？」の文字、${APP_NAME}のロゴ`,
+  userNameSuffix: "が",
+  userCatch: "中毒中の曲はこれ！？",
 } as const;
