@@ -1,4 +1,5 @@
 import type { KeyboardEvent, ReactNode } from "react";
+import { CharCounter } from "@/components/common/char-counter";
 import { CategoryPicker } from "@/components/post/category-picker";
 import { MissingHighlight } from "@/components/post/missing-highlight";
 import { OshiCheckboxes } from "@/components/post/oshi-checkboxes";
@@ -75,9 +76,7 @@ export function PostFields({ category, onCategoryChange, oshiPoints, onOshiPoint
             onCompositionEnd={(event) => onCommentChange(tidyField(event.currentTarget))}
             className={cn(UI_STYLES.textInput, "min-h-[4.5rem] pb-7")}
           />
-          <p className={cn(UI_STYLES.counter, "tabular-nums")}>
-            {comment.length} / {LIMITS.oshiCommentMaxLength}
-          </p>
+          <CharCounter count={comment.length} max={LIMITS.oshiCommentMaxLength} className={UI_STYLES.counter} />
         </div>
       </div>
     </section>
