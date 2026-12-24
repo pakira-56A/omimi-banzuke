@@ -15,8 +15,10 @@ const NOT_AT_LINE_START = /^[、。，．！？!?ー〜～…っゃゅょッャ�
 // 絵文字の組み合わせを途中で割らずに、見た目の1字ずつに分ける。
 // 漢字などに付く、形の違いを指定する見えない字（「葛城の「葛」」など）は、四角に化けるので外す
 const segmenter = new Intl.Segmenter("ja", { granularity: "grapheme" });
-const splitChars = (text: string) => Array.from(segmenter.segment(text), ({ segment }) =>
-    /\p{Emoji}/u.test(segment) ? segment : segment.replace(/[\uFE00-\uFE0F\u{E0100}-\u{E01EF}]/gu, ""),
+const splitChars = (text: string) =>
+  Array.from(segmenter.segment(text), ({ segment }) =>
+    // U+FE0E（「☺︎」のように、絵文字でなく文字として出す指定）は、絵文字の配信元にも無いので、絵文字からも外す
+    /\p{Emoji}/u.test(segment) ? segment.replace(/\uFE0E/g, "") : segment.replace(/[\uFE00-\uFE0F\u{E0100}-\u{E01EF}]/gu, ""),
   );
 
 // 字の幅（全角1字を1とする）。4つの書体のうち広いものに合わせる。数字や「#」「%」は全角に近い書体がある

@@ -49,4 +49,20 @@ describe("findExtraFonts", () => {
     expect(await findExtraFonts("한", [rocknRoll])).toBeNull();
     expect(await findExtraFonts("🤯", [rocknRoll])).toBeNull();
   });
+
+  it("外の返事が遅くても、全部合わせて約3秒で諦める", async () => {
+    vi.stubGlobal("fetch", (_url: string, { signal }: { signal: AbortSignal }) =>
+      new Promise((_, reject) => signal.addEventListener("abort", () => reject(signal.reason))),
+    );
+    const start = Date.now();
+    expect(await findExtraFonts("한", [rocknRoll])).toBeNull();
+    expect(Date.now() - start).toBeLessThan(4000);
+  });
+
+  it("「𠮷」のあとに、前半の16ビットが同じで別の書体にしか無い字が来たら null。1つの書体で足りる並びなら描ける", async () => {
+    const mochiy = font("MochiyPopOne-Regular.ttf");
+    expect(await findExtraFonts("𠮷𠦝", [rocknRoll, omimi, mochiy])).toBeNull();
+    expect(await findExtraFonts("𠦝𠮷", [rocknRoll, omimi, mochiy])).toEqual([]);
+    expect(await findExtraFonts("𠮷𠮷", [rocknRoll, omimi, mochiy])).toEqual([]);
+  });
 });

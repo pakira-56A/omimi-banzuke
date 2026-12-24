@@ -10,6 +10,9 @@ export const SHARE_IMAGE_SIZE = { width: 1200, height: 630 };
 // ひとことやユーザー名を変えたら画像も変わるように、長く覚えさせない（既定は1年）
 const CACHE_CONTROL = "public, max-age=0, s-maxage=60";
 
+// 絵文字を外から取る所で詰まっても、画像の応答を止めない
+const RENDER_TIMEOUT_MS = 5000;
+
 const asset = (...path: string[]) => readFile(join(process.cwd(), "src", ...path));
 
 type ShareDesign = { base: string; fonts: string[]; color: string };
@@ -50,11 +53,19 @@ export async function renderShareImage(design: ShareDesign, text: string, childr
   );
   try {
     // 絵文字は、描くときに外から取ってくる。取れずに失敗したら、画像なしにせず共通の画像を出す
-    return pngResponse(await image.arrayBuffer());
+    return pngResponse(await withTimeout(image.arrayBuffer(), RENDER_TIMEOUT_MS));
   } catch (error) {
     console.error("シェア画像を描けなかった", error);
     return commonShareImage();
   }
+}
+
+function withTimeout<T>(work: Promise<T>, ms: number): Promise<T> {
+  let timer: NodeJS.Timeout;
+  const limit = new Promise<never>((_, reject) => {
+    timer = setTimeout(() => reject(new Error("シェア画像を描く時間切れ")), ms);
+  });
+  return Promise.race([work, limit]).finally(() => clearTimeout(timer));
 }
 
 // ひとことが空のときや、曲・投稿者が見つからないときに出す、アプリ共通の画像
