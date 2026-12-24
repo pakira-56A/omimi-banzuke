@@ -13,6 +13,7 @@ import { DeleteButton } from "@/components/song-detail/delete-button";
 import { MOCK_FAVORITE_SONG_IDS, SONG_ROW_ACTIONS } from "@/lib/constants";
 import type { RowVariant, Song } from "@/lib/songs";
 import { UI_STYLES } from "@/lib/ui-styles";
+import { buildXShareUrl } from "@/lib/x-share";
 
 // 曲カードの右下のボタン群（Xシェア・お気に入り・編集・削除。画面の種類ごとに出すものが変わる）
 export function SongActions({ song, variant }: { song: Song; variant: RowVariant }) {
@@ -20,7 +21,7 @@ export function SongActions({ song, variant }: { song: Song; variant: RowVariant
   const isFavorite = (MOCK_FAVORITE_SONG_IDS as readonly string[]).includes(song.id);
   return (
     <div className={UI_STYLES.songActions}>
-      <XShareButton title={song.title} songId={song.id} />
+      <XShareButton href={buildXShareUrl(song.title, song.id)} />
       {(isRanking || variant === "user") && (
         <FavoriteGate postedBy={song.postedBy}>
           <button

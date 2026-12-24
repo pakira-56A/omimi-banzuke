@@ -266,6 +266,8 @@ export const UI_STYLES = {
   // Xシェア（詳細用）：グレー枠、ホバーでグレー背景に反転（ロゴは group-hover で白に差し替え）
   xShareButtonDetail:
     "group inline-flex cursor-pointer items-center justify-center rounded-lg border border-gray-500 bg-white px-1 py-2 hover:bg-gray-600",
+  // 自分の投稿一覧から、マイページへ戻るリンク
+  ownPageLink: "text-sm text-green-900 underline hover:no-underline",
   detailActionIcon: "size-4",
   // 通報セクション（薄いクリーム地・枠線）
   reportBox:

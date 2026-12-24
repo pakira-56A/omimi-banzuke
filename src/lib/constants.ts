@@ -111,10 +111,10 @@ export const LISTEN = {
   ],
 } as const;
 
-// ホームの表示切り替え（人気順 / 投稿一覧）。投稿一覧のラベルは画面（ホーム=ranking・マイページ=mine）で変える
+// ホームの表示切り替え（人気順 / 投稿一覧）。投稿一覧のラベルは画面（ホーム=ranking・マイページ=mine・投稿者ページ=user）で変える
 export const HOME_VIEWS = [
-  { id: "posted", label: { ranking: "全投稿一覧", mine: "自分の投稿一覧" } },
-  { id: "popular", label: { ranking: "人気順", mine: "人気順" } },
+  { id: "posted", label: { ranking: "全投稿一覧", mine: "自分の投稿一覧", user: "投稿一覧" } },
+  { id: "popular", label: { ranking: "人気順", mine: "人気順", user: "人気順" } },
 ] as const;
 export type HomeViewVariant = keyof (typeof HOME_VIEWS)[number]["label"];
 export type HomeViewId = (typeof HOME_VIEWS)[number]["id"];
@@ -125,6 +125,16 @@ export type ListenOrderId = (typeof LISTEN.orders)[number]["id"];
 
 // ログイン機能ができるまでの、モックのログインユーザー名
 export const MOCK_LOGIN_USER = "こたつ番長";
+
+// マイページのシェア・自分のページ判定に使う、モックのログインユーザーID（対応表は mock-users.ts）
+export const MOCK_LOGIN_USER_ID = "u_k4tz8q2m";
+
+// 自分の投稿一覧（/users/<自分のID>）を X でシェアするボタン・自分で開いたときのリンクの文言
+export const USER_PAGE = {
+  shareLabel: "自分の投稿一覧をXでシェア",
+  shareText: "の投稿一覧",
+  mypageLink: "マイページで編集する",
+} as const;
 
 // 曲カードのサムネイルボタンの文言
 export const THUMBNAIL = {

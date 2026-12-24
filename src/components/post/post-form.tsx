@@ -9,7 +9,8 @@ import { SubmitButton } from "@/components/post/submit-button";
 import { UrlSection } from "@/components/post/url-section";
 import { useUrlCheck } from "@/components/post/use-url-check";
 import { cn } from "@/lib/utils";
-import { MOCK_LOGIN_USER, POST_FORM, POSTED_MESSAGE, type CategoryId, type OshiPointId } from "@/lib/constants";
+import { MOCK_LOGIN_USER_ID, POST_FORM, POSTED_MESSAGE, type CategoryId, type OshiPointId } from "@/lib/constants";
+import { userPathById } from "@/lib/user-path";
 
 // 曲の投稿。動画は「探す」か「URL を貼る」のどちらか一方で選び、もう一方は操作できなくする
 export function PostForm() {
@@ -73,7 +74,7 @@ export function PostForm() {
           disabled={!canPost}
           onClick={() => {
             toast.success(POSTED_MESSAGE);
-            router.push(`/users/${encodeURIComponent(MOCK_LOGIN_USER)}`);
+            router.push(userPathById(MOCK_LOGIN_USER_ID));
           }}
         >
           {POST_FORM.submit}

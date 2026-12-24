@@ -31,10 +31,6 @@ export function getSongsByUser(name: string): Song[] {
   return SONGS.filter((song) => song.postedBy === name).sort((a, b) => b.postedAt.localeCompare(a.postedAt));
 }
 
-// 投稿者名の一覧（投稿一覧ページを事前に作るため）
-export function getPosterNames(): string[] {
-  return [...new Set(SONGS.map((song) => song.postedBy))];
-}
 
 // 投稿詳細ページを事前に作るための曲 ID の一覧
 export function getSongIds(): string[] {

@@ -15,7 +15,7 @@ export function RankingBoard({ songs, variant = "ranking", actions }: { songs: S
   const [oshiPoints, setOshiPoints] = useState<OshiPointId[]>([]);
   const [view, setView] = useState<HomeViewId>("posted");
   const [popularHover, setPopularHover] = useState(false);
-  const hasToggle = variant === "ranking" || variant === "mine";
+  const hasToggle = variant === "ranking" || variant === "mine" || variant === "user";
   const listHot = hasToggle && view === "popular";
   const hot = listHot || (hasToggle && popularHover);
   const listFor = (categoryId: CategoryId) => {

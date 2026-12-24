@@ -7,6 +7,7 @@ import { XShareButton } from "@/components/ranking/x-share-button";
 import { SONG_DETAIL } from "@/lib/constants";
 import type { Song } from "@/lib/songs";
 import { UI_STYLES } from "@/lib/ui-styles";
+import { buildXShareUrl } from "@/lib/x-share";
 import { cn } from "@/lib/utils";
 
 // お気に入り・Xシェアの横並び。お気に入りは一覧と同じく「ログイン中かつ自分の投稿ではない」ときだけ出す（モックなので押しても何も起きない）。
@@ -28,7 +29,7 @@ export function ActionButtons({ song }: { song: Song }) {
             {SONG_DETAIL.favorite}
           </button>
         </FavoriteGate>
-        <XShareButton title={song.title} songId={song.id} detail />
+        <XShareButton href={buildXShareUrl(song.title, song.id)} detail />
       </div>
       <OwnerGate postedBy={song.postedBy}>
         <OwnerButtons songId={song.id} songTitle={song.title} />
