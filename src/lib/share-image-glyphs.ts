@@ -1,7 +1,7 @@
 // シェア画像に、描けずに欠ける字が残らないかを、描く前に確かめる。
 // 画像を作る部品（next/og）は、外から取れなかった字を黙って抜かして描くので、ここで先に調べる
 
-const TIMEOUT_MS = 3000;
+const TIMEOUT_MS = 3000; // 外から取る全部を合わせた上限。遅いと、読みに来た側が先に諦めて画像が出ない
 // 同梱の書体に無い字を探す先（next/og が使うのと同じ Google Fonts）
 const GOOGLE_FONTS = ["Noto Sans JP", "Noto Sans KR", "Noto Sans SC", "Noto Sans"];
 // next/og が絵文字を取りに行く先
@@ -9,7 +9,6 @@ const EMOJI_BASE = "https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/sv
 
 const segmenter = new Intl.Segmenter("ja", { granularity: "grapheme" });
 
-const get = (url: string, method = "GET") => fetch(url, { method, signal: AbortSignal.timeout(TIMEOUT_MS) });
 
 // 書体のファイル（ttf）の cmap という表を読んで、その字があるかを返す関数を作る
 export function glyphFinder(font: Buffer): (char: string) => boolean {
@@ -44,11 +43,27 @@ export function emojiUrl(emoji: string): string {
   return `${EMOJI_BASE}${Array.from(chars, (char) => char.codePointAt(0)?.toString(16)).join("-")}.svg`;
 }
 
-async function loadGoogleFont(family: string, text: string): Promise<Buffer | null> {
-  const css = await get(`https://fonts.googleapis.com/css2?family=${encodeURIComponent(family)}&text=${encodeURIComponent(text)}`);
+async function loadGoogleFont(family: string, text: string, signal: AbortSignal): Promise<Buffer | null> {
+  const css = await fetch(`https://fonts.googleapis.com/css2?family=${encodeURIComponent(family)}&text=${encodeURIComponent(text)}`, { signal });
   const url = css.ok ? (await css.text()).match(/src: url\((https:\/\/fonts\.gstatic\.com\/[^)]+)\) format\('(?:opentype|truetype)'\)/)?.[1] : undefined;
-  const font = url ? await get(url) : undefined;
+  const font = url ? await fetch(url, { signal }) : undefined;
   return font?.ok ? Buffer.from(await font.arrayBuffer()) : null;
+}
+
+// next/og は、U+FFFF より上の字（「𠮷」など）の書体を、前半の16ビットだけで覚える。
+// 前半が同じ別の字が後に来ると、前の字の書体で描いて四角に化けるので、その書体に無い字が混ざるかを調べる
+function mixesRareKanji(text: string, fonts: Buffer[]): boolean {
+  const finders = fonts.map(glyphFinder);
+  const chosen = new Map<number, ((char: string) => boolean) | undefined>();
+  return Array.from(segmenter.segment(text), ({ segment }) => segment)
+    .filter((segment) => !/\p{Emoji}/u.test(segment))
+    .flatMap((segment) => Array.from(segment))
+    .filter((char) => char.length === 2)
+    .some((char) => {
+      const head = char.charCodeAt(0);
+      if (!chosen.has(head)) chosen.set(head, finders.find((has) => has(char)));
+      return !chosen.get(head)?.(char);
+    });
 }
 
 // text を fonts だけで描けるなら []、外の書体を足せば描けるならその書体、どうしても描けない字が残るなら null
@@ -63,20 +78,21 @@ export async function findExtraFonts(text: string, fonts: Buffer[]): Promise<Buf
     .filter((segment) => !emojis.includes(segment))
     .flatMap((segment) => Array.from(segment))
     .filter((char) => !inFonts(char));
+  const signal = AbortSignal.timeout(TIMEOUT_MS);
   try {
-    const found = await Promise.all(emojis.map(async (emoji) => (await get(emojiUrl(emoji), "HEAD")).ok));
+    const found = await Promise.all(emojis.map(async (emoji) => (await fetch(emojiUrl(emoji), { method: "HEAD", signal })).ok));
     if (found.includes(false)) return null;
     const extra: Buffer[] = [];
-    for (const family of GOOGLE_FONTS) {
-      if (chars.length === 0) break;
-      const font = await loadGoogleFont(family, chars.join(""));
+    const wanted = chars.join("");
+    const candidates = wanted ? await Promise.all(GOOGLE_FONTS.map((family) => loadGoogleFont(family, wanted, signal))) : [];
+    for (const font of candidates) {
       if (!font) continue;
       const has = glyphFinder(font);
       if (!chars.some(has)) continue;
       extra.push(font);
       chars = chars.filter((char) => !has(char));
     }
-    return chars.length === 0 ? extra : null;
+    return chars.length === 0 && !mixesRareKanji(text, [...fonts, ...extra]) ? extra : null;
   } catch {
     return null; // 外につながらない・時間切れ
   }

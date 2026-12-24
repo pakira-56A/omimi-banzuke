@@ -37,6 +37,11 @@ describe("hitokotoLines", () => {
   });
 });
 
+it("「☺︎」のような、文字として出す指定（U+FE0E）は、絵文字からも外す", () => {
+  expect(hitokotoLines("最高\u263A\uFE0E").lines.join("")).toBe("最高\u263A");
+  expect(hitokotoLines("最高\u2764\uFE0F").lines.join("")).toBe("最高\u2764\uFE0F");
+});
+
 it("漢字に付く、形の違いを指定する見えない字は外す", () => {
   expect(hitokotoLines("葛\u{E0100}城の歌").lines.join("")).toBe("葛城の歌");
   expect(userNameLine("葛\u{E0100}城", "が").text).toBe("葛城が");
