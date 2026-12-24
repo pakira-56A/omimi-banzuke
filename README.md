@@ -66,7 +66,7 @@ flowchart LR
 
 - 公開の URL: https://omimi-banzuke.vercel.app （main にマージすると自動で新しくなる）
 - 設計書: [docs/design.md](docs/design.md)
-- 今の段階: 画面のモック（ダミーの曲・モックのログイン）がひと通りできた（ホーム・曲のページ・投稿・投稿の編集・お気に入り・マイページ・投稿者の投稿一覧、ヘッダー・フッター・再生の小窓）。利用規約・プライバシーポリシーの画面と、本実装（ログイン・DB・投稿・お気に入り）はまだ
+- 今の段階: Google ログインは本物（Auth.js）。曲はまだダミー。画面のモックがひと通りできた（ホーム・曲のページ・投稿・投稿の編集・お気に入り・マイページ・投稿者の投稿一覧、ヘッダー・フッター・再生の小窓）。利用規約・プライバシーポリシーの画面と、本実装の残り（一覧を DB から出す・投稿・お気に入り）はまだ
 
 ## 本実装の進め方
 
@@ -105,7 +105,10 @@ Vercel の Node は `package.json` の `engines` で決まる（22系に固定�
 | `npm run db:migrate` | `drizzle/` の SQL を、`DATABASE_URL` の DB に流す |
 
 - 環境変数の名前は `.env.example` にある。手元では `.env.local` を作って値を書く（git 管理外）。公開先は Vercel の環境変数に入れる。
-- `DATABASE_URL` が無くても `npm run check` は通る（DB への接続は、使うときまで作らない）。
+- `DATABASE_URL` やログインの環境変数が無くても `npm run check` は通る（DB への接続は、使うときまで作らない）。
+- Google ログインを手元で試すには、`.env.local` に `DATABASE_URL`・`AUTH_SECRET`・`AUTH_GOOGLE_ID`・`AUTH_GOOGLE_SECRET` を書いて `npm run dev` で開く。Google Cloud の「承認済みのリダイレクト URI」には `http://localhost:3000/api/auth/callback/google`（手元）と `https://omimi-banzuke.vercel.app/api/auth/callback/google`（公開先）を登録する。
+- `npm run start`（本番と同じ動かし方）を手元で使うときだけ、`AUTH_TRUST_HOST=true` も要る（`npm run dev` と Vercel では要らない）。
+- Vercel の PR ごとの試し用 URL では Google ログインはできない（その URL を Google Cloud に登録していないため）。
 - push の前に `npm run check` が自動で回る。
 - CI は下書きでない PR だけで回る。文書だけの変更では回らない。
 - 部門名・中毒ポイント・上限値は `src/lib/constants.ts` にまとめる。
