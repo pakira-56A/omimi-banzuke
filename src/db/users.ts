@@ -13,3 +13,8 @@ export async function selectUserProfile(db: AppDb, id: string): Promise<UserProf
     .where(eq(users.id, id));
   return user;
 }
+
+// 名前とアイコンを変える。iconUrl を渡さなければ、アイコンは今のまま
+export async function updateUserProfile(db: AppDb, id: string, profile: { name: string; iconUrl?: string }) {
+  await db.update(users).set({ name: profile.name, iconUrl: profile.iconUrl }).where(eq(users.id, id));
+}

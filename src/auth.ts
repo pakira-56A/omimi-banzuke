@@ -24,7 +24,8 @@ export const { handlers, auth } = NextAuth({
         name: initialUserName(profile.name),
         iconUrl: typeof profile.picture === "string" ? profile.picture : null,
       });
-      return { sub: profile.sub, userId: user.id, name: user.name, picture: user.iconUrl };
+      // 名前とアイコンは入れない（画面には DB の値を出す。アイコンは画像そのもののことがあり、クッキーが重くなる）
+      return { sub: profile.sub, userId: user.id };
     },
     session({ session, token }) {
       if (typeof token.userId === "string") session.user.id = token.userId;
