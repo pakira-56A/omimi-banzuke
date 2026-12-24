@@ -81,7 +81,7 @@
 8. **利用規約** `/terms`・**プライバシーポリシー** `/privacy`（YouTube の検索機能を使う条件）
    - 「その他」メニューから開く。ログインしていなくても読める。
    - 集める情報（`src/auth.ts` の scope、`src/db/schema.ts` の列）を変えたら、文面も直す。
-   - 問い合わせ先は仮の目印（`src/lib/constants.ts` の `LEGAL.contact`）。オーナーが決めたら差し替える。
+   - 問い合わせ先は Google フォーム（`src/lib/constants.ts` の `LEGAL.contact`）。フォームの質問を変えたら、プライバシーポリシーも直す。
 
 画面は、AI担当が shadcn/ui とダミーの曲でモックを先に作り、オーナーが触って見た目と色を決める。
 

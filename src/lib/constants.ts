@@ -83,8 +83,8 @@ export const LEGAL = {
   terms: { label: "利用規約", href: "/terms" },
   privacy: { label: "プライバシーポリシー", href: "/privacy" },
   updatedAt: "2026年12月24日",
-  // 仮の目印。オーナーが決めた問い合わせ先に差し替えてから公開する（本名・住所・個人のメールアドレスは書かない）
-  contact: "【問い合わせ先：準備中】",
+  // 問い合わせ先は Google フォーム（本名・住所・個人のメールアドレスは書かない）
+  contact: { label: "お問い合わせフォーム", href: "https://forms.gle/FcjhxVNLfZFjMdUGA" },
 } as const;
 
 // 「その他」メニューから移る画面。ログアウトは画面でなく操作なので、header-menu.tsx で別に出す

@@ -62,7 +62,7 @@ export default function TermsPage() {
       </LegalSection>
 
       <LegalSection title="7. 問い合わせ先">
-        <p>{LEGAL.contact}</p>
+        <p><ExternalLink href={LEGAL.contact.href}>{LEGAL.contact.label}</ExternalLink>から連絡してください。</p>
       </LegalSection>
     </LegalPage>
   );

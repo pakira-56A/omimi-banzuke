@@ -21,7 +21,7 @@ export default function PrivacyPage() {
           ]}
         />
         <p>あわせて、初めてログインした日時を記録します。</p>
-        <p>メールアドレスとパスワードは受け取りません。</p>
+        <p>ログインでは、メールアドレスとパスワードは受け取りません。</p>
         <p>投稿やお気に入りをしたときは、次の情報を保存します。</p>
         <LegalList
           items={[
@@ -29,6 +29,7 @@ export default function PrivacyPage() {
             "お気に入りにした曲と、その日時",
           ]}
         />
+        <p>お問い合わせフォームから連絡をもらったときは、書いてもらった内容と、返信先のメールアドレスを受け取ります。</p>
       </LegalSection>
 
       <LegalSection title="2. 使い道">
@@ -38,6 +39,7 @@ export default function PrivacyPage() {
             "名前・アイコン：投稿した人として画面に出すため",
             "投稿：一覧や曲のページに出すため（ログインしていない人にも見えます）",
             "お気に入り：自分のお気に入り一覧と、人気順の集計に使うため",
+            "お問い合わせの内容・返信先：返事をするためと、本人からの依頼だと確かめるため",
             "日時：新着順に並べるためと、不具合や不正な利用を調べるため",
           ]}
         />
@@ -61,7 +63,8 @@ export default function PrivacyPage() {
         <LegalList
           items={[
             "Vercel：アプリの公開（IP アドレスなどの接続の記録を扱います）",
-            "Neon：「1. 集める情報」の保存",
+            "Neon：ログイン・投稿・お気に入りの情報の保存",
+            "Google：お問い合わせの受け付けと保存（Google フォーム）",
           ]}
         />
         <p>これらの会社と、法律にもとづいて求められた場合を除いて、公開していない情報をほかの人や会社に渡しません。</p>
@@ -80,8 +83,8 @@ export default function PrivacyPage() {
       </LegalSection>
 
       <LegalSection title="8. 問い合わせ先">
-        <p>情報の扱いについての質問・苦情・消してほしいという依頼は、こちらに連絡してください。</p>
-        <p>{LEGAL.contact}</p>
+        <p>情報の扱いについての質問・苦情・消してほしいという依頼を受け付けています。</p>
+        <p><ExternalLink href={LEGAL.contact.href}>{LEGAL.contact.label}</ExternalLink>から連絡してください。</p>
       </LegalSection>
     </LegalPage>
   );
