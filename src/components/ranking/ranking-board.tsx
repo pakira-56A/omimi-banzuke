@@ -7,15 +7,16 @@ import { RankingList } from "@/components/ranking/ranking-list";
 import { ViewToggle } from "@/components/ranking/view-toggle";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { UI_STYLES } from "@/lib/ui-styles";
-import { CATEGORIES, RANKING_TEXT, type CategoryId, type HomeViewId, type ListenTargetId, type OshiPointId } from "@/lib/constants";
+import { CATEGORIES, LISTEN, RANKING_TEXT, type CategoryId, type HomeViewId, type ListenTargetId, type OshiPointId } from "@/lib/constants";
 import { rankSongs, sortByNewest } from "@/lib/ranking";
 import type { RowVariant, Song } from "@/lib/songs";
 
-// 絞り込みモーダルを開いたときの「対象」の初期値（画面ごと。無い画面は全投稿）
+// 絞り込みモーダルを開いたときの「対象」の初期値（画面ごと。無い画面は全投稿。投稿者のページは「<名前>の投稿」）
 const LISTEN_TARGET_BY_VARIANT: Partial<Record<RowVariant, ListenTargetId>> = { favorites: "favorites", mine: "mine" };
 
 // listenSongs は、絞り込みモーダルが絞り込む元の曲（全投稿）。渡さなければ、この画面の一覧（songs）を元にする
-export function RankingBoard({ songs, listenSongs = songs, variant = "ranking", actions }: { songs: Song[]; listenSongs?: Song[]; variant?: RowVariant; actions?: ReactNode }) {
+// userName は、投稿者のページの投稿者の名前。渡すと、モーダルの対象に「<名前>の投稿」が出て、開いたときに選ばれる
+export function RankingBoard({ songs, listenSongs = songs, userName, variant = "ranking", actions }: { songs: Song[]; listenSongs?: Song[]; userName?: string; variant?: RowVariant; actions?: ReactNode }) {
   const [oshiPoints, setOshiPoints] = useState<OshiPointId[]>([]);
   const [view, setView] = useState<HomeViewId>("posted");
   const [tab, setTab] = useState<CategoryId>(CATEGORIES[0].id);
@@ -43,7 +44,8 @@ export function RankingBoard({ songs, listenSongs = songs, variant = "ranking", 
           categories={tabChanged ? [tab] : []}
           oshiPoints={oshiPoints}
           order={hasToggle ? (view === "popular" ? "popular" : "newest") : undefined}
-          target={LISTEN_TARGET_BY_VARIANT[variant] ?? "all"}
+          target={userName ? LISTEN.userTarget.id : (LISTEN_TARGET_BY_VARIANT[variant] ?? "all")}
+          userName={userName}
         />
         {actions}
       </div>

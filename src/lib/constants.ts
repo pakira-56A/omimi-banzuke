@@ -103,6 +103,8 @@ export const LISTEN = {
     { id: "favorites", label: "お気に入り" },
     { id: "mine", label: "自分の投稿" },
   ],
+  // 投稿者のページで開いたときだけ足す対象（「<投稿者の名前>の投稿」）
+  userTarget: { id: "user", label: (name: string) => `${name}の投稿` },
 } as const;
 
 // ホームの表示切り替え（人気順 / 投稿一覧）。投稿一覧のラベルは画面（ホーム=ranking・マイページ=mine・投稿者ページ=user）で変える
@@ -115,7 +117,7 @@ export type HomeViewId = (typeof HOME_VIEWS)[number]["id"];
 export const HOME_VIEW_LABEL = "表示の切り替え";
 
 export type ListenOrderId = (typeof LISTEN.orders)[number]["id"];
-export type ListenTargetId = (typeof LISTEN.targets)[number]["id"];
+export type ListenTargetId = (typeof LISTEN.targets)[number]["id"] | typeof LISTEN.userTarget.id;
 
 // ログイン機能ができるまでの、モックのログインユーザー名
 export const MOCK_LOGIN_USER = "こたつ番長";

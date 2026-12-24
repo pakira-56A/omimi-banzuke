@@ -19,19 +19,22 @@ import { formatDuration } from "@/lib/utils";
 // order は、切替UIで選んでいる並び（人気順／新着順）。切替UIが無い画面では渡さない（前に選んだ再生順のまま）
 // target は、開いた画面に合わせた対象の初期値（お気に入りの画面なら「お気に入り」、マイページなら「自分の投稿」）。
 // songs は絞り込む元の曲。モーダルの中身はどの画面でも同じなので、画面の一覧でなく全投稿を受け取る
-export function ListenDialog({ songs, categories, oshiPoints, order, target }: {
+// userName は、投稿者のページで開いたときだけ渡す投稿者の名前。渡すと、対象に「<名前>の投稿」を足す
+export function ListenDialog({ songs, categories, oshiPoints, order, target, userName }: {
   songs: Song[];
   categories: CategoryId[];
   oshiPoints: OshiPointId[];
   order?: ListenOrderId;
   target: ListenTargetId;
+  userName?: string;
 }) {
   const [open, setOpen] = useState(false);
   const [filter, setFilter] = useState<ListenFilter>(DEFAULT_LISTEN_FILTER);
   const { start } = usePlayer();
 
   // 画面描画中は乱数を使えんので、曲数は新着順で数える（順番で数は変わらん）
-  const count = pickListenSongs(songs, { ...filter, order: "newest" }, MOCK_LOGIN_USER).length;
+  const count = pickListenSongs(songs, { ...filter, order: "newest" }, MOCK_LOGIN_USER, userName).length;
+  const targetOptions = userName ? [...LISTEN.targets, { id: LISTEN.userTarget.id, label: LISTEN.userTarget.label(userName) }] : LISTEN.targets;
   const update = (patch: Partial<ListenFilter>) => setFilter((prev) => ({ ...prev, ...patch }));
 
   // 対象と同じものを除外すると0曲になるので、対象を決めたら、ぶつかる除外を外す
@@ -47,7 +50,6 @@ export function ListenDialog({ songs, categories, oshiPoints, order, target }: {
   }
 
   // 除外を入れたとき、同じものが対象になっていたら対象を全投稿に戻す
-
   function handleExcludeMineChange(excludeMine: boolean) {
     update(excludeMine && filter.target === "mine" ? { excludeMine, target: "all" } : { excludeMine });
   }
@@ -58,7 +60,7 @@ export function ListenDialog({ songs, categories, oshiPoints, order, target }: {
 
   function handlePlay() {
     // 絞り込んだ曲を、選んだ再生順で小窓のプレイヤーに渡して再生を始める
-    start(pickListenSongs(songs, filter, MOCK_LOGIN_USER));
+    start(pickListenSongs(songs, filter, MOCK_LOGIN_USER, userName));
     setOpen(false);
   }
 
@@ -92,7 +94,7 @@ export function ListenDialog({ songs, categories, oshiPoints, order, target }: {
           </ListenGroup>
 
           <ListenGroup title={LISTEN.targetLabel}>
-            <RadioGroup<ListenTargetId> name="listen-target" options={LISTEN.targets} value={filter.target} onChange={(next) => update(targetPatch(next))} />
+            <RadioGroup<ListenTargetId> name="listen-target" options={targetOptions} value={filter.target} onChange={(next) => update(targetPatch(next))} />
           </ListenGroup>
 
           <ListenGroup title={LISTEN.excludeLabel}>

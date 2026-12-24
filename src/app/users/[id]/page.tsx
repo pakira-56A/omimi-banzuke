@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { OwnPageLink } from "@/components/ranking/own-page-link";
 import { RankingBoard } from "@/components/ranking/ranking-board";
-import { getSongsByUser } from "@/lib/dummy-songs";
+import { getSongs, getSongsByUser } from "@/lib/dummy-songs";
 import { getUserIds, getUserNameById } from "@/lib/mock-users";
 import { UI_STYLES } from "@/lib/ui-styles";
 
@@ -26,7 +26,7 @@ export default async function UserPostsPage({ params }: Props) {
     <main className={`user-page-green ${UI_STYLES.pageMain}`}>
       <h1 className={UI_STYLES.pageTitleCenter}>{name}の投稿</h1>
       <OwnPageLink userId={id} />
-      <RankingBoard songs={getSongsByUser(name)} variant="user" />
+      <RankingBoard songs={getSongsByUser(name)} listenSongs={getSongs()} userName={name} variant="user" />
     </main>
   );
 }
