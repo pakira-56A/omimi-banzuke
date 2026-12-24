@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { LoadingMessage } from "@/components/common/status-message";
 import { OwnPageLink } from "@/components/ranking/own-page-link";
 import { RankingBoard } from "@/components/ranking/ranking-board";
+import { noticePath } from "@/lib/notice";
 import { getSongs, getUserProfile, getViewerId } from "@/lib/page-data";
 import { songsPostedBy } from "@/lib/ranking";
 import { UI_STYLES } from "@/lib/ui-styles";
@@ -27,7 +28,7 @@ export default function UserPostsPage({ params }: Props) {
 
 async function UserPosts({ params }: Pick<Props, "params">) {
   const user = await getUserProfile((await params).id);
-  if (!user) notFound();
+  if (!user) redirect(noticePath("user"));
   const [songs, viewerId] = await Promise.all([getSongs(), getViewerId()]);
   return (
     <>

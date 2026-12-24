@@ -258,11 +258,17 @@ export const SONG_DETAIL = {
   reportButton: "問題を通報する",
 } as const;
 
-// 見られない投稿の URL を開いたときの文言。理由（消した・もともと無いなど）の違いは書かない
-export const SONG_NOT_FOUND = {
-  title: "この投稿は見られなくなったよ",
-  home: "ホームへ戻る",
+// 開けない URL からホームへ移したときに出すお知らせ。左は URL に載せる合言葉（/?notice=song など。src/lib/notice.ts）
+export const NOTICE_MESSAGES = {
+  // 見られない投稿。理由（消した・もともと無いなど）の違いは書かない
+  song: "この投稿は見られなくなったよ",
+  user: "このユーザーは見つからなかったよ",
+  // 無い投稿・他人の投稿の編集画面
+  edit: "この投稿は編集できないよ",
+  page: "そのページは見つからなかったよ",
 } as const;
+// お知らせを出しておく長さ（ミリ秒）。シェアのリンクから来た人が読み落とさないよう、ほかのメッセージ（4秒）より長くする
+export const NOTICE_DURATION_MS = 8000;
 
 // 投稿の削除（aruaru-game と同じ文言）
 export const DELETE_POST = {
