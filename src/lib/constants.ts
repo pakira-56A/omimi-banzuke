@@ -1,6 +1,6 @@
 // 部門名・推しポイント・上限値は、ここだけに書く（仕様の正本は docs/design.md）。
 
-export const APP_NAME = "お耳がヤクチュー番付";
+export const APP_NAME = "お耳中毒番付";
 
 // アプリの公開URL（Xシェアの投稿詳細URLに使う）。モックは手元のURL。本実装で本番URLに差し替える
 export const SITE_URL = "http://localhost:3000";
