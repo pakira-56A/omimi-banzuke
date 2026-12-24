@@ -79,11 +79,16 @@ export const PROFILE_EDIT = {
 } as const;
 
 export const LOGOUT_LABEL = "ログアウト";
-export const MENU_ITEMS = [
-  "利用規約",
-  "プライバシーポリシー",
-  LOGOUT_LABEL,
-] as const;
+export const LEGAL = {
+  terms: { label: "利用規約", href: "/terms" },
+  privacy: { label: "プライバシーポリシー", href: "/privacy" },
+  updatedAt: "2026年12月24日",
+  // 仮の目印。オーナーが決めた問い合わせ先に差し替えてから公開する（本名・住所・個人のメールアドレスは書かない）
+  contact: "【問い合わせ先：準備中】",
+} as const;
+
+// 「その他」メニューから移る画面。ログアウトは画面でなく操作なので、header-menu.tsx で別に出す
+export const MENU_LINKS = [LEGAL.terms, LEGAL.privacy] as const;
 
 // ヘッダーの文言（ログイン・検索・メニュー）
 export const HEADER = {

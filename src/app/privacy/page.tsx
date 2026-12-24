@@ -1,0 +1,88 @@
+import type { Metadata } from "next";
+
+import { ExternalLink, LegalList, LegalPage, LegalSection } from "@/components/legal/legal-parts";
+import { APP_NAME, INITIAL_USER_NAME_MAX_LENGTH, LEGAL } from "@/lib/constants";
+
+export const metadata: Metadata = { title: `${LEGAL.privacy.label} | ${APP_NAME}` };
+
+// 集める情報を変えたら（src/auth.ts の scope・src/db/schema.ts の列）、ここの文面も直す
+export default function PrivacyPage() {
+  return (
+    <LegalPage title={LEGAL.privacy.label}>
+      <p>「{APP_NAME}」（以下「このアプリ」）が、どんな情報を集めて、何に使い、どう消すかを書いています。</p>
+
+      <LegalSection title="1. 集める情報">
+        <p>Google でログインしたときに、Google から次の情報を受け取って保存します。</p>
+        <LegalList
+          items={[
+            "Google アカウントの識別番号",
+            `Google アカウントの名前（${INITIAL_USER_NAME_MAX_LENGTH}文字を超える分は切ります）`,
+            "Google アカウントのアイコン画像の URL",
+          ]}
+        />
+        <p>あわせて、初めてログインした日時を記録します。</p>
+        <p>メールアドレスとパスワードは受け取りません。</p>
+        <p>投稿やお気に入りをしたときは、次の情報を保存します。</p>
+        <LegalList
+          items={[
+            "投稿した動画、選んだ部門と中毒ポイント、添えた文章、投稿した日時",
+            "お気に入りにした曲と、その日時",
+          ]}
+        />
+      </LegalSection>
+
+      <LegalSection title="2. 使い道">
+        <LegalList
+          items={[
+            "識別番号：同じ人のログインだと見分けるため（ほかの利用者には見せません）",
+            "名前・アイコン：投稿した人として画面に出すため",
+            "投稿：一覧や曲のページに出すため（ログインしていない人にも見えます）",
+            "お気に入り：自分のお気に入り一覧と、人気順の集計に使うため",
+            "日時：新着順に並べるためと、不具合や不正な利用を調べるため",
+          ]}
+        />
+        <p>集めた情報を、広告に使ったり、売ったりしません。</p>
+      </LegalSection>
+
+      <LegalSection title="3. クッキー">
+        <p>ログインの手続きと、ログインした状態を保つために、クッキーをブラウザに保存します。</p>
+        <p>このアプリ自身は、広告やアクセス解析のためのクッキーを使いません。</p>
+      </LegalSection>
+
+      <LegalSection title="4. YouTube と Google">
+        <p>このアプリは、YouTube API サービスを使っています。</p>
+        <p>サムネイル・動画・アイコン画像を表示すると、ブラウザから YouTube や Google に、IP アドレスなどの情報が送られます。</p>
+        <p>動画を再生すると、YouTube がクッキーを保存・利用したり、広告を出したりすることがあります。</p>
+        <p>YouTube と Google での情報の扱いは、<ExternalLink href="https://policies.google.com/privacy">Google のプライバシーポリシー</ExternalLink>を見てください。</p>
+      </LegalSection>
+
+      <LegalSection title="5. 情報を預ける会社">
+        <p>このアプリは、次の会社のサービスを使って動いていて、情報は海外のサーバーに保存されることがあります。</p>
+        <LegalList
+          items={[
+            "Vercel：アプリの公開（IP アドレスなどの接続の記録を扱います）",
+            "Neon：「1. 集める情報」の保存",
+          ]}
+        />
+        <p>これらの会社と、法律にもとづいて求められた場合を除いて、公開していない情報をほかの人や会社に渡しません。</p>
+      </LegalSection>
+
+      <LegalSection title="6. 情報の消し方">
+        <p>登録した情報・投稿・お気に入りを消したいときは、下の問い合わせ先に連絡してください。</p>
+        <p>本人からの依頼だと確かめたうえで、依頼を受けた日から7日以内に消します。</p>
+        <p>Google アカウントとこのアプリのつながりは、<ExternalLink href="https://security.google.com/settings/security/permissions">Google のセキュリティ設定のページ</ExternalLink>から、いつでも切れます。</p>
+        <p>つながりを切っただけでは、このアプリに保存した情報は消えません。消したいときは、あわせて連絡してください。</p>
+      </LegalSection>
+
+      <LegalSection title="7. この文面の変更">
+        <p>この文面を変えたときは、このページに載せて、最終更新日を書き換えます。</p>
+        <p>情報の使い道を増やすときは、使い始める前にお知らせして、あらためて同意をもらいます。</p>
+      </LegalSection>
+
+      <LegalSection title="8. 問い合わせ先">
+        <p>情報の扱いについての質問・苦情・消してほしいという依頼は、こちらに連絡してください。</p>
+        <p>{LEGAL.contact}</p>
+      </LegalSection>
+    </LegalPage>
+  );
+}
