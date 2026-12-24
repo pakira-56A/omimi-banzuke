@@ -8,15 +8,17 @@ import { PostFields } from "@/components/post/post-fields";
 import { SearchSection } from "@/components/post/search-section";
 import { SubmitButton } from "@/components/post/submit-button";
 import { UrlSection } from "@/components/post/url-section";
+import { useSearchesLeft } from "@/components/post/use-searches-left";
 import { useUrlCheck } from "@/components/post/use-url-check";
+import { videoSource } from "@/components/post/video-source";
 import { cn } from "@/lib/utils";
 import { POST_FORM, POSTED_MESSAGE, type CategoryId, type OshiPointId } from "@/lib/constants";
-import { orFailure } from "@/lib/post-result";
+import { orFailure, type SearchesLeft } from "@/lib/post-result";
 import { userPath } from "@/lib/user-path";
 
 // 曲の投稿。動画は「探す」か「URL を貼る」のどちらか一方で選び、もう一方は操作できなくする
-export function PostForm({ userId, searchesLeft }: { userId: string; searchesLeft: number }) {
-  const [remaining, setRemaining] = useState(searchesLeft);
+export function PostForm({ userId, searchesLeft }: { userId: string; searchesLeft: SearchesLeft }) {
+  const [remaining, setRemaining] = useSearchesLeft(searchesLeft);
   // 変えると、検索の結果が消える
   const [searchKey, setSearchKey] = useState(0);
   const [keyword, setKeyword] = useState("");
@@ -29,11 +31,8 @@ export function PostForm({ userId, searchesLeft }: { userId: string; searchesLef
   const [posting, startPosting] = useTransition();
   const urlCheck = useUrlCheck(url);
 
-  const searchDone = selectedId !== null;
-  const hasVideo = searchDone || urlCheck.done;
-  const searchSectionLocked = urlCheck.done && !searchDone;
-  const urlSectionLocked = searchDone && !urlCheck.done;
-  const videoId = searchDone ? selectedId : urlCheck.done ? urlCheck.videoId : null;
+  const { videoId, searchLocked, urlLocked } = videoSource(selectedId, urlCheck);
+  const hasVideo = videoId !== null;
   const canPost = videoId !== null && category !== null && oshiPoints.length > 0;
 
   // 画面を移っても Next.js が入力を残すので、投稿し終えたら空に戻す（次に開いたとき、前の曲が残らないように）
@@ -78,13 +77,13 @@ export function PostForm({ userId, searchesLeft }: { userId: string; searchesLef
           selectedId={selectedId}
           onSelectedIdChange={setSelectedId}
           hasVideo={hasVideo}
-          locked={searchSectionLocked}
+          locked={searchLocked}
         />
 
         <p
           className={cn(
             "-my-2 text-center text-sm font-normal text-foreground/75 md:my-0 md:flex md:flex-none md:items-center",
-            (searchSectionLocked || urlSectionLocked) && "opacity-40",
+            (searchLocked || urlLocked) && "opacity-40",
           )}
         >
           {POST_FORM.or}
@@ -96,7 +95,7 @@ export function PostForm({ userId, searchesLeft }: { userId: string; searchesLef
           check={urlCheck}
           keyword={keyword}
           hasVideo={hasVideo}
-          locked={urlSectionLocked}
+          locked={urlLocked}
         />
       </div>
 

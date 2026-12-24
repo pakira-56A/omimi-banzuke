@@ -24,6 +24,10 @@ export const LIMITS = {
   // YouTube に1回で頼む件数（再生回数の多い動画などを外す前の数）
   searchResultCount: 20,
   searchKeywordMaxLength: 100,
+  // 1人が1日に、YouTube へ動画の情報を聞ける回数（URL の確認と、投稿するときの確かめ直しの合計）。アプリ全体の枠は1日約1万回
+  videoLookupsPerUserPerDay: 120,
+  // 上の回数のうち、投稿のために残しておく分。URL の確認は、残りがこの数になったら断る（確認だけ通って、投稿で断られる形にしない）
+  videoLookupsKeptForPosting: 20,
   // 同じ言葉の検索結果を使い回す時間
   searchCacheHours: 24,
   // 探した言葉に当てはまる投稿済みの曲を、案内に出す数
@@ -74,6 +78,7 @@ export const POST_ERRORS = {
   invalid: "入力した内容を確かめて、もう一度ためしてね",
   failed: "うまくいかなかったよ〜！時間をおいて、もう一度ためしてね",
   youtubeFailed: "YouTube に確かめられなかったよ〜！時間をおいて、もう一度ためしてね",
+  videoLookupsUsedUp: "今日確かめられる動画の数を使い切ったよ。日付が変わったら、またためしてね",
   youtubeQuota: "今日の検索枠は終わり。URL を貼れば投稿できるで",
 } as const;
 

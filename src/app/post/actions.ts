@@ -5,7 +5,7 @@ import { revalidatePath } from "next/cache";
 import { getDb } from "@/db/client";
 import { deleteSong, findPostedSongIds, insertSong, updateSong } from "@/db/posts";
 import { AuthError, requireSongOwner, requireUser } from "@/lib/auth/guards";
-import { POST_ERRORS, VIDEO_REFUSALS } from "@/lib/constants";
+import { POST_ERRORS } from "@/lib/constants";
 import {
   createPostSchema,
   keywordSchema,
@@ -16,8 +16,9 @@ import {
   type UpdatePostInput,
 } from "@/lib/post-input";
 import type { CreateResult, SaveResult, SearchResult, VideoCheckResult } from "@/lib/post-result";
+import { lookUpVideo } from "@/lib/video-lookup";
 import { searchVideos } from "@/lib/video-search";
-import { fetchVideo, YouTubeError } from "@/lib/youtube-api";
+import { YouTubeError } from "@/lib/youtube-api";
 
 // 投稿画面・編集画面・削除ボタンから呼ぶサーバー側の処理。画面を通さずに直接呼べるので、どれも最初に本人を確かめ、届いた値を検査する
 
@@ -50,17 +51,17 @@ export async function searchVideosAction(keyword: string): Promise<SearchResult>
   });
 }
 
-// 貼られた URL の動画が投稿できるか。検索の回数は減らない
+// 貼られた URL の動画が投稿できるか。検索の回数は減らない（動画の情報を聞く回数は、別に数える）
 export async function checkVideoAction(videoId: string): Promise<VideoCheckResult> {
   return guarded(async () => {
     const db = getDb();
-    await requireUser(db);
+    const user = await requireUser(db);
     const input = videoIdSchema.safeParse(videoId);
     if (!input.success) return INVALID;
     const songId = (await findPostedSongIds(db, [input.data])).get(input.data);
     if (songId) return { status: "duplicate", songId };
-    const video = await fetchVideo(input.data);
-    return typeof video === "string" ? { status: "error", message: VIDEO_REFUSALS[video] } : { status: "ok" };
+    const found = await lookUpVideo(db, user.id, input.data, "check");
+    return found.status === "ok" ? { status: "ok" } : found;
   });
 }
 
@@ -75,10 +76,10 @@ export async function createPostAction(input: CreatePostInput): Promise<CreateRe
 
     const postedId = (await findPostedSongIds(db, [videoId])).get(videoId);
     if (postedId) return { status: "duplicate", songId: postedId };
-    const video = await fetchVideo(videoId);
-    if (typeof video === "string") return { status: "error", message: VIDEO_REFUSALS[video] };
+    const found = await lookUpVideo(db, user.id, videoId, "post");
+    if (found.status === "error") return found;
 
-    const { duplicateId } = await insertSong(db, { ...post.data, title: video.title, userId: user.id });
+    const { duplicateId } = await insertSong(db, { ...post.data, title: found.video.title, userId: user.id });
     if (duplicateId) return { status: "duplicate", songId: duplicateId };
     refreshAll();
     return { status: "done" };

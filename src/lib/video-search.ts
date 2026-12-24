@@ -23,7 +23,8 @@ export async function searchVideos(db: AppDb, userId: string, keyword: string): 
 
   try {
     const result = await searchYouTube(keyword);
-    await saveCachedSearch(db, key, result, now);
+    // ためられなくても、見つけた動画は返す。エラーの中身は、つなぎ先などが混ざるかもしれないのでログに出さない
+    await saveCachedSearch(db, key, result, now).catch(() => console.error("検索結果をためられなかった（結果は返した）"));
     return found(db, result, remaining);
   } catch (error) {
     if (!(error instanceof YouTubeError)) throw error;

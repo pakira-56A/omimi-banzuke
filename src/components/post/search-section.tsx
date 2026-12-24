@@ -6,6 +6,7 @@ import { toast } from "sonner";
 import { searchVideosAction } from "@/app/post/actions";
 import { CandidateList } from "@/components/post/candidate-list";
 import { SearchForm } from "@/components/post/search-form";
+import { shownResult } from "@/components/post/video-source";
 import { VideoSourceSection } from "@/components/post/video-source-section";
 import { POST_FORM } from "@/lib/constants";
 import { orFailure, type PostedSong, type SearchResult } from "@/lib/post-result";
@@ -53,15 +54,16 @@ export function SearchSection({
   hasVideo,
   locked,
 }: Props) {
-  const [result, setResult] = useState<SearchResult | null>(null);
+  const [latest, setLatest] = useState<SearchResult | null>(null);
   const [searching, startSearch] = useTransition();
+  const result = shownResult(latest, searching);
   const candidates = result?.status === "found" ? result.candidates : [];
 
   const search = () => {
     onSelectedIdChange(null);
     startSearch(async () => {
       const next: SearchResult = await orFailure(searchVideosAction(keyword));
-      setResult(next);
+      setLatest(next);
       if (next.status === "usedUp") onRemainingChange(0);
       if ("remaining" in next && next.remaining !== undefined) onRemainingChange(next.remaining);
       if (next.status === "error") toast.error(next.message);

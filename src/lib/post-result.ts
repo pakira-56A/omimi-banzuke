@@ -9,6 +9,9 @@ type Failure = { status: "error"; message: string };
 export type Candidate = Video & { postedSongId?: string };
 export type PostedSong = { id: string; title: string };
 
+// 今日の残りの検索回数と、それがいつの分か（日本時間の日付）
+export type SearchesLeft = { left: number; day: string };
+
 export type SearchResult =
   | { status: "found"; candidates: Candidate[]; hiddenCount: number; remaining: number }
   | { status: "posted"; songs: PostedSong[] }

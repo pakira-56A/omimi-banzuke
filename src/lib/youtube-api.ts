@@ -8,22 +8,26 @@ import { LIMITS, type VideoRefusal } from "@/lib/constants";
 const API_URL = "https://www.googleapis.com/youtube/v3";
 const MUSIC_CATEGORY_ID = "10";
 const TIMEOUT_MS = 8_000;
-// 1日の枠を使い切ったときに YouTube が返す理由
-const QUOTA_REASONS = ["quotaExceeded", "dailyLimitExceeded"];
+// 枠を使い切った・短い間に呼びすぎたときに YouTube が返す理由（https://developers.google.com/youtube/v3/docs/core_errors ）。
+// 理由の一覧が無い返事もあるので、HTTP の 429 と status の RESOURCE_EXHAUSTED でも見分ける
+const QUOTA_REASONS = ["quotaExceeded", "dailyLimitExceeded", "rateLimitExceeded", "userRateLimitExceeded"];
+const QUOTA_STATUS = "RESOURCE_EXHAUSTED";
 
 export type Video = { id: string; title: string; channel: string; viewCount: number };
 // hiddenCount は、再生回数が上限を超えていて候補から外した数
 export type VideoSearchResult = { videos: Video[]; hiddenCount: number };
 
 export class YouTubeError extends Error {
-  // quota: 今日の枠を使い切った／failed: それ以外（通信の失敗、鍵の間違いなど）
+  // quota: 枠を使い切った・呼びすぎで断られた／failed: それ以外（通信の失敗、鍵の間違いなど）
   constructor(readonly kind: "quota" | "failed", detail: string) {
     super(`YouTube API: ${detail}`);
     this.name = "YouTubeError";
   }
 }
 
-const errorSchema = z.object({ error: z.object({ errors: z.array(z.object({ reason: z.string() })) }) });
+const errorSchema = z.object({
+  error: z.object({ status: z.string().optional(), errors: z.array(z.object({ reason: z.string() })).optional() }),
+});
 const searchSchema = z.object({ items: z.array(z.object({ id: z.object({ videoId: z.string() }) })) });
 const videosSchema = z.object({
   items: z.array(
@@ -49,6 +53,14 @@ export function assertYouTubeReady(): void {
   apiKey();
 }
 
+// YouTube が断った返事を、理由つきのエラーにする
+function refusal(path: string, httpStatus: number, body: unknown): YouTubeError {
+  const error = errorSchema.safeParse(body).data?.error;
+  const reason = error?.errors?.[0]?.reason ?? error?.status ?? "unknown";
+  const isQuota = httpStatus === 429 || error?.status === QUOTA_STATUS || QUOTA_REASONS.includes(reason);
+  return new YouTubeError(isQuota ? "quota" : "failed", `${path} が ${httpStatus}（${reason}）`);
+}
+
 async function callApi<T>(path: "search" | "videos", params: Record<string, string>, schema: z.ZodType<T>): Promise<T> {
   const headers = { "X-goog-api-key": apiKey() };
   let response: Response;
@@ -59,14 +71,12 @@ async function callApi<T>(path: "search" | "videos", params: Record<string, stri
       cache: "no-store",
       signal: AbortSignal.timeout(TIMEOUT_MS),
     });
-    body = await response.json();
+    // 断られたときは、本文が JSON でなくても HTTP の番号で見分ける
+    body = response.ok ? await response.json() : await response.json().catch(() => null);
   } catch {
     throw new YouTubeError("failed", `${path} の通信に失敗`);
   }
-  if (!response.ok) {
-    const reason = errorSchema.safeParse(body).data?.error.errors[0]?.reason ?? "unknown";
-    throw new YouTubeError(QUOTA_REASONS.includes(reason) ? "quota" : "failed", `${path} が ${response.status}（${reason}）`);
-  }
+  if (!response.ok) throw refusal(path, response.status, body);
   const parsed = schema.safeParse(body);
   if (!parsed.success) throw new YouTubeError("failed", `${path} の返事の形が違う`);
   return parsed.data;

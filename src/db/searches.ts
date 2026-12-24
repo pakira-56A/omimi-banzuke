@@ -2,16 +2,14 @@ import { and, eq, gt, lte, sql } from "drizzle-orm";
 
 import type { AppDb } from "@/lib/auth/users";
 import { LIMITS } from "@/lib/constants";
+import { japanDay } from "@/lib/japan-day";
 import type { VideoSearchResult } from "@/lib/youtube-api";
 
 import { searchCaches, searchUsages } from "./schema";
 
 const DAILY_LIMIT = LIMITS.searchesPerUserPerDay;
 
-// 日本時間の日付（YYYY-MM-DD）。検索の回数は、日本時間の0時に元に戻る
-const japanDay = new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Tokyo" });
-
-const usageOf = (userId: string, now: Date) => and(eq(searchUsages.userId, userId), eq(searchUsages.day, japanDay.format(now)));
+const usageOf = (userId: string, now: Date) => and(eq(searchUsages.userId, userId), eq(searchUsages.day, japanDay(now)));
 const cacheLimit = (now: Date) => new Date(now.getTime() - LIMITS.searchCacheHours * 60 * 60 * 1000);
 
 export async function selectSearchesLeft(db: AppDb, userId: string, now: Date): Promise<number> {
@@ -24,7 +22,7 @@ export async function selectSearchesLeft(db: AppDb, userId: string, now: Date): 
 export async function takeSearch(db: AppDb, userId: string, now: Date): Promise<number | null> {
   const [usage] = await db
     .insert(searchUsages)
-    .values({ userId, day: japanDay.format(now), count: 1 })
+    .values({ userId, day: japanDay(now), count: 1 })
     .onConflictDoUpdate({
       target: [searchUsages.userId, searchUsages.day],
       set: { count: sql`${searchUsages.count} + 1` },
@@ -32,6 +30,20 @@ export async function takeSearch(db: AppDb, userId: string, now: Date): Promise<
     })
     .returning({ count: searchUsages.count });
   return usage ? DAILY_LIMIT - usage.count : null;
+}
+
+// 動画の情報を聞く1回分を使う。使った回数がもう max 以上なら、使わずに false。検索の回数とは別に数え、takeSearch と同じく1つの SQL で判定する
+export async function takeVideoLookup(db: AppDb, userId: string, max: number, now: Date): Promise<boolean> {
+  const taken = await db
+    .insert(searchUsages)
+    .values({ userId, day: japanDay(now), count: 0, videoLookups: 1 })
+    .onConflictDoUpdate({
+      target: [searchUsages.userId, searchUsages.day],
+      set: { videoLookups: sql`${searchUsages.videoLookups} + 1` },
+      setWhere: sql`${searchUsages.videoLookups} < ${max}`,
+    })
+    .returning({ day: searchUsages.day });
+  return taken.length > 0;
 }
 
 // YouTube に検索を断られたとき（枠切れ）に、使った1回分を戻す

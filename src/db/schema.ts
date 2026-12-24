@@ -72,7 +72,7 @@ export const favorites = pgTable(
   ],
 );
 
-// YouTube を検索した回数。1人・1日（日本時間の日付）で1行
+// YouTube を使った回数。1人・1日（日本時間の日付）で1行。count は検索、videoLookups は動画の情報を聞いた回数
 export const searchUsages = pgTable(
   "search_usages",
   {
@@ -81,6 +81,7 @@ export const searchUsages = pgTable(
       .references(() => users.id, { onDelete: "cascade" }),
     day: date("day").notNull(),
     count: integer("count").notNull(),
+    videoLookups: integer("video_lookups").notNull().default(0),
   },
   (table) => [primaryKey({ columns: [table.userId, table.day] })],
 );

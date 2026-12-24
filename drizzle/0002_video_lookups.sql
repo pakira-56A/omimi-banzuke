@@ -1,0 +1,1 @@
+ALTER TABLE "search_usages" ADD COLUMN "video_lookups" integer DEFAULT 0 NOT NULL;

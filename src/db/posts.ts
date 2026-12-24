@@ -37,7 +37,9 @@ export async function insertSong(db: BatchDb, song: NewSong): Promise<{ duplicat
     return {};
   } catch (error) {
     const duplicateId = (await findPostedSongIds(db, [videoId])).get(videoId);
-    if (!duplicateId || duplicateId === id) throw error;
+    if (!duplicateId) throw error;
+    // 保存はできていて、DB からの返事だけが届かなかった（batch は全部入るか1つも入らないかなので、中毒ポイントも入っている）
+    if (duplicateId === id) return {};
     return { duplicateId };
   }
 }

@@ -179,12 +179,67 @@ describe("投稿する", () => {
     expect(await createPostAction(input())).toEqual({ status: "done" });
   });
 
+  it("保存できたのに返事だけが届かなかったときは、重複でも失敗でもなく、投稿できたと返す", async () => {
+    const batch = db.batch as (queries: unknown) => Promise<unknown>;
+    db.batch = (async (queries: unknown) => {
+      await batch(queries);
+      throw new Error("fetch failed");
+    }) as unknown as TestDb["batch"];
+
+    expect(await createPostAction(input())).toEqual({ status: "done" });
+    expect(await allSongs()).toHaveLength(1);
+    expect(await allPoints()).toEqual(["sound", "voice"]);
+    expect(mocks.revalidatePath).toHaveBeenCalled();
+  });
+
   it("途中で失敗したら、曲だけが残ることは無い", async () => {
     await db.execute("drop table song_oshi_points");
 
     expect(await createPostAction(input())).toEqual({ status: "error", message: POST_ERRORS.failed });
     expect(await allSongs()).toHaveLength(0);
     expect(mocks.revalidatePath).not.toHaveBeenCalled();
+  });
+});
+
+describe("動画の情報を聞く回数", () => {
+  const total = LIMITS.videoLookupsPerUserPerDay;
+  const checkable = total - LIMITS.videoLookupsKeptForPosting;
+  const usedUp = { status: "error", message: POST_ERRORS.videoLookupsUsedUp };
+  const times = <T>(count: number, work: () => Promise<T>) => Promise.all(Array.from({ length: count }, work));
+
+  it("URL の確認は、同時に送っても上限で止まる。確認が止まっても投稿はできて、ほかの人と検索の回数には響かない", async () => {
+    const results = await times(checkable + 5, () => checkVideoAction(VIDEO_ID));
+
+    expect(results.filter((result) => result.status === "ok")).toHaveLength(checkable);
+    expect(results.filter((result) => result.status === "error")).toEqual(Array(5).fill(usedUp));
+    expect(calls("/videos")).toBe(checkable);
+    expect(await selectSearchesLeft(db, me, new Date())).toBe(LIMITS.searchesPerUserPerDay);
+
+    expect(await createPostAction(input())).toEqual({ status: "done" });
+    loginAs(other);
+    expect(await checkVideoAction(OTHER_VIDEO_ID)).not.toEqual(usedUp);
+  });
+
+  it("投稿の処理を直接送り続けても、上限で止まる。日本時間の0時に戻る", async () => {
+    vi.useFakeTimers({ toFake: ["Date"], now: new Date("2026-12-25T14:59:59Z") });
+    youtube = {};
+    const results = await times(total + 5, () => createPostAction(input()));
+
+    expect(results.filter((result) => "message" in result && result.message === usedUp.message)).toHaveLength(5);
+    expect(calls("/videos")).toBe(total);
+
+    vi.setSystemTime(new Date("2026-12-25T15:00:00Z"));
+    youtube = { [VIDEO_ID]: {} };
+    expect(await createPostAction(input())).toEqual({ status: "done" });
+  });
+
+  it("投稿済みの動画の確認と、鍵が無いときの失敗では減らない", async () => {
+    await addSong(other, VIDEO_ID);
+    await checkVideoAction(VIDEO_ID);
+    vi.stubEnv("YOUTUBE_API_KEY", "");
+    await checkVideoAction(OTHER_VIDEO_ID);
+
+    expect(await db.select().from(schema.searchUsages)).toHaveLength(0);
   });
 });
 
@@ -307,12 +362,31 @@ describe("YouTube を探す", () => {
 });
 
 describe("YouTube の失敗", () => {
-  it("アプリ全体の枠が尽きたら、URL での投稿を案内し、回数は減らさない", async () => {
-    mocks.fetch.mockResolvedValue(youtubeError(403, "quotaExceeded"));
+  it.each<[string, () => Response]>([
+    ["403 quotaExceeded", () => youtubeError(403, "quotaExceeded")],
+    ["403 dailyLimitExceeded", () => youtubeError(403, "dailyLimitExceeded")],
+    ["403 rateLimitExceeded", () => youtubeError(403, "rateLimitExceeded")],
+    ["403 userRateLimitExceeded", () => youtubeError(403, "userRateLimitExceeded")],
+    ["429 rateLimitExceeded", () => youtubeError(429, "rateLimitExceeded")],
+    ["429 理由の一覧が無い形", () => json({ error: { code: 429, message: "", status: "RESOURCE_EXHAUSTED" } }, 429)],
+    ["403 RESOURCE_EXHAUSTED", () => json({ error: { code: 403, message: "", status: "RESOURCE_EXHAUSTED" } }, 403)],
+    ["429 JSON でない返事", () => new Response("<html>", { status: 429 })],
+  ])("アプリ全体の枠が尽きたら、URL での投稿を案内し、回数は減らさない（%s）", async (_, respond) => {
+    mocks.fetch.mockImplementation(async () => respond());
 
     expect(await searchVideosAction("言葉")).toEqual({ status: "error", message: POST_ERRORS.youtubeQuota, remaining: 5 });
     expect(await selectSearchesLeft(db, me, new Date())).toBe(5);
     expect(await db.select().from(schema.searchCaches)).toHaveLength(0);
+  });
+
+  it("結果をためる所で失敗しても、見つけた動画は返す。ログには決まった文だけを残す", async () => {
+    mocks.fetch.mockImplementation(async (url: string) => {
+      await db.execute("drop table if exists search_caches");
+      return fakeYouTube(url);
+    });
+
+    expect(await searchVideosAction("言葉")).toMatchObject({ status: "found", candidates: [{ id: VIDEO_ID }], remaining: 4 });
+    expect(vi.mocked(console.error).mock.calls).toEqual([["検索結果をためられなかった（結果は返した）"]]);
   });
 
   it("鍵が無ければ、回数を減らさずに失敗を返す", async () => {
