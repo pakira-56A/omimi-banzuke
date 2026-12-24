@@ -15,7 +15,8 @@ export type Profile = { name: string; iconUrl: string | null };
 export function ProfileEditDialog({ profile, onSave }: { profile: Profile; onSave: (profile: Profile) => void }) {
   const [open, setOpen] = useState(false);
   const [draft, setDraft] = useState(profile);
-  const draftName = draft.name.trim(); // 保存する名前。文字数の表示と判定も、これで数える
+  // 欄には上限より多く入らないが、Google から来た長い名前は、入った状態で開く。短くするまで保存させない
+  const nameTooLong = draft.name.length > LIMITS.userNameMaxLength;
 
   function handleOpenChange(next: boolean) {
     if (next) setDraft(profile); // 開くたびに今の値から編集を始める
@@ -27,7 +28,7 @@ export function ProfileEditDialog({ profile, onSave }: { profile: Profile; onSav
   }
 
   function handleSave() {
-    onSave({ ...draft, name: draftName || profile.name });
+    onSave({ ...draft, name: draft.name.trim() || profile.name });
     setOpen(false);
   }
 
@@ -40,12 +41,11 @@ export function ProfileEditDialog({ profile, onSave }: { profile: Profile; onSav
         <ModalHeader title={PROFILE_EDIT.title} />
         <ProfileForm
           name={draft.name}
-          nameLength={draftName.length}
           iconUrl={draft.iconUrl}
           onNameChange={(name) => setDraft((prev) => ({ ...prev, name }))}
           onIconChange={handleIconChange}
         />
-        <ModalActionFooter disabled={draftName.length > LIMITS.userNameMaxLength} onClick={handleSave}>
+        <ModalActionFooter disabled={nameTooLong} onClick={handleSave}>
           <span className="font-bold sm:text-base">{PROFILE_EDIT.save}</span>
         </ModalActionFooter>
       </DialogContent>
