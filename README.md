@@ -11,7 +11,7 @@
 
 ```mermaid
 flowchart LR
-  A["<div style='text-align:left'>① ホーム（番付）<br>・全投稿一覧／人気順の切替<br>・部門と推しポイントで絞る<br>・絞り込んで再生する</div>"]
+  A["<div style='text-align:left'>① ホーム（番付）<br>・全投稿一覧／人気順の切替<br>・部門と中毒ポイントで絞る<br>・絞り込んで再生する</div>"]
   B["<div style='text-align:left'>② 曲のページ<br>・再生<br>・お気に入り、Xシェア<br>・自分の投稿なら編集・削除</div>"]
   C["<div style='text-align:left'>③ 投稿（要ログイン）<br>・YouTubeを探すか、URLを貼る</div>"]
   D["<div style='text-align:left'>④ マイページ（要ログイン）<br>・自分の投稿、プロフィール編集</div>"]
@@ -99,4 +99,4 @@ Node は `.nvmrc` の版を使う。
 
 - push の前に `npm run check` が自動で回る。
 - CI は下書きでない PR だけで回る。文書だけの変更では回らない。
-- 部門名・推しポイント・上限値は `src/lib/constants.ts` にまとめる。
+- 部門名・中毒ポイント・上限値は `src/lib/constants.ts` にまとめる。

@@ -1,4 +1,4 @@
-// 部門名・推しポイント・上限値は、ここだけに書く（仕様の正本は docs/design.md）。
+// 部門名・中毒ポイント・上限値は、ここだけに書く（仕様の正本は docs/design.md）。
 
 export const APP_NAME = "お耳が中毒番付";
 
@@ -87,7 +87,7 @@ export const LISTEN = {
   title: "再生する曲を絞り込む",
   description: "未選択なら全曲が対象",
   categoryLabel: "何を出したい？",
-  oshiLabel: "推しポイント",
+  oshiLabel: "中毒ポイント",
   targetLabel: "対象",
   orderLabel: "再生順",
   excludeLabel: "除外するなら",
@@ -192,7 +192,7 @@ export const MOCK_SONG_SECONDS = 200;
 
 // 投稿詳細画面の文言
 export const SONG_DETAIL = {
-  oshiPointsLabel: "推しポイント",
+  oshiPointsLabel: "中毒ポイント",
   by: "by",
   favorite: "お気に入り",
   favoriteLabel: "お気に入りに追加",
@@ -228,8 +228,8 @@ export const POST_EDIT = {
 // 一覧（ランキング）の文言
 export const RANKING_TEXT = {
   rankSuffix: "位",
-  oshiListLabel: "推しポイント",
-  oshiFilterLabel: "推しポイントで絞り込む",
+  oshiListLabel: "中毒ポイント",
+  oshiFilterLabel: "中毒ポイントで絞り込む",
   empty: "当てはまる曲はまだないで",
   postFirst: "曲を投稿する",
 } as const;

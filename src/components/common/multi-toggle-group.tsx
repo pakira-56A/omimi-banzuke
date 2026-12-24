@@ -3,7 +3,7 @@ import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 
 type Option<T extends string> = { id: T; label: string };
 
-// 複数選べるボタンの並び（部門・推しポイントの絞り込み）
+// 複数選べるボタンの並び（部門・中毒ポイントの絞り込み）
 export function MultiToggleGroup<T extends string, O extends Option<T>>({
   label,
   options,

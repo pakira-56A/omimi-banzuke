@@ -15,7 +15,7 @@ import type { Song } from "@/lib/songs";
 import { UI_STYLES } from "@/lib/ui-styles";
 import { formatDuration } from "@/lib/utils";
 
-// categories・oshiPoints は、開いた画面で今選んでいる部門と推しポイント（空なら未選択＝すべて）。
+// categories・oshiPoints は、開いた画面で今選んでいる部門と中毒ポイント（空なら未選択＝すべて）。
 // order は、切替UIで選んでいる並び（人気順／新着順）。切替UIが無い画面では渡さない（前に選んだ再生順のまま）
 export function ListenDialog({ songs, categories, oshiPoints, order }: { songs: Song[]; categories: CategoryId[]; oshiPoints: OshiPointId[]; order?: ListenOrderId }) {
   const [open, setOpen] = useState(false);
@@ -26,7 +26,7 @@ export function ListenDialog({ songs, categories, oshiPoints, order }: { songs: 
   const count = pickListenSongs(songs, { ...filter, order: "newest" }, MOCK_LOGIN_USER).length;
   const update = (patch: Partial<ListenFilter>) => setFilter((prev) => ({ ...prev, ...patch }));
 
-  // 開くたびに、部門・推しポイント・再生順を画面の今の状態で入れ直す（対象と除外は前のまま。画面側は変えない）
+  // 開くたびに、部門・中毒ポイント・再生順を画面の今の状態で入れ直す（対象と除外は前のまま。画面側は変えない）
   function handleOpenChange(next: boolean) {
     if (next) update({ categories, oshiPoints, ...(order ? { order } : {}) });
     setOpen(next);

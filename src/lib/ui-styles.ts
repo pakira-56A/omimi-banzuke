@@ -82,7 +82,7 @@ export const UI_STYLES = {
   requiredMark: "ml-1 text-xs font-bold text-destructive",
   // 部門ボタン（選択式のボタン。選択済みは深緑背景・太字白文字）
   selectButton: `${SELECT_BASE} px-2 py-1 sm:px-4 aria-pressed:bg-green-900 aria-pressed:font-bold aria-pressed:text-white aria-pressed:hover:bg-green-700 aria-pressed:hover:text-white`,
-  // 絞り込み用の推しポイントボタン（上下の余白を縮める）
+  // 絞り込み用の中毒ポイントボタン（上下の余白を縮める）
   selectButtonCompact: `${SELECT_BASE} bg-white font-bold shadow-md px-2 py-1 sm:px-4 aria-pressed:bg-green-900 aria-pressed:font-bold aria-pressed:text-white aria-pressed:hover:bg-green-700 aria-pressed:hover:text-white`,
   // 「絞り込んで再生する」ボタンの行（中央寄せ）とボタン（スマホもPCも大きめ）
   listenTriggerRow: "flex flex-wrap items-center justify-center gap-2",
@@ -100,7 +100,7 @@ export const UI_STYLES = {
   // 削除確認モーダルの「元に戻せないよ」（赤・白地で 4.5:1 以上）と、削除ボタン（赤地に白文字。red-600 で 4.76、ホバーの red-700 で 6.42）
   deleteWarning: "text-sm font-normal text-red-700",
   dangerButton: `${BUTTON_BASE} bg-red-600 hover:bg-red-700`,
-  // 推しポイントのチェックボックス（選択済みは部門ボタンと同じ見た目）
+  // 中毒ポイントのチェックボックス（選択済みは部門ボタンと同じ見た目）
   selectCheckbox: `flex cursor-pointer items-center gap-1 rounded-lg border px-2 py-1 sm:gap-2 sm:px-3 ${SELECT_BASE} has-[:not(:checked)]:hover:bg-green-100 has-[:checked]:bg-green-900 has-[:checked]:hover:bg-green-700 has-[:checked]:font-bold has-[:checked]:text-white`,
   // チェックボックス本体
   checkbox: "size-4 accent-green-900",
@@ -164,7 +164,7 @@ export const UI_STYLES = {
   // カード最下段（左に投稿者、右にボタン群。全画面共通・重ならない）
   songFooter: "flex items-center justify-between gap-2",
   songActions: "ml-auto flex shrink-0 items-center gap-2",
-  // 推しポイントと投稿者の行（同じ行の左右。推しポイントが左端、投稿者名が右端）
+  // 中毒ポイントと投稿者の行（同じ行の左右。中毒ポイントが左端、投稿者名が右端）
   bylineRow: "flex flex-wrap items-center gap-2",
   oshiList: "flex flex-wrap justify-start gap-1",
   byline: "flex items-center gap-1 text-xs font-normal text-green-900",
@@ -199,7 +199,7 @@ export const UI_STYLES = {
   // 虫眼鏡ボタンだけ、吹き出しをボタンの下に出す
   iconTooltipBelow:
     "pointer-events-none fixed z-[9999] -translate-x-1/2 mt-2.5 whitespace-nowrap rounded-md bg-gray-600 px-2 py-1 text-xs font-bold text-white after:-top-1 after:absolute after:left-1/2 after:size-2 after:-translate-x-1/2 after:rotate-45 after:bg-gray-600 after:content-['']",
-  // 推しポイントの表示（「#推しポイント」・背景なし）
+  // 中毒ポイントの表示（「#中毒ポイント」・背景なし）
   oshiTag: "text-xs font-medium text-green-900",
   // 副ボタン（白地・オレンジ枠）
   secondaryButton:
