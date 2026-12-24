@@ -34,7 +34,12 @@ export function RankingBoard({ songs, variant = "ranking", actions }: { songs: S
       className="gap-4"
     >
       <div className={UI_STYLES.listenTriggerRow}>
-        <ListenDialog songs={songs} categories={tabChanged ? [tab] : []} oshiPoints={oshiPoints} />
+        <ListenDialog
+          songs={songs}
+          categories={tabChanged ? [tab] : []}
+          oshiPoints={oshiPoints}
+          order={hasToggle ? (view === "popular" ? "popular" : "newest") : undefined}
+        />
         {actions}
       </div>
 
