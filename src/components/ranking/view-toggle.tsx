@@ -31,7 +31,7 @@ export function ViewToggle({
             onMouseLeave={isPopular ? () => onPopularHover(false) : undefined}
             onFocus={isPopular ? () => onPopularHover(true) : undefined}
             onBlur={isPopular ? () => onPopularHover(false) : undefined}
-            className={hot ? UI_STYLES.viewToggleButtonHot : UI_STYLES.viewToggleButton}
+            className={`${hot ? UI_STYLES.viewToggleButtonHot : UI_STYLES.viewToggleButton}${isPopular ? "" : ` ${UI_STYLES.viewTogglePostedHover}`}`}
           >
             {item.label[variant]}
           </button>

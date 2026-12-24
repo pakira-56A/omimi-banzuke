@@ -108,13 +108,15 @@ export const UI_STYLES = {
   pageTitleCenter: `${PAGE_TITLE} text-center`,
   // ページの説明文（深緑の細字）
   // 人気順／投稿一覧の切替UI（丸い枠・深緑）
-  viewToggle: "-mb-2 inline-flex self-end overflow-hidden rounded-full border-2 border-green-900 bg-white shadow-md",
+  viewToggle: "-mb-2 inline-flex self-end overflow-hidden rounded-full border-2 border-green-900 bg-white shadow-md transition-shadow hover:shadow-none",
   viewToggleButton:
     "px-4 py-1.5 text-sm font-bold text-green-900 transition-colors aria-pressed:bg-green-900 aria-pressed:text-white",
   // 人気順にホバー／選択中のときの切替UI（お気に入りと同じピンク）
-  viewToggleHot: "-mb-2 inline-flex self-end overflow-hidden rounded-full border-2 border-pink-700 bg-white shadow-md",
+  viewToggleHot: "-mb-2 inline-flex self-end overflow-hidden rounded-full border-2 border-pink-700 bg-white shadow-md transition-shadow hover:shadow-none",
   viewToggleButtonHot:
     "px-4 py-1.5 text-sm font-bold text-pink-700 transition-colors aria-pressed:bg-pink-700 aria-pressed:text-white",
+  // 投稿一覧のボタンに、選ばれてへん状態でホバーしたとき：投稿一覧の色を少し明るくした地に白文字
+  viewTogglePostedHover: "hover:not-aria-pressed:bg-green-900/85 hover:not-aria-pressed:text-white",
   // 部門タブの並び（箱の上の帯。横スクロールだけ。縦スクロールは出さない）
   tabList:
     "group-data-horizontal/tabs:h-auto w-full items-end justify-start gap-1 rounded-none bg-transparent p-0 pt-1",
