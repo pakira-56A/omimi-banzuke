@@ -1,36 +1,28 @@
-"use client";
-
-import { useEffect, useState } from "react";
 import { GaugeSlider } from "@/components/player/gauge-slider";
-import { MOCK_SONG_SECONDS, PLAYER } from "@/lib/constants";
+import { PLAYER } from "@/lib/constants";
 import { formatDuration } from "@/lib/utils";
 
-// 再生位置のゲージと残り時間。モック：再生中は1秒ごとに進む。本実装で YouTube の再生位置に差し替える。
-export function SeekGauge({ playing }: { playing: boolean }) {
-  const [seconds, setSeconds] = useState(0);
-  useEffect(() => {
-    if (!playing) return;
-    const timer = setInterval(
-      () => setSeconds((prev) => Math.min(prev + 1, MOCK_SONG_SECONDS)),
-      1000,
-    );
-    return () => clearInterval(timer);
-  }, [playing]);
+// 再生位置のゲージと残り時間。秒数は YouTube のプレーヤーから読んだ値を受け取る
+export function SeekGauge({ position, duration, onSeek }: { position: number; duration: number; onSeek: (seconds: number) => void }) {
+  // 曲の長さが分かるまで（読み込み中）は、ゲージを空にして動かせないようにする
+  const known = duration > 0;
+  const seconds = Math.min(position, duration);
   return (
     <div className="flex items-center gap-1">
       <GaugeSlider
-        max={MOCK_SONG_SECONDS}
+        max={known ? duration : 1}
         value={seconds}
-        percent={(seconds / MOCK_SONG_SECONDS) * 100}
+        percent={known ? (seconds / duration) * 100 : 0}
         label={PLAYER.seek}
-        onChange={setSeconds}
+        onChange={onSeek}
+        disabled={!known}
         className="min-w-0 flex-1"
       />
       <p
         className="shrink-0 text-sm font-bold text-green-900 tabular-nums"
         aria-hidden
       >
-        -{formatDuration(MOCK_SONG_SECONDS - seconds)}
+        -{formatDuration(duration - seconds)}
       </p>
     </div>
   );

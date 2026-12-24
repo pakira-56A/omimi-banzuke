@@ -1,0 +1,130 @@
+import { describe, expect, it } from "vitest";
+import { INITIAL_PLAYER_STATE, isLastFailure, playerReducer, type PlayerAction, type PlayerState } from "@/components/player/player-state";
+import type { Song } from "@/lib/songs";
+
+function song(id: string): Song {
+  return { id, videoId: `v-${id}`, title: id, postedById: "u1", isFavorite: false, postedBy: "u", category: "laugh", oshiPoints: [], favoriteCount: 0, postedAt: "2026-12-25T00:00:00Z" };
+}
+const QUEUE = [song("a"), song("b"), song("c")];
+
+function run(actions: PlayerAction[], from: PlayerState = INITIAL_PLAYER_STATE): PlayerState {
+  return actions.reduce(playerReducer, from);
+}
+const currentId = (state: PlayerState) => state.queue[state.index]?.id;
+
+describe("playerReducer：再生の始め方", () => {
+  it("start は並びの先頭から再生する", () => {
+    const state = run([{ type: "start", queue: QUEUE }]);
+    expect(currentId(state)).toBe("a");
+    expect(state.playing).toBe(true);
+  });
+
+  it("playFrom は押した曲から始めて、前の曲を末尾に回す", () => {
+    const state = run([{ type: "playFrom", queue: QUEUE, index: 1 }]);
+    expect(state.queue.map((s) => s.id)).toEqual(["b", "c", "a"]);
+    expect(currentId(state)).toBe("b");
+  });
+
+  it("同じ曲をもう一度押しても、読み込み直しの番号が増える（頭から流し直す）", () => {
+    const first = run([{ type: "playFrom", queue: QUEUE, index: 0 }]);
+    const second = playerReducer(first, { type: "playFrom", queue: QUEUE, index: 0 });
+    expect(second.loadId).toBeGreaterThan(first.loadId);
+  });
+
+  it("空の並びでは再生中にしない", () => {
+    expect(run([{ type: "start", queue: [] }]).playing).toBe(false);
+  });
+});
+
+describe("playerReducer：前へ・次へ", () => {
+  it("末尾で次へ→先頭、先頭で前へ→末尾", () => {
+    const started = run([{ type: "start", queue: QUEUE }]);
+    expect(currentId(run([{ type: "prev" }], started))).toBe("c");
+    expect(currentId(run([{ type: "next" }, { type: "next" }, { type: "next" }], started))).toBe("a");
+  });
+
+  it("止めている間に次へを押しても、止めたまま曲だけ替える", () => {
+    const state = run([{ type: "start", queue: QUEUE }, { type: "paused" }, { type: "next" }]);
+    expect(currentId(state)).toBe("b");
+    expect(state.playing).toBe(false);
+  });
+});
+
+describe("playerReducer：曲の終わり", () => {
+  // 曲の終わりでも、再生できない曲でも、並びの次の曲を再生する
+  it.each(["ended", "failed"] as const)("%s が届いたら、並びの次の曲を再生する", (type) => {
+    const started = run([{ type: "start", queue: QUEUE }]);
+    const state = playerReducer(started, { type, loadId: started.loadId });
+    expect(currentId(state)).toBe("b");
+    expect(state.playing).toBe(true);
+    expect(state.loadId).toBeGreaterThan(started.loadId);
+  });
+
+  it("最後の曲が終わったら先頭へ戻る", () => {
+    let state = run([{ type: "start", queue: QUEUE }]);
+    for (let i = 0; i < 3; i++) state = playerReducer(state, { type: "ended", loadId: state.loadId });
+    expect(currentId(state)).toBe("a");
+  });
+
+  it("1曲だけの並びでも、読み込み直しの番号を増やして同じ曲を流し直す", () => {
+    const started = run([{ type: "start", queue: [song("a")] }]);
+    const state = playerReducer(started, { type: "ended", loadId: started.loadId });
+    expect(currentId(state)).toBe("a");
+    expect(state.loadId).toBeGreaterThan(started.loadId);
+  });
+
+  it("前の曲の「終わった」が遅れて届いても、今の曲は飛ばさない", () => {
+    const started = run([{ type: "start", queue: QUEUE }]);
+    const moved = playerReducer(started, { type: "next" });
+    expect(playerReducer(moved, { type: "ended", loadId: started.loadId })).toBe(moved);
+  });
+});
+
+describe("playerReducer：再生できない曲", () => {
+  it("同じ曲の「再生できない」が2回届いても、1曲しか飛ばさない", () => {
+    const started = run([{ type: "start", queue: QUEUE }]);
+    const state = run([{ type: "failed", loadId: started.loadId }, { type: "failed", loadId: started.loadId }], started);
+    expect(currentId(state)).toBe("b");
+  });
+
+  it("並びの全曲が再生できなければ、回り続けずに終える（音量は残す）", () => {
+    let state = run([{ type: "start", queue: QUEUE }, { type: "setVolume", volume: 30 }]);
+    for (let i = 0; i < 2; i++) state = playerReducer(state, { type: "failed", loadId: state.loadId });
+    expect(isLastFailure(state)).toBe(true);
+    state = playerReducer(state, { type: "failed", loadId: state.loadId });
+    expect(state.queue).toEqual([]);
+    expect(state.playing).toBe(false);
+    expect(state.volume).toBe(30);
+  });
+
+  it("途中で1曲でも流れたら、失敗の数え直しをする", () => {
+    let state = run([{ type: "start", queue: QUEUE }]);
+    state = playerReducer(state, { type: "failed", loadId: state.loadId });
+    state = playerReducer(state, { type: "played" });
+    for (let i = 0; i < 2; i++) state = playerReducer(state, { type: "failed", loadId: state.loadId });
+    // b が流れたあと、c・a と2曲だめでも、まだひと回りしていないので続ける
+    expect(state.queue).toHaveLength(3);
+    expect(currentId(state)).toBe("a");
+  });
+});
+
+describe("playerReducer：プレーヤーからの知らせ", () => {
+  it("プレーヤー側で止めたら停止、流れたら再生中にそろえる", () => {
+    const started = run([{ type: "start", queue: QUEUE }]);
+    const paused = playerReducer(started, { type: "paused" });
+    expect(paused.playing).toBe(false);
+    expect(playerReducer(paused, { type: "played" }).playing).toBe(true);
+  });
+
+  it("状態が変わらない知らせでは、同じ状態をそのまま返す（描き直さない）", () => {
+    const started = run([{ type: "start", queue: QUEUE }]);
+    expect(playerReducer(started, { type: "played" })).toBe(started);
+  });
+
+  it("終了すると並びを空にし、遅れて届く知らせを捨てられるよう番号を進める", () => {
+    const started = run([{ type: "start", queue: QUEUE }]);
+    const state = playerReducer(started, { type: "stop" });
+    expect(state.queue).toEqual([]);
+    expect(state.loadId).toBeGreaterThan(started.loadId);
+  });
+});
