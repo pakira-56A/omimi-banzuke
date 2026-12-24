@@ -75,7 +75,7 @@ export const FAVORITES_TITLE = "お気に入り";
 // マイページのプロフィール編集モーダルの文言
 export const PROFILE_EDIT = {
   button: "プロフィールを編集",
-  title: "プロフィールを編集",
+  title: "変更",
   iconLabel: "ユーザーアイコン",
   nameLabel: "ユーザー名",
   save: "保存する",
