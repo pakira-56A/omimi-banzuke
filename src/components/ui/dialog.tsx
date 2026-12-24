@@ -7,8 +7,22 @@ import { cn } from "cn"
 import { Button } from "@/components/ui/button"
 import { XIcon } from "lucide-react"
 
-function Dialog({ ...props }: DialogPrimitive.Root.Props) {
-  return <DialogPrimitive.Root data-slot="dialog" {...props} />
+// 外側のタップでは閉じないのが既定（選ぶ・変える・入力するモーダルで、入れた内容が消えるのを防ぐ）。
+// 確認だけのモーダルは closeOnOutsideTap を付けて、外側のタップでも閉じるようにする。
+// ×ボタン・中のボタン・Esc キーでは、どちらも閉じる
+function Dialog({
+  closeOnOutsideTap = false,
+  ...props
+}: Omit<DialogPrimitive.Root.Props, "disablePointerDismissal"> & {
+  closeOnOutsideTap?: boolean
+}) {
+  return (
+    <DialogPrimitive.Root
+      data-slot="dialog"
+      {...props}
+      disablePointerDismissal={!closeOnOutsideTap}
+    />
+  )
 }
 
 function DialogTrigger({ ...props }: DialogPrimitive.Trigger.Props) {
