@@ -47,6 +47,14 @@ export function HeaderSearch({ titles }: { titles: Suggestion[] }) {
     router.push(`/songs/${song.id}`);
   };
 
+  // Enter と虫眼鏡の動き。矢印で選んだ候補があればその曲へ、選んでなくて候補が1件だけならその曲へ移る。
+  // 候補が2件以上（または無い）ときは移らず、候補の欄を開いたままにする
+  const submit = () => {
+    const picked = showList && active >= 0 ? hits[active] : hits.length === 1 ? hits[0] : undefined;
+    if (picked) choose(picked);
+    else setOpen(true);
+  };
+
   const onKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
     if (event.key === "Escape") {
       setOpen(false);
@@ -58,10 +66,9 @@ export function HeaderSearch({ titles }: { titles: Suggestion[] }) {
       event.preventDefault();
       setOpen(true);
       setActive((index) => (index <= 0 ? hits.length - 1 : index - 1));
-    } else if (event.key === "Enter" && hits.length > 0) {
-      // 矢印で選んだ候補、選んでなければ一つ目の候補へ（虫眼鏡と同じ）
+    } else if (event.key === "Enter") {
       event.preventDefault();
-      choose(hits[active >= 0 ? active : 0]);
+      submit();
     }
   };
 
@@ -90,8 +97,8 @@ export function HeaderSearch({ titles }: { titles: Suggestion[] }) {
       <Button
         type="button"
         aria-label={HEADER.searchButton}
-        // 虫眼鏡は、一つ目の候補の詳細へ移る（候補が無ければ候補の欄を開く）
-        onClick={() => (hits[0] ? choose(hits[0]) : setOpen(true))} data-tip-below className={cn(UI_STYLES.headerButton, UI_STYLES.searchButton, "shrink-0")}>
+        // 虫眼鏡は Enter と同じ動き
+        onClick={submit} data-tip-below className={cn(UI_STYLES.headerButton, UI_STYLES.searchButton, "shrink-0")}>
         <SearchIcon className="size-5" />
       </Button>
       {showList && (
