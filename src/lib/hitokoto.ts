@@ -1,8 +1,17 @@
 import { LIMITS } from "@/lib/constants";
 
 const removeSpaces = (text: string) => text.replace(/\s+/g, "");
-// 絵文字の途中で切れたら、半分だけ残さず外す
-const cut = (text: string, length: number) => text.slice(0, length).replace(/[\uD800-\uDBFF]$/, "");
+const segmenter = new Intl.Segmenter("ja", { granularity: "grapheme" });
+
+// 上限の文字数まで残す。家族の絵文字や国旗など、いくつもの字でできた1字は途中で切らず、入りきらなければ丸ごと外す
+function cut(text: string, length: number): string {
+  let kept = "";
+  for (const { segment } of segmenter.segment(text)) {
+    if (kept.length + segment.length > length) break;
+    kept += segment;
+  }
+  return kept;
+}
 
 // ひとことを、改行と空白（全角・半角、文字の間も）の無い、上限の文字数までの文にそろえる。保存するときの検査にも使う
 export function cleanHitokoto(text: string): string {
