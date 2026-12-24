@@ -8,6 +8,7 @@ import { PostFields } from "@/components/post/post-fields";
 import { SubmitButton } from "@/components/post/submit-button";
 import { POST_EDIT, type CategoryId, type OshiPointId } from "@/lib/constants";
 import { getSongById } from "@/lib/dummy-songs";
+import { isHitokotoTooLong } from "@/lib/hitokoto";
 import { UI_STYLES } from "@/lib/ui-styles";
 import { thumbnailUrl } from "@/lib/youtube-url";
 
@@ -42,7 +43,7 @@ export function PostEditForm() {
       <div className="flex items-center justify-between gap-2">
         <DeleteButton songTitle={song.title} />
         <SubmitButton
-          disabled={category === null || oshiPoints.length === 0}
+          disabled={category === null || oshiPoints.length === 0 || isHitokotoTooLong(comment)}
           onClick={() => {
             toast.success(POST_EDIT.updatedMessage);
             router.push("/mypage");

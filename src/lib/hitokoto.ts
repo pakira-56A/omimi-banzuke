@@ -1,17 +1,17 @@
 import { LIMITS } from "@/lib/constants";
 
-const removeSpaces = (text: string) => text.replace(/\s+/g, "");
-// 絵文字の途中で切れたら、半分だけ残さず外す
-const cut = (text: string, length: number) => text.slice(0, length).replace(/[\uD800-\uDBFF]$/, "");
-
-// ひとことを、改行と空白（全角・半角、文字の間も）の無い、上限の文字数までの文にそろえる。保存するときの検査にも使う
+// ひとことを、改行と空白（全角・半角、文字の間も）の無い文にそろえる。上限を超えた分は切らない（isHitokotoTooLong で止める）
 export function cleanHitokoto(text: string): string {
-  return cut(removeSpaces(text), LIMITS.oshiCommentMaxLength);
+  return text.replace(/\s+/g, "");
 }
 
-// 入力欄用。カーソルの直前に入った文字をそろえる。上限を超えたら、後ろに元からある文は残し、いま入れた分を削る
+// 入力欄用。文をそろえ、カーソルは直前の文字のすぐ後ろに残す
 export function cleanHitokotoInput(text: string, caret: number): { text: string; caret: number } {
-  const after = cleanHitokoto(text.slice(caret));
-  const before = cut(removeSpaces(text.slice(0, caret)), LIMITS.oshiCommentMaxLength - after.length);
-  return { text: before + after, caret: before.length };
+  const before = cleanHitokoto(text.slice(0, caret));
+  return { text: before + cleanHitokoto(text.slice(caret)), caret: before.length };
+}
+
+// 上限を超えていたら、投稿・更新をさせない
+export function isHitokotoTooLong(text: string): boolean {
+  return text.length > LIMITS.oshiCommentMaxLength;
 }
