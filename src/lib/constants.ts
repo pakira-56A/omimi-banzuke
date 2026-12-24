@@ -76,8 +76,8 @@ export const FAVORITES_TITLE = "お気に入り";
 
 // マイページのプロフィール編集モーダルの文言
 export const PROFILE_EDIT = {
-  button: "プロフィールを編集",
-  title: "プロフィールを編集",
+  button: "変更",
+  title: "変更",
   iconLabel: "ユーザーアイコン",
   nameLabel: "ユーザー名",
   save: "保存する",
@@ -159,7 +159,7 @@ export type ListenTargetId = (typeof LISTEN.targets)[number]["id"] | typeof LIST
 
 // 自分の投稿一覧（/users/<自分のID>）を X でシェアするボタン・自分で開いたときのリンクの文言
 export const USER_PAGE = {
-  shareLabel: "自分の投稿一覧をXでシェア",
+  shareLabel: "投稿一覧をシェア",
   shareText: "の投稿一覧",
   mypageLink: "マイページで編集する",
 } as const;
