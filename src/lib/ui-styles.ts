@@ -98,7 +98,7 @@ export const UI_STYLES = {
   // チェックボックス本体
   checkbox: "size-4 accent-green-900",
   // 入力欄の横の補足文（オレンジの小さい文字）
-  hintText: "text-sm font-light text-orange-700",
+  hintText: "text-sm font-normal text-orange-700",
   // 投稿画面の「探す」ボタンの下の、1日の回数の添え書き
   // 一覧系の画面（ホーム・お気に入り・マイページ・投稿者）の本文の幅と余白
   pageMain: "mx-auto w-full max-w-3xl flex-1 space-y-6 px-4 py-6",
@@ -157,7 +157,7 @@ export const UI_STYLES = {
   // 推しポイントと投稿者の行（同じ行の左右。推しポイントが左端、投稿者名が右端）
   bylineRow: "flex flex-wrap items-center gap-2",
   oshiList: "flex flex-wrap justify-start gap-1",
-  byline: "flex items-center gap-1 text-xs font-light text-green-900",
+  byline: "flex items-center gap-1 text-xs font-normal text-green-900",
   // 投稿者のアイコン（丸・画像が無いときは頭文字）
   avatar:
     "flex size-5 shrink-0 items-center justify-center overflow-hidden rounded-full bg-orange-700 text-[10px] font-bold text-white",

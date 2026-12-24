@@ -12,10 +12,10 @@ import { M_PLUS_Rounded_1c, RocknRoll_One } from "next/font/google";
 import { cn } from "@/lib/utils";
 
 // 本文・ボタン・タブ・フッター：見出し（RocknRoll One）と丸みをそろえるため、角の丸いゴシックにする。
-// 可変フォントでないので、使っている太さ（light〜extrabold）だけ読む。semibold は近い 700 で出る
+// 可変フォントでないので、使っている太さ（normal〜extrabold）だけ読む。light はスマホで細すぎたので使わへん。semibold は近い 700 で出る
 const sans = M_PLUS_Rounded_1c({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "700", "800"],
+  weight: ["400", "500", "700", "800"],
   display: "swap",
   variable: "--font-sans",
 });
