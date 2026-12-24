@@ -18,6 +18,8 @@ export const UI_STYLES = {
   // Google ログインのボタン（白い丸ボタン・影つき・ホバーでオレンジ枠）
   googleLoginButton:
     "h-8 gap-1 rounded-full border border-input bg-white px-3 font-semibold text-gray-500 drop-shadow-md hover:border-orange-700 hover:bg-white hover:drop-shadow-none",
+  // ヘッダーの帯（上に固定。あるある神経衰弱と同じく、下は境界線でなく影）
+  headerBar: "sticky top-0 z-40 bg-background shadow-md",
   // 検索フォーム全体（あるある神経衰弱と同じく横長にせず、入力欄＋ボタンで 11rem 程度。ヘッダー内では中央寄せ）
   searchRoot: "relative flex w-44 min-w-0 gap-0.5",
   // 検索フォームの入力欄（紫の枠・深緑の太字。選択中の輪は globals.css の共通の輪）

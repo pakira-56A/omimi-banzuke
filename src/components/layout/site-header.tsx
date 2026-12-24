@@ -6,7 +6,7 @@ import { UI_STYLES } from "@/lib/ui-styles";
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-40 border-b bg-background">
+    <header className={UI_STYLES.headerBar}>
       <div className="mx-auto flex h-14 max-w-3xl items-center justify-evenly gap-2 px-4">
         <div className={UI_STYLES.headerLeftSlot}>
           <HeaderLeft />
