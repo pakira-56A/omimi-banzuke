@@ -1,10 +1,10 @@
 // シェア画像に、描けずに欠ける字が残らないかを、描く前に確かめる。
-// 画像を作る部品（next/og）は、外から取れなかった字を黙って抜かして描くので、ここで先に調べる
+// 画像を作る部品（next/og）は、外から取れなかった字や絵文字を黙って抜かして描くので、ここで先に取っておく
 
 const TIMEOUT_MS = 3000; // 外から取る全部を合わせた上限。遅いと、読みに来た側が先に諦めて画像が出ない
 // 同梱の書体に無い字を探す先（next/og が使うのと同じ Google Fonts）
 const GOOGLE_FONTS = ["Noto Sans JP", "Noto Sans KR", "Noto Sans SC", "Noto Sans"];
-// next/og が絵文字を取りに行く先
+// 絵文字の配信元（next/og の既定と同じ）
 const EMOJI_BASE = "https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/";
 
 const segmenter = new Intl.Segmenter("ja", { granularity: "grapheme" });
@@ -43,6 +43,12 @@ export function emojiUrl(emoji: string): string {
   return `${EMOJI_BASE}${Array.from(chars, (char) => char.codePointAt(0)?.toString(16)).join("-")}.svg`;
 }
 
+// 絵文字の絵を、画像に埋め込める形（data URL）で取る。無ければ null
+async function loadEmoji(emoji: string, signal: AbortSignal): Promise<string | null> {
+  const response = await fetch(emojiUrl(emoji), { signal });
+  return response.ok ? `data:image/svg+xml;base64,${Buffer.from(await response.arrayBuffer()).toString("base64")}` : null;
+}
+
 async function loadGoogleFont(family: string, text: string, signal: AbortSignal): Promise<Buffer | null> {
   const css = await fetch(`https://fonts.googleapis.com/css2?family=${encodeURIComponent(family)}&text=${encodeURIComponent(text)}`, { signal });
   const url = css.ok ? (await css.text()).match(/src: url\((https:\/\/fonts\.gstatic\.com\/[^)]+)\) format\('(?:opentype|truetype)'\)/)?.[1] : undefined;
@@ -66,22 +72,41 @@ function mixesRareKanji(text: string, fonts: Buffer[]): boolean {
     });
 }
 
-// text を fonts だけで描けるなら []、外の書体を足せば描けるならその書体、どうしても描けない字が残るなら null
-export async function findExtraFonts(text: string, fonts: Buffer[]): Promise<Buffer[] | null> {
+// 文を、絵で描く絵文字と、そのあいだの文字のかたまりに分ける
+export function splitByEmoji(text: string, emojis: EmojiImages): { text: string; image?: string }[] {
+  const parts: { text: string; image?: string }[] = [];
+  for (const { segment } of segmenter.segment(text)) {
+    const image = emojis.get(segment);
+    const last = parts.at(-1);
+    if (image || !last || last.image) parts.push({ text: segment, image });
+    else last.text += segment;
+  }
+  return parts;
+}
+
+// 絵文字 → 絵（data URL）
+export type EmojiImages = Map<string, string>;
+
+// 描く前に、同梱の書体に無い字の書体と、絵文字の絵を外から取る。どうしても描けない字が残るなら null。
+// 絵文字はここで取った絵をそのまま描く。next/og に取り直させると、そこで失敗したときに欠けた画像が出る
+export async function loadMissingGlyphs(text: string, fonts: Buffer[]): Promise<{ fonts: Buffer[]; emojis: EmojiImages } | null> {
   const finders = fonts.map(glyphFinder);
   const inFonts = (char: string) => finders.some((has) => has(char));
   const missing = [...new Set(Array.from(segmenter.segment(text), ({ segment }) => segment))].filter(
     (segment) => !Array.from(segment).every(inFonts),
   );
-  const emojis = missing.filter((segment) => /\p{Emoji}/u.test(segment));
+  const emojiChars = missing.filter((segment) => /\p{Emoji}/u.test(segment));
   let chars = missing
-    .filter((segment) => !emojis.includes(segment))
+    .filter((segment) => !emojiChars.includes(segment))
     .flatMap((segment) => Array.from(segment))
     .filter((char) => !inFonts(char));
   const signal = AbortSignal.timeout(TIMEOUT_MS);
   try {
-    const found = await Promise.all(emojis.map(async (emoji) => (await fetch(emojiUrl(emoji), { method: "HEAD", signal })).ok));
-    if (found.includes(false)) return null;
+    const emojis: EmojiImages = new Map();
+    for (const [emoji, image] of await Promise.all(emojiChars.map(async (char) => [char, await loadEmoji(char, signal)] as const))) {
+      if (!image) return null;
+      emojis.set(emoji, image);
+    }
     const extra: Buffer[] = [];
     const wanted = chars.join("");
     const candidates = wanted ? await Promise.all(GOOGLE_FONTS.map((family) => loadGoogleFont(family, wanted, signal))) : [];
@@ -92,7 +117,7 @@ export async function findExtraFonts(text: string, fonts: Buffer[]): Promise<Buf
       extra.push(font);
       chars = chars.filter((char) => !has(char));
     }
-    return chars.length === 0 && !mixesRareKanji(text, [...fonts, ...extra]) ? extra : null;
+    return chars.length === 0 && !mixesRareKanji(text, [...fonts, ...extra]) ? { fonts: extra, emojis } : null;
   } catch {
     return null; // 外につながらない・時間切れ
   }
