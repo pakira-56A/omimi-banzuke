@@ -1,10 +1,9 @@
-import { MOCK_FAVORITE_SONG_IDS, type CategoryId, ListenOrderId, ListenTargetId, OshiPointId } from "@/lib/constants";
+import { MOCK_FAVORITE_SONG_IDS, type CategoryId, ListenOrderId, OshiPointId } from "@/lib/constants";
 import type { Song } from "@/lib/songs";
 
 export type ListenFilter = {
   categories: CategoryId[]; // 空ならすべて
   oshiPoints: OshiPointId[]; // 空ならすべて（どれかに当てはまれば対象）
-  target: ListenTargetId;
   order: ListenOrderId;
   excludeMine: boolean;
   excludeFavorites: boolean;
@@ -13,13 +12,10 @@ export type ListenFilter = {
 export const DEFAULT_LISTEN_FILTER: ListenFilter = {
   categories: [],
   oshiPoints: [],
-  target: "all",
   order: "shuffle",
   excludeMine: false,
   excludeFavorites: false,
 };
-
-const TOP_COUNT = 5;
 
 function byFavoriteCount(a: Song, b: Song): number {
   return b.favoriteCount - a.favoriteCount || Date.parse(b.postedAt) - Date.parse(a.postedAt);
@@ -34,15 +30,14 @@ function shuffle<T>(items: T[]): T[] {
   return result;
 }
 
-// 絞り込んだ曲を、再生する順に並べて返す。TOP5 は絞り込んだ後の部門ごとではなく全体の上位5曲。
+// 絞り込んだ曲を、再生する順（シャッフル／人気順／新着順）に並べて返す。人気順は、お気に入りの多い順で、同じ数は新しい順。
 export function pickListenSongs(songs: Song[], filter: ListenFilter, myName: string): Song[] {
   const matched = songs
     .filter((song) => filter.categories.length === 0 || filter.categories.includes(song.category))
     .filter((song) => filter.oshiPoints.length === 0 || song.oshiPoints.some((point) => filter.oshiPoints.includes(point)))
     .filter((song) => !filter.excludeMine || song.postedBy !== myName)
     .filter((song) => !filter.excludeFavorites || !(MOCK_FAVORITE_SONG_IDS as readonly string[]).includes(song.id));
-  const targets = filter.target === "top5" ? [...matched].sort(byFavoriteCount).slice(0, TOP_COUNT) : matched;
-  if (filter.order === "shuffle") return shuffle(targets);
-  const oldestFirst = [...targets].sort((a, b) => Date.parse(a.postedAt) - Date.parse(b.postedAt));
-  return filter.order === "newest" ? oldestFirst.reverse() : oldestFirst;
+  if (filter.order === "shuffle") return shuffle(matched);
+  if (filter.order === "popular") return [...matched].sort(byFavoriteCount);
+  return [...matched].sort((a, b) => Date.parse(b.postedAt) - Date.parse(a.postedAt));
 }

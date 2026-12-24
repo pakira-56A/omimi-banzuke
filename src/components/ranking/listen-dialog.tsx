@@ -9,7 +9,7 @@ import { usePlayer } from "@/components/player/player-provider";
 import { ListenGroup, RadioGroup } from "@/components/ranking/listen-options";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
-import { CATEGORIES, LISTEN, MOCK_LOGIN_USER, MOCK_SONG_SECONDS, OSHI_POINTS, type CategoryId, type ListenOrderId, type ListenTargetId, type OshiPointId } from "@/lib/constants";
+import { CATEGORIES, LISTEN, MOCK_LOGIN_USER, MOCK_SONG_SECONDS, OSHI_POINTS, type CategoryId, type ListenOrderId, type OshiPointId } from "@/lib/constants";
 import { DEFAULT_LISTEN_FILTER, pickListenSongs, type ListenFilter } from "@/lib/listen-filter";
 import type { Song } from "@/lib/songs";
 import { UI_STYLES } from "@/lib/ui-styles";
@@ -21,8 +21,8 @@ export function ListenDialog({ songs, categories, oshiPoints }: { songs: Song[];
   const [filter, setFilter] = useState<ListenFilter>(DEFAULT_LISTEN_FILTER);
   const { start } = usePlayer();
 
-  // 画面描画中は乱数を使えんので、曲数は投稿順で数える（順番で数は変わらん）
-  const count = pickListenSongs(songs, { ...filter, order: "posted" }, MOCK_LOGIN_USER).length;
+  // 画面描画中は乱数を使えんので、曲数は新着順で数える（順番で数は変わらん）
+  const count = pickListenSongs(songs, { ...filter, order: "newest" }, MOCK_LOGIN_USER).length;
   const update = (patch: Partial<ListenFilter>) => setFilter((prev) => ({ ...prev, ...patch }));
 
   // 開くたびに、部門と推しポイントを画面の今の状態で入れ直す（対象・除外・再生順は前のまま。画面側は変えない）
@@ -64,10 +64,6 @@ export function ListenDialog({ songs, categories, oshiPoints }: { songs: Song[];
               onChange={(oshiPoints) => update({ oshiPoints })}
               itemClassName={UI_STYLES.selectButton}
             />
-          </ListenGroup>
-
-          <ListenGroup title={LISTEN.targetLabel}>
-            <RadioGroup<ListenTargetId> name="listen-target" options={LISTEN.targets} value={filter.target} onChange={(target) => update({ target })} />
           </ListenGroup>
 
           <ListenGroup title={LISTEN.excludeLabel}>

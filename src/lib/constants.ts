@@ -88,19 +88,14 @@ export const LISTEN = {
   description: "未選択なら全曲が対象",
   categoryLabel: "何を出したい？",
   oshiLabel: "推しポイント",
-  targetLabel: "対象",
   orderLabel: "再生順",
   excludeLabel: "除外するなら",
   excludeMine: "自分が投稿した曲",
   excludeFavorites: "お気に入りにした曲",
   submitLabel: "を再生",
-  targets: [
-    { id: "all", label: "全投稿曲" },
-    { id: "top5", label: "人気順TOP5" },
-  ],
   orders: [
     { id: "shuffle", label: "シャッフル" },
-    { id: "posted", label: "投稿順" },
+    { id: "popular", label: "人気順" },
     { id: "newest", label: "新着順" },
   ],
 } as const;
@@ -114,7 +109,6 @@ export type HomeViewVariant = keyof (typeof HOME_VIEWS)[number]["label"];
 export type HomeViewId = (typeof HOME_VIEWS)[number]["id"];
 export const HOME_VIEW_LABEL = "表示の切り替え";
 
-export type ListenTargetId = (typeof LISTEN.targets)[number]["id"];
 export type ListenOrderId = (typeof LISTEN.orders)[number]["id"];
 
 // ログイン機能ができるまでの、モックのログインユーザー名
