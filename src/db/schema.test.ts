@@ -1,20 +1,9 @@
-import { PGlite } from "@electric-sql/pglite";
-import { drizzle } from "drizzle-orm/pglite";
-import { migrate } from "drizzle-orm/pglite/migrator";
 import { beforeEach, describe, expect, it } from "vitest";
 
 import { CATEGORIES, OSHI_POINTS, type CategoryId } from "@/lib/constants";
 
 import * as schema from "./schema";
-
-// 本物の Neon にはつながず、メモリ上の Postgres（PGlite）に drizzle/ のマイグレーションを流して確かめる
-async function createTestDb() {
-  const db = drizzle(new PGlite(), { schema });
-  await migrate(db, { migrationsFolder: "./drizzle" });
-  return db;
-}
-
-type TestDb = Awaited<ReturnType<typeof createTestDb>>;
+import { createTestDb, type TestDb } from "./test-db";
 
 async function addUser(db: TestDb, googleSub: string) {
   const [user] = await db.insert(schema.users).values({ googleSub, name: "テスト" }).returning();

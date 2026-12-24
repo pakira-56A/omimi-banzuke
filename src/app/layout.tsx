@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { IconTooltip } from "@/components/common/icon-tooltip";
-import { MockAuthProvider } from "@/components/layout/mock-auth";
+import { LoginStateProvider } from "@/components/layout/login-state";
 import { MiniPlayer } from "@/components/player/mini-player";
 import { PlayerProvider } from "@/components/player/player-provider";
 import { SiteFooter } from "@/components/layout/site-footer";
@@ -39,7 +39,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="ja" className={cn("h-full antialiased", "font-sans", sans.variable, display.variable)}>
       <body className="min-h-full flex flex-col pb-[calc(4.5rem+env(safe-area-inset-bottom))]">
-        <MockAuthProvider>
+        <LoginStateProvider>
           <PlayerProvider>
             <SiteHeader />
             {children}
@@ -48,7 +48,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <IconTooltip />
             <Toaster position="top-right" richColors />
           </PlayerProvider>
-        </MockAuthProvider>
+        </LoginStateProvider>
       </body>
     </html>
   );
