@@ -32,7 +32,7 @@ export function DeleteButton({ songTitle, iconOnly = false }: { songTitle: strin
   }
 
   return (
-    <Dialog open={open} onOpenChange={setOpen}>
+    <Dialog open={open} onOpenChange={setOpen} closeOnOutsideTap>
       <DialogTrigger
         render={
           iconOnly ? (
