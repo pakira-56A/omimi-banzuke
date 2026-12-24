@@ -4,7 +4,12 @@ import { useRouter } from "next/navigation";
 import { SessionProvider, signIn, signOut, useSession } from "next-auth/react";
 import { useEffect, type MouseEvent, type ReactNode } from "react";
 import { toast } from "sonner";
-import { LOGIN_ERROR_MESSAGE, LOGIN_REQUIRED_MESSAGE, MOCK_LOGIN_USER_ID } from "@/lib/constants";
+import {
+  LOGIN_ERROR_MESSAGE,
+  LOGIN_REQUIRED_MESSAGE,
+  LOGOUT_ERROR_MESSAGE,
+  MOCK_LOGIN_USER_ID,
+} from "@/lib/constants";
 import { getUserIdByName } from "@/lib/mock-users";
 
 // 画面側のログイン状態はここ1か所（中身は Auth.js）。ここは表示の出し分けだけ。
@@ -34,8 +39,9 @@ export function useLoginState() {
     // 一覧がまだモックのデータなので、ログイン中の本人はモックの「こたつ番長」として扱う（マイページ・投稿後の行き先と同じ人）。
     // 一覧を DB から出すときに、本物の ID（useSession の user.id）に替える
     userId: status === "authenticated" ? MOCK_LOGIN_USER_ID : undefined,
-    login: () => signIn("google"),
-    logout: () => signOut({ redirectTo: "/" }),
+    // 通信が切れているなどで失敗したら、黙って止まらずメッセージを出す
+    login: () => signIn("google").catch(() => toast.error(LOGIN_ERROR_MESSAGE)),
+    logout: () => signOut({ redirectTo: "/" }).catch(() => toast.error(LOGOUT_ERROR_MESSAGE)),
   };
 }
 
