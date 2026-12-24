@@ -10,7 +10,7 @@ import { UI_STYLES } from "@/lib/ui-styles";
 import { buildXShareUrl } from "@/lib/x-share";
 import { PosterLink } from "@/components/common/poster-link";
 
-// 投稿詳細の白い枠（部門・中毒ポイント・曲名・サムネイル・投稿者・推し文・操作ボタン）
+// 投稿詳細の白い枠（部門・中毒ポイント・曲名・サムネイル・投稿者・ひとこと・操作ボタン）
 export function SongDetailCard({ song }: { song: Song }) {
   const category = CATEGORIES.find((c) => c.id === song.category);
   return (
@@ -45,7 +45,7 @@ export function SongDetailCard({ song }: { song: Song }) {
           <XShareButton href={buildXShareUrl(song.title, song.id)} />
         </div>
       </div>
-      {song.comment && <p className={UI_STYLES.detailComment}>{song.comment}</p>}
+      {song.comment && <p className={`${UI_STYLES.detailComment} break-words`}>{song.comment}</p>}
       <ActionButtons song={song} />
     </DetailCardFrame>
   );
