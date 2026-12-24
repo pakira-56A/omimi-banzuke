@@ -30,7 +30,7 @@ export const LIMITS = {
 export type CategoryId = (typeof CATEGORIES)[number]["id"];
 export type OshiPointId = (typeof OSHI_POINTS)[number]["id"];
 
-export const APP_CATCHPHRASE = "なーんかリピートしちゃう曲を投稿・シェアしよう！";
+export const APP_CATCHPHRASE = "なーんか脳焼かれた気がする曲を投稿・シェアしよう！";
 
 export const FOOTER_NAV = [
   { id: "home", label: "ホーム", href: "/", needsLogin: false },
