@@ -9,13 +9,14 @@ import { usePlayer } from "@/components/player/player-provider";
 import { ListenGroup, RadioGroup } from "@/components/ranking/listen-options";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
-import { CATEGORIES, LISTEN, MOCK_LOGIN_USER, MOCK_SONG_SECONDS, OSHI_POINTS, type ListenOrderId, type ListenTargetId } from "@/lib/constants";
+import { CATEGORIES, LISTEN, MOCK_LOGIN_USER, MOCK_SONG_SECONDS, OSHI_POINTS, type CategoryId, type ListenOrderId, type ListenTargetId, type OshiPointId } from "@/lib/constants";
 import { DEFAULT_LISTEN_FILTER, pickListenSongs, type ListenFilter } from "@/lib/listen-filter";
 import type { Song } from "@/lib/songs";
 import { UI_STYLES } from "@/lib/ui-styles";
 import { formatDuration } from "@/lib/utils";
 
-export function ListenDialog({ songs }: { songs: Song[] }) {
+// categories・oshiPoints は、開いた画面で今選んでいる部門と推しポイント（空なら未選択＝すべて）
+export function ListenDialog({ songs, categories, oshiPoints }: { songs: Song[]; categories: CategoryId[]; oshiPoints: OshiPointId[] }) {
   const [open, setOpen] = useState(false);
   const [filter, setFilter] = useState<ListenFilter>(DEFAULT_LISTEN_FILTER);
   const { start } = usePlayer();
@@ -24,6 +25,12 @@ export function ListenDialog({ songs }: { songs: Song[] }) {
   const count = pickListenSongs(songs, { ...filter, order: "posted" }, MOCK_LOGIN_USER).length;
   const update = (patch: Partial<ListenFilter>) => setFilter((prev) => ({ ...prev, ...patch }));
 
+  // 開くたびに、部門と推しポイントを画面の今の状態で入れ直す（対象・除外・再生順は前のまま。画面側は変えない）
+  function handleOpenChange(next: boolean) {
+    if (next) update({ categories, oshiPoints });
+    setOpen(next);
+  }
+
   function handlePlay() {
     // 絞り込んだ曲を、選んだ再生順で小窓のプレイヤーに渡して再生を始める
     start(pickListenSongs(songs, filter, MOCK_LOGIN_USER));
@@ -31,7 +38,7 @@ export function ListenDialog({ songs }: { songs: Song[] }) {
   }
 
   return (
-      <Dialog open={open} onOpenChange={setOpen}>
+      <Dialog open={open} onOpenChange={handleOpenChange}>
         <DialogTrigger render={<Button className={`${UI_STYLES.primaryButton} ${UI_STYLES.listenTrigger}`} />}>
           <Play aria-hidden fill="currentColor" /> {LISTEN.buttonLabel}
         </DialogTrigger>

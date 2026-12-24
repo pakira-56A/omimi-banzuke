@@ -14,6 +14,9 @@ import type { RowVariant, Song } from "@/lib/songs";
 export function RankingBoard({ songs, variant = "ranking", actions }: { songs: Song[]; variant?: RowVariant; actions?: ReactNode }) {
   const [oshiPoints, setOshiPoints] = useState<OshiPointId[]>([]);
   const [view, setView] = useState<HomeViewId>("posted");
+  const [tab, setTab] = useState<CategoryId>(CATEGORIES[0].id);
+  // 部門のタブを1回でも切り替えたか（切り替えるまでは、絞り込みモーダルの部門を未選択＝すべてにする）
+  const [tabChanged, setTabChanged] = useState(false);
   const hasToggle = variant === "ranking" || variant === "mine" || variant === "user";
   const listHot = hasToggle && view === "popular";
   const listFor = (categoryId: CategoryId) => {
@@ -22,9 +25,16 @@ export function RankingBoard({ songs, variant = "ranking", actions }: { songs: S
   };
 
   return (
-    <Tabs defaultValue={CATEGORIES[0].id} className="gap-4">
+    <Tabs
+      value={tab}
+      onValueChange={(value: CategoryId) => {
+        setTab(value);
+        setTabChanged(true);
+      }}
+      className="gap-4"
+    >
       <div className={UI_STYLES.listenTriggerRow}>
-        <ListenDialog songs={songs} />
+        <ListenDialog songs={songs} categories={tabChanged ? [tab] : []} oshiPoints={oshiPoints} />
         {actions}
       </div>
 
