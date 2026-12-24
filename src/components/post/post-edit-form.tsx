@@ -11,7 +11,7 @@ import type { Song } from "@/lib/songs";
 import { UI_STYLES } from "@/lib/ui-styles";
 import { thumbnailUrl } from "@/lib/youtube-url";
 
-// 投稿の編集。動画（曲名・サムネイル）は読み取り専用で、部門・中毒ポイント・推し文だけ変えられる
+// 投稿の編集。動画（曲名・サムネイル）は読み取り専用で、部門・中毒ポイント・ひとことだけ変えられる
 export function PostEditForm({ song }: { song: Song }) {
   const router = useRouter();
   const [category, setCategory] = useState<CategoryId | null>(song.category);
