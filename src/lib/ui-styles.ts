@@ -107,7 +107,6 @@ export const UI_STYLES = {
   // 中央寄せの見出し（お気に入り・マイページ・投稿者の画面）
   pageTitleCenter: `${PAGE_TITLE} text-center`,
   // ページの説明文（深緑の細字）
-  pageText: "text-sm font-light text-green-900",
   // 人気順／投稿一覧の切替UI（丸い枠・深緑）
   viewToggle: "-mb-2 inline-flex self-end overflow-hidden rounded-full border-2 border-green-900 bg-white shadow-md",
   viewToggleButton:

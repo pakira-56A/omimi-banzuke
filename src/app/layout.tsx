@@ -8,10 +8,17 @@ import { SiteHeader } from "@/components/layout/site-header";
 import { APP_NAME } from "@/lib/constants";
 import { Toaster } from "sonner";
 import "./globals.css";
-import { M_PLUS_2, RocknRoll_One } from "next/font/google";
+import { M_PLUS_Rounded_1c, RocknRoll_One } from "next/font/google";
 import { cn } from "@/lib/utils";
 
-const sans = M_PLUS_2({ subsets: ["latin"], display: "swap", variable: "--font-sans" });
+// 本文・ボタン・タブ・フッター：見出し（RocknRoll One）と丸みをそろえるため、角の丸いゴシックにする。
+// 可変フォントでないので、使っている太さ（light〜extrabold）だけ読む。semibold は近い 700 で出る
+const sans = M_PLUS_Rounded_1c({
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "700", "800"],
+  display: "swap",
+  variable: "--font-sans",
+});
 const display = RocknRoll_One({
   subsets: ["latin"],
   weight: "400",
