@@ -46,15 +46,14 @@ export function ProfileForm({
           }}
         />
       </label>
-      <div className="w-full space-y-1">
+      <CharCounter count={nameLength} max={LIMITS.userNameMaxLength}>
         <Input
           value={name}
           aria-label={PROFILE_EDIT.nameLabel}
           onChange={(e) => onNameChange(e.target.value)}
-          className="h-10 text-center font-bold text-green-900"
+          className="text-center font-bold text-green-900"
         />
-        <CharCounter count={nameLength} max={LIMITS.userNameMaxLength} className="text-right text-xs text-green-900" />
-      </div>
+      </CharCounter>
     </div>
   );
 }
