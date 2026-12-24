@@ -92,3 +92,16 @@ export const searchCaches = pgTable("search_caches", {
   result: jsonb("result").$type<VideoSearchResult>().notNull(),
   fetchedAt: timestamp("fetched_at", { withTimezone: true }).notNull(),
 });
+
+// お気に入りを付けた・外した回数。1人・1分の区切りで1行。短い時間の大量の操作を断るために数える
+export const favoriteUsages = pgTable(
+  "favorite_usages",
+  {
+    userId: text("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    windowStart: timestamp("window_start", { withTimezone: true }).notNull(),
+    count: integer("count").notNull(),
+  },
+  (table) => [primaryKey({ columns: [table.userId, table.windowStart] })],
+);

@@ -1,12 +1,7 @@
 import Link from "next/link";
-import {
-  HeartIcon,
-  HeartbeatIcon,
-  HeartBreakIcon,
-  PencilSimpleIcon,
-  PencilSimpleLineIcon,
-} from "@phosphor-icons/react/ssr";
+import { PencilSimpleIcon, PencilSimpleLineIcon } from "@phosphor-icons/react/ssr";
 import { HoverIconSwap } from "@/components/common/hover-icon-swap";
+import { FavoriteButton } from "@/components/ranking/favorite-button";
 import { FavoriteGate } from "@/components/ranking/favorite-gate";
 import { XShareButton } from "@/components/ranking/x-share-button";
 import { DeleteButton } from "@/components/song-detail/delete-button";
@@ -23,24 +18,10 @@ export function SongActions({ song, variant }: { song: Song; variant: RowVariant
       <XShareButton href={buildXShareUrl(song.title, song.id)} />
       {(isRanking || variant === "user") && (
         <FavoriteGate postedById={song.postedById}>
-          <button
-            type="button"
-            aria-label={song.isFavorite ? SONG_ROW_ACTIONS.unfavorite : SONG_ROW_ACTIONS.favorite}
-            className={isRanking ? UI_STYLES.favoriteButton : UI_STYLES.songFavoriteButton}
-          >
-            {song.isFavorite ? (
-              <HoverIconSwap before={HeartbeatIcon} after={HeartBreakIcon} />
-            ) : (
-              <HoverIconSwap before={HeartIcon} after={HeartbeatIcon} beforeWeight="regular" />
-            )}
-          </button>
+          <FavoriteButton className={isRanking ? UI_STYLES.favoriteButton : UI_STYLES.songFavoriteButton} />
         </FavoriteGate>
       )}
-      {variant === "favorites" && (
-        <button type="button" aria-label={SONG_ROW_ACTIONS.unfavorite} className={UI_STYLES.songActionButton}>
-          <HoverIconSwap before={HeartbeatIcon} after={HeartBreakIcon} />
-        </button>
-      )}
+      {variant === "favorites" && <FavoriteButton className={UI_STYLES.songActionButton} />}
       {variant === "mine" && (
         <>
           <Link href={`/post/edit?id=${song.id}`} aria-label={SONG_ROW_ACTIONS.edit} className={UI_STYLES.songEditButton}>

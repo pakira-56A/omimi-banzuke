@@ -153,7 +153,8 @@
 | 曲の検索と再生 | YouTube |
 
 お気に入りは「誰が・どの曲を」を1件として数える（1人1曲1回）。
-連打は画面側でまとめて送り、短時間の大量のお気に入り操作は受け付けへん。
+連打は画面側でまとめて送り（1回目はすぐ送り、送っている間に押された分は最後の状態だけを0.5秒待って送る）、短時間の大量のお気に入り操作は受け付けへん。
+付ける・外すの合計で1人1分30回まで（`favorite_usages` で数える。30回は仮の値で、`src/lib/constants.ts` の `LIMITS` で変えられる）。
 
 ### データの形（Neon の Postgres）
 
@@ -166,6 +167,7 @@
 | `songs`（曲＝投稿） | ・`id`<br>・`youtube_video_id`<br>・`title`<br>・`category`<br>・`comment`<br>・`user_id`<br>・`created_at`<br>・`fetched_at` | ・同じ動画は1回だけ（`youtube_video_id` が重複禁止）<br>・`category` は部門の値だけ |
 | `song_oshi_points`（曲の中毒ポイント） | ・`song_id`<br>・`oshi_point` | ・同じ曲に同じ中毒ポイントは1回だけ（2列で主キー）<br>・`oshi_point` は中毒ポイントの値だけ |
 | `favorites`（お気に入り） | ・`user_id`<br>・`song_id`<br>・`created_at` | 同じ人が同じ曲をお気に入りできるのは1回だけ（2列で主キー） |
+| `favorite_usages`（お気に入りを付けた・外した回数） | ・`user_id`<br>・`window_start`（1分の区切りの始まり）<br>・`count` | 1人・1分で1行（2列で主キー）。古い行は、次の区切りで最初に押したときに消す |
 | `search_usages`（YouTube を使った回数） | ・`user_id`<br>・`day`（日本時間の日付）<br>・`count`（検索）<br>・`video_lookups`（動画の情報を聞いた回数） | 1人・1日で1行（2列で主キー） |
 | `search_caches`（検索結果の使い回し） | ・`keyword`<br>・`result`<br>・`fetched_at` | 同じ言葉は1行だけ（`keyword` が主キー） |
 
@@ -182,7 +184,8 @@
 - シェア画像の中身を取る入口は `src/lib/share-image-data.ts`。誰にでも同じ画像を配るので、ログイン中の人は見ない。
 - アクセスのたびに DB から取る（ためておかない）。1回の表示の中では、同じものを DB に2回聞かない。
 - 画面に渡す人の情報は、ID・名前・アイコンだけ（`google_sub` は渡さない）。
-- お気に入り・プロフィールの保存はまだ無い（ボタンを押しても DB は変わらない）。
+- お気に入りの保存は `src/app/favorites/actions.ts`（DB に書く所は `src/db/favorites.ts`）。画面は付けたい状態（付ける・外す）を送り、サーバーは自分の投稿・無い曲・回数の超えすぎを断る。ハートと人気数は押した直後に変わり、保存に失敗したら元に戻る。
+- プロフィールの保存はまだ無い（ボタンを押しても DB は変わらない）。
 
 ### 投稿・編集・削除・動画を探す処理
 
