@@ -16,3 +16,15 @@ export function noticeMessage(key: string | null | undefined): string | undefine
   if (!key || !Object.hasOwn(NOTICE_MESSAGES, key)) return undefined;
   return NOTICE_MESSAGES[key as NoticeKey];
 }
+
+// ファイルや仕組み用の置き場。画面ではないので、無くてもホームへは移さない
+const NON_PAGE_ROOTS = [".well-known", "_next", "api"];
+// 最後の区切りが「名前.拡張子」の形（/foo.png、/favicon.ico、/robots.txt など）
+const FILE_NAME = /\.[a-z0-9]+$/i;
+
+// どのページにも当てはまらない URL が、画面の URL か。画面ならホームへ移してお知らせし、
+// ファイルの URL なら普通の 404 を返す（検索エンジンやブラウザが、無いファイルの代わりにホームの HTML を受け取らないように）
+export function isPagePath(segments: string[]): boolean {
+  if (NON_PAGE_ROOTS.includes(segments[0])) return false;
+  return !FILE_NAME.test(segments.at(-1) ?? "");
+}
