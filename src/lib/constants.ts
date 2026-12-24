@@ -34,6 +34,7 @@ export const LIMITS = {
   postedMatchCount: 5,
   maxViewCount: 3_000_000,
   oshiCommentMaxLength: 50,
+  userNameMaxLength: 15, // 最初の名前は Google の登録名なので、「Taro Yamada」（11文字）などが切れない長さ
   playerSizePx: 200,
   youtubeDataRetentionDays: 30,
 } as const;
@@ -109,11 +110,16 @@ export const PROFILE_EDIT = {
 } as const;
 
 export const LOGOUT_LABEL = "ログアウト";
-export const MENU_ITEMS = [
-  "利用規約",
-  "プライバシーポリシー",
-  LOGOUT_LABEL,
-] as const;
+export const LEGAL = {
+  terms: { label: "利用規約", href: "/terms" },
+  privacy: { label: "プライバシーポリシー", href: "/privacy" },
+  updatedAt: "2026年12月24日",
+  // 問い合わせ先は Google フォーム（本名・住所・個人のメールアドレスは書かない）
+  contact: { label: "お問い合わせフォーム", href: "https://forms.gle/FcjhxVNLfZFjMdUGA" },
+} as const;
+
+// 「その他」メニューから移る画面。ログアウトは画面でなく操作なので、header-menu.tsx で別に出す
+export const MENU_LINKS = [LEGAL.terms, LEGAL.privacy] as const;
 
 // ヘッダーの文言（ログイン・検索・メニュー）
 export const HEADER = {
@@ -284,4 +290,12 @@ export const RANKING_TEXT = {
   oshiFilterLabel: "中毒ポイントで絞り込む",
   empty: "当てはまる曲はまだないで",
   postFirst: "曲を投稿する",
+} as const;
+
+// 曲のページ・投稿者ページのシェア画像（OGP）の文言
+export const SHARE_IMAGE = {
+  songAlt: `投稿者のひとことと、${APP_NAME}のロゴ`,
+  userAlt: `投稿者の名前と「中毒中の曲はこれ！？」の文字、${APP_NAME}のロゴ`,
+  userNameSuffix: "が",
+  userCatch: "中毒中の曲はこれ！？",
 } as const;
