@@ -102,10 +102,10 @@ export function UrlSection({ url, onUrlChange, check, keyword, hasVideo, locked 
         ) : null}
       </div>
       {check.videoId !== null && check.title !== null ? (
-        <div className="flex items-center gap-3" role="status" aria-label={POST_FORM.urlVideoLabel}>
+        <div className="flex flex-col items-center gap-2" role="status" aria-label={POST_FORM.urlVideoLabel}>
           {/* eslint-disable-next-line @next/next/no-img-element -- 外部の YouTube 画像。最適化は不要 */}
-          <img src={thumbnailUrl(check.videoId)} alt="" className="aspect-video w-32 shrink-0 rounded-md bg-muted object-cover" />
-          <p className="min-w-0 font-medium break-words">{check.title}</p>
+          <img src={thumbnailUrl(check.videoId)} alt="" className="aspect-video w-48 max-w-full rounded-md bg-muted object-cover" />
+          <p className="max-w-full text-center font-medium break-words">{check.title}</p>
         </div>
       ) : null}
     </VideoSourceSection>
