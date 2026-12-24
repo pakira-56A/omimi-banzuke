@@ -11,9 +11,11 @@ const CACHE_CONTROL = "public, max-age=0, s-maxage=60";
 
 const asset = (...path: string[]) => readFile(join(process.cwd(), "src", ...path));
 
+type ShareDesign = { base: string; font: string; color: string };
+
 // 右上のロゴとアプリ名が入った土台の絵に、文字を真ん中に載せる
-export async function renderShareImage(fontFile: string, children: ReactNode): Promise<Response> {
-  const [base, font] = await Promise.all([asset("assets", "ogp", "share-base.png"), asset("assets", "fonts", fontFile)]);
+export async function renderShareImage(design: ShareDesign, children: ReactNode): Promise<Response> {
+  const [base, font] = await Promise.all([asset("assets", "ogp", design.base), asset("assets", "fonts", design.font)]);
   const image = new ImageResponse(
     (
       <div
@@ -25,7 +27,7 @@ export async function renderShareImage(fontFile: string, children: ReactNode): P
           alignItems: "center",
           justifyContent: "center",
           backgroundImage: `url(data:image/png;base64,${base.toString("base64")})`,
-          color: "#14532d",
+          color: design.color,
           fontFamily: "share",
           lineHeight: SHARE_LINE_HEIGHT,
         }}

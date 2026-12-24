@@ -23,6 +23,7 @@ export const LIMITS = {
   searchesPerUserPerDay: 5,
   maxViewCount: 3_000_000,
   oshiCommentMaxLength: 50,
+  userNameMaxLength: 10, // シェア画像で「<ユーザー名>が」が、いちばん大きい字のまま1行に収まる長さ
   playerSizePx: 200,
   youtubeDataRetentionDays: 30,
 } as const;

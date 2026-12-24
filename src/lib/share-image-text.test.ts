@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { LIMITS } from "@/lib/constants";
 import { hitokotoLines, SHARE_LINE_HEIGHT, userNameLine } from "@/lib/share-image-text";
 
 const LONG = {
@@ -32,6 +33,11 @@ describe("hitokotoLines", () => {
 describe("userNameLine", () => {
   it("短い名前はそのまま、いちばん大きい字で出す", () => {
     expect(userNameLine("こたつ番長", "が")).toEqual({ text: "こたつ番長が", fontSize: 88 });
+  });
+
+  it("上限いっぱいの名前でも、いちばん大きい字のまま1行に収まる", () => {
+    const name = "あ".repeat(LIMITS.userNameMaxLength);
+    expect(userNameLine(name, "が")).toEqual({ text: `${name}が`, fontSize: 88 });
   });
 
   it("長い名前は「…」で切り、1行の幅に収める", () => {

@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { PencilSimpleIcon, UserCircleIcon } from "@phosphor-icons/react/ssr";
 import { Input } from "@/components/ui/input";
-import { PROFILE_EDIT } from "@/lib/constants";
+import { LIMITS, PROFILE_EDIT } from "@/lib/constants";
 import { UI_STYLES } from "@/lib/ui-styles";
 
 // ユーザーアイコン（ファイル選択→画面内プレビュー）とユーザー名の入力欄。保存は親が行う
@@ -43,12 +43,18 @@ export function ProfileForm({
           }}
         />
       </label>
-      <Input
-        value={name}
-        aria-label={PROFILE_EDIT.nameLabel}
-        onChange={(e) => onNameChange(e.target.value)}
-        className="h-10 text-center font-bold text-green-900"
-      />
+      <div className="w-full space-y-1">
+        <Input
+          value={name}
+          aria-label={PROFILE_EDIT.nameLabel}
+          maxLength={LIMITS.userNameMaxLength}
+          onChange={(e) => onNameChange(e.target.value)}
+          className="h-10 text-center font-bold text-green-900"
+        />
+        <p className="text-right text-xs text-green-900 tabular-nums">
+          {name.length} / {LIMITS.userNameMaxLength}
+        </p>
+      </div>
     </div>
   );
 }

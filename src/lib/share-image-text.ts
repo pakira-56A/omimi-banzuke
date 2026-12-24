@@ -7,7 +7,7 @@ const FONT_SIZES = [96, 88, 76, 64, 56];
 
 const NAME_LINE_WIDTH = 1040;
 const NAME_MAX_SIZE = 88;
-const NAME_MAX_LENGTH = 18;
+const NAME_MAX_LENGTH = 18; // 入力の上限より長い名前（Google から来た名前など）が届いたときの備え
 
 // 行の頭に1つだけ残ると読みにくい字。前の行の終わりに付ける
 const NOT_AT_LINE_START = /^[、。，．！？!?ー〜～…っゃゅょッャュョぁぃぅぇぉァィゥェォ」』）)]$/;
