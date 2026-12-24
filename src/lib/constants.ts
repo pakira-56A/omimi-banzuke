@@ -138,6 +138,7 @@ export const THUMBNAIL = {
 // 再生中の小窓の文言
 export const PLAYER = {
   label: "再生中",
+  pausedLabel: "一時停止中",
   play: "再生",
   pause: "停止",
   prev: "前へ",

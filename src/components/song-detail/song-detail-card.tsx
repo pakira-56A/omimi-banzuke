@@ -1,6 +1,7 @@
 import { UserAvatar } from "@/components/common/user-avatar";
 import { FavoriteCount } from "@/components/ranking/favorite-count";
 import { SongThumbnailButton } from "@/components/ranking/song-thumbnail-button";
+import { DetailCardFrame } from "@/components/song-detail/detail-card-frame";
 import { ActionButtons } from "@/components/song-detail/action-buttons";
 import { CATEGORIES, OSHI_POINTS, SONG_DETAIL } from "@/lib/constants";
 import type { Song } from "@/lib/songs";
@@ -11,7 +12,7 @@ import { PosterLink } from "@/components/common/poster-link";
 export function SongDetailCard({ song }: { song: Song }) {
   const category = CATEGORIES.find((c) => c.id === song.category);
   return (
-    <section className={UI_STYLES.detailCard}>
+    <DetailCardFrame songId={song.id}>
       <div className={UI_STYLES.detailBadgeRow}>
         {category && (
           <span className={UI_STYLES.detailCategoryBadge}>
@@ -41,6 +42,6 @@ export function SongDetailCard({ song }: { song: Song }) {
       </div>
       {song.comment && <p className={UI_STYLES.detailComment}>{song.comment}</p>}
       <ActionButtons song={song} />
-    </section>
+    </DetailCardFrame>
   );
 }

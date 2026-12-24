@@ -24,11 +24,11 @@ export const UI_STYLES = {
   searchInput:
     "h-8 w-full rounded-md bg-white border-fuchsia-500 focus-visible:border-fuchsia-500 focus-visible:ring-0 pl-2 text-green-900 font-bold shadow-none placeholder:text-xs placeholder:font-normal placeholder:text-gray-500",
   // 投稿フォームのボタン（入力欄の枠と同じオレンジ）。ホバー前は影つき＋少し薄い、ホバー後は影なし＋濃い
-  primaryButton: `${BUTTON_BASE} bg-orange-700 hover:bg-orange-700/85`,
+  primaryButton: `${BUTTON_BASE} bg-orange-700 hover:bg-orange-100 hover:text-orange-700`,
   // YouTube へ遷移するボタン（YouTube の赤＋白ロゴ＋外部リンクアイコン。素材は templates/assets/youtube-brand。余白もここに含む）
   youtubeButton: `${BUTTON_BASE} min-h-11 gap-0 bg-[#cc0000] pl-0 pr-2 hover:bg-[#a30000]`,
-  // ヘッダーの検索ボタン（紫）。ホバーの動きは primaryButton と同じ
-  headerButton: `${BUTTON_BASE} bg-fuchsia-600 hover:bg-fuchsia-700`,
+  // ヘッダーの検索ボタン（紫）。ホバーの動きは primaryButton と同じ（地を薄くして、アイコンを元の地の色に反転）
+  headerButton: `${BUTTON_BASE} bg-fuchsia-600 hover:bg-fuchsia-100 hover:text-fuchsia-600`,
   // フッターのメニュー：通常は色文字＋色アイコン、ホバーと今いる画面（aria-current）は背景色と文字・アイコン色を反転（アイコンは常に塗りつぶし）
   footerItem:
     "group flex h-14 w-full cursor-pointer flex-col items-center justify-center gap-0.5 rounded-lg text-xs font-bold drop-shadow-md hover:text-white hover:drop-shadow-none aria-[current=page]:text-white aria-[current=page]:drop-shadow-none",
@@ -39,16 +39,21 @@ export const UI_STYLES = {
   // あるある神経衰弱のマイページ（#00cee8）に近い水色（白地で読める濃さ）
   footerToneMypage: "text-cyan-700 hover:bg-cyan-700 aria-[current=page]:bg-cyan-700",
   searchButton: "h-auto min-h-8 self-stretch bg-clip-border px-3 py-0",
+  // ヘッダー左の置き場（幅を固定。ロゴとログインボタンが切り替わっても、検索とメニューの位置を動かさない）
+  headerLeftSlot: "flex w-[100px] shrink-0 items-center justify-center",
   // ヘッダー左のロゴ（ログイン後。紫、ホバーでオレンジ）
   headerLogo:
     "flex shrink-0 flex-col items-center font-display text-fuchsia-700 drop-shadow-md hover:text-orange-700 hover:drop-shadow-none",
+  // ヘッダー左のロゴ画像（イラストだけ。あるある神経衰弱と同じ 32px）と、その下のアプリ名（スマホでも出す）
+  headerLogoImage: "h-8 w-auto",
+  headerLogoText: "whitespace-nowrap text-xs font-bold leading-4",
   // ヘッダー右の「メニュー」（縦3点のオレンジのアイコン＋白い角丸のドロップダウン）
   headerMenuButton: "flex size-8 items-center justify-center text-orange-700 drop-shadow-md hover:drop-shadow-none",
   headerMenuList: "absolute right-0 top-full z-10 mt-6 w-[210px] rounded-xl bg-white p-2 shadow-lg",
   headerMenuItem: "w-full rounded-lg px-3 py-2 text-left text-sm font-bold hover:bg-yellow-50 text-orange-700 hover:text-red-700",
   headerMenuLogout: "w-full rounded-lg px-3 py-2 text-left text-sm font-bold hover:bg-yellow-50 text-gray-500",
   // トップのキャッチコピー（オレンジの太字・1行）
-  catchphrase: "whitespace-nowrap text-[clamp(11px,3.6vw,16px)] font-bold text-orange-700 sm:text-base",
+  catchphrase: "whitespace-nowrap text-[clamp(11px,3.6vw,16px)] font-medium text-orange-700 sm:text-base sm:font-bold",
   // 入力フォームの入力欄（オレンジの太枠・深緑の太字・影なし。選択中の輪は globals.css の共通の輪）
   textInput:
     "rounded-md border-2 bg-white border-orange-600 focus-visible:border-orange-600 focus-visible:ring-0 text-sm font-bold text-green-900 shadow-none placeholder:font-normal placeholder:text-gray-500",
@@ -106,6 +111,9 @@ export const UI_STYLES = {
   pageTitle: PAGE_TITLE,
   // 中央寄せの見出し（お気に入り・マイページ・投稿者の画面）
   pageTitleCenter: `${PAGE_TITLE} text-center`,
+  // ホームの見出し（合体ロゴの画像を入れる。スマホは画面幅の半分くらい、PC は少し大きめ）
+  homeLogoTitle: "flex justify-center",
+  homeLogoImage: "h-auto w-1/2 max-w-[280px] sm:max-w-[320px]",
   // ページの説明文（深緑の細字）
   // 人気順／投稿一覧の切替UI（丸い枠・深緑）
   viewToggle: "-mb-2 inline-flex self-end overflow-hidden rounded-full border-2 border-green-900 bg-white shadow-md transition-shadow hover:shadow-none",
@@ -133,10 +141,10 @@ export const UI_STYLES = {
     "-mt-4 rounded-b-xl border-2 border-t-[10px] border-green-900 bg-pink-200 p-3 shadow-none",
   // ランキングの1曲の枠（白地・外枠なし）
   songCard: "relative bg-white ring-0",
-  // 再生中の投稿カードの縁（濃いオレンジ）と、色以外でも分かる「再生中」の小さいバッジ
-  songCardPlaying: "ring-2 ring-orange-700",
+  // 再生中の投稿カードの縁（濃いオレンジ）と、色以外でも分かる「再生中」の小さいバッジ（カードの右上。左上の順位に重ねない）。曲のページの灰色の枠線は、再生中は消してオレンジの縁だけにする
+  songCardPlaying: "border-transparent ring-2 ring-orange-700",
   playingBadge:
-    "absolute top-0 left-3 z-10 rounded-b-md bg-orange-700 px-2 text-xs font-bold leading-5 text-white",
+    "absolute top-0 right-3 z-10 rounded-b-md bg-orange-700 px-2 text-xs font-bold leading-5 text-white",
   // 順位の数字（オレンジ）
   rankNumber:
     "shrink-0 whitespace-nowrap text-center font-display text-lg tabular-nums text-orange-700",
@@ -203,7 +211,7 @@ export const UI_STYLES = {
   // 候補が無いときの案内文（グレー・中央寄せ）
   suggestEmpty: "px-3 pt-3 text-center text-sm text-gray-500",
   // 「自分で曲を投稿」ボタン（オレンジ。ホバー前は影つき・ホバー後は影なし）
-  newPostButton: `${BUTTON_BASE} mx-auto my-3 flex w-fit items-center rounded-lg bg-orange-700 px-4 py-2 text-sm font-semibold hover:bg-orange-700/85`,
+  newPostButton: `${BUTTON_BASE} mx-auto my-3 flex w-fit items-center rounded-lg bg-orange-700 px-4 py-2 text-sm font-semibold hover:bg-orange-100 hover:text-orange-700`,
   // 視聴モーダルの項目名（深緑の太字の小見出し）
   listenGroupTitle: "mb-2 text-sm font-bold text-green-900",
   // 再生中の小窓（スマホ・PC とも、フッターのすぐ上に横長で固定。薄いオレンジ地・上端に白枠。文字とアイコンは深緑）
@@ -249,16 +257,16 @@ export const UI_STYLES = {
   thumbPlayCircle:
     "absolute inset-0 m-auto flex size-9 items-center justify-center rounded-full bg-black/50 text-white transition group-hover:scale-110 group-hover:bg-black/60",
   // --- 投稿詳細画面 ---
-  // 画面の背景（他の画面と同じ薄い黄色）と、中央寄せの幅
-  detailPage: "w-full flex-1 bg-amber-100",
-  // 投稿の編集画面の背景（水色）
-  editPage: "w-full flex-1 bg-cyan-100",
+  // 画面の背景は付けず、他の画面と同じ薄紫の地をそのまま見せる
+  detailPage: "w-full flex-1",
+  // 投稿の編集画面も、背景は付けず薄紫の地のまま
+  editPage: "w-full flex-1",
   // 編集画面の小さいサムネイル（見た目だけ。再生しない）
   thumbSmall: "aspect-video w-40 shrink-0 overflow-hidden rounded-lg bg-black/10",
   detailInner: "mx-auto flex w-full max-w-3xl flex-col gap-4 px-4 py-6",
   // 曲情報の白い枠
   detailCard:
-    "flex flex-col gap-4 rounded-lg border border-green-900/20 bg-white p-4",
+    "relative flex flex-col gap-4 rounded-lg border border-green-900/20 bg-white p-4",
   detailBadgeRow: "flex flex-wrap items-center gap-2",
   // 部門バッジ（深緑地・白文字）
   detailCategoryBadge:
