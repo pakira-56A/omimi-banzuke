@@ -11,17 +11,19 @@ describe.each(["text-gray-500", "text-green-900"])("CharCounter（元の文字�
   const render = (count: number) =>
     renderToStaticMarkup(createElement(CharCounter, { count, max: MAX, className: `text-right text-xs ${color}` }));
 
-  it("上限の1文字手前では、元の文字色のまま", () => {
-    const html = render(MAX - 1);
-    expect(html).toContain(`${MAX - 1} / ${MAX}`);
+  it.each([MAX - 1, MAX])("%i文字（上限まで）は、元の文字色で「今の文字数 / 上限」を出す", (count) => {
+    const html = render(count);
+    expect(html).toContain(`${count} / ${MAX}`);
     expect(html).toContain(color);
     expect(html).not.toContain("text-red-700");
     expect(html).not.toContain("font-bold");
   });
 
-  it.each([MAX, MAX + 1])("%i文字では赤い太字だけになり、元の文字色は残らない", (count) => {
-    const html = render(count);
-    expect(html).toContain(`${count} / ${MAX}`);
+  it.each([1, 3])("上限を%i文字超えたら、超えた分の数だけを赤い太字で出し、元の文字色は残らない", (over) => {
+    const html = render(MAX + over);
+    expect(html).toContain(`<span aria-hidden="true">-${over}</span>`);
+    expect(html).toContain(`${over}文字オーバー`);
+    expect(html).not.toContain(`/ ${MAX}`);
     expect(html).toContain("font-bold text-red-700");
     expect(html).not.toContain(color);
     // 位置とサイズのクラスは残る

@@ -10,11 +10,13 @@ import { UI_STYLES } from "@/lib/ui-styles";
 // ユーザーアイコン（ファイル選択→画面内プレビュー）とユーザー名の入力欄。保存は親が行う
 export function ProfileForm({
   name,
+  nameLength,
   iconUrl,
   onNameChange,
   onIconChange,
 }: {
   name: string;
+  nameLength: number; // 保存するときの文字数（前後の空白を除く）
   iconUrl: string | null;
   onNameChange: (name: string) => void;
   onIconChange: (file: File) => void;
@@ -48,11 +50,10 @@ export function ProfileForm({
         <Input
           value={name}
           aria-label={PROFILE_EDIT.nameLabel}
-          maxLength={LIMITS.userNameMaxLength}
           onChange={(e) => onNameChange(e.target.value)}
           className="h-10 text-center font-bold text-green-900"
         />
-        <CharCounter count={name.length} max={LIMITS.userNameMaxLength} className="text-right text-xs text-green-900" />
+        <CharCounter count={nameLength} max={LIMITS.userNameMaxLength} className="text-right text-xs text-green-900" />
       </div>
     </div>
   );

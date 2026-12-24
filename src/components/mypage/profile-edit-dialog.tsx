@@ -6,7 +6,7 @@ import { ModalActionFooter, ModalHeader } from "@/components/common/modal-parts"
 import { ProfileForm } from "@/components/mypage/profile-form";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
-import { PROFILE_EDIT } from "@/lib/constants";
+import { LIMITS, PROFILE_EDIT } from "@/lib/constants";
 import { UI_STYLES } from "@/lib/ui-styles";
 
 export type Profile = { name: string; iconUrl: string | null };
@@ -15,6 +15,7 @@ export type Profile = { name: string; iconUrl: string | null };
 export function ProfileEditDialog({ profile, onSave }: { profile: Profile; onSave: (profile: Profile) => void }) {
   const [open, setOpen] = useState(false);
   const [draft, setDraft] = useState(profile);
+  const draftName = draft.name.trim(); // 保存する名前。文字数の表示と判定も、これで数える
 
   function handleOpenChange(next: boolean) {
     if (next) setDraft(profile); // 開くたびに今の値から編集を始める
@@ -26,7 +27,7 @@ export function ProfileEditDialog({ profile, onSave }: { profile: Profile; onSav
   }
 
   function handleSave() {
-    onSave({ ...draft, name: draft.name.trim() || profile.name });
+    onSave({ ...draft, name: draftName || profile.name });
     setOpen(false);
   }
 
@@ -39,11 +40,12 @@ export function ProfileEditDialog({ profile, onSave }: { profile: Profile; onSav
         <ModalHeader title={PROFILE_EDIT.title} />
         <ProfileForm
           name={draft.name}
+          nameLength={draftName.length}
           iconUrl={draft.iconUrl}
           onNameChange={(name) => setDraft((prev) => ({ ...prev, name }))}
           onIconChange={handleIconChange}
         />
-        <ModalActionFooter onClick={handleSave}>
+        <ModalActionFooter disabled={draftName.length > LIMITS.userNameMaxLength} onClick={handleSave}>
           <span className="font-bold sm:text-base">{PROFILE_EDIT.save}</span>
         </ModalActionFooter>
       </DialogContent>
