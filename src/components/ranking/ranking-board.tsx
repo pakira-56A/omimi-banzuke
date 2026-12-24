@@ -1,13 +1,14 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
-import { ListenDialog } from "@/components/ranking/listen-dialog";
+import { ListenDialog, type ListenPoster } from "@/components/ranking/listen-dialog";
+import { useLoginState } from "@/components/layout/login-state";
 import { OshiFilter } from "@/components/ranking/oshi-filter";
 import { RankingList } from "@/components/ranking/ranking-list";
 import { ViewToggle } from "@/components/ranking/view-toggle";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { UI_STYLES } from "@/lib/ui-styles";
-import { CATEGORIES, LISTEN, MOCK_LOGIN_USER, RANKING_TEXT, type CategoryId, type HomeViewId, type ListenTargetId, type OshiPointId } from "@/lib/constants";
+import { CATEGORIES, LISTEN, RANKING_TEXT, type CategoryId, type HomeViewId, type ListenTargetId, type OshiPointId } from "@/lib/constants";
 import { rankSongs, sortByNewest } from "@/lib/ranking";
 import type { RowVariant, Song } from "@/lib/songs";
 
@@ -15,8 +16,8 @@ import type { RowVariant, Song } from "@/lib/songs";
 const LISTEN_TARGET_BY_VARIANT: Partial<Record<RowVariant, ListenTargetId>> = { favorites: "favorites", mine: "mine" };
 
 // listenSongs は、絞り込みモーダルが絞り込む元の曲（全投稿）。渡さなければ、この画面の一覧（songs）を元にする
-// userName は、投稿者のページの投稿者の名前。渡すと、モーダルの対象に「<名前>の投稿」が出て、開いたときに選ばれる
-export function RankingBoard({ songs, listenSongs = songs, userName, variant = "ranking", actions }: { songs: Song[]; listenSongs?: Song[]; userName?: string; variant?: RowVariant; actions?: ReactNode }) {
+// poster は、投稿者のページの投稿者。渡すと、モーダルの対象に「<名前>の投稿」が出て、開いたときに選ばれる
+export function RankingBoard({ songs, listenSongs = songs, poster, variant = "ranking", actions }: { songs: Song[]; listenSongs?: Song[]; poster?: ListenPoster; variant?: RowVariant; actions?: ReactNode }) {
   const [oshiPoints, setOshiPoints] = useState<OshiPointId[]>([]);
   const [view, setView] = useState<HomeViewId>("posted");
   const [tab, setTab] = useState<CategoryId>(CATEGORIES[0].id);
@@ -30,8 +31,9 @@ export function RankingBoard({ songs, listenSongs = songs, userName, variant = "
   };
 
   // 自分のページを /users/<自分のID> で開いたときは、「<名前>の投稿」を出さず「自分の投稿」を選んでおく（同じ曲の選択肢を2つ並べない）
-  const isOwnUserPage = userName === MOCK_LOGIN_USER;
-  const listenUserName = isOwnUserPage ? undefined : userName;
+  const { userId } = useLoginState();
+  const isOwnUserPage = poster !== undefined && poster.id === userId;
+  const listenPoster = isOwnUserPage ? undefined : poster;
 
   return (
     <Tabs
@@ -48,8 +50,8 @@ export function RankingBoard({ songs, listenSongs = songs, userName, variant = "
           categories={tabChanged ? [tab] : []}
           oshiPoints={oshiPoints}
           order={hasToggle ? (view === "popular" ? "popular" : "newest") : undefined}
-          target={listenUserName ? LISTEN.userTarget.id : isOwnUserPage ? "mine" : (LISTEN_TARGET_BY_VARIANT[variant] ?? "all")}
-          userName={listenUserName}
+          target={listenPoster ? LISTEN.userTarget.id : isOwnUserPage ? "mine" : (LISTEN_TARGET_BY_VARIANT[variant] ?? "all")}
+          poster={listenPoster}
         />
         {actions}
       </div>

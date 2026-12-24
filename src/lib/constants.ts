@@ -48,6 +48,14 @@ export const LOGIN_REQUIRED_MESSAGE = "Googleログインが必要だよ〜！";
 export const LOGIN_ERROR_MESSAGE = "ログインできなかったよ〜！もう一度ためしてね";
 export const LOGOUT_ERROR_MESSAGE = "ログアウトできなかったよ〜！もう一度ためしてね";
 
+// 画面のデータ（DB）を待っている間と、取れなかったときの文言
+export const PAGE_DATA = {
+  loading: "読み込み中…",
+  errorTitle: "データを読み込めなかったよ〜！",
+  errorBody: "時間をおいて、もう一度ためしてね",
+  retry: "もう一度読み込む",
+} as const;
+
 export const AUTH_ERRORS = {
   loginRequired: "ログインが必要です",
   notOwner: "自分の投稿ではありません",
@@ -62,12 +70,6 @@ export const INITIAL_USER_NAME_MAX_LENGTH = 15;
 
 // お気に入り一覧の画面の見出し
 export const FAVORITES_TITLE = "お気に入り";
-
-// お気に入り一覧のモックで「お気に入り済み」にする曲の id（本実装では DB のお気に入りに差し替える）
-export const MOCK_FAVORITE_SONG_IDS = ["s01", "s03", "d01", "d03", "d04", "l01", "l02"] as const;
-
-// マイページのモックで「自分の投稿曲」にする曲の id（本実装では DB の投稿に差し替える）
-export const MOCK_MY_SONG_IDS = ["s01", "s04", "d01", "d03", "l02"] as const;
 
 // マイページのプロフィール編集モーダルの文言
 export const PROFILE_EDIT = {
@@ -136,12 +138,6 @@ export const HOME_VIEW_LABEL = "表示の切り替え";
 
 export type ListenOrderId = (typeof LISTEN.orders)[number]["id"];
 export type ListenTargetId = (typeof LISTEN.targets)[number]["id"] | typeof LISTEN.userTarget.id;
-
-// 一覧がモックのデータの間だけ使う、モックのログインユーザー名（マイページ・投稿者ページの表示用。ログインの判定には使わない）
-export const MOCK_LOGIN_USER = "こたつ番長";
-
-// マイページのシェア・自分のページ判定に使う、モックのログインユーザーID（対応表は mock-users.ts）
-export const MOCK_LOGIN_USER_ID = "u_k4tz8q2m";
 
 // 自分の投稿一覧（/users/<自分のID>）を X でシェアするボタン・自分で開いたときのリンクの文言
 export const USER_PAGE = {

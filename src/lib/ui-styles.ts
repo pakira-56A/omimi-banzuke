@@ -109,6 +109,8 @@ export const UI_STYLES = {
   // 投稿画面の「探す」ボタンの下の、1日の回数の添え書き
   // 一覧系の画面（ホーム・お気に入り・マイページ・投稿者）の本文の幅と余白
   pageMain: "mx-auto w-full max-w-3xl flex-1 space-y-6 px-4 py-6",
+  // 本文の代わりに中央へ出すお知らせ（読み込み中・読み込めなかった・ログインが必要）
+  statusMessage: "space-y-2 py-8 text-center text-green-900",
   // ページの見出し（深緑の太字）
   pageTitle: PAGE_TITLE,
   // 中央寄せの見出し（お気に入り・マイページ・投稿者の画面）
@@ -212,6 +214,8 @@ export const UI_STYLES = {
     "cursor-pointer truncate px-3 py-2 text-sm text-green-900 hover:bg-fuchsia-100 hover:text-orange-800 aria-selected:bg-fuchsia-100 aria-selected:text-orange-800",
   // 候補が無いときの案内文（グレー・中央寄せ）
   suggestEmpty: "px-3 pt-3 text-center text-sm text-gray-500",
+  // 候補の代わりに出す「読み込み中」「読み込めなかった」
+  suggestStatus: "px-3 py-3 text-center text-sm text-gray-500",
   // 「自分で曲を投稿」ボタン（オレンジ。ホバー前は影つき・ホバー後は影なし）
   newPostButton: `${BUTTON_BASE} mx-auto my-3 flex w-fit items-center rounded-lg bg-orange-700 px-4 py-2 text-sm font-semibold hover:bg-orange-100 hover:text-orange-700`,
   // 視聴モーダルの項目名（深緑の太字の小見出し）

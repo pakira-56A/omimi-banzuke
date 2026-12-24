@@ -1,7 +1,8 @@
+import { connection } from "next/server";
 import { HeaderMenu } from "@/components/layout/header-menu";
 import { HeaderLeft } from "@/components/layout/header-left";
-import { HeaderSearch } from "@/components/layout/header-search";
-import { getSongs } from "@/lib/dummy-songs";
+import { HeaderSearch, type Suggestion } from "@/components/layout/header-search";
+import { getSongs } from "@/lib/page-data";
 import { UI_STYLES } from "@/lib/ui-styles";
 
 export function SiteHeader() {
@@ -11,9 +12,22 @@ export function SiteHeader() {
         <div className={UI_STYLES.headerLeftSlot}>
           <HeaderLeft />
         </div>
-        <HeaderSearch titles={getSongs().map((song) => ({ id: song.id, title: song.title, postedBy: song.postedBy }))} />
+        {/* 待たずに渡す。曲が届く前から検索の欄は出しておく */}
+        <HeaderSearch titles={getSuggestions()} />
         <HeaderMenu />
       </div>
     </header>
   );
+}
+
+// 検索の候補になる全投稿。ヘッダーは全画面にあるので、取れなくても画面ごと止めず null を渡す（検索の欄がメッセージを出す）
+async function getSuggestions(): Promise<Suggestion[] | null> {
+  // ビルド中はここで止まる。下の catch に入れると、ビルドの中断まで「取れなかった」と数えてしまう
+  await connection();
+  try {
+    return (await getSongs()).map(({ id, title, postedBy }) => ({ id, title, postedBy }));
+  } catch (error) {
+    console.error("検索の候補を取れなかった", error);
+    return null;
+  }
 }

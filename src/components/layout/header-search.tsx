@@ -6,16 +6,19 @@ import { SearchIcon } from "lucide-react";
 import { NewPostLink } from "@/components/post/new-post-link";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { HEADER, SEARCH_EMPTY_MESSAGE, SEARCH_NEW_POST_LABEL } from "@/lib/constants";
+import { HEADER, PAGE_DATA, SEARCH_EMPTY_MESSAGE, SEARCH_NEW_POST_LABEL } from "@/lib/constants";
 import { normalizeForSearch } from "@/lib/search-text";
 import { UI_STYLES } from "@/lib/ui-styles";
 import { cn } from "@/lib/utils";
 
-type Suggestion = { id: string; title: string; postedBy: string };
+export type Suggestion = { id: string; title: string; postedBy: string };
 
 const MAX_SUGGESTIONS = 8;
 
-export function HeaderSearch({ titles }: { titles: Suggestion[] }) {
+// titles は、サーバーが取っている途中の全投稿。取れなかったときは null が届く
+export function HeaderSearch({ titles }: { titles: Promise<Suggestion[] | null> }) {
+  // undefined は、まだ届いていない
+  const [songs, setSongs] = useState<Suggestion[] | null>();
   const [value, setValue] = useState("");
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(-1);
@@ -24,12 +27,23 @@ export function HeaderSearch({ titles }: { titles: Suggestion[] }) {
   const router = useRouter();
 
   const key = normalizeForSearch(value);
-  const hits = key
-    ? titles
+  const hits = key && songs
+    ? songs
         .filter((song) => normalizeForSearch(`${song.title}${song.postedBy}`).includes(key))
         .slice(0, MAX_SUGGESTIONS)
     : [];
   const showList = open && key !== "";
+
+  useEffect(() => {
+    let cancelled = false;
+    titles.then(
+      (loaded) => !cancelled && setSongs(loaded),
+      () => !cancelled && setSongs(null),
+    );
+    return () => {
+      cancelled = true;
+    };
+  }, [titles]);
 
   useEffect(() => {
     const close = (event: MouseEvent) => {
@@ -119,6 +133,8 @@ export function HeaderSearch({ titles }: { titles: Suggestion[] }) {
                 </li>
               ))}
             </ul>
+          ) : !songs ? (
+            <p id={listId} className={UI_STYLES.suggestStatus}>{songs === null ? PAGE_DATA.errorTitle : PAGE_DATA.loading}</p>
           ) : (
             <div id={listId}>
               <p className={UI_STYLES.suggestEmpty}>{SEARCH_EMPTY_MESSAGE}</p>

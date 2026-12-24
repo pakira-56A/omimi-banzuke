@@ -4,6 +4,8 @@ export type Song = {
   id: string;
   videoId: string; // YouTube の動画 ID（サムネイル・再生に使う）
   title: string; // YouTube の動画タイトルそのまま
+  postedById: string; // 投稿者の users.id。同じ名前の人がいるので、人の見分けは必ずこれでする
+  isFavorite: boolean; // 見ている本人がお気に入りにしているか（未ログインなら false）
   postedBy: string; // 投稿者名（Google ログイン時の名前、またはマイページで変えた名前）
   postedByIconUrl?: string; // 投稿者のアイコン画像（Google ログイン時の画像、またはマイページで変えた画像）。無ければ頭文字を出す
   category: CategoryId;
