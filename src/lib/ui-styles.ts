@@ -100,7 +100,6 @@ export const UI_STYLES = {
   // 入力欄の横の補足文（オレンジの小さい文字）
   hintText: "text-sm font-light text-orange-700",
   // 投稿画面の「探す」ボタンの下の、1日の回数の添え書き
-  searchDailyNote: "mt-1 text-xs font-light text-orange-700",
   // 一覧系の画面（ホーム・お気に入り・マイページ・投稿者）の本文の幅と余白
   pageMain: "mx-auto w-full max-w-3xl flex-1 space-y-6 px-4 py-6",
   // ページの見出し（深緑の太字）
@@ -110,11 +109,11 @@ export const UI_STYLES = {
   // ページの説明文（深緑の細字）
   pageText: "text-sm font-light text-green-900",
   // 人気順／投稿一覧の切替UI（丸い枠・深緑）
-  viewToggle: "inline-flex self-end overflow-hidden rounded-full border-2 border-green-900 bg-white",
+  viewToggle: "-mb-2 inline-flex self-end overflow-hidden rounded-full border-2 border-green-900 bg-white shadow-md",
   viewToggleButton:
     "px-4 py-1.5 text-sm font-bold text-green-900 transition-colors aria-pressed:bg-green-900 aria-pressed:text-white",
   // 人気順にホバー／選択中のときの切替UI（お気に入りと同じピンク）
-  viewToggleHot: "inline-flex self-end overflow-hidden rounded-full border-2 border-pink-700 bg-white",
+  viewToggleHot: "-mb-2 inline-flex self-end overflow-hidden rounded-full border-2 border-pink-700 bg-white shadow-md",
   viewToggleButtonHot:
     "px-4 py-1.5 text-sm font-bold text-pink-700 transition-colors aria-pressed:bg-pink-700 aria-pressed:text-white",
   // 部門タブの並び（箱の上の帯。横スクロールだけ。縦スクロールは出さない）

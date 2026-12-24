@@ -30,7 +30,7 @@ export function RankingBoard({ songs, variant = "ranking", actions }: { songs: S
         {actions}
       </div>
 
-      {hasToggle && <ViewToggle view={view} onChange={setView} hot={hot} onPopularHover={setPopularHover} />}
+      {hasToggle && <ViewToggle view={view} variant={variant} onChange={setView} hot={hot} onPopularHover={setPopularHover} />}
 
       <TabsList className={UI_STYLES.tabList}>
         {CATEGORIES.map((category) => (

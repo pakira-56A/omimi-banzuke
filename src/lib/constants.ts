@@ -111,11 +111,12 @@ export const LISTEN = {
   ],
 } as const;
 
-// ホームの表示切り替え（人気順 / 投稿一覧）
+// ホームの表示切り替え（人気順 / 投稿一覧）。投稿一覧のラベルは画面（ホーム=ranking・マイページ=mine）で変える
 export const HOME_VIEWS = [
-  { id: "posted", label: "投稿一覧" },
-  { id: "popular", label: "人気順" },
+  { id: "posted", label: { ranking: "全投稿一覧", mine: "自分の投稿一覧" } },
+  { id: "popular", label: { ranking: "人気順", mine: "人気順" } },
 ] as const;
+export type HomeViewVariant = keyof (typeof HOME_VIEWS)[number]["label"];
 export type HomeViewId = (typeof HOME_VIEWS)[number]["id"];
 export const HOME_VIEW_LABEL = "表示の切り替え";
 
@@ -160,7 +161,6 @@ export const POST_FORM = {
   searchTitleNote: "動画タイトルが投稿タイトルに反映されるよ",
   searchPlaceholder: "曲名・歌手名",
   searchButton: (remaining: number) => `探す（残り${remaining}回）`,
-  searchDailyNote: (perDay: number) => `探せるのは1日${perDay}回まで。毎日もとの回数に戻るよ`,
   searchUsedUp: ["今日の探せる回数を使い切ったよ。", "URLを貼る方法なら投稿できるよ"],
   searchNotFound: ["再生回数300万回以下では見つからなかった。", "隣のURL指定する方法でも投稿できるよ"],
   candidatesLabel: "見つかった動画",
