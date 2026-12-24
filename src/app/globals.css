@@ -148,8 +148,8 @@
   }
 }
 /* フォーカスの輪（全部品共通）：キーボードで選んだ所に、濃い色の 2px の輪を 2px 外側に出す。
-   どの背景（白・薄い黄色・薄いピンク・薄い水色・小窓の薄いオレンジ）に対しても 3:1 以上になる深緑。
-   ページごとの色の差し替え（下の .favorites-page-pink など）の中では、その画面の濃い色になる。
+   どの背景（白・薄い黄色・薄い紫・薄い水色・小窓の薄いオレンジ）に対しても 3:1 以上になる深緑。
+   ページごとの色の差し替え（下の .favorites-page-fuchsia など）の中では、その画面の濃い色になる。
    部品側の outline-none に負けんよう、@layer の外に置く */
 :focus-visible {
   outline: 2px solid var(--color-green-900);
@@ -209,12 +209,12 @@
   --color-green-700: oklch(44.8% 0.119 151.328);
 }
 
-/* お気に入り一覧ページ：緑の部分をピンク（pink-700）に差し替える。
-   白地で 5.89、薄いピンク地で 5.01。ホバーの地（pink-800）に白文字で 7.90 */
-.favorites-page-pink {
-  --color-green-900: var(--color-pink-700);
-  --color-green-700: var(--color-pink-800);
-  --color-green-100: var(--color-pink-100);
+/* お気に入り一覧ページ：緑の部分を紫（fuchsia-700）に差し替える。面は fuchsia-50 に薄くする。
+   白地で 6.32、薄い紫地（fuchsia-50）で 5.89。ホバーの地（fuchsia-800）に白文字で 8.24 */
+.favorites-page-fuchsia {
+  --color-green-900: var(--color-fuchsia-700);
+  --color-green-700: var(--color-fuchsia-800);
+  --color-green-100: var(--color-fuchsia-50);
 }
 
 /* マイページ：緑の部分を水色（cyan-700）に差し替える。

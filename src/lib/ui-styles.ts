@@ -9,7 +9,7 @@ const BUBBLE_BASE =
 const SONG_ICON_BUTTON =
   "group inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-lg";
 const SONG_ICON_GREEN = `${SONG_ICON_BUTTON} text-green-900 hover:bg-green-900 hover:text-white`;
-const SONG_ICON_PINK = `${SONG_ICON_BUTTON} text-pink-500 hover:bg-pink-500 hover:text-white`;
+const SONG_ICON_PINK = `${SONG_ICON_BUTTON} text-fuchsia-500 hover:bg-fuchsia-500 hover:text-white`;
 const PAGE_TITLE = "font-display text-xl text-green-900";
 const SELECT_BASE =
   "min-h-8 text-xs text-green-900 hover:bg-green-100 hover:text-green-900";
@@ -20,28 +20,28 @@ export const UI_STYLES = {
     "h-8 gap-1 rounded-full border border-input bg-white px-3 font-semibold text-gray-500 drop-shadow-md hover:border-orange-700 hover:bg-white hover:drop-shadow-none",
   // 検索フォーム全体（あるある神経衰弱と同じく横長にせず、入力欄＋ボタンで 11rem 程度。ヘッダー内では中央寄せ）
   searchRoot: "relative flex w-44 min-w-0 gap-0.5",
-  // 検索フォームの入力欄（ピンクの枠・深緑の太字。選択中の輪は globals.css の共通の輪）
+  // 検索フォームの入力欄（紫の枠・深緑の太字。選択中の輪は globals.css の共通の輪）
   searchInput:
-    "h-8 w-full rounded-md border-pink-500 focus-visible:border-pink-500 focus-visible:ring-0 pl-2 text-green-900 font-bold shadow-none placeholder:text-xs placeholder:font-normal placeholder:text-gray-500",
+    "h-8 w-full rounded-md border-fuchsia-500 focus-visible:border-fuchsia-500 focus-visible:ring-0 pl-2 text-green-900 font-bold shadow-none placeholder:text-xs placeholder:font-normal placeholder:text-gray-500",
   // 投稿フォームのボタン（入力欄の枠と同じオレンジ）。ホバー前は影つき＋少し薄い、ホバー後は影なし＋濃い
   primaryButton: `${BUTTON_BASE} bg-orange-700 hover:bg-orange-700/85`,
   // YouTube へ遷移するボタン（YouTube の赤＋白ロゴ＋外部リンクアイコン。素材は templates/assets/youtube-brand。余白もここに含む）
   youtubeButton: `${BUTTON_BASE} min-h-11 gap-0 bg-[#cc0000] pl-0 pr-2 hover:bg-[#a30000]`,
-  // ヘッダーの検索ボタン（ピンク）。ホバーの動きは primaryButton と同じ
-  headerButton: `${BUTTON_BASE} bg-pink-600 hover:bg-pink-700`,
+  // ヘッダーの検索ボタン（紫）。ホバーの動きは primaryButton と同じ
+  headerButton: `${BUTTON_BASE} bg-fuchsia-600 hover:bg-fuchsia-700`,
   // フッターのメニュー：通常は色文字＋色アイコン、ホバーと今いる画面（aria-current）は背景色と文字・アイコン色を反転（アイコンは常に塗りつぶし）
   footerItem:
     "group flex h-14 w-full cursor-pointer flex-col items-center justify-center gap-0.5 rounded-lg text-xs font-bold drop-shadow-md hover:text-white hover:drop-shadow-none aria-[current=page]:text-white aria-[current=page]:drop-shadow-none",
   footerIcon: "size-6 fill-current",
   footerToneHome: "text-green-700 hover:bg-green-700 aria-[current=page]:bg-green-700",
   footerTonePost: "text-orange-700 hover:bg-orange-700 aria-[current=page]:bg-orange-700",
-  footerToneFavorites: "text-pink-700 hover:bg-pink-700 aria-[current=page]:bg-pink-700",
+  footerToneFavorites: "text-fuchsia-700 hover:bg-fuchsia-700 aria-[current=page]:bg-fuchsia-700",
   // あるある神経衰弱のマイページ（#00cee8）に近い水色（白地で読める濃さ）
   footerToneMypage: "text-cyan-700 hover:bg-cyan-700 aria-[current=page]:bg-cyan-700",
   searchButton: "h-auto min-h-8 self-stretch bg-clip-border px-3 py-0",
-  // ヘッダー左のロゴ（ログイン後。ピンク、ホバーでオレンジ）
+  // ヘッダー左のロゴ（ログイン後。紫、ホバーでオレンジ）
   headerLogo:
-    "flex shrink-0 flex-col items-center font-display text-pink-700 drop-shadow-md hover:text-orange-700 hover:drop-shadow-none",
+    "flex shrink-0 flex-col items-center font-display text-fuchsia-700 drop-shadow-md hover:text-orange-700 hover:drop-shadow-none",
   // ヘッダー右の「メニュー」（縦3点のオレンジのアイコン＋白い角丸のドロップダウン）
   headerMenuButton: "flex size-8 items-center justify-center text-orange-700 drop-shadow-md hover:drop-shadow-none",
   headerMenuList: "absolute right-0 top-full z-10 mt-6 w-[210px] rounded-xl bg-white p-2 shadow-lg",
@@ -111,14 +111,14 @@ export const UI_STYLES = {
   viewToggle: "-mb-2 inline-flex self-end overflow-hidden rounded-full border-2 border-green-900 bg-white shadow-md transition-shadow hover:shadow-none",
   viewToggleButton:
     "px-4 py-1.5 text-sm font-bold text-green-900 transition-colors aria-pressed:bg-green-900 aria-pressed:text-white",
-  // 人気順を選んでいるときの切替UI（お気に入りと同じピンク）
-  viewToggleHot: "-mb-2 inline-flex self-end overflow-hidden rounded-full border-2 border-pink-700 bg-white shadow-md transition-shadow hover:shadow-none",
+  // 人気順を選んでいるときの切替UI（お気に入りと同じ紫）
+  viewToggleHot: "-mb-2 inline-flex self-end overflow-hidden rounded-full border-2 border-fuchsia-700 bg-white shadow-md transition-shadow hover:shadow-none",
   viewToggleButtonHot:
-    "px-4 py-1.5 text-sm font-bold text-pink-700 transition-colors aria-pressed:bg-pink-700 aria-pressed:text-white",
-  // 投稿一覧のボタンに、選ばれてへん状態でホバーしたとき：そのボタンの地だけ投稿一覧の箱と同じクリーム色（amber-100）。文字色と全体のピンクはそのまま
+    "px-4 py-1.5 text-sm font-bold text-fuchsia-700 transition-colors aria-pressed:bg-fuchsia-700 aria-pressed:text-white",
+  // 投稿一覧のボタンに、選ばれてへん状態でホバーしたとき：そのボタンの地だけ投稿一覧の箱と同じクリーム色（amber-100）。文字色と全体の紫はそのまま
   viewTogglePostedHover: "hover:not-aria-pressed:bg-amber-100",
-  // 人気順のボタンに、選ばれてへん状態でホバーしたとき：そのボタンの地だけ薄いピンク（全体はピンクにしない）
-  viewTogglePopularHover: "hover:not-aria-pressed:bg-pink-100",
+  // 人気順のボタンに、選ばれてへん状態でホバーしたとき：そのボタンの地だけ薄い紫（全体は紫にしない）
+  viewTogglePopularHover: "hover:not-aria-pressed:bg-fuchsia-100",
   // 部門タブの並び（箱の上の帯。横スクロールだけ。縦スクロールは出さない）
   tabList:
     "group-data-horizontal/tabs:h-auto w-full items-end justify-start gap-1 rounded-none bg-transparent p-0 pt-1",
@@ -128,9 +128,9 @@ export const UI_STYLES = {
   // 仕切り板の下の箱（上の深緑の帯が選択中タブと一続き。枠も影も深緑系。フォーカスの輪は globals.css の共通の輪）
   recordBox:
     "-mt-4 rounded-b-xl border-2 border-t-[10px] border-green-900 bg-amber-100 p-3 shadow-none",
-  // 人気順にホバー／選択中のときの箱（背景だけ薄いピンク）
+  // 人気順にホバー／選択中のときの箱（背景だけ薄い紫）
   recordBoxHot:
-    "-mt-4 rounded-b-xl border-2 border-t-[10px] border-green-900 bg-pink-100 p-3 shadow-none",
+    "-mt-4 rounded-b-xl border-2 border-t-[10px] border-green-900 bg-fuchsia-50 p-3 shadow-none",
   // ランキングの1曲の枠（白地・外枠なし）
   songCard: "relative bg-white ring-0",
   // 再生中の投稿カードの縁（濃いオレンジ）と、色以外でも分かる「再生中」の小さいバッジ
@@ -166,7 +166,7 @@ export const UI_STYLES = {
     "group inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-lg hover:bg-gray-600",
   // 右端のボタン（お気に入り解除）。ふだんは背景なし、ホバーでページの基調色の背景・白アイコン
   songActionButton: SONG_ICON_GREEN,
-  // 他の人の投稿一覧の右端（お気に入り登録/解除。ピンク）
+  // 他の人の投稿一覧の右端（お気に入り登録/解除。紫）
   songFavoriteButton: SONG_ICON_PINK,
   // 編集ボタン（削除の左隣）
   songEditButton: SONG_ICON_GREEN,
@@ -180,9 +180,9 @@ export const UI_STYLES = {
   detailIconAfterHover: "size-4 hidden group-hover:block",
   // お気に入り登録ボタン（ランキング一覧用。Xシェアの左隣。スマホでは件数の右・Xシェアの左に並べる）
   favoriteButton: SONG_ICON_PINK,
-  // お気に入り数（ピンク。スマホでは順位の右隣に横並び）
+  // お気に入り数（紫。スマホでは順位の右隣に横並び）
   favoriteCount:
-    "inline-flex items-center gap-1 whitespace-nowrap max-sm:flex-row sm:flex-col sm:gap-0 shrink-0 text-sm font-bold tabular-nums text-pink-700",
+    "inline-flex items-center gap-1 whitespace-nowrap max-sm:flex-row sm:flex-col sm:gap-0 shrink-0 text-sm font-bold tabular-nums text-fuchsia-700",
   // アイコンだけのボタンにホバーしたとき出る機能名の吹き出し（対象ボタンの真上に固定表示）
   iconTooltip:
     "pointer-events-none fixed z-[9999] -translate-x-1/2 -translate-y-full -mt-2.5 whitespace-nowrap rounded-md bg-gray-600 px-2 py-1 text-xs font-bold text-white after:-bottom-1 after:absolute after:left-1/2 after:size-2 after:-translate-x-1/2 after:rotate-45 after:bg-gray-600 after:content-['']",
@@ -196,10 +196,10 @@ export const UI_STYLES = {
     "cursor-pointer border-orange-600 bg-white text-orange-700 shadow-md hover:bg-orange-50 hover:text-orange-700 hover:shadow-none",
   // ヘッダー検索の候補リスト（白・角丸・影つき。入力欄の下に重ねる）
   suggestList:
-    "absolute left-0 right-0 top-full z-50 mt-1 max-h-72 overflow-y-auto rounded-lg border border-pink-200 bg-white py-1 shadow-lg",
-  // 候補の1行（深緑・1行省略。ホバー／キーボード選択は薄いピンク背景＋濃いオレンジ文字）
+    "absolute left-0 right-0 top-full z-50 mt-1 max-h-72 overflow-y-auto rounded-lg border border-fuchsia-200 bg-white py-1 shadow-lg",
+  // 候補の1行（深緑・1行省略。ホバー／キーボード選択は薄い紫背景＋濃いオレンジ文字）
   suggestItem:
-    "cursor-pointer truncate px-3 py-2 text-sm text-green-900 hover:bg-pink-100 hover:text-orange-800 aria-selected:bg-pink-100 aria-selected:text-orange-800",
+    "cursor-pointer truncate px-3 py-2 text-sm text-green-900 hover:bg-fuchsia-100 hover:text-orange-800 aria-selected:bg-fuchsia-100 aria-selected:text-orange-800",
   // 候補が無いときの案内文（グレー・中央寄せ）
   suggestEmpty: "px-3 pt-3 text-center text-sm text-gray-500",
   // 「自分で曲を投稿」ボタン（オレンジ。ホバー前は影つき・ホバー後は影なし）
@@ -274,7 +274,7 @@ export const UI_STYLES = {
   // 詳細画面の操作ボタン共通（白地・色枠・ホバーで背景色・文字白に反転。アイコンは文字色に追従）
   detailActionBase:
     "group inline-flex cursor-pointer items-center justify-center gap-1 rounded-lg border bg-white px-1 py-2 text-sm font-bold hover:text-white",
-  detailActionFavorite: "border-pink-700 text-pink-700 hover:bg-pink-700",
+  detailActionFavorite: "border-fuchsia-700 text-fuchsia-700 hover:bg-fuchsia-700",
   // 自分の投稿の編集・削除（一覧の mine と同じ深緑）
   detailActionOwner: "border-green-900 text-green-900 hover:bg-green-900",
   // Xシェア（詳細用）：グレー枠、ホバーでグレー背景に反転（ロゴは group-hover で白に差し替え）
