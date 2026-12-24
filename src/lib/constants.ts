@@ -2,8 +2,9 @@
 
 export const APP_NAME = "お耳が中毒番付";
 
-// アプリの公開URL（Xシェアの投稿詳細URLに使う）。モックは手元のURL。本実装で本番URLに差し替える
-export const SITE_URL = "http://localhost:3000";
+// アプリの公開URL（Xシェアの投稿詳細URLに使う）。Vercel では本番のドメインが自動で入る（PRごとの試し用URLでも、シェアするのは本番のURL）。手元では localhost
+const PRODUCTION_HOST = process.env.NEXT_PUBLIC_VERCEL_PROJECT_PRODUCTION_URL;
+export const SITE_URL = PRODUCTION_HOST ? `https://${PRODUCTION_HOST}` : "http://localhost:3000";
 
 export const CATEGORIES = [
   { id: "serotonin", emoji: "😌", label: "セロトニン" },
