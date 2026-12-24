@@ -43,7 +43,7 @@ export function PostForm() {
 
         <p
           className={cn(
-            "-my-2 text-center text-sm font-light text-foreground/75 md:my-0 md:flex md:flex-none md:items-center",
+            "-my-2 text-center text-sm font-normal text-foreground/75 md:my-0 md:flex md:flex-none md:items-center",
             (searchSectionLocked || urlSectionLocked) && "opacity-40",
           )}
         >

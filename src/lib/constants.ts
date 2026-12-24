@@ -29,13 +29,7 @@ export const LIMITS = {
 export type CategoryId = (typeof CATEGORIES)[number]["id"];
 export type OshiPointId = (typeof OSHI_POINTS)[number]["id"];
 
-export const APP_CATCHPHRASE = "なーんかリピートしちゃう曲を投稿・お気に入りしよう！";
-
-// キャッチコピーの下の、初めて来た人向けの2行（何のアプリか・タブの分け方）
-export const APP_INTRO = [
-  "耳から離れへん曲を投稿して、お気に入りの数で番付にするアプリだよ。",
-  `タブは、聞いたときに出る気分で分けてるよ（${CATEGORIES.map((c) => `${c.emoji}${c.label}`).join("・")}）。`,
-] as const;
+export const APP_CATCHPHRASE = "なーんかリピートしちゃう曲を投稿・シェアしよう！";
 
 export const FOOTER_NAV = [
   { id: "home", label: "ホーム", href: "/", needsLogin: false },

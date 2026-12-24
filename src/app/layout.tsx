@@ -8,10 +8,23 @@ import { SiteHeader } from "@/components/layout/site-header";
 import { APP_NAME } from "@/lib/constants";
 import { Toaster } from "sonner";
 import "./globals.css";
-import { Geist } from "next/font/google";
+import { M_PLUS_Rounded_1c, RocknRoll_One } from "next/font/google";
 import { cn } from "@/lib/utils";
 
-const geist = Geist({subsets:['latin'],variable:'--font-sans'});
+// 本文・ボタン・タブ・フッター：見出し（RocknRoll One）と丸みをそろえるため、角の丸いゴシックにする。
+// 可変フォントでないので、使っている太さ（normal〜extrabold）だけ読む。light はスマホで細すぎたので使わへん。semibold は近い 700 で出る
+const sans = M_PLUS_Rounded_1c({
+  subsets: ["latin"],
+  weight: ["400", "500", "700", "800"],
+  display: "swap",
+  variable: "--font-sans",
+});
+const display = RocknRoll_One({
+  subsets: ["latin"],
+  weight: "400",
+  display: "swap",
+  variable: "--font-display",
+});
 
 export const metadata: Metadata = {
   title: APP_NAME,
@@ -19,7 +32,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="ja" className={cn("h-full antialiased", "font-sans", geist.variable)}>
+    <html lang="ja" className={cn("h-full antialiased", "font-sans", sans.variable, display.variable)}>
       <body className="min-h-full flex flex-col pb-[calc(4.5rem+env(safe-area-inset-bottom))]">
         <MockAuthProvider>
           <PlayerProvider>

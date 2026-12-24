@@ -10,7 +10,7 @@ const SONG_ICON_BUTTON =
   "group inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-lg";
 const SONG_ICON_GREEN = `${SONG_ICON_BUTTON} text-green-900 hover:bg-green-900 hover:text-white`;
 const SONG_ICON_PINK = `${SONG_ICON_BUTTON} text-pink-500 hover:bg-pink-500 hover:text-white`;
-const PAGE_TITLE = "text-xl font-bold text-green-900";
+const PAGE_TITLE = "font-display text-xl text-green-900";
 const SELECT_BASE =
   "min-h-8 text-xs text-green-900 hover:bg-green-100 hover:text-green-900";
 
@@ -24,7 +24,7 @@ export const UI_STYLES = {
   searchInput:
     "h-8 w-full rounded-md border-pink-500 focus-visible:border-pink-500 focus-visible:ring-0 pl-2 text-green-900 font-bold shadow-none placeholder:text-xs placeholder:font-normal placeholder:text-gray-500",
   // 投稿フォームのボタン（入力欄の枠と同じオレンジ）。ホバー前は影つき＋少し薄い、ホバー後は影なし＋濃い
-  primaryButton: `${BUTTON_BASE} bg-orange-700 hover:bg-orange-800`,
+  primaryButton: `${BUTTON_BASE} bg-orange-700 hover:bg-orange-700/85`,
   // YouTube へ遷移するボタン（YouTube の赤＋白ロゴ＋外部リンクアイコン。素材は templates/assets/youtube-brand。余白もここに含む）
   youtubeButton: `${BUTTON_BASE} min-h-11 gap-0 bg-[#cc0000] pl-0 pr-2 hover:bg-[#a30000]`,
   // ヘッダーの検索ボタン（ピンク）。ホバーの動きは primaryButton と同じ
@@ -41,7 +41,7 @@ export const UI_STYLES = {
   searchButton: "h-auto min-h-8 self-stretch bg-clip-border px-3 py-0",
   // ヘッダー左のロゴ（ログイン後。ピンク、ホバーでオレンジ）
   headerLogo:
-    "flex shrink-0 flex-col items-center font-bold text-pink-700 drop-shadow-md hover:text-orange-700 hover:drop-shadow-none",
+    "flex shrink-0 flex-col items-center font-display text-pink-700 drop-shadow-md hover:text-orange-700 hover:drop-shadow-none",
   // ヘッダー右の「メニュー」（縦3点のオレンジのアイコン＋白い角丸のドロップダウン）
   headerMenuButton: "flex size-8 items-center justify-center text-orange-700 drop-shadow-md hover:drop-shadow-none",
   headerMenuList: "absolute right-0 top-full z-10 mt-6 w-[210px] rounded-xl bg-white p-2 shadow-lg",
@@ -98,7 +98,7 @@ export const UI_STYLES = {
   // チェックボックス本体
   checkbox: "size-4 accent-green-900",
   // 入力欄の横の補足文（オレンジの小さい文字）
-  hintText: "text-sm font-light text-orange-700",
+  hintText: "text-sm font-normal text-orange-700",
   // 投稿画面の「探す」ボタンの下の、1日の回数の添え書き
   // 一覧系の画面（ホーム・お気に入り・マイページ・投稿者）の本文の幅と余白
   pageMain: "mx-auto w-full max-w-3xl flex-1 space-y-6 px-4 py-6",
@@ -107,15 +107,18 @@ export const UI_STYLES = {
   // 中央寄せの見出し（お気に入り・マイページ・投稿者の画面）
   pageTitleCenter: `${PAGE_TITLE} text-center`,
   // ページの説明文（深緑の細字）
-  pageText: "text-sm font-light text-green-900",
   // 人気順／投稿一覧の切替UI（丸い枠・深緑）
-  viewToggle: "-mb-2 inline-flex self-end overflow-hidden rounded-full border-2 border-green-900 bg-white shadow-md",
+  viewToggle: "-mb-2 inline-flex self-end overflow-hidden rounded-full border-2 border-green-900 bg-white shadow-md transition-shadow hover:shadow-none",
   viewToggleButton:
     "px-4 py-1.5 text-sm font-bold text-green-900 transition-colors aria-pressed:bg-green-900 aria-pressed:text-white",
-  // 人気順にホバー／選択中のときの切替UI（お気に入りと同じピンク）
-  viewToggleHot: "-mb-2 inline-flex self-end overflow-hidden rounded-full border-2 border-pink-700 bg-white shadow-md",
+  // 人気順を選んでいるときの切替UI（お気に入りと同じピンク）
+  viewToggleHot: "-mb-2 inline-flex self-end overflow-hidden rounded-full border-2 border-pink-700 bg-white shadow-md transition-shadow hover:shadow-none",
   viewToggleButtonHot:
     "px-4 py-1.5 text-sm font-bold text-pink-700 transition-colors aria-pressed:bg-pink-700 aria-pressed:text-white",
+  // 投稿一覧のボタンに、選ばれてへん状態でホバーしたとき：そのボタンの地だけ投稿一覧の箱と同じクリーム色（amber-100）。文字色と全体のピンクはそのまま
+  viewTogglePostedHover: "hover:not-aria-pressed:bg-amber-100",
+  // 人気順のボタンに、選ばれてへん状態でホバーしたとき：そのボタンの地だけ薄いピンク（全体はピンクにしない）
+  viewTogglePopularHover: "hover:not-aria-pressed:bg-pink-100",
   // 部門タブの並び（箱の上の帯。横スクロールだけ。縦スクロールは出さない）
   tabList:
     "group-data-horizontal/tabs:h-auto w-full items-end justify-start gap-1 rounded-none bg-transparent p-0 pt-1",
@@ -136,7 +139,7 @@ export const UI_STYLES = {
     "absolute top-0 left-3 z-10 rounded-b-md bg-orange-700 px-2 text-xs font-bold leading-5 text-white",
   // 順位の数字（オレンジ）
   rankNumber:
-    "shrink-0 whitespace-nowrap text-center text-lg font-bold tabular-nums text-orange-700",
+    "shrink-0 whitespace-nowrap text-center font-display text-lg tabular-nums text-orange-700",
   // 順位とお気に入り数のまとまり（スマホは横並びでサムネの右、PC はサムネの左に 順位／ハート／票数 を縦並び）
   rankColumn:
     "order-1 flex shrink-0 items-center gap-2 max-sm:self-center sm:order-none sm:w-10 sm:flex-col sm:gap-0.5",
@@ -144,7 +147,7 @@ export const UI_STYLES = {
   tabCount:
     "ml-1 max-sm:ml-0 inline-flex min-w-5 items-center justify-center rounded-full bg-green-900 px-1.5 text-xs font-bold text-white group-data-active/count:bg-white group-data-active/count:text-green-900",
   // 曲名（深緑の太字）
-  songTitle: "line-clamp-2 font-bold break-words text-green-900",
+  songTitle: "line-clamp-2 font-display break-words text-green-900",
   // 投稿者名のリンク（アイコン＋名前。ふだんは影つき、ホバーで影を消して太字・クリーム色の背景）
   userLink:
     "inline-flex cursor-pointer items-center gap-1 rounded-full px-2 py-0.5 drop-shadow-md hover:bg-amber-100 hover:font-bold hover:no-underline hover:drop-shadow-none",
@@ -154,7 +157,7 @@ export const UI_STYLES = {
   // 推しポイントと投稿者の行（同じ行の左右。推しポイントが左端、投稿者名が右端）
   bylineRow: "flex flex-wrap items-center gap-2",
   oshiList: "flex flex-wrap justify-start gap-1",
-  byline: "flex items-center gap-1 text-xs font-light text-green-900",
+  byline: "flex items-center gap-1 text-xs font-normal text-green-900",
   // 投稿者のアイコン（丸・画像が無いときは頭文字）
   avatar:
     "flex size-5 shrink-0 items-center justify-center overflow-hidden rounded-full bg-orange-700 text-[10px] font-bold text-white",
@@ -200,7 +203,7 @@ export const UI_STYLES = {
   // 候補が無いときの案内文（グレー・中央寄せ）
   suggestEmpty: "px-3 pt-3 text-center text-sm text-gray-500",
   // 「自分で曲を投稿」ボタン（オレンジ。ホバー前は影つき・ホバー後は影なし）
-  newPostButton: `${BUTTON_BASE} mx-auto my-3 flex w-fit items-center rounded-lg bg-orange-700 px-4 py-2 text-sm font-semibold hover:bg-orange-800`,
+  newPostButton: `${BUTTON_BASE} mx-auto my-3 flex w-fit items-center rounded-lg bg-orange-700 px-4 py-2 text-sm font-semibold hover:bg-orange-700/85`,
   // 視聴モーダルの項目名（深緑の太字の小見出し）
   listenGroupTitle: "mb-2 text-sm font-bold text-green-900",
   // 再生中の小窓（画面右下に固定。薄いオレンジ地・白枠・影つき。文字とアイコンは深緑）
@@ -251,7 +254,7 @@ export const UI_STYLES = {
     "rounded-full bg-green-900 px-3 py-0.5 text-xs font-bold text-white",
   // 曲名のリンク（詳細画面へ）。ホバーで下線
   songTitleLink: "hover:underline",
-  detailTitle: "text-xl font-bold text-green-900",
+  detailTitle: "font-display text-xl text-green-900",
   // サムネイルを横いっぱい・16:9にする（thumbButton の上書き）
   thumbDetail: "order-none sm:w-full",
   detailByRow: "flex items-center justify-between",

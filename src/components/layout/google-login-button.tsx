@@ -22,7 +22,7 @@ export function GoogleLoginButton() {
   return (
     <Button variant="outline" onClick={login} aria-label={HEADER.loginLabel} className={UI_STYLES.googleLoginButton}>
       <GoogleIcon />
-      <span className="text-xs font-light">{HEADER.login}</span>
+      <span className="text-xs font-normal">{HEADER.login}</span>
     </Button>
   );
 }
