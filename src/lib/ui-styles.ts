@@ -279,6 +279,10 @@ export const UI_STYLES = {
   // サムネイルを横いっぱい・16:9にする（thumbButton の上書き）
   thumbDetail: "order-none sm:w-full",
   detailByRow: "flex items-center justify-between",
+  // お気に入りの数と、その右隣の X シェア（一覧のカードと同じ枠なしのアイコン）
+  detailCountRow: "flex shrink-0 items-center gap-1",
+  // お気に入りのボタンの行（横幅いっぱい。ボタンを出さないときは行ごと消す）
+  detailFavoriteRow: "grid empty:hidden",
   detailComment: "text-sm text-green-900",
   detailActions: "grid grid-cols-2 gap-2",
   // 詳細画面の操作ボタン共通（白地・色枠・ホバーで背景色・文字白に反転。アイコンは文字色に追従）
@@ -287,9 +291,6 @@ export const UI_STYLES = {
   detailActionFavorite: "border-fuchsia-700 text-fuchsia-700 hover:bg-fuchsia-700",
   // 自分の投稿の編集・削除（一覧の mine と同じ深緑）
   detailActionOwner: "border-green-900 text-green-900 hover:bg-green-900",
-  // Xシェア（詳細用）：グレー枠、ホバーでグレー背景に反転（ロゴは group-hover で白に差し替え）
-  xShareButtonDetail:
-    "group inline-flex cursor-pointer items-center justify-center rounded-lg border border-gray-500 bg-white px-1 py-2 hover:bg-gray-600",
   // 自分の投稿一覧から、マイページへ戻るリンク
   ownPageLink: "text-sm text-green-900 underline hover:no-underline",
   detailActionIcon: "size-4",

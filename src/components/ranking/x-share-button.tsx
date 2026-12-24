@@ -7,11 +7,9 @@ import { UI_STYLES } from "@/lib/ui-styles";
 export function XShareButton({
   href,
   label = X_SHARE_LABEL,
-  detail = false,
 }: {
   href: string; // シェア画面の URL（x-share.ts で作る）
   label?: string;
-  detail?: boolean; // 詳細画面用の見た目（グレー枠・横幅いっぱい）
 }) {
   return (
     <a
@@ -19,7 +17,7 @@ export function XShareButton({
       target="_blank"
       rel="noopener noreferrer"
       aria-label={label}
-      className={detail ? UI_STYLES.xShareButtonDetail : UI_STYLES.xShareButton}
+      className={UI_STYLES.xShareButton}
     >
       <Image
         src="/x-logo-black.png"
