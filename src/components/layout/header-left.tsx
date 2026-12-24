@@ -13,8 +13,8 @@ export function HeaderLeft() {
   if (!loggedIn) return <GoogleLoginButton />;
   return (
     <Link href="/" aria-label={APP_NAME} className={UI_STYLES.headerLogo}>
-      <Image src="/logo-illust.png" alt={APP_NAME} width={240} height={233} className={UI_STYLES.headerLogoImage} priority />
-      <span className="hidden text-xs md:inline">{APP_NAME}</span>
+      <Image src="/logo-illust.png" alt="" width={240} height={233} className={UI_STYLES.headerLogoImage} priority />
+      <span className={UI_STYLES.headerLogoText}>{APP_NAME}</span>
     </Link>
   );
 }

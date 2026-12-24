@@ -44,8 +44,9 @@ export const UI_STYLES = {
   // ヘッダー左のロゴ（ログイン後。紫、ホバーでオレンジ）
   headerLogo:
     "flex shrink-0 flex-col items-center font-display text-fuchsia-700 drop-shadow-md hover:text-orange-700 hover:drop-shadow-none",
-  // ヘッダー左のロゴ画像（イラストだけ。高さは前の絵文字と同じくらいの 36px）
-  headerLogoImage: "h-9 w-auto",
+  // ヘッダー左のロゴ画像（イラストだけ。あるある神経衰弱と同じ 32px）と、その下のアプリ名（スマホでも出す）
+  headerLogoImage: "h-8 w-auto",
+  headerLogoText: "whitespace-nowrap text-xs font-bold leading-4",
   // ヘッダー右の「メニュー」（縦3点のオレンジのアイコン＋白い角丸のドロップダウン）
   headerMenuButton: "flex size-8 items-center justify-center text-orange-700 drop-shadow-md hover:drop-shadow-none",
   headerMenuList: "absolute right-0 top-full z-10 mt-6 w-[210px] rounded-xl bg-white p-2 shadow-lg",
