@@ -12,5 +12,14 @@ export function StatusMessage({ children }: { children: ReactNode }) {
 }
 
 export function LoadingMessage() {
-  return <StatusMessage>{PAGE_DATA.loading}</StatusMessage>;
+  return (
+    <StatusMessage>
+      <p>{PAGE_DATA.loading}</p>
+      {/* 応答の後半が届かず待ち続けることがあるので、10秒たったら読み直せるようにする。
+          待っている間の fallback は React が動かさず onClick や useEffect が効かないので、リンクと CSS だけで出す */}
+      <a href="" className={`${UI_STYLES.newPostButton} loading-retry`}>
+        {PAGE_DATA.retry}
+      </a>
+    </StatusMessage>
+  );
 }
