@@ -104,6 +104,10 @@ Vercel の Node は `package.json` の `engines` で決まる（22系に固定�
 | `npm run db:generate` | `src/db/schema.ts` を変えたあと、テーブルを作る・変える SQL を `drizzle/` に作る（DB にはつながない） |
 | `npm run db:migrate` | `drizzle/` の SQL を、`DATABASE_URL` の DB に流す |
 
+- **`drizzle/` に SQL を足した PR は、マージの前に本番の DB へ流す。** main にマージするとすぐ公開され、テーブルや列が無いままだとその画面が落ちる（例：`search_usages` が無いと投稿画面が開けない）。順番は次のとおり。
+  1. PR のブランチを手元に出し、`DATABASE_URL` が本番の DB を指しているのを確かめる。
+  2. `npm run db:migrate` を流し、エラーなしで終わるのを確かめる（流し済みの SQL は飛ばされる）。
+  3. PR をマージする。
 - 環境変数の名前は `.env.example` にある。手元では `.env.local` を作って値を書く（git 管理外）。公開先は Vercel の環境変数に入れる。
 - `DATABASE_URL` やログインの環境変数が無くても `npm run check` は通る（DB への接続は、使うときまで作らない）。
 - `DATABASE_URL` が無いまま `npm run dev` で開くと、一覧の代わりに「データを読み込めなかったよ〜！」が出る。
