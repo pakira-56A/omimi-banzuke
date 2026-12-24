@@ -56,7 +56,8 @@ export function ProfileEditDialog({ profile }: { profile: Profile }) {
         return;
       }
       toast.success(PROFILE_EDIT.saved);
-      setOpen(false);
+      // 閉じるのを、見出しの描き直しとそろえる（先に閉じると、描き直しが終わるまで歯車を押しても開かない）
+      startSaving(() => setOpen(false));
     });
   }
 
