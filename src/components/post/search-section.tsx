@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState, useTransition } from "react";
+import { useState } from "react";
 import { toast } from "sonner";
 import { searchVideosAction } from "@/app/post/actions";
 import { CandidateList } from "@/components/post/candidate-list";
@@ -55,19 +55,20 @@ export function SearchSection({
   locked,
 }: Props) {
   const [latest, setLatest] = useState<SearchResult | null>(null);
-  const [searching, startSearch] = useTransition();
+  // useTransition の中でサーバーの返事を待つと、待っている間はリンクを押しても画面が移らない。待つのは外でして、印だけ持つ
+  const [searching, setSearching] = useState(false);
   const result = shownResult(latest, searching);
   const candidates = result?.status === "found" ? result.candidates : [];
 
-  const search = () => {
+  const search = async () => {
     onSelectedIdChange(null);
-    startSearch(async () => {
-      const next: SearchResult = await orFailure(searchVideosAction(keyword));
-      setLatest(next);
-      if (next.status === "usedUp") onRemainingChange(0);
-      if ("remaining" in next && next.remaining !== undefined) onRemainingChange(next.remaining);
-      if (next.status === "error") toast.error(next.message);
-    });
+    setSearching(true);
+    const next: SearchResult = await orFailure(searchVideosAction(keyword));
+    setSearching(false);
+    setLatest(next);
+    if (next.status === "usedUp") onRemainingChange(0);
+    if ("remaining" in next && next.remaining !== undefined) onRemainingChange(next.remaining);
+    if (next.status === "error") toast.error(next.message);
   };
 
   return (
