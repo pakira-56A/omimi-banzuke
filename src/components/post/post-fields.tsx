@@ -30,7 +30,7 @@ function RequiredField({ label, missing, children }: { label: string; missing: b
   );
 }
 
-// 部門・推しポイント・推し文の入力欄（投稿画面と編集画面で共通）
+// 部門・中毒ポイント・推し文の入力欄（投稿画面と編集画面で共通）
 export function PostFields({ category, onCategoryChange, oshiPoints, onOshiPointsChange, comment, onCommentChange }: Props) {
   return (
     <section className={UI_STYLES.sectionBox}>

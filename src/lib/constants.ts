@@ -1,4 +1,4 @@
-// 部門名・推しポイント・上限値は、ここだけに書く（仕様の正本は docs/design.md）。
+// 部門名・中毒ポイント・上限値は、ここだけに書く（仕様の正本は docs/design.md）。
 
 export const APP_NAME = "お耳が中毒番付";
 
@@ -86,24 +86,26 @@ export const SEARCH_NEW_POST_LABEL = "自分で曲を投稿";
 export const LISTEN = {
   buttonLabel: "絞り込んで再生する",
   title: "再生する曲を絞り込む",
-  description: "未選択なら全曲が対象",
   categoryLabel: "何を出したい？",
-  oshiLabel: "推しポイント",
+  oshiLabel: "中毒ポイント",
   targetLabel: "対象",
   orderLabel: "再生順",
   excludeLabel: "除外するなら",
-  excludeMine: "自分が投稿した曲",
-  excludeFavorites: "お気に入りにした曲",
+  excludeFavorites: "お気に入り",
+  excludeMine: "自分の投稿",
   submitLabel: "を再生",
-  targets: [
-    { id: "all", label: "全投稿曲" },
-    { id: "top5", label: "人気順TOP5" },
-  ],
   orders: [
     { id: "shuffle", label: "シャッフル" },
-    { id: "posted", label: "投稿順" },
+    { id: "popular", label: "人気順" },
     { id: "newest", label: "新着順" },
   ],
+  targets: [
+    { id: "all", label: "全投稿" },
+    { id: "favorites", label: "お気に入り" },
+    { id: "mine", label: "自分の投稿" },
+  ],
+  // 投稿者のページで開いたときだけ足す対象（「<投稿者の名前>の投稿」）
+  userTarget: { id: "user", label: (name: string) => `${name}の投稿` },
 } as const;
 
 // ホームの表示切り替え（人気順 / 投稿一覧）。投稿一覧のラベルは画面（ホーム=ranking・マイページ=mine・投稿者ページ=user）で変える
@@ -115,8 +117,8 @@ export type HomeViewVariant = keyof (typeof HOME_VIEWS)[number]["label"];
 export type HomeViewId = (typeof HOME_VIEWS)[number]["id"];
 export const HOME_VIEW_LABEL = "表示の切り替え";
 
-export type ListenTargetId = (typeof LISTEN.targets)[number]["id"];
 export type ListenOrderId = (typeof LISTEN.orders)[number]["id"];
+export type ListenTargetId = (typeof LISTEN.targets)[number]["id"] | typeof LISTEN.userTarget.id;
 
 // ログイン機能ができるまでの、モックのログインユーザー名
 export const MOCK_LOGIN_USER = "こたつ番長";
@@ -193,7 +195,7 @@ export const MOCK_SONG_SECONDS = 200;
 
 // 投稿詳細画面の文言
 export const SONG_DETAIL = {
-  oshiPointsLabel: "推しポイント",
+  oshiPointsLabel: "中毒ポイント",
   by: "by",
   favorite: "お気に入り",
   favoriteLabel: "お気に入りに追加",
@@ -229,8 +231,8 @@ export const POST_EDIT = {
 // 一覧（ランキング）の文言
 export const RANKING_TEXT = {
   rankSuffix: "位",
-  oshiListLabel: "推しポイント",
-  oshiFilterLabel: "推しポイントで絞り込む",
+  oshiListLabel: "中毒ポイント",
+  oshiFilterLabel: "中毒ポイントで絞り込む",
   empty: "当てはまる曲はまだないで",
   postFirst: "曲を投稿する",
 } as const;

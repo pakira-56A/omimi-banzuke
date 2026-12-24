@@ -7,13 +7,21 @@ import { RankingList } from "@/components/ranking/ranking-list";
 import { ViewToggle } from "@/components/ranking/view-toggle";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { UI_STYLES } from "@/lib/ui-styles";
-import { CATEGORIES, RANKING_TEXT, type CategoryId, type HomeViewId, type OshiPointId } from "@/lib/constants";
+import { CATEGORIES, LISTEN, MOCK_LOGIN_USER, RANKING_TEXT, type CategoryId, type HomeViewId, type ListenTargetId, type OshiPointId } from "@/lib/constants";
 import { rankSongs, sortByNewest } from "@/lib/ranking";
 import type { RowVariant, Song } from "@/lib/songs";
 
-export function RankingBoard({ songs, variant = "ranking", actions }: { songs: Song[]; variant?: RowVariant; actions?: ReactNode }) {
+// 絞り込みモーダルを開いたときの「対象」の初期値（画面ごと。無い画面は全投稿。投稿者のページは「<名前>の投稿」）
+const LISTEN_TARGET_BY_VARIANT: Partial<Record<RowVariant, ListenTargetId>> = { favorites: "favorites", mine: "mine" };
+
+// listenSongs は、絞り込みモーダルが絞り込む元の曲（全投稿）。渡さなければ、この画面の一覧（songs）を元にする
+// userName は、投稿者のページの投稿者の名前。渡すと、モーダルの対象に「<名前>の投稿」が出て、開いたときに選ばれる
+export function RankingBoard({ songs, listenSongs = songs, userName, variant = "ranking", actions }: { songs: Song[]; listenSongs?: Song[]; userName?: string; variant?: RowVariant; actions?: ReactNode }) {
   const [oshiPoints, setOshiPoints] = useState<OshiPointId[]>([]);
   const [view, setView] = useState<HomeViewId>("posted");
+  const [tab, setTab] = useState<CategoryId>(CATEGORIES[0].id);
+  // 部門のタブを1回でも切り替えたか（切り替えるまでは、絞り込みモーダルの部門を未選択＝すべてにする）
+  const [tabChanged, setTabChanged] = useState(false);
   const hasToggle = variant === "ranking" || variant === "mine" || variant === "user";
   const listHot = hasToggle && view === "popular";
   const listFor = (categoryId: CategoryId) => {
@@ -21,10 +29,28 @@ export function RankingBoard({ songs, variant = "ranking", actions }: { songs: S
     return hasToggle && view === "posted" ? sortByNewest(ranked) : ranked;
   };
 
+  // 自分のページを /users/<自分のID> で開いたときは、「<名前>の投稿」を出さず「自分の投稿」を選んでおく（同じ曲の選択肢を2つ並べない）
+  const isOwnUserPage = userName === MOCK_LOGIN_USER;
+  const listenUserName = isOwnUserPage ? undefined : userName;
+
   return (
-    <Tabs defaultValue={CATEGORIES[0].id} className="gap-4">
+    <Tabs
+      value={tab}
+      onValueChange={(value: CategoryId) => {
+        setTab(value);
+        setTabChanged(true);
+      }}
+      className="gap-4"
+    >
       <div className={UI_STYLES.listenTriggerRow}>
-        <ListenDialog songs={songs} />
+        <ListenDialog
+          songs={listenSongs}
+          categories={tabChanged ? [tab] : []}
+          oshiPoints={oshiPoints}
+          order={hasToggle ? (view === "popular" ? "popular" : "newest") : undefined}
+          target={listenUserName ? LISTEN.userTarget.id : isOwnUserPage ? "mine" : (LISTEN_TARGET_BY_VARIANT[variant] ?? "all")}
+          userName={listenUserName}
+        />
         {actions}
       </div>
 
@@ -43,7 +69,7 @@ export function RankingBoard({ songs, variant = "ranking", actions }: { songs: S
 
       {CATEGORIES.map((category) => (
         <TabsContent key={category.id} value={category.id} className={listHot ? UI_STYLES.recordBoxHot : UI_STYLES.recordBox}>
-          <div className="mb-3">
+          <div className={UI_STYLES.oshiFilterBox}>
             <p className={UI_STYLES.listenGroupTitle}>{RANKING_TEXT.oshiFilterLabel}</p>
             <OshiFilter value={oshiPoints} onChange={setOshiPoints} />
           </div>

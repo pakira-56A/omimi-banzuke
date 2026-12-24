@@ -9,8 +9,8 @@ import type { Song } from "@/lib/songs";
 import { buildUserShareUrl } from "@/lib/x-share";
 import { UI_STYLES } from "@/lib/ui-styles";
 
-// マイページ本体。見出しはカレントユーザー名。プロフィールの編集結果は画面の state だけ（永続化なし）
-export function MyPageView({ songs }: { songs: Song[] }) {
+// マイページ本体。allSongs は、絞り込みモーダルが絞り込む元の全投稿。見出しはカレントユーザー名。プロフィールの編集結果は画面の state だけ（永続化なし）
+export function MyPageView({ songs, allSongs }: { songs: Song[]; allSongs: Song[] }) {
   const [profile, setProfile] = useState<Profile>({ name: MOCK_LOGIN_USER, iconUrl: null });
   return (
     <>
@@ -24,7 +24,7 @@ export function MyPageView({ songs }: { songs: Song[] }) {
           <ProfileEditDialog profile={profile} onSave={setProfile} />
         </div>
       </div>
-      <RankingBoard songs={songs} variant="mine" />
+      <RankingBoard songs={songs} listenSongs={allSongs} variant="mine" />
     </>
   );
 }

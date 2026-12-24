@@ -9,34 +9,68 @@ import { usePlayer } from "@/components/player/player-provider";
 import { ListenGroup, RadioGroup } from "@/components/ranking/listen-options";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
-import { CATEGORIES, LISTEN, MOCK_LOGIN_USER, MOCK_SONG_SECONDS, OSHI_POINTS, type ListenOrderId, type ListenTargetId } from "@/lib/constants";
+import { CATEGORIES, LISTEN, MOCK_SONG_SECONDS, OSHI_POINTS, type CategoryId, type ListenOrderId, type ListenTargetId, type OshiPointId } from "@/lib/constants";
 import { DEFAULT_LISTEN_FILTER, pickListenSongs, type ListenFilter } from "@/lib/listen-filter";
 import type { Song } from "@/lib/songs";
 import { UI_STYLES } from "@/lib/ui-styles";
 import { formatDuration } from "@/lib/utils";
 
-export function ListenDialog({ songs }: { songs: Song[] }) {
+// categories・oshiPoints は、開いた画面で今選んでいる部門と中毒ポイント（空なら未選択＝すべて）。
+// order は、切替UIで選んでいる並び（人気順／新着順）。切替UIが無い画面では渡さない（前に選んだ再生順のまま）
+// target は、開いた画面に合わせた対象の初期値（お気に入りの画面なら「お気に入り」、マイページなら「自分の投稿」）。
+// songs は絞り込む元の曲。モーダルの中身はどの画面でも同じなので、画面の一覧でなく全投稿を受け取る
+// userName は、投稿者のページで開いたときだけ渡す投稿者の名前。渡すと、対象に「<名前>の投稿」を足す
+export function ListenDialog({ songs, categories, oshiPoints, order, target, userName }: {
+  songs: Song[];
+  categories: CategoryId[];
+  oshiPoints: OshiPointId[];
+  order?: ListenOrderId;
+  target: ListenTargetId;
+  userName?: string;
+}) {
   const [open, setOpen] = useState(false);
   const [filter, setFilter] = useState<ListenFilter>(DEFAULT_LISTEN_FILTER);
   const { start } = usePlayer();
 
-  // 画面描画中は乱数を使えんので、曲数は投稿順で数える（順番で数は変わらん）
-  const count = pickListenSongs(songs, { ...filter, order: "posted" }, MOCK_LOGIN_USER).length;
+  // 画面描画中は乱数を使えんので、曲数は新着順で数える（順番で数は変わらん）
+  const count = pickListenSongs(songs, { ...filter, order: "newest" }, userName).length;
+  const targetOptions = userName ? [...LISTEN.targets, { id: LISTEN.userTarget.id, label: LISTEN.userTarget.label(userName) }] : LISTEN.targets;
   const update = (patch: Partial<ListenFilter>) => setFilter((prev) => ({ ...prev, ...patch }));
+
+  // 対象と同じものを除外すると0曲になるので、対象を決めたら、ぶつかる除外を外す
+  // （対象「お気に入り」と除外「お気に入り」、対象「自分の投稿」と除外「自分の投稿」）
+  function targetPatch(next: ListenTargetId): Partial<ListenFilter> {
+    return { target: next, ...(next === "favorites" ? { excludeFavorites: false } : {}), ...(next === "mine" ? { excludeMine: false } : {}) };
+  }
+
+  // 開くたびに、部門・中毒ポイント・対象・再生順を画面の今の状態で入れ直す（除外は、対象とぶつからなければ前のまま。画面側は変えない）
+  function handleOpenChange(next: boolean) {
+    if (next) update({ categories, oshiPoints, ...(order ? { order } : {}), ...targetPatch(target) });
+    setOpen(next);
+  }
+
+  // 除外を入れたとき、同じものが対象になっていたら対象を全投稿に戻す
+  function handleExcludeMineChange(excludeMine: boolean) {
+    update(excludeMine && filter.target === "mine" ? { excludeMine, target: "all" } : { excludeMine });
+  }
+
+  function handleExcludeFavoritesChange(excludeFavorites: boolean) {
+    update(excludeFavorites && filter.target === "favorites" ? { excludeFavorites, target: "all" } : { excludeFavorites });
+  }
 
   function handlePlay() {
     // 絞り込んだ曲を、選んだ再生順で小窓のプレイヤーに渡して再生を始める
-    start(pickListenSongs(songs, filter, MOCK_LOGIN_USER));
+    start(pickListenSongs(songs, filter, userName));
     setOpen(false);
   }
 
   return (
-      <Dialog open={open} onOpenChange={setOpen}>
+      <Dialog open={open} onOpenChange={handleOpenChange}>
         <DialogTrigger render={<Button className={`${UI_STYLES.primaryButton} ${UI_STYLES.listenTrigger}`} />}>
           <Play aria-hidden fill="currentColor" /> {LISTEN.buttonLabel}
         </DialogTrigger>
         <DialogContent>
-          <ModalHeader title={LISTEN.title} description={LISTEN.description} />
+          <ModalHeader title={LISTEN.title} />
 
           <ListenGroup title={LISTEN.categoryLabel}>
             <MultiToggleGroup
@@ -60,16 +94,16 @@ export function ListenDialog({ songs }: { songs: Song[] }) {
           </ListenGroup>
 
           <ListenGroup title={LISTEN.targetLabel}>
-            <RadioGroup<ListenTargetId> name="listen-target" options={LISTEN.targets} value={filter.target} onChange={(target) => update({ target })} />
+            <RadioGroup<ListenTargetId> name="listen-target" options={targetOptions} value={filter.target} onChange={(next) => update(targetPatch(next))} />
           </ListenGroup>
 
           <ListenGroup title={LISTEN.excludeLabel}>
             <div className="flex flex-wrap gap-2">
-              <ChoiceOption type="checkbox" checked={filter.excludeMine} onChange={(excludeMine) => update({ excludeMine })}>
-                {LISTEN.excludeMine}
-              </ChoiceOption>
-              <ChoiceOption type="checkbox" checked={filter.excludeFavorites} onChange={(excludeFavorites) => update({ excludeFavorites })}>
+              <ChoiceOption type="checkbox" checked={filter.excludeFavorites} onChange={handleExcludeFavoritesChange}>
                 {LISTEN.excludeFavorites}
+              </ChoiceOption>
+              <ChoiceOption type="checkbox" checked={filter.excludeMine} onChange={handleExcludeMineChange}>
+                {LISTEN.excludeMine}
               </ChoiceOption>
             </div>
           </ListenGroup>

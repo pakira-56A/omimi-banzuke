@@ -18,8 +18,10 @@ export const UI_STYLES = {
   // Google ログインのボタン（白い丸ボタン・影つき・ホバーでオレンジ枠）
   googleLoginButton:
     "h-8 gap-1 rounded-full border border-input bg-white px-3 font-semibold text-gray-500 drop-shadow-md hover:border-orange-700 hover:bg-white hover:drop-shadow-none",
-  // 検索フォーム全体（あるある神経衰弱と同じく横長にせず、入力欄＋ボタンで 11rem 程度。ヘッダー内では中央寄せ）
-  searchRoot: "relative flex w-44 min-w-0 gap-0.5",
+  // ヘッダーの帯（上に固定。あるある神経衰弱と同じく、下は境界線でなく影）
+  headerBar: "sticky top-0 z-40 bg-background shadow-md",
+  // 検索フォーム全体（入力欄＋ボタン。スマホは 11rem、PC は 18rem に広げる。ヘッダー内では中央寄せ）
+  searchRoot: "relative flex w-44 min-w-0 gap-0.5 sm:w-72",
   // 検索フォームの入力欄（紫の枠・深緑の太字。選択中の輪は globals.css の共通の輪）
   searchInput:
     "h-8 w-full rounded-md bg-white border-fuchsia-500 focus-visible:border-fuchsia-500 focus-visible:ring-0 pl-2 text-green-900 font-bold shadow-none placeholder:text-xs placeholder:font-normal placeholder:text-gray-500",
@@ -80,7 +82,7 @@ export const UI_STYLES = {
   requiredMark: "ml-1 text-xs font-bold text-destructive",
   // 部門ボタン（選択式のボタン。選択済みは深緑背景・太字白文字）
   selectButton: `${SELECT_BASE} px-2 py-1 sm:px-4 aria-pressed:bg-green-900 aria-pressed:font-bold aria-pressed:text-white aria-pressed:hover:bg-green-700 aria-pressed:hover:text-white`,
-  // 絞り込み用の推しポイントボタン（上下の余白を縮める）
+  // 絞り込み用の中毒ポイントボタン（上下の余白を縮める）
   selectButtonCompact: `${SELECT_BASE} bg-white font-bold shadow-md px-2 py-1 sm:px-4 aria-pressed:bg-green-900 aria-pressed:font-bold aria-pressed:text-white aria-pressed:hover:bg-green-700 aria-pressed:hover:text-white`,
   // 「絞り込んで再生する」ボタンの行（中央寄せ）とボタン（スマホもPCも大きめ）
   listenTriggerRow: "flex flex-wrap items-center justify-center gap-2",
@@ -98,7 +100,7 @@ export const UI_STYLES = {
   // 削除確認モーダルの「元に戻せないよ」（赤・白地で 4.5:1 以上）と、削除ボタン（赤地に白文字。red-600 で 4.76、ホバーの red-700 で 6.42）
   deleteWarning: "text-sm font-normal text-red-700",
   dangerButton: `${BUTTON_BASE} bg-red-600 hover:bg-red-700`,
-  // 推しポイントのチェックボックス（選択済みは部門ボタンと同じ見た目）
+  // 中毒ポイントのチェックボックス（選択済みは部門ボタンと同じ見た目）
   selectCheckbox: `flex cursor-pointer items-center gap-1 rounded-lg border px-2 py-1 sm:gap-2 sm:px-3 ${SELECT_BASE} has-[:not(:checked)]:hover:bg-green-100 has-[:checked]:bg-green-900 has-[:checked]:hover:bg-green-700 has-[:checked]:font-bold has-[:checked]:text-white`,
   // チェックボックス本体
   checkbox: "size-4 accent-green-900",
@@ -162,7 +164,7 @@ export const UI_STYLES = {
   // カード最下段（左に投稿者、右にボタン群。全画面共通・重ならない）
   songFooter: "flex items-center justify-between gap-2",
   songActions: "ml-auto flex shrink-0 items-center gap-2",
-  // 推しポイントと投稿者の行（同じ行の左右。推しポイントが左端、投稿者名が右端）
+  // 中毒ポイントと投稿者の行（同じ行の左右。中毒ポイントが左端、投稿者名が右端）
   bylineRow: "flex flex-wrap items-center gap-2",
   oshiList: "flex flex-wrap justify-start gap-1",
   byline: "flex items-center gap-1 text-xs font-normal text-green-900",
@@ -197,14 +199,14 @@ export const UI_STYLES = {
   // 虫眼鏡ボタンだけ、吹き出しをボタンの下に出す
   iconTooltipBelow:
     "pointer-events-none fixed z-[9999] -translate-x-1/2 mt-2.5 whitespace-nowrap rounded-md bg-gray-600 px-2 py-1 text-xs font-bold text-white after:-top-1 after:absolute after:left-1/2 after:size-2 after:-translate-x-1/2 after:rotate-45 after:bg-gray-600 after:content-['']",
-  // 推しポイントの表示（「#推しポイント」・背景なし）
+  // 中毒ポイントの表示（「#中毒ポイント」・背景なし）
   oshiTag: "text-xs font-medium text-green-900",
   // 副ボタン（白地・オレンジ枠）
   secondaryButton:
     "cursor-pointer border-orange-600 bg-white text-orange-700 shadow-md hover:bg-orange-50 hover:text-orange-700 hover:shadow-none",
-  // ヘッダー検索の候補リスト（白・角丸・影つき。入力欄の下に重ねる）
+  // ヘッダー検索の候補リスト（白・角丸・影つき。入力欄の下に重ねる。スマホはヘッダーのすぐ下に、画面の左右いっぱい（余白 0.5rem）で出す。PC は検索フォームの中央にそろえて 32rem まで広げ、画面からはみ出さない）
   suggestList:
-    "absolute left-0 right-0 top-full z-50 mt-1 max-h-72 overflow-y-auto rounded-lg border border-fuchsia-200 bg-white py-1 shadow-lg",
+    "fixed inset-x-2 top-14 z-50 mt-1 max-h-72 overflow-y-auto rounded-lg border border-fuchsia-200 bg-white py-1 shadow-lg sm:absolute sm:left-1/2 sm:right-auto sm:top-full sm:w-[32rem] sm:max-w-[calc(100vw-2rem)] sm:-translate-x-1/2",
   // 候補の1行（深緑・1行省略。ホバー／キーボード選択は薄い紫背景＋濃いオレンジ文字）
   suggestItem:
     "cursor-pointer truncate px-3 py-2 text-sm text-green-900 hover:bg-fuchsia-100 hover:text-orange-800 aria-selected:bg-fuchsia-100 aria-selected:text-orange-800",
@@ -214,6 +216,8 @@ export const UI_STYLES = {
   newPostButton: `${BUTTON_BASE} mx-auto my-3 flex w-fit items-center rounded-lg bg-orange-700 px-4 py-2 text-sm font-semibold hover:bg-orange-100 hover:text-orange-700`,
   // 視聴モーダルの項目名（深緑の太字の小見出し）
   listenGroupTitle: "mb-2 text-sm font-bold text-green-900",
+  // 一覧の上の「中毒ポイントで絞り込む」。見出しと選択肢を中央にそろえる
+  oshiFilterBox: "mb-3 flex flex-col items-center",
   // 再生中の小窓（スマホ・PC とも、フッターのすぐ上に横長で固定。薄いオレンジ地・上端に白枠。文字とアイコンは深緑）
   miniPlayer:
     "fixed inset-x-0 bottom-[calc(4rem+1px+env(safe-area-inset-bottom))] z-50 rounded-t-xl border-t-4 border-white bg-orange-300 p-3",
@@ -277,6 +281,10 @@ export const UI_STYLES = {
   // サムネイルを横いっぱい・16:9にする（thumbButton の上書き）
   thumbDetail: "order-none sm:w-full",
   detailByRow: "flex items-center justify-between",
+  // お気に入りの数と、その右隣の X シェア（一覧のカードと同じ枠なしのアイコン）
+  detailCountRow: "flex shrink-0 items-center gap-1",
+  // お気に入りのボタンの行（横幅いっぱい。ボタンを出さないときは行ごと消す）
+  detailFavoriteRow: "grid empty:hidden",
   detailComment: "text-sm text-green-900",
   detailActions: "grid grid-cols-2 gap-2",
   // 詳細画面の操作ボタン共通（白地・色枠・ホバーで背景色・文字白に反転。アイコンは文字色に追従）
@@ -285,9 +293,6 @@ export const UI_STYLES = {
   detailActionFavorite: "border-fuchsia-700 text-fuchsia-700 hover:bg-fuchsia-700",
   // 自分の投稿の編集・削除（一覧の mine と同じ深緑）
   detailActionOwner: "border-green-900 text-green-900 hover:bg-green-900",
-  // Xシェア（詳細用）：グレー枠、ホバーでグレー背景に反転（ロゴは group-hover で白に差し替え）
-  xShareButtonDetail:
-    "group inline-flex cursor-pointer items-center justify-center rounded-lg border border-gray-500 bg-white px-1 py-2 hover:bg-gray-600",
   // 自分の投稿一覧から、マイページへ戻るリンク
   ownPageLink: "text-sm text-green-900 underline hover:no-underline",
   detailActionIcon: "size-4",

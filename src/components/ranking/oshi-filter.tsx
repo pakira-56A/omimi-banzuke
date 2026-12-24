@@ -16,6 +16,7 @@ export function OshiFilter({ value, onChange, label = RANKING_TEXT.oshiFilterLab
       value={value}
       onChange={onChange}
       itemClassName={UI_STYLES.selectButtonCompact}
+      centered
     />
   );
 }
