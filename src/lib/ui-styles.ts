@@ -115,8 +115,8 @@ export const UI_STYLES = {
   viewToggleHot: "-mb-2 inline-flex self-end overflow-hidden rounded-full border-2 border-pink-700 bg-white shadow-md transition-shadow hover:shadow-none",
   viewToggleButtonHot:
     "px-4 py-1.5 text-sm font-bold text-pink-700 transition-colors aria-pressed:bg-pink-700 aria-pressed:text-white",
-  // 投稿一覧のボタンに、選ばれてへん状態でホバーしたとき：投稿一覧の色を少し明るくした地に白文字
-  viewTogglePostedHover: "hover:not-aria-pressed:bg-green-900/85 hover:not-aria-pressed:text-white",
+  // 投稿一覧のボタンに、選ばれてへん状態でホバーしたとき：投稿一覧の箱と同じクリーム色（amber-100）の地に深緑の文字
+  viewTogglePostedHover: "hover:not-aria-pressed:bg-amber-100 hover:not-aria-pressed:text-green-900",
   // 部門タブの並び（箱の上の帯。横スクロールだけ。縦スクロールは出さない）
   tabList:
     "group-data-horizontal/tabs:h-auto w-full items-end justify-start gap-1 rounded-none bg-transparent p-0 pt-1",
