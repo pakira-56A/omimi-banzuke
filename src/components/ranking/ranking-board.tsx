@@ -2,7 +2,6 @@
 
 import { useState, type ReactNode } from "react";
 import { ListenDialog, type ListenPoster } from "@/components/ranking/listen-dialog";
-import { useLoginState } from "@/components/layout/login-state";
 import { OshiFilter } from "@/components/ranking/oshi-filter";
 import { RankingList } from "@/components/ranking/ranking-list";
 import { ViewToggle } from "@/components/ranking/view-toggle";
@@ -17,7 +16,8 @@ const LISTEN_TARGET_BY_VARIANT: Partial<Record<RowVariant, ListenTargetId>> = { 
 
 // listenSongs は、絞り込みモーダルが絞り込む元の曲（全投稿）。渡さなければ、この画面の一覧（songs）を元にする
 // poster は、投稿者のページの投稿者。渡すと、モーダルの対象に「<名前>の投稿」が出て、開いたときに選ばれる
-export function RankingBoard({ songs, listenSongs = songs, poster, variant = "ranking", actions }: { songs: Song[]; listenSongs?: Song[]; poster?: ListenPoster; variant?: RowVariant; actions?: ReactNode }) {
+// isOwnUserPage は、投稿者のページを本人が開いているか。モーダルを開いている間に変わらないように、サーバーで決めて渡す
+export function RankingBoard({ songs, listenSongs = songs, poster, isOwnUserPage = false, variant = "ranking", actions }: { songs: Song[]; listenSongs?: Song[]; poster?: ListenPoster; isOwnUserPage?: boolean; variant?: RowVariant; actions?: ReactNode }) {
   const [oshiPoints, setOshiPoints] = useState<OshiPointId[]>([]);
   const [view, setView] = useState<HomeViewId>("posted");
   const [tab, setTab] = useState<CategoryId>(CATEGORIES[0].id);
@@ -31,8 +31,6 @@ export function RankingBoard({ songs, listenSongs = songs, poster, variant = "ra
   };
 
   // 自分のページを /users/<自分のID> で開いたときは、「<名前>の投稿」を出さず「自分の投稿」を選んでおく（同じ曲の選択肢を2つ並べない）
-  const { userId } = useLoginState();
-  const isOwnUserPage = poster !== undefined && poster.id === userId;
   const listenPoster = isOwnUserPage ? undefined : poster;
 
   return (

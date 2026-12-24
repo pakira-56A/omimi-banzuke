@@ -10,7 +10,7 @@ import { selectUserProfile } from "@/db/users";
 // どれもアクセスのたびに取る。ビルド中は connection() で止まるので、DATABASE_URL が無くてもビルドは通る
 
 // ログイン中の本人の users.id（未ログインなら null）
-const getViewerId = cache(async () => {
+export const getViewerId = cache(async () => {
   await connection();
   return (await auth())?.user?.id ?? null;
 });

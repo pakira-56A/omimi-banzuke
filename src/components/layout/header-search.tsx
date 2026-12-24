@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState, useTransition } from "react";
 import { SearchIcon } from "lucide-react";
 import { NewPostLink } from "@/components/post/new-post-link";
 import { Button } from "@/components/ui/button";
@@ -25,6 +25,7 @@ export function HeaderSearch({ titles }: { titles: Promise<Suggestion[] | null> 
   const rootRef = useRef<HTMLDivElement>(null);
   const listId = useId();
   const router = useRouter();
+  const [retrying, startRetry] = useTransition();
 
   const key = normalizeForSearch(value);
   const hits = key && songs
@@ -133,8 +134,16 @@ export function HeaderSearch({ titles }: { titles: Promise<Suggestion[] | null> 
                 </li>
               ))}
             </ul>
+          ) : songs === null && !retrying ? (
+            <div id={listId} className={UI_STYLES.suggestStatus}>
+              <p>{PAGE_DATA.errorTitle}</p>
+              {/* ヘッダーは画面を移っても取り直されないので、ここから取り直せるようにする */}
+              <Button type="button" className={UI_STYLES.newPostButton} onClick={() => startRetry(() => router.refresh())}>
+                {PAGE_DATA.retry}
+              </Button>
+            </div>
           ) : !songs ? (
-            <p id={listId} className={UI_STYLES.suggestStatus}>{songs === null ? PAGE_DATA.errorTitle : PAGE_DATA.loading}</p>
+            <p id={listId} className={UI_STYLES.suggestStatus}>{PAGE_DATA.loading}</p>
           ) : (
             <div id={listId}>
               <p className={UI_STYLES.suggestEmpty}>{SEARCH_EMPTY_MESSAGE}</p>

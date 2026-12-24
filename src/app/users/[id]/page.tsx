@@ -4,7 +4,7 @@ import { Suspense } from "react";
 import { LoadingMessage } from "@/components/common/status-message";
 import { OwnPageLink } from "@/components/ranking/own-page-link";
 import { RankingBoard } from "@/components/ranking/ranking-board";
-import { getSongs, getUserProfile } from "@/lib/page-data";
+import { getSongs, getUserProfile, getViewerId } from "@/lib/page-data";
 import { songsPostedBy } from "@/lib/ranking";
 import { UI_STYLES } from "@/lib/ui-styles";
 
@@ -28,12 +28,12 @@ export default function UserPostsPage({ params }: Props) {
 async function UserPosts({ params }: Pick<Props, "params">) {
   const user = await getUserProfile((await params).id);
   if (!user) notFound();
-  const songs = await getSongs();
+  const [songs, viewerId] = await Promise.all([getSongs(), getViewerId()]);
   return (
     <>
       <h1 className={UI_STYLES.pageTitleCenter}>{user.name}の投稿</h1>
       <OwnPageLink userId={user.id} />
-      <RankingBoard songs={songsPostedBy(songs, user.id)} listenSongs={songs} poster={{ id: user.id, name: user.name }} variant="user" />
+      <RankingBoard songs={songsPostedBy(songs, user.id)} listenSongs={songs} poster={{ id: user.id, name: user.name }} isOwnUserPage={user.id === viewerId} variant="user" />
     </>
   );
 }
