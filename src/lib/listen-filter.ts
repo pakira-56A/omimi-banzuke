@@ -1,20 +1,22 @@
-import { MOCK_FAVORITE_SONG_IDS, type CategoryId, ListenFavoriteId, ListenOrderId, OshiPointId } from "@/lib/constants";
+import { MOCK_FAVORITE_SONG_IDS, type CategoryId, ListenOrderId, ListenTargetId, OshiPointId } from "@/lib/constants";
 import type { Song } from "@/lib/songs";
 
 export type ListenFilter = {
   categories: CategoryId[]; // 空ならすべて
   oshiPoints: OshiPointId[]; // 空ならすべて（どれかに当てはまれば対象）
   order: ListenOrderId;
-  favorites: ListenFavoriteId; // all=絞らない／only=お気に入りだけ／exclude=お気に入りを除く
+  target: ListenTargetId; // all=全投稿／favorites=お気に入りだけ
   excludeMine: boolean;
+  excludeFavorites: boolean; // target が favorites のときは false にしておく（同時に選ぶと0曲になる）
 };
 
 export const DEFAULT_LISTEN_FILTER: ListenFilter = {
   categories: [],
   oshiPoints: [],
   order: "shuffle",
-  favorites: "all",
+  target: "all",
   excludeMine: false,
+  excludeFavorites: false,
 };
 
 function byFavoriteCount(a: Song, b: Song): number {
@@ -39,8 +41,9 @@ export function pickListenSongs(songs: Song[], filter: ListenFilter, myName: str
   const matched = songs
     .filter((song) => filter.categories.length === 0 || filter.categories.includes(song.category))
     .filter((song) => filter.oshiPoints.length === 0 || song.oshiPoints.some((point) => filter.oshiPoints.includes(point)))
-    .filter((song) => filter.favorites === "all" || isFavorite(song) === (filter.favorites === "only"))
-    .filter((song) => !filter.excludeMine || song.postedBy !== myName);
+    .filter((song) => filter.target === "all" || isFavorite(song))
+    .filter((song) => !filter.excludeMine || song.postedBy !== myName)
+    .filter((song) => !filter.excludeFavorites || !isFavorite(song));
   if (filter.order === "shuffle") return shuffle(matched);
   if (filter.order === "popular") return [...matched].sort(byFavoriteCount);
   return [...matched].sort((a, b) => Date.parse(b.postedAt) - Date.parse(a.postedAt));

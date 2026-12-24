@@ -9,7 +9,7 @@ import { usePlayer } from "@/components/player/player-provider";
 import { ListenGroup, RadioGroup } from "@/components/ranking/listen-options";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
-import { CATEGORIES, LISTEN, MOCK_LOGIN_USER, MOCK_SONG_SECONDS, OSHI_POINTS, type CategoryId, type ListenFavoriteId, type ListenOrderId, type OshiPointId } from "@/lib/constants";
+import { CATEGORIES, LISTEN, MOCK_LOGIN_USER, MOCK_SONG_SECONDS, OSHI_POINTS, type CategoryId, type ListenOrderId, type ListenTargetId, type OshiPointId } from "@/lib/constants";
 import { DEFAULT_LISTEN_FILTER, pickListenSongs, type ListenFilter } from "@/lib/listen-filter";
 import type { Song } from "@/lib/songs";
 import { UI_STYLES } from "@/lib/ui-styles";
@@ -26,10 +26,19 @@ export function ListenDialog({ songs, categories, oshiPoints, order }: { songs: 
   const count = pickListenSongs(songs, { ...filter, order: "newest" }, MOCK_LOGIN_USER).length;
   const update = (patch: Partial<ListenFilter>) => setFilter((prev) => ({ ...prev, ...patch }));
 
-  // 開くたびに、部門・推しポイント・再生順を画面の今の状態で入れ直す（お気に入りの3択と除外は前のまま。画面側は変えない）
+  // 開くたびに、部門・推しポイント・再生順を画面の今の状態で入れ直す（対象と除外は前のまま。画面側は変えない）
   function handleOpenChange(next: boolean) {
     if (next) update({ categories, oshiPoints, ...(order ? { order } : {}) });
     setOpen(next);
+  }
+
+  // 対象「お気に入りだけ」と除外「お気に入り」は同時に選ぶと0曲になるので、片方を選んだらもう片方を外す
+  function handleTargetChange(target: ListenTargetId) {
+    update(target === "favorites" ? { target, excludeFavorites: false } : { target });
+  }
+
+  function handleExcludeFavoritesChange(excludeFavorites: boolean) {
+    update(excludeFavorites ? { excludeFavorites, target: "all" } : { excludeFavorites });
   }
 
   function handlePlay() {
@@ -67,14 +76,19 @@ export function ListenDialog({ songs, categories, oshiPoints, order }: { songs: 
             />
           </ListenGroup>
 
-          <ListenGroup title={LISTEN.favoriteLabel}>
-            <RadioGroup<ListenFavoriteId> name="listen-favorites" options={LISTEN.favorites} value={filter.favorites} onChange={(favorites) => update({ favorites })} />
+          <ListenGroup title={LISTEN.targetLabel}>
+            <RadioGroup<ListenTargetId> name="listen-target" options={LISTEN.targets} value={filter.target} onChange={handleTargetChange} />
           </ListenGroup>
 
           <ListenGroup title={LISTEN.excludeLabel}>
-            <ChoiceOption type="checkbox" checked={filter.excludeMine} onChange={(excludeMine) => update({ excludeMine })}>
-              {LISTEN.excludeMine}
-            </ChoiceOption>
+            <div className="flex flex-wrap gap-2">
+              <ChoiceOption type="checkbox" checked={filter.excludeMine} onChange={(excludeMine) => update({ excludeMine })}>
+                {LISTEN.excludeMine}
+              </ChoiceOption>
+              <ChoiceOption type="checkbox" checked={filter.excludeFavorites} onChange={handleExcludeFavoritesChange}>
+                {LISTEN.excludeFavorites}
+              </ChoiceOption>
+            </div>
           </ListenGroup>
 
           <ListenGroup title={LISTEN.orderLabel}>
