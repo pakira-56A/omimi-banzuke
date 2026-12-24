@@ -24,7 +24,7 @@ export const UI_STYLES = {
   searchInput:
     "h-8 w-full rounded-md border-pink-500 focus-visible:border-pink-500 focus-visible:ring-0 pl-2 text-green-900 font-bold shadow-none placeholder:text-xs placeholder:font-normal placeholder:text-gray-500",
   // 投稿フォームのボタン（入力欄の枠と同じオレンジ）。ホバー前は影つき＋少し薄い、ホバー後は影なし＋濃い
-  primaryButton: `${BUTTON_BASE} bg-orange-700 hover:bg-orange-800`,
+  primaryButton: `${BUTTON_BASE} bg-orange-700 hover:bg-orange-700/85`,
   // YouTube へ遷移するボタン（YouTube の赤＋白ロゴ＋外部リンクアイコン。素材は templates/assets/youtube-brand。余白もここに含む）
   youtubeButton: `${BUTTON_BASE} min-h-11 gap-0 bg-[#cc0000] pl-0 pr-2 hover:bg-[#a30000]`,
   // ヘッダーの検索ボタン（ピンク）。ホバーの動きは primaryButton と同じ
@@ -201,7 +201,7 @@ export const UI_STYLES = {
   // 候補が無いときの案内文（グレー・中央寄せ）
   suggestEmpty: "px-3 pt-3 text-center text-sm text-gray-500",
   // 「自分で曲を投稿」ボタン（オレンジ。ホバー前は影つき・ホバー後は影なし）
-  newPostButton: `${BUTTON_BASE} mx-auto my-3 flex w-fit items-center rounded-lg bg-orange-700 px-4 py-2 text-sm font-semibold hover:bg-orange-800`,
+  newPostButton: `${BUTTON_BASE} mx-auto my-3 flex w-fit items-center rounded-lg bg-orange-700 px-4 py-2 text-sm font-semibold hover:bg-orange-700/85`,
   // 視聴モーダルの項目名（深緑の太字の小見出し）
   listenGroupTitle: "mb-2 text-sm font-bold text-green-900",
   // 再生中の小窓（画面右下に固定。薄いオレンジ地・白枠・影つき。文字とアイコンは深緑）
