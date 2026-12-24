@@ -12,7 +12,12 @@ const SONG_FONTS: Record<CategoryId, string> = {
 };
 // 部門の書体に無い字（笑いの「★」、ドーパミンの「①」など）は、この2つで順に描く。渡さないと四角に化ける
 const SONG_FALLBACK_FONTS = [SONG_FONTS.dopamine, SONG_FONTS.serotonin];
-const USER_DESIGN = { base: "user-base.png", fonts: ["RocknRollOne-Regular.ttf"], color: "#fef0a8" };
+// 投稿者名も、RocknRoll One に無い字（「﨑」「𠮷」など）は、部門の書体で描く
+const USER_DESIGN = {
+  base: "user-base.png",
+  fonts: ["RocknRollOne-Regular.ttf", ...SONG_FALLBACK_FONTS, SONG_FONTS.laugh],
+  color: "#fef0a8",
+};
 
 // 曲のページの画像。ひとこと全文のかたまりを地の真ん中（ロゴを避けて少し下）に置き、文字は左揃えにする。ひとことが無ければ共通の画像
 export function songShareImage(song: { comment?: string; category: CategoryId } | undefined): Promise<Response> {
@@ -20,6 +25,7 @@ export function songShareImage(song: { comment?: string; category: CategoryId } 
   const { lines, fontSize } = hitokotoLines(song.comment);
   return renderShareImage(
     { ...SONG_DESIGN, fonts: [...new Set([SONG_FONTS[song.category], ...SONG_FALLBACK_FONTS])] },
+    lines.join(""),
     <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", marginTop: 50, fontSize }}>
       {lines.map((line, index) => (
         <div key={index} style={{ display: "flex", whiteSpace: "nowrap" }}>
@@ -36,6 +42,7 @@ export function userShareImage(name: string | undefined): Promise<Response> {
   const { text, fontSize } = userNameLine(name, SHARE_IMAGE.userNameSuffix);
   return renderShareImage(
     USER_DESIGN,
+    text + SHARE_IMAGE.userCatch,
     <div style={{ display: "flex", flexDirection: "column", alignItems: "center", whiteSpace: "nowrap" }}>
       <div style={{ display: "flex", fontSize }}>{text}</div>
       <div style={{ display: "flex", fontSize: 88 }}>{SHARE_IMAGE.userCatch}</div>

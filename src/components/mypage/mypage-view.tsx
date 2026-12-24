@@ -14,9 +14,10 @@ export function MyPageView({ songs, allSongs }: { songs: Song[]; allSongs: Song[
   const [profile, setProfile] = useState<Profile>({ name: MOCK_LOGIN_USER, iconUrl: null });
   return (
     <>
-      <div className="relative flex items-center justify-center px-12">
-        <h1 className={UI_STYLES.pageTitleCenter}>{profile.name}</h1>
-        <div className="absolute right-0 flex items-center gap-1">
+      {/* 名前は画面の真ん中。長くてボタンに当たるときは、左の空きを使い、それでも入らなければ折り返す */}
+      <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-1">
+        <h1 className={`col-start-2 text-balance wrap-anywhere ${UI_STYLES.pageTitleCenter}`}>{profile.name}</h1>
+        <div className="flex items-center gap-1 justify-self-end">
           <XShareButton
             href={buildUserShareUrl(profile.name, MOCK_LOGIN_USER_ID)}
             label={USER_PAGE.shareLabel}
