@@ -88,15 +88,20 @@ export const LISTEN = {
   description: "未選択なら全曲が対象",
   categoryLabel: "何を出したい？",
   oshiLabel: "推しポイント",
+  favoriteLabel: "お気に入り",
   orderLabel: "再生順",
   excludeLabel: "除外するなら",
   excludeMine: "自分が投稿した曲",
-  excludeFavorites: "お気に入りにした曲",
   submitLabel: "を再生",
   orders: [
     { id: "shuffle", label: "シャッフル" },
     { id: "popular", label: "人気順" },
     { id: "newest", label: "新着順" },
+  ],
+  favorites: [
+    { id: "all", label: "すべて" },
+    { id: "only", label: "お気に入りだけ" },
+    { id: "exclude", label: "お気に入りを除く" },
   ],
 } as const;
 
@@ -110,6 +115,7 @@ export type HomeViewId = (typeof HOME_VIEWS)[number]["id"];
 export const HOME_VIEW_LABEL = "表示の切り替え";
 
 export type ListenOrderId = (typeof LISTEN.orders)[number]["id"];
+export type ListenFavoriteId = (typeof LISTEN.favorites)[number]["id"];
 
 // ログイン機能ができるまでの、モックのログインユーザー名
 export const MOCK_LOGIN_USER = "こたつ番長";
