@@ -5,6 +5,7 @@ import { Play } from "lucide-react";
 import { ChoiceOption } from "@/components/common/choice-option";
 import { ModalActionFooter, ModalHeader } from "@/components/common/modal-parts";
 import { MultiToggleGroup } from "@/components/common/multi-toggle-group";
+import { useLoginState } from "@/components/layout/login-state";
 import { usePlayer } from "@/components/player/player-provider";
 import { ListenGroup, RadioGroup } from "@/components/ranking/listen-options";
 import { Button } from "@/components/ui/button";
@@ -15,26 +16,31 @@ import type { Song } from "@/lib/songs";
 import { UI_STYLES } from "@/lib/ui-styles";
 import { formatDuration } from "@/lib/utils";
 
+// 投稿者のページの投稿者（同じ名前の人がいるので、絞り込みは id でする）
+export type ListenPoster = { id: string; name: string };
+
 // categories・oshiPoints は、開いた画面で今選んでいる部門と中毒ポイント（空なら未選択＝すべて）。
 // order は、切替UIで選んでいる並び（人気順／新着順）。切替UIが無い画面では渡さない（前に選んだ再生順のまま）
 // target は、開いた画面に合わせた対象の初期値（お気に入りの画面なら「お気に入り」、マイページなら「自分の投稿」）。
 // songs は絞り込む元の曲。モーダルの中身はどの画面でも同じなので、画面の一覧でなく全投稿を受け取る
-// userName は、投稿者のページで開いたときだけ渡す投稿者の名前。渡すと、対象に「<名前>の投稿」を足す
-export function ListenDialog({ songs, categories, oshiPoints, order, target, userName }: {
+// poster は、投稿者のページで開いたときだけ渡す投稿者。渡すと、対象に「<名前>の投稿」を足す
+export function ListenDialog({ songs, categories, oshiPoints, order, target, poster }: {
   songs: Song[];
   categories: CategoryId[];
   oshiPoints: OshiPointId[];
   order?: ListenOrderId;
   target: ListenTargetId;
-  userName?: string;
+  poster?: ListenPoster;
 }) {
   const [open, setOpen] = useState(false);
   const [filter, setFilter] = useState<ListenFilter>(DEFAULT_LISTEN_FILTER);
   const { start } = usePlayer();
+  const { userId } = useLoginState();
+  const people = { viewerId: userId, posterId: poster?.id };
 
   // 画面描画中は乱数を使えんので、曲数は新着順で数える（順番で数は変わらん）
-  const count = pickListenSongs(songs, { ...filter, order: "newest" }, userName).length;
-  const targetOptions = userName ? [...LISTEN.targets, { id: LISTEN.userTarget.id, label: LISTEN.userTarget.label(userName) }] : LISTEN.targets;
+  const count = pickListenSongs(songs, { ...filter, order: "newest" }, people).length;
+  const targetOptions = poster ? [...LISTEN.targets, { id: LISTEN.userTarget.id, label: LISTEN.userTarget.label(poster.name) }] : LISTEN.targets;
   const update = (patch: Partial<ListenFilter>) => setFilter((prev) => ({ ...prev, ...patch }));
 
   // 対象と同じものを除外すると0曲になるので、対象を決めたら、ぶつかる除外を外す
@@ -60,7 +66,7 @@ export function ListenDialog({ songs, categories, oshiPoints, order, target, use
 
   function handlePlay() {
     // 絞り込んだ曲を、選んだ再生順で小窓のプレイヤーに渡して再生を始める
-    start(pickListenSongs(songs, filter, userName));
+    start(pickListenSongs(songs, filter, people));
     setOpen(false);
   }
 

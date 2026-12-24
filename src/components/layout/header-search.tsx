@@ -1,35 +1,50 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState, useTransition } from "react";
 import { SearchIcon } from "lucide-react";
 import { NewPostLink } from "@/components/post/new-post-link";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { HEADER, SEARCH_EMPTY_MESSAGE, SEARCH_NEW_POST_LABEL } from "@/lib/constants";
+import { HEADER, PAGE_DATA, SEARCH_EMPTY_MESSAGE, SEARCH_NEW_POST_LABEL } from "@/lib/constants";
 import { normalizeForSearch } from "@/lib/search-text";
 import { UI_STYLES } from "@/lib/ui-styles";
 import { cn } from "@/lib/utils";
 
-type Suggestion = { id: string; title: string; postedBy: string };
+export type Suggestion = { id: string; title: string; postedBy: string };
 
 const MAX_SUGGESTIONS = 8;
 
-export function HeaderSearch({ titles }: { titles: Suggestion[] }) {
+// titles は、サーバーが取っている途中の全投稿。取れなかったときは null が届く
+export function HeaderSearch({ titles }: { titles: Promise<Suggestion[] | null> }) {
+  // undefined は、まだ届いていない
+  const [songs, setSongs] = useState<Suggestion[] | null>();
   const [value, setValue] = useState("");
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(-1);
   const rootRef = useRef<HTMLDivElement>(null);
   const listId = useId();
   const router = useRouter();
+  const [retrying, startRetry] = useTransition();
 
   const key = normalizeForSearch(value);
-  const hits = key
-    ? titles
+  const hits = key && songs
+    ? songs
         .filter((song) => normalizeForSearch(`${song.title}${song.postedBy}`).includes(key))
         .slice(0, MAX_SUGGESTIONS)
     : [];
   const showList = open && key !== "";
+
+  useEffect(() => {
+    let cancelled = false;
+    titles.then(
+      (loaded) => !cancelled && setSongs(loaded),
+      () => !cancelled && setSongs(null),
+    );
+    return () => {
+      cancelled = true;
+    };
+  }, [titles]);
 
   useEffect(() => {
     const close = (event: MouseEvent) => {
@@ -119,6 +134,16 @@ export function HeaderSearch({ titles }: { titles: Suggestion[] }) {
                 </li>
               ))}
             </ul>
+          ) : songs === null && !retrying ? (
+            <div id={listId} className={UI_STYLES.suggestStatus}>
+              <p>{PAGE_DATA.errorTitle}</p>
+              {/* ヘッダーは画面を移っても取り直されないので、ここから取り直せるようにする */}
+              <Button type="button" className={UI_STYLES.newPostButton} onClick={() => startRetry(() => router.refresh())}>
+                {PAGE_DATA.retry}
+              </Button>
+            </div>
+          ) : !songs ? (
+            <p id={listId} className={UI_STYLES.suggestStatus}>{PAGE_DATA.loading}</p>
           ) : (
             <div id={listId}>
               <p className={UI_STYLES.suggestEmpty}>{SEARCH_EMPTY_MESSAGE}</p>

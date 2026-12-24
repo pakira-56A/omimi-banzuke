@@ -12,6 +12,7 @@ import {
 } from "@phosphor-icons/react/ssr";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { Suspense } from "react";
 import { useRequireLogin } from "@/components/layout/login-state";
 import { FOOTER_NAV } from "@/lib/constants";
 import { UI_STYLES } from "@/lib/ui-styles";
@@ -41,8 +42,20 @@ const ITEM_STYLES = {
 } as const;
 
 export function SiteFooter() {
+  // 曲のページなど URL がアクセスのときに決まる画面では、今いる画面が分かるまで、どこも反転させない形で先に出す
+  return (
+    <Suspense fallback={<FooterNav />}>
+      <CurrentFooterNav />
+    </Suspense>
+  );
+}
+
+function CurrentFooterNav() {
+  return <FooterNav pathname={usePathname()} />;
+}
+
+function FooterNav({ pathname }: { pathname?: string }) {
   const requireLogin = useRequireLogin();
-  const pathname = usePathname();
   // ログイン後のメニューだけ、未ログインなら止める（確かめ方は login-state の1か所）
   const guard = (needsLogin: boolean) => (needsLogin ? requireLogin : undefined);
   return (

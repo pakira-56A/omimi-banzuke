@@ -24,8 +24,8 @@ export function ProfileForm({
       <label className="relative cursor-pointer">
         <div className={UI_STYLES.profileIconPreview}>
           {iconUrl ? (
-            // ブラウザ内の blob URL なので next/image の最適化は使わない
-            <Image src={iconUrl} alt="" width={80} height={80} unoptimized className="size-full object-cover" />
+            // ブラウザ内の blob URL か Google の画像URLなので next/image の最適化は使わない
+            <Image src={iconUrl} alt="" width={80} height={80} unoptimized referrerPolicy="no-referrer" className="size-full object-cover" />
           ) : (
             <UserCircleIcon weight="fill" className="size-16" aria-hidden />
           )}

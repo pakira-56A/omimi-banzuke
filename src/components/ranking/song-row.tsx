@@ -62,7 +62,7 @@ export function SongRow({
             <div className={UI_STYLES.songFooter}>
               <p className={UI_STYLES.byline}>
                 by{" "}
-                <PosterLink name={song.postedBy}>
+                <PosterLink userId={song.postedById}>
                   <UserAvatar
                     name={song.postedBy}
                     iconUrl={song.postedByIconUrl}

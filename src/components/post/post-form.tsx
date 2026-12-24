@@ -3,14 +3,15 @@
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { useState } from "react";
+import { useLoginState } from "@/components/layout/login-state";
 import { PostFields } from "@/components/post/post-fields";
 import { SearchSection } from "@/components/post/search-section";
 import { SubmitButton } from "@/components/post/submit-button";
 import { UrlSection } from "@/components/post/url-section";
 import { useUrlCheck } from "@/components/post/use-url-check";
 import { cn } from "@/lib/utils";
-import { MOCK_LOGIN_USER_ID, POST_FORM, POSTED_MESSAGE, type CategoryId, type OshiPointId } from "@/lib/constants";
-import { userPathById } from "@/lib/user-path";
+import { POST_FORM, POSTED_MESSAGE, type CategoryId, type OshiPointId } from "@/lib/constants";
+import { userPath } from "@/lib/user-path";
 
 // 曲の投稿。動画は「探す」か「URL を貼る」のどちらか一方で選び、もう一方は操作できなくする
 export function PostForm() {
@@ -21,6 +22,7 @@ export function PostForm() {
   const [category, setCategory] = useState<CategoryId | null>(null);
   const [oshiPoints, setOshiPoints] = useState<OshiPointId[]>([]);
   const router = useRouter();
+  const { userId } = useLoginState();
   const urlCheck = useUrlCheck(url);
 
   const searchDone = selectedId !== null;
@@ -74,7 +76,7 @@ export function PostForm() {
           disabled={!canPost}
           onClick={() => {
             toast.success(POSTED_MESSAGE);
-            router.push(userPathById(MOCK_LOGIN_USER_ID));
+            router.push(userId ? userPath(userId) : "/");
           }}
         >
           {POST_FORM.submit}

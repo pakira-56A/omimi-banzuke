@@ -1,4 +1,4 @@
-import { MOCK_FAVORITE_SONG_IDS, MOCK_MY_SONG_IDS, type CategoryId, ListenOrderId, ListenTargetId, OshiPointId } from "@/lib/constants";
+import type { CategoryId, ListenOrderId, ListenTargetId, OshiPointId } from "@/lib/constants";
 import type { Song } from "@/lib/songs";
 
 export type ListenFilter = {
@@ -24,15 +24,6 @@ function byFavoriteCount(a: Song, b: Song): number {
   return b.favoriteCount - a.favoriteCount || Date.parse(b.postedAt) - Date.parse(a.postedAt);
 }
 
-function isFavorite(song: Song): boolean {
-  return (MOCK_FAVORITE_SONG_IDS as readonly string[]).includes(song.id);
-}
-
-// 自分の投稿かどうか。マイページの一覧と同じ決め方（モックの自分の投稿のID）にそろえる
-function isMine(song: Song): boolean {
-  return (MOCK_MY_SONG_IDS as readonly string[]).includes(song.id);
-}
-
 function shuffle<T>(items: T[]): T[] {
   const result = [...items];
   for (let i = result.length - 1; i > 0; i--) {
@@ -43,16 +34,18 @@ function shuffle<T>(items: T[]): T[] {
 }
 
 // 絞り込んだ曲を、再生する順（シャッフル／人気順／新着順）に並べて返す。人気順は、お気に入りの多い順で、同じ数は新しい順。
-// userName は、対象「<投稿者の名前>の投稿」で絞る投稿者の名前（投稿者のページで開いたときだけ渡す）。
-export function pickListenSongs(songs: Song[], filter: ListenFilter, userName?: string): Song[] {
+// viewerId は、見ている本人の users.id（未ログインなら undefined。「自分の投稿」は0曲になる）。
+// posterId は、対象「<投稿者の名前>の投稿」で絞る投稿者の users.id（投稿者のページで開いたときだけ渡す）
+export function pickListenSongs(songs: Song[], filter: ListenFilter, { viewerId, posterId }: { viewerId?: string; posterId?: string }): Song[] {
+  const isMine = (song: Song) => song.postedById === viewerId;
   const matched = songs
     .filter((song) => filter.categories.length === 0 || filter.categories.includes(song.category))
     .filter((song) => filter.oshiPoints.length === 0 || song.oshiPoints.some((point) => filter.oshiPoints.includes(point)))
-    .filter((song) => filter.target !== "favorites" || isFavorite(song))
+    .filter((song) => filter.target !== "favorites" || song.isFavorite)
     .filter((song) => filter.target !== "mine" || isMine(song))
-    .filter((song) => filter.target !== "user" || song.postedBy === userName)
+    .filter((song) => filter.target !== "user" || song.postedById === posterId)
     .filter((song) => !filter.excludeMine || !isMine(song))
-    .filter((song) => !filter.excludeFavorites || !isFavorite(song));
+    .filter((song) => !filter.excludeFavorites || !song.isFavorite);
   if (filter.order === "shuffle") return shuffle(matched);
   if (filter.order === "popular") return [...matched].sort(byFavoriteCount);
   return [...matched].sort((a, b) => Date.parse(b.postedAt) - Date.parse(a.postedAt));

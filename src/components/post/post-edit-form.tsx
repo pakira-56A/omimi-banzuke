@@ -1,27 +1,22 @@
 "use client";
 
-import { useRouter, useSearchParams } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { toast } from "sonner";
 import { DeleteButton } from "@/components/song-detail/delete-button";
 import { PostFields } from "@/components/post/post-fields";
 import { SubmitButton } from "@/components/post/submit-button";
 import { POST_EDIT, type CategoryId, type OshiPointId } from "@/lib/constants";
-import { getSongById } from "@/lib/dummy-songs";
+import type { Song } from "@/lib/songs";
 import { UI_STYLES } from "@/lib/ui-styles";
 import { thumbnailUrl } from "@/lib/youtube-url";
 
-const DEFAULT_SONG_ID = "s01";
-
 // 投稿の編集。動画（曲名・サムネイル）は読み取り専用で、部門・中毒ポイント・ひとことだけ変えられる
-export function PostEditForm() {
+export function PostEditForm({ song }: { song: Song }) {
   const router = useRouter();
-  const id = useSearchParams().get("id") ?? DEFAULT_SONG_ID;
-  const song = getSongById(id) ?? getSongById(DEFAULT_SONG_ID);
-  const [category, setCategory] = useState<CategoryId | null>(song?.category ?? null);
-  const [oshiPoints, setOshiPoints] = useState<OshiPointId[]>(song?.oshiPoints ?? []);
-  const [comment, setComment] = useState(song?.comment ?? "");
-  if (!song) return null;
+  const [category, setCategory] = useState<CategoryId | null>(song.category);
+  const [oshiPoints, setOshiPoints] = useState<OshiPointId[]>(song.oshiPoints);
+  const [comment, setComment] = useState(song.comment ?? "");
 
   return (
     <>

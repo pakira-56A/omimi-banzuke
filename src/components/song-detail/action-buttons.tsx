@@ -14,7 +14,7 @@ export function ActionButtons({ song }: { song: Song }) {
   return (
     <>
       <div className={UI_STYLES.detailFavoriteRow}>
-        <FavoriteGate postedBy={song.postedBy}>
+        <FavoriteGate postedById={song.postedById}>
           <button
             type="button"
             aria-label={SONG_DETAIL.favoriteLabel}
@@ -28,7 +28,7 @@ export function ActionButtons({ song }: { song: Song }) {
           </button>
         </FavoriteGate>
       </div>
-      <OwnerGate postedBy={song.postedBy}>
+      <OwnerGate postedById={song.postedById}>
         <OwnerButtons songId={song.id} songTitle={song.title} />
       </OwnerGate>
     </>

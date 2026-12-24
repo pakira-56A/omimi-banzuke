@@ -1,0 +1,58 @@
+import { and, desc, eq, sql } from "drizzle-orm";
+
+import type { AppDb } from "@/lib/auth/users";
+import type { OshiPointId } from "@/lib/constants";
+import type { Song } from "@/lib/songs";
+
+import { favorites, songOshiPoints, songs, users } from "./schema";
+
+// 曲を画面用の形で取る。お気に入りの数は favorites を数える。viewerId は見ている本人の users.id（未ログインなら null）。
+// 投稿者から画面に渡すのは ID・名前・アイコンだけ（google_sub は取らない）
+function songQuery(db: AppDb, viewerId: string | null) {
+  const mine = and(eq(favorites.songId, songs.id), eq(favorites.userId, viewerId ?? ""));
+  return db
+    .select({
+      id: songs.id,
+      videoId: songs.youtubeVideoId,
+      title: songs.title,
+      postedById: users.id,
+      postedBy: users.name,
+      iconUrl: users.iconUrl,
+      category: songs.category,
+      comment: songs.comment,
+      createdAt: songs.createdAt,
+      favoriteCount: db.$count(favorites, eq(favorites.songId, songs.id)),
+      myFavoriteCount: db.$count(favorites, mine),
+      // 接続の種類で配列の返り方が変わらないように、「,」でつないだ文字列で受け取る
+      oshiPoints: sql<string | null>`(select string_agg(${songOshiPoints.oshiPoint}::text, ',') from ${songOshiPoints} where ${songOshiPoints.songId} = ${songs.id})`,
+    })
+    .from(songs)
+    .innerJoin(users, eq(users.id, songs.userId))
+    .$dynamic();
+}
+
+type SongRecord = Awaited<ReturnType<typeof songQuery>>[number];
+
+function toSong({ iconUrl, comment, createdAt, favoriteCount, myFavoriteCount, oshiPoints, ...rest }: SongRecord): Song {
+  return {
+    ...rest,
+    postedByIconUrl: iconUrl ?? undefined,
+    comment: comment ?? undefined,
+    postedAt: createdAt.toISOString(),
+    favoriteCount: Number(favoriteCount),
+    isFavorite: Number(myFavoriteCount) > 0,
+    oshiPoints: (oshiPoints?.split(",") ?? []) as OshiPointId[],
+  };
+}
+
+// 全部の投稿（新しい順）
+export async function selectSongs(db: AppDb, viewerId: string | null): Promise<Song[]> {
+  const rows = await songQuery(db, viewerId).orderBy(desc(songs.createdAt), desc(songs.id));
+  return rows.map(toSong);
+}
+
+// 1曲。無ければ undefined
+export async function selectSongById(db: AppDb, id: string, viewerId: string | null): Promise<Song | undefined> {
+  const [row] = await songQuery(db, viewerId).where(eq(songs.id, id));
+  return row && toSong(row);
+}

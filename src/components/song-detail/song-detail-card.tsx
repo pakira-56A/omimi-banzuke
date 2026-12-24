@@ -35,7 +35,7 @@ export function SongDetailCard({ song }: { song: Song }) {
       <div className={UI_STYLES.detailByRow}>
         <p className={UI_STYLES.byline}>
           {SONG_DETAIL.by}{" "}
-          <PosterLink name={song.postedBy}>
+          <PosterLink userId={song.postedById}>
             <UserAvatar name={song.postedBy} iconUrl={song.postedByIconUrl} />
             {song.postedBy}
           </PosterLink>
