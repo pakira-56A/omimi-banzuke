@@ -1,24 +1,46 @@
 import { describe, expect, it } from "vitest";
-import { hitokotoFontSize, userNameLine } from "@/lib/share-image-text";
+import { hitokotoLines, SHARE_LINE_HEIGHT, userNameLine } from "@/lib/share-image-text";
 
-describe("hitokotoFontSize", () => {
-  it("幅1000に折り返しても、どの長さでも高さ350（ロゴに重ならない範囲）に収まる", () => {
-    for (let length = 1; length <= 50; length++) {
-      const size = hitokotoFontSize("あ".repeat(length));
-      const lines = Math.ceil(length / Math.floor(1000 / size));
-      expect(lines * size * 1.35, `${length}字`).toBeLessThanOrEqual(350);
+const LONG = {
+  ふつうの文: "課長のスキップを想像するだけで笑ってしまう。疲れた日にこれを流すと元気が出ます。もう百回は聴いたかも！",
+  記号が続く文: "あ！！！！！！！".repeat(7),
+  伸ばす文: `中毒${"〜".repeat(14)}やめられない${"〜".repeat(12)}止まらない${"〜".repeat(11)}`,
+  絵文字: "🤯".repeat(25),
+  英語: "NevergonnagiveyouupnevergonnaletyoudowneverRickRol",
+  大文字: "W".repeat(50),
+};
+
+describe("hitokotoLines", () => {
+  it.each(Object.entries(LONG))("%s は、どの長さでも全文がロゴに重ならない高さと幅に収まる", (_, text) => {
+    const chars = Array.from(text).slice(0, 50);
+    for (let length = 1; length <= chars.length; length++) {
+      const part = chars.slice(0, length).join("");
+      const { lines, fontSize } = hitokotoLines(part);
+      expect(lines.join("")).toBe(part);
+      expect(lines.length * fontSize * SHARE_LINE_HEIGHT).toBeLessThanOrEqual(350);
+      const widest = Math.max(...lines.map((line) => Array.from(line).reduce((sum, char) => sum + (/[a-z]/.test(char) ? 0.7 : 1), 0)));
+      expect(widest * fontSize).toBeLessThanOrEqual(1150);
     }
+  });
+
+  it("句読点を行の頭に置かない", () => {
+    const { lines } = hitokotoLines("サビの前の溜めで毎回、鳥肌が立つ。通勤で聴くと一駅ぶん早い。");
+    expect(lines.filter((line) => /^[、。]/.test(line))).toEqual([]);
   });
 });
 
 describe("userNameLine", () => {
   it("短い名前はそのまま、いちばん大きい字で出す", () => {
-    expect(userNameLine("こたつ番長")).toEqual({ text: "こたつ番長が", fontSize: 88 });
+    expect(userNameLine("こたつ番長", "が")).toEqual({ text: "こたつ番長が", fontSize: 88 });
   });
 
   it("長い名前は「…」で切り、1行の幅に収める", () => {
-    const { text, fontSize } = userNameLine("あ".repeat(40));
+    const { text, fontSize } = userNameLine("あ".repeat(40), "が");
     expect(text).toBe(`${"あ".repeat(17)}…が`);
     expect(fontSize * text.length).toBeLessThanOrEqual(1040);
+  });
+
+  it("組み合わせの絵文字を途中で割らない", () => {
+    expect(userNameLine("👨‍👩‍👧".repeat(20), "が").text).toBe(`${"👨‍👩‍👧".repeat(17)}…が`);
   });
 });

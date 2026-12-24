@@ -236,3 +236,11 @@ export const RANKING_TEXT = {
   empty: "当てはまる曲はまだないで",
   postFirst: "曲を投稿する",
 } as const;
+
+// 曲のページ・投稿者ページのシェア画像（OGP）の文言
+export const SHARE_IMAGE = {
+  songAlt: `投稿者のひとことと、${APP_NAME}のロゴ`,
+  userAlt: `投稿者の名前と「中毒中の曲はこれ！？」の文字、${APP_NAME}のロゴ`,
+  userNameSuffix: "が",
+  userCatch: "中毒中の曲はこれ！？",
+} as const;

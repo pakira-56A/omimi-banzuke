@@ -2,18 +2,19 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import type { ReactNode } from "react";
+import { SHARE_LINE_HEIGHT } from "@/lib/share-image-text";
 
 export const SHARE_IMAGE_SIZE = { width: 1200, height: 630 };
 
 // ひとことやユーザー名を変えたら画像も変わるように、長く覚えさせない（既定は1年）
-const CACHE_CONTROL = "public, max-age=0, s-maxage=300, stale-while-revalidate=300";
+const CACHE_CONTROL = "public, max-age=0, s-maxage=60";
 
 const asset = (...path: string[]) => readFile(join(process.cwd(), "src", ...path));
 
 // 右上のロゴとアプリ名が入った土台の絵に、文字を真ん中に載せる
 export async function renderShareImage(fontFile: string, children: ReactNode): Promise<Response> {
   const [base, font] = await Promise.all([asset("assets", "ogp", "share-base.png"), asset("assets", "fonts", fontFile)]);
-  return new ImageResponse(
+  const image = new ImageResponse(
     (
       <div
         style={{
@@ -26,7 +27,7 @@ export async function renderShareImage(fontFile: string, children: ReactNode): P
           backgroundImage: `url(data:image/png;base64,${base.toString("base64")})`,
           color: "#14532d",
           fontFamily: "share",
-          lineHeight: 1.35,
+          lineHeight: SHARE_LINE_HEIGHT,
         }}
       >
         {children}
@@ -35,15 +36,22 @@ export async function renderShareImage(fontFile: string, children: ReactNode): P
     {
       ...SHARE_IMAGE_SIZE,
       fonts: [{ name: "share", data: font, style: "normal", weight: 400 }],
-      headers: { "Cache-Control": CACHE_CONTROL },
     },
   );
+  try {
+    // 絵文字とフォントに無い字は、描くときに外から取ってくる。取れずに失敗したら、画像なしにせず共通の画像を出す
+    return pngResponse(await image.arrayBuffer());
+  } catch (error) {
+    console.error("シェア画像を描けなかった", error);
+    return commonShareImage();
+  }
 }
 
 // ひとことが空のときや、曲・投稿者が見つからないときに出す、アプリ共通の画像
 export async function commonShareImage(): Promise<Response> {
-  const image = await asset("app", "opengraph-image.png");
-  return new Response(new Uint8Array(image), {
-    headers: { "Content-Type": "image/png", "Cache-Control": CACHE_CONTROL },
-  });
+  return pngResponse(new Uint8Array(await asset("app", "opengraph-image.png")));
+}
+
+function pngResponse(body: BodyInit): Response {
+  return new Response(body, { headers: { "Content-Type": "image/png", "Cache-Control": CACHE_CONTROL } });
 }

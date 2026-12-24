@@ -1,13 +1,12 @@
-import { commonShareImage, renderShareImage, SHARE_IMAGE_SIZE } from "@/components/ogp/share-image";
-import { HitokotoText } from "@/components/ogp/share-text";
+import { SHARE_IMAGE_SIZE } from "@/components/ogp/share-image";
+import { songShareImage } from "@/components/ogp/share-text";
+import { SHARE_IMAGE } from "@/lib/constants";
 import { getSongById } from "@/lib/dummy-songs";
 
-export const alt = "投稿者のひとことと、お耳が中毒番付のロゴ";
+export const alt = SHARE_IMAGE.songAlt;
 export const size = SHARE_IMAGE_SIZE;
 export const contentType = "image/png";
 
-export default async function SongShareImage({ params }: { params: Promise<{ id: string }> }) {
-  const comment = getSongById((await params).id)?.comment;
-  if (!comment) return commonShareImage();
-  return renderShareImage("DelaGothicOne-Regular.ttf", <HitokotoText text={comment} />);
+export default async function SongImage({ params }: { params: Promise<{ id: string }> }) {
+  return songShareImage(getSongById((await params).id)?.comment);
 }
