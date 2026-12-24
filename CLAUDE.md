@@ -1,4 +1,4 @@
-# お耳中毒番付 — 作業ルール
+# お耳が中毒番付 — 作業ルール
 
 仕様の正本は [docs/design.md](docs/design.md)。仕様が変わったら design.md と README.md を直す。
 オーナーが決めた事は [docs/decisions.md](docs/decisions.md) に1行ずつ残す。レビュー・提案の前に先に読み、ぶつかる案は「決定済みと衝突」と書く。
