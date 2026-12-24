@@ -14,10 +14,8 @@ import type { RowVariant, Song } from "@/lib/songs";
 export function RankingBoard({ songs, variant = "ranking", actions }: { songs: Song[]; variant?: RowVariant; actions?: ReactNode }) {
   const [oshiPoints, setOshiPoints] = useState<OshiPointId[]>([]);
   const [view, setView] = useState<HomeViewId>("posted");
-  const [popularHover, setPopularHover] = useState(false);
   const hasToggle = variant === "ranking" || variant === "mine" || variant === "user";
   const listHot = hasToggle && view === "popular";
-  const hot = listHot || (hasToggle && popularHover);
   const listFor = (categoryId: CategoryId) => {
     const ranked = rankSongs(songs, categoryId, oshiPoints);
     return hasToggle && view === "posted" ? sortByNewest(ranked) : ranked;
@@ -30,7 +28,7 @@ export function RankingBoard({ songs, variant = "ranking", actions }: { songs: S
         {actions}
       </div>
 
-      {hasToggle && <ViewToggle view={view} variant={variant} onChange={setView} hot={hot} onPopularHover={setPopularHover} />}
+      {hasToggle && <ViewToggle view={view} variant={variant} onChange={setView} hot={listHot} />}
 
       <TabsList className={UI_STYLES.tabList}>
         {CATEGORIES.map((category) => (

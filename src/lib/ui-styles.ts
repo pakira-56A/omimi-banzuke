@@ -111,12 +111,14 @@ export const UI_STYLES = {
   viewToggle: "-mb-2 inline-flex self-end overflow-hidden rounded-full border-2 border-green-900 bg-white shadow-md transition-shadow hover:shadow-none",
   viewToggleButton:
     "px-4 py-1.5 text-sm font-bold text-green-900 transition-colors aria-pressed:bg-green-900 aria-pressed:text-white",
-  // 人気順にホバー／選択中のときの切替UI（お気に入りと同じピンク）
+  // 人気順を選んでいるときの切替UI（お気に入りと同じピンク）
   viewToggleHot: "-mb-2 inline-flex self-end overflow-hidden rounded-full border-2 border-pink-700 bg-white shadow-md transition-shadow hover:shadow-none",
   viewToggleButtonHot:
     "px-4 py-1.5 text-sm font-bold text-pink-700 transition-colors aria-pressed:bg-pink-700 aria-pressed:text-white",
-  // 投稿一覧のボタンに、選ばれてへん状態でホバーしたとき：投稿一覧の箱と同じクリーム色（amber-100）の地に深緑の文字
-  viewTogglePostedHover: "hover:not-aria-pressed:bg-amber-100 hover:not-aria-pressed:text-green-900",
+  // 投稿一覧のボタンに、選ばれてへん状態でホバーしたとき：そのボタンの地だけ投稿一覧の箱と同じクリーム色（amber-100）。文字色と全体のピンクはそのまま
+  viewTogglePostedHover: "hover:not-aria-pressed:bg-amber-100",
+  // 人気順のボタンに、選ばれてへん状態でホバーしたとき：そのボタンの地だけ薄いピンク（全体はピンクにしない）
+  viewTogglePopularHover: "hover:not-aria-pressed:bg-pink-100",
   // 部門タブの並び（箱の上の帯。横スクロールだけ。縦スクロールは出さない）
   tabList:
     "group-data-horizontal/tabs:h-auto w-full items-end justify-start gap-1 rounded-none bg-transparent p-0 pt-1",
