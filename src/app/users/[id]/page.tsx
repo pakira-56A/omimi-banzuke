@@ -24,7 +24,7 @@ export default async function UserPostsPage({ params }: Props) {
   if (!name) notFound();
   return (
     <main className={`user-page-green ${UI_STYLES.pageMain}`}>
-      <h1 className={UI_STYLES.pageTitleCenter}>{name}の投稿</h1>
+      <h1 className={`wrap-anywhere ${UI_STYLES.pageTitleCenter}`}>{name}の投稿</h1>
       <OwnPageLink userId={id} />
       <RankingBoard songs={getSongsByUser(name)} listenSongs={getSongs()} userName={name} variant="user" />
     </main>

@@ -3,21 +3,28 @@
 const TEXT_WIDTH = 920; // 行の終わりに「、」などを1字足しても、地の色からはみ出さない幅
 const TEXT_HEIGHT = 350;
 export const SHARE_LINE_HEIGHT = 1.35;
-const FONT_SIZES = [96, 88, 76, 64, 56];
+const FONT_SIZES = [96, 88, 76, 64, 56, 48];
 
-const NAME_LINE_WIDTH = 1040;
+const NAME_LINE_WIDTH = 900; // 緑の地の、左右の波のくぼみにもかからない幅
 const NAME_MAX_SIZE = 88;
 const NAME_MAX_LENGTH = 18; // 入力の上限より長い名前（Google から来た名前など）が届いたときの備え
 
 // 行の頭に1つだけ残ると読みにくい字。前の行の終わりに付ける
 const NOT_AT_LINE_START = /^[、。，．！？!?ー〜～…っゃゅょッャュョぁぃぅぇぉァィゥェォ」』）)]$/;
 
-// 絵文字の組み合わせを途中で割らずに、見た目の1字ずつに分ける
+// 絵文字の組み合わせを途中で割らずに、見た目の1字ずつに分ける。
+// 漢字などに付く、形の違いを指定する見えない字（「葛城の「葛」」など）は、四角に化けるので外す
 const segmenter = new Intl.Segmenter("ja", { granularity: "grapheme" });
-const splitChars = (text: string) => Array.from(segmenter.segment(text), ({ segment }) => segment);
+const splitChars = (text: string) => Array.from(segmenter.segment(text), ({ segment }) =>
+    /\p{Emoji}/u.test(segment) ? segment : segment.replace(/[\uFE00-\uFE0F\u{E0100}-\u{E01EF}]/gu, ""),
+  );
 
-// 字の幅（全角1字を1とする）。3つの書体のうち広いものに合わせる。m・w は全角より広く、数字は全角に近い書体がある
-const charWidth = (char: string) => (/^[mwMW]$/.test(char) ? 1.1 : /^[a-z -/:;]$/.test(char) ? 0.7 : 1);
+// 字の幅（全角1字を1とする）。4つの書体のうち広いものに合わせる。数字や「#」「%」は全角に近い書体がある
+function charWidth(char: string): number {
+  if (/^[¼-¾⅐-ⅿ↉№℉‱ŒœЉЊ]$/.test(char)) return 1.6;
+  if (/^[mwMW@]$/.test(char)) return 1.1;
+  return /^[a-z !"'()*,\-./:;]$/.test(char) ? 0.7 : 1;
+}
 
 export function hitokotoLines(text: string): { lines: string[]; fontSize: number } {
   const chars = splitChars(text);
@@ -47,10 +54,11 @@ export function hitokotoLines(text: string): { lines: string[]; fontSize: number
   return { lines: line ? [...lines, line] : lines, fontSize };
 }
 
-// 「<ユーザー名>が」の1行。長い名前は字を小さくし、それでも長ければ「…」で切る
+// 「<ユーザー名>が」の1行。長い名前は、1行に収まるまでこの行の字だけを小さくし、それでも長ければ「…」で切る
 export function userNameLine(name: string, suffix: string): { text: string; fontSize: number } {
   const chars = splitChars(name);
   const shown = chars.length > NAME_MAX_LENGTH ? [...chars.slice(0, NAME_MAX_LENGTH - 1), "…"] : chars;
-  const fontSize = Math.min(NAME_MAX_SIZE, Math.floor(NAME_LINE_WIDTH / (shown.length + suffix.length)));
-  return { text: shown.join("") + suffix, fontSize };
+  const line = [...shown, ...suffix];
+  const width = line.reduce((sum, char) => sum + charWidth(char), 0);
+  return { text: line.join(""), fontSize: Math.min(NAME_MAX_SIZE, Math.floor(NAME_LINE_WIDTH / width)) };
 }

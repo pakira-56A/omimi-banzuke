@@ -2,6 +2,7 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import type { ReactNode } from "react";
+import { findExtraFonts } from "@/lib/share-image-glyphs";
 import { SHARE_LINE_HEIGHT } from "@/lib/share-image-text";
 
 export const SHARE_IMAGE_SIZE = { width: 1200, height: 630 };
@@ -14,12 +15,15 @@ const asset = (...path: string[]) => readFile(join(process.cwd(), "src", ...path
 type ShareDesign = { base: string; fonts: string[]; color: string };
 
 // fonts は先頭が主役の書体。2つ目からは、前の書体に無い字だけに使う。
-// 右上のロゴとアプリ名が入った土台の絵に、文字を真ん中に載せる
-export async function renderShareImage(design: ShareDesign, children: ReactNode): Promise<Response> {
-  const [base, ...fonts] = await Promise.all([
+// 右上のロゴとアプリ名が入った土台の絵に、文字を真ん中に載せる。text は children に出てくる文で、描けない字が残るときは共通の画像にする
+export async function renderShareImage(design: ShareDesign, text: string, children: ReactNode): Promise<Response> {
+  const [base, ...bundled] = await Promise.all([
     asset("assets", "ogp", design.base),
     ...design.fonts.map((font) => asset("assets", "fonts", font)),
   ]);
+  const extra = await findExtraFonts(text, bundled);
+  if (!extra) return commonShareImage();
+  const fonts = [...bundled, ...extra];
   const image = new ImageResponse(
     (
       <div
@@ -45,7 +49,7 @@ export async function renderShareImage(design: ShareDesign, children: ReactNode)
     },
   );
   try {
-    // 絵文字とフォントに無い字は、描くときに外から取ってくる。取れずに失敗したら、画像なしにせず共通の画像を出す
+    // 絵文字は、描くときに外から取ってくる。取れずに失敗したら、画像なしにせず共通の画像を出す
     return pngResponse(await image.arrayBuffer());
   } catch (error) {
     console.error("シェア画像を描けなかった", error);

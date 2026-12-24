@@ -49,7 +49,7 @@ export function ProfileForm({
           value={name}
           aria-label={PROFILE_EDIT.nameLabel}
           onChange={(e) => onNameChange(e.target.value)}
-          className="text-center font-bold text-green-900"
+          className="px-1.5 text-center font-bold text-green-900"
         />
       </CharCounter>
     </div>
