@@ -11,11 +11,15 @@ const CACHE_CONTROL = "public, max-age=0, s-maxage=60";
 
 const asset = (...path: string[]) => readFile(join(process.cwd(), "src", ...path));
 
-type ShareDesign = { base: string; font: string; color: string };
+type ShareDesign = { base: string; fonts: string[]; color: string };
 
+// fonts は先頭が主役の書体。2つ目からは、前の書体に無い字だけに使う。
 // 右上のロゴとアプリ名が入った土台の絵に、文字を真ん中に載せる
 export async function renderShareImage(design: ShareDesign, children: ReactNode): Promise<Response> {
-  const [base, font] = await Promise.all([asset("assets", "ogp", design.base), asset("assets", "fonts", design.font)]);
+  const [base, ...fonts] = await Promise.all([
+    asset("assets", "ogp", design.base),
+    ...design.fonts.map((font) => asset("assets", "fonts", font)),
+  ]);
   const image = new ImageResponse(
     (
       <div
@@ -28,7 +32,7 @@ export async function renderShareImage(design: ShareDesign, children: ReactNode)
           justifyContent: "center",
           backgroundImage: `url(data:image/png;base64,${base.toString("base64")})`,
           color: design.color,
-          fontFamily: "share",
+          fontFamily: "share0",
           lineHeight: SHARE_LINE_HEIGHT,
         }}
       >
@@ -37,7 +41,7 @@ export async function renderShareImage(design: ShareDesign, children: ReactNode)
     ),
     {
       ...SHARE_IMAGE_SIZE,
-      fonts: [{ name: "share", data: font, style: "normal", weight: 400 }],
+      fonts: fonts.map((data, index) => ({ name: `share${index}`, data, style: "normal", weight: 400 })),
     },
   );
   try {

@@ -6,18 +6,20 @@ import { hitokotoLines, userNameLine } from "@/lib/share-image-text";
 const SONG_DESIGN = { base: "song-base.png", color: "#fef0a8" };
 // ひとことの書体は、部門ごとに変える（OmimiGothic は Dela Gothic One を少し細くしたもの）
 const SONG_FONTS: Record<CategoryId, string> = {
-  serotonin: "HachiMaruPop-Regular.ttf",
+  serotonin: "KaiseiDecol-Bold.ttf",
   dopamine: "OmimiGothic-Regular.ttf",
-  laugh: "YuseiMagic-Regular.ttf",
+  laugh: "MochiyPopOne-Regular.ttf",
 };
-const USER_DESIGN = { base: "user-base.png", font: "RocknRollOne-Regular.ttf", color: "#fef0a8" };
+// 部門の書体に無い字（笑いの「★」、ドーパミンの「①」など）は、この2つで順に描く。渡さないと四角に化ける
+const SONG_FALLBACK_FONTS = [SONG_FONTS.dopamine, SONG_FONTS.serotonin];
+const USER_DESIGN = { base: "user-base.png", fonts: ["RocknRollOne-Regular.ttf"], color: "#fef0a8" };
 
 // 曲のページの画像。ひとこと全文のかたまりを地の真ん中（ロゴを避けて少し下）に置き、文字は左揃えにする。ひとことが無ければ共通の画像
 export function songShareImage(song: { comment?: string; category: CategoryId } | undefined): Promise<Response> {
   if (!song?.comment) return commonShareImage();
   const { lines, fontSize } = hitokotoLines(song.comment);
   return renderShareImage(
-    { ...SONG_DESIGN, font: SONG_FONTS[song.category] },
+    { ...SONG_DESIGN, fonts: [...new Set([SONG_FONTS[song.category], ...SONG_FALLBACK_FONTS])] },
     <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", marginTop: 50, fontSize }}>
       {lines.map((line, index) => (
         <div key={index} style={{ display: "flex", whiteSpace: "nowrap" }}>
