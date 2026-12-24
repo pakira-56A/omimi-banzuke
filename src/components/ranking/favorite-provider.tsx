@@ -21,8 +21,9 @@ export function FavoriteProvider({ song, children }: { song: Pick<Song, "id" | "
   const toggle = () => {
     void pressFavorite(song.id, !isFavorite, (message) => {
       toast.error(message);
-      // 保存はできて返事だけ届かなかった場合もあるので、本当の状態を取り直す
-      router.refresh();
+      // 保存はできて返事だけ届かなかった場合もあるので、本当の状態を取り直す。
+      // 通信が切れたまま取り直すと、Next.js がページごと読み込み直して「接続できません」の画面になるので、先につながるか確かめる
+      fetch("/icon.png", { method: "HEAD", cache: "no-store" }).then(() => router.refresh(), () => {});
     });
   };
 
