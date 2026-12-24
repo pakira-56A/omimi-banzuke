@@ -25,6 +25,8 @@ orange-600 white 3 a
 orange-600 amber-100 3 a
 green-700 amber-100 3 a
 white orange-700 3 a
+orange-700 orange-100 4.5 a
+fuchsia-600 fuchsia-100 3 a
 white fuchsia-600 3 a
 gray-600 white 4.5 a
 gray-700 gray-100 4.5 a
