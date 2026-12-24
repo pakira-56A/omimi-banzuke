@@ -36,6 +36,8 @@ export const LIMITS = {
   favoriteChangesPerUserPerMinute: 30,
   // ハートを連打したとき、次を送るまでに待つ時間（ミリ秒）。待つ間に押された分は、最後の状態だけを送る
   favoriteResendMs: 500,
+  // お気に入りを保存したあと、押した状態を見せておく時間（ミリ秒）。取り直した一覧が届くまでに、元の表示へ戻らないようにする
+  favoriteKeepMs: 10_000,
   maxViewCount: 3_000_000,
   oshiCommentMaxLength: 50,
   userNameMaxLength: 15, // 最初の名前は Google の登録名なので、「Taro Yamada」（11文字）などが切れない長さ
