@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { useMockAuth } from "@/components/layout/mock-auth";
+import { useLoginState } from "@/components/layout/login-state";
 import { HEADER, LOGOUT_LABEL, MENU_ITEMS } from "@/lib/constants";
 import { UI_STYLES } from "@/lib/ui-styles";
 
@@ -9,7 +9,7 @@ import { UI_STYLES } from "@/lib/ui-styles";
 export function HeaderMenu() {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
-  const { logout } = useMockAuth();
+  const { logout } = useLoginState();
 
   useEffect(() => {
     if (!open) return;
