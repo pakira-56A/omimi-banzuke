@@ -14,21 +14,23 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { UI_STYLES } from "@/lib/ui-styles";
+import { cn } from "@/lib/utils";
 
 type Props = {
   trigger: ReactElement; // 押すとモーダルを出すボタン（中身は triggerContent）
   triggerContent: ReactNode;
   title: string;
   description: ReactNode;
+  align?: "left" | "center"; // 題と説明の寄せ方（既定は左揃え）
   cancel: string;
   confirm: string;
   pending: string; // 送っている間の、赤いボタンの文字
   onConfirm: () => Promise<boolean>; // うまくいったら true（モーダルを閉じる）。false なら開いたまま
 };
 
-// 取り消せない操作の前に出す、確認のモーダル（題と説明は左揃え。ボタンは横並びで、左が赤いボタン・右が「やめる」）。
+// 取り消せない操作の前に出す、確認のモーダル（題と説明は左揃えか中央寄せ。ボタンは横並びで、左が赤いボタン・右が「やめる」）。
 // 送っている間は「やめる」を押せず、モーダルも閉じない（送った操作は取り消せないため）
-export function ConfirmDialog({ trigger, triggerContent, title, description, cancel, confirm, pending, onConfirm }: Props) {
+export function ConfirmDialog({ trigger, triggerContent, title, description, align = "left", cancel, confirm, pending, onConfirm }: Props) {
   const [open, setOpen] = useState(false);
   const [sending, setSending] = useState(false);
 
@@ -43,12 +45,12 @@ export function ConfirmDialog({ trigger, triggerContent, title, description, can
     <Dialog open={open} onOpenChange={(requested) => setOpen(dialogOpenWhile(sending, requested))} closeOnOutsideTap>
       <DialogTrigger render={trigger}>{triggerContent}</DialogTrigger>
       <DialogContent>
-        <DialogHeader className="text-left">
+        <DialogHeader className={align === "center" ? "text-center" : "text-left"}>
           <DialogTitle className={UI_STYLES.listenTitle}>{title}</DialogTitle>
-          <DialogDescription className="whitespace-pre-line text-left">{description}</DialogDescription>
+          <DialogDescription className={cn("whitespace-pre-line", align === "center" ? "text-center" : "text-left")}>{description}</DialogDescription>
         </DialogHeader>
         <DialogFooter className="flex-row-reverse items-center justify-center bg-transparent sm:flex-row-reverse sm:justify-center">
-          <Button variant="outline" disabled={sending} onClick={() => setOpen(false)}>
+          <Button variant="outline" className={UI_STYLES.cancelButton} disabled={sending} onClick={() => setOpen(false)}>
             {cancel}
           </Button>
           <Button className={UI_STYLES.dangerButton} disabled={sending} onClick={handleConfirm}>

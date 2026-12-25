@@ -42,6 +42,7 @@ export function HiddenSongCard({ song }: { song: Song }) {
           trigger={<Button type="button" disabled={saving} className={UI_STYLES.dangerButton} />}
           triggerContent={OWNER_PAGE.remove}
           title={OWNER_PAGE.confirmRemove}
+          align="center"
           description={
             <span className={UI_STYLES.deleteTarget}>
               {song.title}
