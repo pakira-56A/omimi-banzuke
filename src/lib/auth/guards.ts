@@ -8,7 +8,6 @@ import { AUTH_ERRORS } from "@/lib/constants";
 import type { AppDb } from "./users";
 
 // サーバー側の本人確認はここ1か所。画面の出し分け（login-state.tsx）には頼らず、書き込みの処理の最初で必ず呼ぶ
-/** @public 編集・削除の処理（後の Issue）が instanceof で受ける。使い始めたらこの印を消す */
 export class AuthError extends Error {
   constructor(
     message: string,

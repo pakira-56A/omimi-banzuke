@@ -5,27 +5,27 @@ const YOUTUBE_HOSTS = new Set([
   "music.youtube.com",
 ]);
 
-// 動画を指す YouTube の URL かを調べる（watch?v=・youtu.be/・shorts/・live/）
-export function isYoutubeVideoUrl(input: string): boolean {
+// 動画 ID は、英数字と - _ の11文字
+export const YOUTUBE_VIDEO_ID = /^[\w-]{11}$/;
+
+function videoIdPart(url: URL): string | null | undefined {
+  if (url.protocol !== "https:" && url.protocol !== "http:") return null;
+  if (url.hostname === "youtu.be") return url.pathname.split("/")[1];
+  if (!YOUTUBE_HOSTS.has(url.hostname)) return null;
+  if (url.pathname === "/watch") return url.searchParams.get("v");
+  return /^\/(?:shorts|live)\/([^/]+)/.exec(url.pathname)?.[1];
+}
+
+// YouTube の動画の URL（watch?v=・youtu.be/・shorts/・live/）から動画の ID を取り出す。動画の URL でなければ null
+export function videoIdFromUrl(input: string): string | null {
   let url: URL;
   try {
     url = new URL(input.trim());
   } catch {
-    return false;
+    return null;
   }
-  if (url.protocol !== "https:" && url.protocol !== "http:") return false;
-  if (url.hostname === "youtu.be") return url.pathname.length > 1;
-  if (!YOUTUBE_HOSTS.has(url.hostname)) return false;
-  if (url.pathname === "/watch") return Boolean(url.searchParams.get("v"));
-  return /^\/(shorts|live)\/[^/]+/.test(url.pathname);
-}
-
-// 動画の ID を取り出す（isYoutubeVideoUrl が true の URL だけ渡す）
-export function extractVideoId(input: string): string {
-  const url = new URL(input.trim());
-  if (url.hostname === "youtu.be") return url.pathname.slice(1);
-  if (url.pathname === "/watch") return url.searchParams.get("v") ?? "";
-  return url.pathname.split("/")[2] ?? "";
+  const id = videoIdPart(url);
+  return id && YOUTUBE_VIDEO_ID.test(id) ? id : null;
 }
 
 // YouTube の検索結果の URL（キーワードが空ならトップページ）
@@ -42,7 +42,7 @@ export function thumbnailUrl(videoId: string): string {
 
 // 再生地点の指定（t・start・time_continue）を取り除いた URL にする（動画 URL でなければそのまま返す）
 export function stripStartTime(input: string): string {
-  if (!isYoutubeVideoUrl(input)) return input;
+  if (!videoIdFromUrl(input)) return input;
   const url = new URL(input.trim());
   for (const key of ["t", "start", "time_continue"])
     url.searchParams.delete(key);

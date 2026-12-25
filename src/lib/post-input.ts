@@ -1,0 +1,38 @@
+import { z } from "zod";
+
+import { CATEGORIES, LIMITS, OSHI_POINTS } from "@/lib/constants";
+import { removeSpaces } from "@/lib/hitokoto";
+import { normalizeForSearch } from "@/lib/search-text";
+import { YOUTUBE_VIDEO_ID } from "@/lib/youtube-url";
+
+// ブラウザから届いた値の検査。画面側の制限は通さずに送れるので、サーバーで必ずこれを通す
+
+// ひとことは、改行と空白を取り除いてから数える。上限を超えたら、切って通さずに断る。空なら「無し」にする
+const comment = z
+  .string()
+  .transform(removeSpaces)
+  .pipe(z.string().max(LIMITS.oshiCommentMaxLength))
+  .transform((text) => text || null);
+
+const postFieldsSchema = z.object({
+  category: z.enum(CATEGORIES.map((category) => category.id)),
+  oshiPoints: z
+    .array(z.enum(OSHI_POINTS.map((point) => point.id)))
+    .min(1)
+    .transform((points) => [...new Set(points)]),
+  comment,
+});
+export type PostFields = z.output<typeof postFieldsSchema>;
+
+export const videoIdSchema = z.string().regex(YOUTUBE_VIDEO_ID);
+export const songIdSchema = z.string().min(1);
+export const keywordSchema = z
+  .string()
+  .trim()
+  .max(LIMITS.searchKeywordMaxLength)
+  .refine((keyword) => normalizeForSearch(keyword) !== "");
+
+export const createPostSchema = postFieldsSchema.extend({ videoId: videoIdSchema });
+export const updatePostSchema = postFieldsSchema.extend({ songId: songIdSchema });
+export type CreatePostInput = z.input<typeof createPostSchema>;
+export type UpdatePostInput = z.input<typeof updatePostSchema>;

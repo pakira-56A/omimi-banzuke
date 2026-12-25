@@ -16,7 +16,7 @@ export function OwnerButtons({ songId, songTitle }: { songId: string; songTitle:
         <HoverIconSwap before={PencilSimpleIcon} after={PencilSimpleLineIcon} detail />
         {SONG_ROW_ACTIONS.edit}
       </Link>
-      <DeleteButton songTitle={songTitle} />
+      <DeleteButton songId={songId} songTitle={songTitle} />
     </div>
   );
 }
