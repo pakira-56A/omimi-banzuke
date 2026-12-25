@@ -5,7 +5,7 @@ import { checkVideoAction } from "@/app/post/actions";
 import { canRetryCheck, orFailure, type VideoCheckResult } from "@/lib/post-result";
 import { videoIdFromUrl } from "@/lib/youtube-url";
 
-// 貼られた URL の動画が投稿できるか（本当にある・再生回数が上限以下・音楽・まだ投稿されていない）を、サーバーに確かめる
+// 貼られた URL の動画が投稿できるか（本当にある・再生回数が上限以下・まだ投稿されていない）を、サーバーに確かめる
 export function useUrlCheck(url: string) {
   const [checked, setChecked] = useState<{ videoId: string; result: VideoCheckResult } | null>(null);
   // やり直した回数。同じ URL のままでも、増やすともう一度確かめる
