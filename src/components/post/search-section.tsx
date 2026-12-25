@@ -98,7 +98,7 @@ export function SearchSection({
 
   const selected = candidates.find((candidate) => candidate.id === selectedId);
   const hiddenNote =
-    result?.status === "found" && result.hiddenCount > 0 ? <p className="text-sm text-foreground/75">{POST_FORM.searchHidden}</p> : null;
+    result?.status === "found" && result.hiddenCount > 0 ? <p className="text-center text-sm text-foreground/75">{POST_FORM.searchHidden}</p> : null;
 
   return (
     <VideoSourceSection heading={POST_FORM.searchHeading} hasVideo={hasVideo} locked={locked}>
@@ -123,7 +123,7 @@ export function SearchSection({
           {/* 選ぶ用のモーダルなので、外側のタップでは閉じない。一覧が長いときはモーダルの中で縦にスクロールする */}
           <Dialog open={listOpen} onOpenChange={setListOpen}>
             <DialogContent className={UI_STYLES.candidateDialog}>
-              <ModalHeader title={POST_FORM.candidatesLabel} />
+              <ModalHeader title={POST_FORM.candidatesHeading(candidates.length)} />
               <div className={UI_STYLES.candidateScroll}>
                 {hiddenNote}
                 <CandidateList

@@ -79,7 +79,8 @@ export const UI_STYLES = {
   // 見つかった動画を選ぶモーダル（地は画面と同じ薄紫。一覧が長いときは中で縦にスクロール）と、候補1件の白い枠・選んでいる候補の縁
   candidateDialog: "max-h-[calc(100dvh-2rem)] grid-rows-[auto_minmax(0,1fr)] bg-background",
   candidateScroll: "min-w-0 space-y-3 overflow-y-auto p-1",
-  candidateCard: "flex flex-col items-center gap-2 rounded-lg bg-white p-3",
+  candidateCard: "space-y-2 rounded-lg bg-white p-3",
+  candidateMeta: "flex min-w-0 items-center gap-1 text-xs text-foreground/75 [&>svg]:size-4 [&>svg]:shrink-0",
   candidateCardSelected: "ring-2 ring-orange-700",
   // 未入力の必須項目のラベルのハイライト（黄色の背景）
   missing: "rounded bg-yellow-200 px-1",
