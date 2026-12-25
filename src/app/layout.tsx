@@ -33,7 +33,7 @@ const display = RocknRoll_One({
 // 部門ごとの書体（部門名とひとこと用。対応は constants.ts の CATEGORY_FONTS、つなぎは globals.css の --font-category-*）。
 // 使う太さだけ読む。字の範囲ごとに分かれて配られるので、画面に出ている字の分だけ取りに行く。出ない画面もあるので先読みはしない
 const kaiseiDecol = Kaisei_Decol({ weight: "700", display: "swap", preload: false, variable: "--font-kaisei-decol" });
-// ドーパミンと笑いの書体は細くした自前のファイルを使うので、小分けにしたファイル（*-thin-faces.ts）の名前を並べて渡す
+// ドーパミンと微笑みの書体は細くした自前のファイルを使うので、小分けにしたファイル（*-thin-faces.ts）の名前を並べて渡す
 const thinFonts = { "--font-omimi-thin": OMIMI_THIN_FAMILY, "--font-mochiy-thin": MOCHIY_THIN_FAMILY } as CSSProperties;
 
 export const metadata: Metadata = {

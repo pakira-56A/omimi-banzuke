@@ -6,7 +6,7 @@ export function buildXShareUrl(title: string, songId: string): string {
   return buildShareIntent(title, `${SITE_URL}/songs/${songId}`);
 }
 
-// 自分の投稿一覧のシェア。URL は /users/<ユーザーID>（名前を変えても切れない）
+// ユーザーの投稿一覧のシェア（マイページと投稿者ページ）。URL は /users/<ユーザーID>（名前を変えても切れない）
 export function buildUserShareUrl(name: string, userId: string): string {
   return buildShareIntent(`${name}${USER_PAGE.shareText}`, `${SITE_URL}${userPath(userId)}`);
 }
