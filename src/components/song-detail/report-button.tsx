@@ -9,7 +9,7 @@ import { REPORT } from "@/lib/constants";
 import { orFailure } from "@/lib/post-result";
 import { UI_STYLES } from "@/lib/ui-styles";
 
-// 通報ボタン（赤い旗のアイコンだけ）。押すと、通報の説明つきの確認モーダルを出す。ログインなしでも押せる
+// 通報ボタン（赤い旗の線のアイコンだけ。少し透かす）。押すと、通報の説明つきの確認モーダルを出す。ログインなしでも押せる
 export function ReportButton({ songId }: { songId: string }) {
   async function handleReport(): Promise<boolean> {
     const result = await orFailure(reportSongAction(songId));
@@ -21,12 +21,13 @@ export function ReportButton({ songId }: { songId: string }) {
   return (
     <ConfirmDialog
       trigger={<button type="button" aria-label={REPORT.label} className={UI_STYLES.reportButton} />}
-      triggerContent={<FlagIcon weight="fill" className="size-5" aria-hidden />}
+      triggerContent={<FlagIcon className="size-5" aria-hidden />}
       title={REPORT.confirm}
       description={REPORT.lead}
       cancel={REPORT.cancel}
       confirm={REPORT.submit}
       pending={REPORT.sending}
+      confirmLeft
       onConfirm={handleReport}
     />
   );

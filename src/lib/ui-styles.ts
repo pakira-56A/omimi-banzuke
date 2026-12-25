@@ -316,7 +316,7 @@ export const UI_STYLES = {
   // 自分の投稿一覧から、マイページへ戻るリンク
   ownPageLink: "text-sm text-green-900 underline hover:no-underline",
   // 曲のページの通報ボタン（ひとことの左下の、赤い旗のアイコンだけ）
-  reportButton: `${SONG_ICON_RED} self-start`,
+  reportButton: `${SONG_ICON_RED} self-start opacity-70 hover:opacity-100`,
   // 送信ボタン
   submitButton: "rounded-lg font-semibold",
 } as const;
