@@ -99,7 +99,7 @@
 
 文字のフォント：見出し・ロゴ・順位の数字は RocknRoll One（太さ400のみ。太字にしない）、本文・ボタン・タブ・入力欄は M PLUS Rounded 1c（見出しと丸みをそろえるため。角ばった M PLUS 2 は差が大きかった）。どちらも next/font/google で読み込む。
 
-部門名（一覧のタブ・曲のページの札・投稿と編集の部門の選択・「絞り込んで再生する」のモーダル）と、曲のページのひとことは、シェア画像と同じ部門ごとの書体で出す（セロトニン＝Kaisei Decol の太さ700、ドーパミン＝Omimi Gothic の400、笑い＝Mochiy Pop One の400。大きさはほかの字と同じ）。ドーパミンと笑いの書体は太さが400しか無いので、太字のクラスは重ねない（偽の太字になるため）。投稿・編集画面のひとことの入力欄は、本文の書体のまま。部門と書体の対応は `src/lib/constants.ts` の `CATEGORY_FONTS` の1か所に置き、シェア画像もここを読む。読み込みは next/font で、使う太さだけ・字の範囲ごとに分けたファイルを、画面に出ている字の分だけ取りに行く（先読みはしない）。Kaisei Decol と Mochiy Pop One は next/font/google、Omimi Gothic は自作の書体なので、`scripts/build-omimi-gothic-subsets.py` で26個の woff2 に分けたもの（`src/assets/fonts/omimi-gothic/`、合計約1.5MB・1個あたり最大約73KB）を next/font/local で読む。読み込みが終わるまでと、書体に無い字は、本文の書体（M PLUS Rounded 1c）で出す。
+部門名（一覧のタブ・曲のページの札・投稿と編集の部門の選択・「絞り込んで再生する」のモーダル）、曲のページのひとこと、動画タイトル（一覧と曲のページ）、中毒ポイント（一覧と曲のページのタグ・一覧の絞り込み・投稿と編集の選択欄）は、シェア画像と同じ部門ごとの書体で出す（セロトニン＝Kaisei Decol の太さ700に0.3pxの縁取りを足す、ドーパミン＝Omimi Gothic の400、笑い＝Mochiy Pop One の400。大きさはほかの字と同じ）。ドーパミンと笑いの書体は太さが400しか無いので、太字のクラスは重ねない（偽の太字になるため）。投稿・編集画面のひとことの入力欄は、本文の書体のまま。部門と書体の対応は `src/lib/constants.ts` の `CATEGORY_FONTS` の1か所に置き、シェア画像もここを読む。読み込みは next/font で、使う太さだけ・字の範囲ごとに分けたファイルを、画面に出ている字の分だけ取りに行く（先読みはしない）。Kaisei Decol と Mochiy Pop One は next/font/google、Omimi Gothic は自作の書体なので、`scripts/build-omimi-gothic-subsets.py` で26個の woff2 に分けたもの（`src/assets/fonts/omimi-gothic/`、合計約1.5MB・1個あたり最大約73KB）を next/font/local で読む。読み込みが終わるまでと、書体に無い字は、本文の書体（M PLUS Rounded 1c）で出す。
 
 ### デザインシステム（部品のきまり）
 

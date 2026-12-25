@@ -8,6 +8,7 @@ import { ActionButtons } from "@/components/song-detail/action-buttons";
 import { CATEGORIES, CATEGORY_FONTS, OSHI_POINTS, SONG_DETAIL } from "@/lib/constants";
 import type { Song } from "@/lib/songs";
 import { UI_STYLES } from "@/lib/ui-styles";
+import { cn } from "@/lib/utils";
 import { PosterLink } from "@/components/common/poster-link";
 
 // 投稿詳細の白い枠（部門・中毒ポイント・お気に入り数・曲名・サムネイル・投稿者・操作ボタン・ひとこと）
@@ -26,13 +27,13 @@ export function SongDetailCard({ song }: { song: Song }) {
           <ul className={UI_STYLES.oshiList} aria-label={SONG_DETAIL.oshiPointsLabel}>
             {OSHI_POINTS.filter((p) => song.oshiPoints.includes(p.id)).map((p) => (
               <li key={p.id}>
-                <span className={UI_STYLES.oshiTag}>#{p.label}</span>
+                <span className={cn(UI_STYLES.oshiTag, CATEGORY_FONTS[song.category].className)}>#{p.label}</span>
               </li>
             ))}
           </ul>
           <FavoriteCount inline />
         </div>
-        <h1 className={UI_STYLES.detailTitle}>{song.title}</h1>
+        <h1 className={cn(UI_STYLES.detailTitle, CATEGORY_FONTS[song.category].className)}>{song.title}</h1>
         <SongThumbnailButton queue={[song]} index={0} className={UI_STYLES.thumbDetail} />
         <div className={UI_STYLES.detailByRow}>
           <p className={UI_STYLES.byline}>
