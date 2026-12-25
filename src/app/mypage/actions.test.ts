@@ -10,9 +10,10 @@ import { jpegDataUrl } from "@/lib/profile/test-jpeg";
 import { saveProfileAction } from "./actions";
 
 const mocks = vi.hoisted(() => ({ auth: vi.fn(), getDb: vi.fn(), revalidatePath: vi.fn() }));
-vi.mock("@/auth", () => ({ auth: mocks.auth }));
-vi.mock("@/db/client", () => ({ getDb: mocks.getDb }));
-vi.mock("next/cache", () => ({ revalidatePath: mocks.revalidatePath }));
+// どのファイルも、差し替えるのは同じ名前の関数1つだけなので、まとめて渡す
+vi.mock("@/auth", () => mocks);
+vi.mock("@/db/client", () => mocks);
+vi.mock("next/cache", () => mocks);
 
 const GOOGLE_ICON = "https://example.com/google.png";
 

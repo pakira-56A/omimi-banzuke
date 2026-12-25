@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
+import { LoadingMessage } from "@/components/common/status-message";
+import { LoginRequired } from "@/components/layout/login-state";
 import { PostForm } from "@/components/post/post-form";
 import { LIMITS } from "@/lib/constants";
+import { getSearchesLeft, getViewer } from "@/lib/page-data";
 import { UI_STYLES } from "@/lib/ui-styles";
 
 export const metadata: Metadata = {
@@ -22,8 +26,16 @@ export default function PostPage() {
             マイナー曲を布教しよう💃
           </p>
         </div>
-        <PostForm />
+        <Suspense fallback={<LoadingMessage />}>
+          <NewPost />
+        </Suspense>
       </div>
     </main>
   );
+}
+
+async function NewPost() {
+  const viewer = await getViewer();
+  if (!viewer) return <LoginRequired />;
+  return <PostForm userId={viewer.id} searchesLeft={await getSearchesLeft(viewer.id)} />;
 }

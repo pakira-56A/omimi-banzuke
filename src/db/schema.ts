@@ -1,6 +1,7 @@
-import { index, pgEnum, pgTable, primaryKey, text, timestamp } from "drizzle-orm/pg-core";
+import { date, index, integer, jsonb, pgEnum, pgTable, primaryKey, text, timestamp } from "drizzle-orm/pg-core";
 
 import { CATEGORIES, OSHI_POINTS, type CategoryId, type OshiPointId } from "@/lib/constants";
+import type { VideoSearchResult } from "@/lib/youtube-api";
 
 import { createId } from "./id";
 
@@ -70,3 +71,24 @@ export const favorites = pgTable(
     index("favorites_song_id_idx").on(table.songId),
   ],
 );
+
+// YouTube を使った回数。1人・1日（日本時間の日付）で1行。count は検索、videoLookups は動画の情報を聞いた回数
+export const searchUsages = pgTable(
+  "search_usages",
+  {
+    userId: text("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    day: date("day").notNull(),
+    count: integer("count").notNull(),
+    videoLookups: integer("video_lookups").notNull().default(0),
+  },
+  (table) => [primaryKey({ columns: [table.userId, table.day] })],
+);
+
+// YouTube の検索結果の使い回し。keyword は表記の違いをそろえた言葉。期限（LIMITS.searchCacheHours）を過ぎた行は使わず、次に検索したときに消す
+export const searchCaches = pgTable("search_caches", {
+  keyword: text("keyword").primaryKey(),
+  result: jsonb("result").$type<VideoSearchResult>().notNull(),
+  fetchedAt: timestamp("fetched_at", { withTimezone: true }).notNull(),
+});

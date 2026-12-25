@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { LoadingMessage } from "@/components/common/status-message";
 import { ReportSection } from "@/components/song-detail/report-section";
 import { SongDetailCard } from "@/components/song-detail/song-detail-card";
+import { noticePath } from "@/lib/notice";
 import { getSong } from "@/lib/page-data";
 import { UI_STYLES } from "@/lib/ui-styles";
 
@@ -28,7 +29,7 @@ export default function SongDetailPage({ params }: Props) {
 
 async function SongDetail({ params }: Pick<Props, "params">) {
   const song = await getSong((await params).id);
-  if (!song) notFound();
+  if (!song) redirect(noticePath("song"));
   return (
     <>
       <SongDetailCard song={song} />

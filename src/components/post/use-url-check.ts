@@ -1,33 +1,50 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { LIMITS } from "@/lib/constants";
-import { fetchViewCount } from "@/lib/dummy-candidates";
-import { extractVideoId, isYoutubeVideoUrl } from "@/lib/youtube-url";
+import { checkVideoAction } from "@/app/post/actions";
+import { canRetryCheck, orFailure, type VideoCheckResult } from "@/lib/post-result";
+import { videoIdFromUrl } from "@/lib/youtube-url";
 
-// 貼られた URL が YouTube の動画か、再生回数が上限以下かを調べる
+// 貼られた URL の動画が投稿できるか（本当にある・再生回数が上限以下・音楽・まだ投稿されていない）を、サーバーに確かめる
 export function useUrlCheck(url: string) {
-  const [checked, setChecked] = useState<{ url: string; count: number } | null>(null);
-  const urlTrimmed = url.trim();
-  const invalid = urlTrimmed !== "" && !isYoutubeVideoUrl(url);
-  const valid = urlTrimmed !== "" && !invalid;
-  const checking = valid && checked?.url !== urlTrimmed;
-  const over = valid && checked?.url === urlTrimmed && checked.count > LIMITS.maxViewCount;
-  // 投稿に使える URL が入った
-  const done = valid && !checking && !over;
+  const [checked, setChecked] = useState<{ videoId: string; result: VideoCheckResult } | null>(null);
+  // やり直した回数。同じ URL のままでも、増やすともう一度確かめる
+  const [attempt, setAttempt] = useState(0);
+  const videoId = videoIdFromUrl(url);
+  const result = videoId !== null && checked?.videoId === videoId ? checked.result : null;
 
   useEffect(() => {
-    if (urlTrimmed === "" || !isYoutubeVideoUrl(urlTrimmed)) return;
+    if (videoId === null) return;
     let cancelled = false;
-    fetchViewCount(extractVideoId(urlTrimmed)).then((count) => {
-      if (!cancelled) setChecked({ url: urlTrimmed, count });
+    orFailure(checkVideoAction(videoId)).then((next) => {
+      if (!cancelled) setChecked({ videoId, result: next });
     });
     return () => {
       cancelled = true;
     };
-  }, [urlTrimmed]);
+  }, [videoId, attempt]);
 
-  return { invalid, checking, over, done, reset: () => setChecked(null) };
+  return {
+    videoId,
+    invalid: url.trim() !== "" && videoId === null,
+    checking: videoId !== null && result === null,
+    // 投稿できない理由（失敗も含む）
+    error: result?.status === "error" ? result.message : null,
+    // 投稿済みなら、その曲の ID
+    duplicateId: result?.status === "duplicate" ? result.songId : null,
+    // 投稿に使える URL が入った
+    done: result?.status === "ok",
+    // 投稿できる動画の曲名（入力欄の下に、サムネイルと一緒に出す）
+    title: result?.status === "ok" ? result.title : null,
+    // 一時的な失敗のときだけ、同じ URL のまま確かめ直せる（URL を消して貼り直さなくてよい）
+    retry: canRetryCheck(result)
+      ? () => {
+          setChecked(null);
+          setAttempt((count) => count + 1);
+        }
+      : null,
+    reset: () => setChecked(null),
+  };
 }
 
 export type UrlCheck = ReturnType<typeof useUrlCheck>;
