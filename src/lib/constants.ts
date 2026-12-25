@@ -277,7 +277,7 @@ export const POST_FORM = {
   candidatesOpen: "選び直す",
   or: "または",
   urlHeading: "YouTubeのURLで投稿するなら",
-  youtubeLinkLabel: "YouTube で探す（別のタブで開く）",
+  youtubeLinkLabel: "探しに行く",
   urlPasteHint: "URL をコピーして貼ってね",
   urlPlaceholder: "https://www.youtube.com/watch?v=...",
   urlInvalid: "YouTube の動画の URL を貼ってね",
@@ -348,7 +348,7 @@ export const RANKING_TEXT = {
   oshiListLabel: "中毒ポイント",
   oshiFilterLabel: "中毒ポイントで絞り込む",
   empty: "当てはまる曲はまだないで",
-  postFirst: "曲を投稿する",
+  postFirst: "投稿する",
 } as const;
 
 // 曲のページ・投稿者ページのシェア画像（OGP）の文言
