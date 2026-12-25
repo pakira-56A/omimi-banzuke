@@ -211,12 +211,12 @@ export const UI_STYLES = {
   // 曲のページのお気に入り数（部門・中毒ポイントの行の右端。どの幅でもハートと数字を横並び）
   favoriteCountInline:
     "ml-auto inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-sm font-bold tabular-nums text-fuchsia-700",
-  // アイコンだけのボタンにホバーしたとき出る機能名の吹き出し（対象ボタンの真上に固定表示）
+  // アイコンだけのボタンにホバーしたとき出る機能名の吹き出し（対象ボタンの真上に固定表示。グレーの地に細い白枠）
   iconTooltip:
-    "pointer-events-none fixed z-[9999] -translate-x-1/2 -translate-y-full -mt-2.5 whitespace-nowrap rounded-md bg-gray-600 px-2 py-1 text-xs font-bold text-white after:-bottom-1 after:absolute after:left-1/2 after:size-2 after:-translate-x-1/2 after:rotate-45 after:bg-gray-600 after:content-['']",
-  // 虫眼鏡ボタンだけ、吹き出しをボタンの下に出す
+    "pointer-events-none fixed z-[9999] -translate-x-1/2 -translate-y-full -mt-2.5 whitespace-nowrap rounded-md border border-white bg-gray-600 px-2 py-1 text-xs font-bold text-white after:border-b after:border-r after:border-white after:-bottom-1 after:absolute after:left-1/2 after:size-2 after:-translate-x-1/2 after:rotate-45 after:bg-gray-600 after:content-['']",
+  // 虫眼鏡ボタンと、スマホの小窓の「前へ」「次へ」は、吹き出しをボタンの下に出す
   iconTooltipBelow:
-    "pointer-events-none fixed z-[9999] -translate-x-1/2 mt-2.5 whitespace-nowrap rounded-md bg-gray-600 px-2 py-1 text-xs font-bold text-white after:-top-1 after:absolute after:left-1/2 after:size-2 after:-translate-x-1/2 after:rotate-45 after:bg-gray-600 after:content-['']",
+    "pointer-events-none fixed z-[9999] -translate-x-1/2 mt-2.5 whitespace-nowrap rounded-md border border-white bg-gray-600 px-2 py-1 text-xs font-bold text-white after:border-t after:border-l after:border-white after:-top-1 after:absolute after:left-1/2 after:size-2 after:-translate-x-1/2 after:rotate-45 after:bg-gray-600 after:content-['']",
   // 中毒ポイントの表示（「#中毒ポイント」・背景なし）
   oshiTag: "text-xs font-medium text-green-900",
   // 副ボタン（白地・オレンジ枠）

@@ -21,8 +21,11 @@ export function IconTooltip() {
   useEffect(() => {
     const showFor = (el: HTMLElement) => {
       const rect = el.getBoundingClientRect();
-      // data-tip-below が付いたボタン（虫眼鏡・小窓の「前へ」「次へ」）だけ、吹き出しを下に出す
-      const below = el.hasAttribute("data-tip-below");
+      // data-tip-below が付いたボタン（虫眼鏡）は、吹き出しを下に出す。
+      // 値が "mobile" のボタン（小窓の「前へ」「次へ」）は、スマホの幅のときだけ下に出す
+      // （スマホではすぐ上に YouTube のプレーヤーがあり、上に出すと重なるため）
+      const mode = el.getAttribute("data-tip-below");
+      const below = mode !== null && (mode !== "mobile" || !window.matchMedia("(min-width: 640px)").matches);
       const next = { text: el.getAttribute("aria-label") ?? "", x: rect.left + rect.width / 2, y: below ? rect.bottom : rect.top, below };
       // 変わっていなければ描き直さない（吹き出し自身が画面に増えたことにも、下の見張りが反応するため）
       setTip((tip) => (tip && tip.text === next.text && tip.x === next.x && tip.y === next.y ? tip : next));
