@@ -35,6 +35,7 @@ export function DeleteButton({ songId, songTitle, danger = false }: { songId: st
       trigger={<button type="button" aria-label={SONG_ROW_ACTIONS.remove} className={danger ? UI_STYLES.songDeleteButtonDanger : UI_STYLES.songDeleteButton} />}
       triggerContent={<HoverIconSwap before={TrashSimpleIcon} after={TrashIcon} />}
       title={DELETE_POST.confirm}
+      align="center"
       description={
         <span className={UI_STYLES.deleteTarget}>
           {songTitle}
