@@ -109,8 +109,9 @@ export const favoriteUsages = pgTable(
   (table) => [primaryKey({ columns: [table.userId, table.windowStart] })],
 );
 
-// 投稿への通報。同じ回線・同じ投稿で1件。lineKey は IP アドレスと曲の ID を混ぜて鍵つきで変換した値（src/lib/report-line.ts）。
-// 同じ回線でも曲ごとに別の値になり、日時も残さないので、だれが何を通報したかは追えない
+// 投稿への通報。同じ人（アカウント）・同じ投稿で1件。lineKey は users.id と曲の ID を混ぜて鍵つきで変換した値（src/lib/report-key.ts）。
+// 列の名前は、回線で数えていたころのまま（本番 DB に入れたあとなので変えない）。
+// 同じ人でも曲ごとに別の値になり、日時も残さないので、鍵（AUTH_SECRET）が無ければ、だれが何を通報したかは追えない
 export const songReports = pgTable(
   "song_reports",
   {
@@ -122,7 +123,7 @@ export const songReports = pgTable(
   (table) => [primaryKey({ columns: [table.songId, table.lineKey] })],
 );
 
-// 通報を送った回数。1回線・1分の区切りで1行。lineKey は1分ごとに別の値になる。短い時間の大量の通報を断るために数える
+// 通報を送った回数。1人（アカウント）・1分の区切りで1行。lineKey は users.id と区切りの時刻を混ぜて変換した値で、1分ごとに別の値になる。短い時間の大量の通報を断るために数える
 export const reportUsages = pgTable(
   "report_usages",
   {
