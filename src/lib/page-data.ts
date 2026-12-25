@@ -3,11 +3,13 @@ import { cache } from "react";
 
 import { auth } from "@/auth";
 import { getDb } from "@/db/client";
+import { hasReported } from "@/db/reports";
 import { selectSearchesLeft } from "@/db/searches";
 import { selectSongById, selectSongs } from "@/db/songs";
 import { selectUserProfile } from "@/db/users";
 import { japanDay } from "@/lib/japan-day";
 import type { SearchesLeft } from "@/lib/post-result";
+import { reportKey } from "@/lib/report-key";
 
 // 画面（サーバー側）がデータを取る入口。1回の表示の中で同じものを何度呼んでも、DB へ聞くのは1回（cache）。
 // どれもアクセスのたびに取る。ビルド中は connection() で止まるので、DATABASE_URL が無くてもビルドは通る
@@ -37,6 +39,12 @@ export const getSongs = cache(async () => {
 export const getSong = cache(async (id: string) => {
   const viewerId = await getViewerId();
   return selectSongById(getDb(), id, viewerId);
+});
+
+// ログイン中の本人が、その投稿をもう通報しているか（未ログインなら false）
+export const getHasReported = cache(async (songId: string) => {
+  const viewerId = await getViewerId();
+  return viewerId ? hasReported(getDb(), songId, reportKey(viewerId, songId)) : false;
 });
 
 // 今日、YouTube をあと何回探せるか（投稿画面のボタンに出す）

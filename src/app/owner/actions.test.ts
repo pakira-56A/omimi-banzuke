@@ -4,22 +4,22 @@ import { setFavoriteAction } from "@/app/favorites/actions";
 import { checkVideoAction, deletePostAction, updatePostAction } from "@/app/post/actions";
 import { reportSongAction } from "@/app/songs/[id]/actions";
 import { selectSongTitles } from "@/db/posts";
+import { hasReported } from "@/db/reports";
 import * as schema from "@/db/schema";
 import { selectHiddenSongs, selectSongById, selectSongs } from "@/db/songs";
 import { createTestDb, type TestDb } from "@/db/test-db";
 import { AUTH_ERRORS, LIMITS, POST_ERRORS, REPORT, VIDEO_REFUSALS } from "@/lib/constants";
+import { reportKey } from "@/lib/report-key";
 
 import { deleteHiddenSongAction, restoreSongAction } from "./actions";
 
-// 差し替えるのは、今のセッション・DB のつなぎ先・届いたヘッダー・画面の取り直しだけ。本人確認・検査・SQL は本物を通す
-const { auth, getDb, revalidatePath, headers } = vi.hoisted(() => ({
+// 差し替えるのは、今のセッション・DB のつなぎ先・画面の取り直しだけ。本人確認・検査・SQL は本物を通す
+const { auth, getDb, revalidatePath } = vi.hoisted(() => ({
   auth: vi.fn(),
   getDb: vi.fn(),
   revalidatePath: vi.fn(),
-  headers: vi.fn(),
 }));
 vi.mock("next/cache", () => ({ revalidatePath }));
-vi.mock("next/headers", () => ({ headers }));
 vi.mock("@/db/client", () => ({ getDb }));
 vi.mock("@/auth", () => ({ auth }));
 
@@ -32,19 +32,22 @@ let owner: string;
 let poster: string;
 let song: string;
 let another: string;
+// 通報する人たち（投稿者でもオーナーでもない利用者）
+let reporters: string[];
 
 const loginAs = (id: string | null) => auth.mockResolvedValue(id && { user: { id }, expires: "" });
 const allReports = () => db.select().from(schema.songReports);
 const visibleIds = async () => (await selectSongs(db, null)).map(({ id }) => id);
 const hiddenIds = async () => (await selectHiddenSongs(db)).map(({ id }) => id);
 
-function reportFrom(ip: string, songId = song) {
-  headers.mockResolvedValueOnce(new Headers({ "x-vercel-forwarded-for": ip }));
+// その利用者でログインして通報する。差し替えるのはこの1回の本人確認だけで、前後のログイン状態（loginAs）は変えない
+function reportAs(userId: string, songId = song) {
+  auth.mockResolvedValueOnce({ user: { id: userId }, expires: "" });
   return reportSongAction(songId);
 }
 
 async function hide(songId = song) {
-  for (const ip of ["192.0.2.1", "192.0.2.2", "192.0.2.3"]) await reportFrom(ip, songId);
+  for (const userId of reporters.slice(0, LIMITS.reportsToHide)) await reportAs(userId, songId);
 }
 
 async function insertUser(googleSub: string) {
@@ -59,6 +62,8 @@ async function insertSong(title: string, youtubeVideoId: string) {
 beforeEach(async () => {
   db = await createTestDb();
   [owner, poster] = [await insertUser("owner"), await insertUser("poster")];
+  reporters = [];
+  for (const name of ["reporter-1", "reporter-2", "reporter-3", "reporter-4", "reporter-5"]) reporters.push(await insertUser(name));
   song = await insertSong("通報される曲", VIDEO_ID);
   another = await insertSong("ほかの曲", "lmnopqrstuv");
   getDb.mockReturnValue(db);
@@ -77,22 +82,46 @@ afterEach(() => {
 });
 
 describe("通報", () => {
-  it("AC-2: 同じ回線から何回通報しても1件。ログインなしで押せて、IP アドレスは残らない", async () => {
-    for (let i = 0; i < 4; i++) expect(await reportFrom("192.0.2.1")).toEqual(DONE);
+  it("AC-2: 同じ人が何回通報しても1件。users.id は通報の記録に残らない", async () => {
+    const [reporter] = reporters;
+    for (let i = 0; i < 4; i++) expect(await reportAs(reporter)).toEqual(DONE);
 
     const rows = await allReports();
     expect(rows).toHaveLength(1);
-    expect(JSON.stringify([rows, await db.select().from(schema.reportUsages)])).not.toContain("192.0.2.1");
+    expect(JSON.stringify([rows, await db.select().from(schema.reportUsages)])).not.toContain(reporter);
     expect(await visibleIds()).toContain(song);
   });
 
-  it("AC-3: 2件では見えたまま、違う回線の3件目で、一覧・検索・曲のページから消える。ほかの曲は残る", async () => {
-    await reportFrom("192.0.2.1");
-    await reportFrom("192.0.2.2");
+  it("未ログインは断り、何も残さない", async () => {
+    expect(await reportSongAction(song)).toEqual(refused(AUTH_ERRORS.loginRequired));
+    // クッキーが残っていても、users に行が無い人は通さない
+    expect(await reportAs(crypto.randomUUID())).toEqual(refused(AUTH_ERRORS.loginRequired));
+
+    expect(await allReports()).toEqual([]);
+    expect(await db.select().from(schema.reportUsages)).toEqual([]);
+  });
+
+  it("自分の投稿は断り、通報は入らない", async () => {
+    expect(await reportAs(poster)).toEqual(refused(REPORT.ownSong));
+    expect(await allReports()).toEqual([]);
+  });
+
+  it("通報済みかどうかは、通報した本人とその曲だけ true になる", async () => {
+    const [reporter, other] = reporters;
+    await reportAs(reporter);
+
+    expect(await hasReported(db, song, reportKey(reporter, song))).toBe(true);
+    expect(await hasReported(db, song, reportKey(other, song))).toBe(false);
+    expect(await hasReported(db, another, reportKey(reporter, another))).toBe(false);
+  });
+
+  it("AC-3: 2件では見えたまま、違う人の3件目で、一覧・検索・曲のページから消える。ほかの曲は残る", async () => {
+    await reportAs(reporters[0]);
+    await reportAs(reporters[1]);
     expect(await selectSongById(db, song, null)).toBeDefined();
     expect(revalidatePath).not.toHaveBeenCalled();
 
-    expect(await reportFrom("192.0.2.3")).toEqual(DONE);
+    expect(await reportAs(reporters[2])).toEqual(DONE);
 
     expect(await visibleIds()).toEqual([another]);
     expect((await selectSongTitles(db)).map(({ id }) => id)).toEqual([another]);
@@ -102,26 +131,27 @@ describe("通報", () => {
   });
 
   it("同時に3件届いても隠れる。3件より多く同時に来ても、隠すのは1回だけ", async () => {
-    await Promise.all(["192.0.2.1", "192.0.2.2", "192.0.2.3", "192.0.2.4", "192.0.2.5"].map((ip) => reportFrom(ip)));
+    await Promise.all(reporters.map((userId) => reportAs(userId)));
 
     expect(await hiddenIds()).toEqual([song]);
     expect(revalidatePath).toHaveBeenCalledTimes(1);
   });
 
-  it("1つの回線の通報は、1分の上限を超えたら断り、次の1分でまた送れる", async () => {
-    for (let i = 0; i < LIMITS.reportsPerLinePerMinute; i++) await reportFrom("192.0.2.1");
-    expect(await reportFrom("192.0.2.1", another)).toEqual(refused(REPORT.tooMany));
-    expect(await reportFrom("192.0.2.2", another)).toEqual(DONE);
+  it("1人の通報は、1分の上限を超えたら断り、次の1分でまた送れる", async () => {
+    const [reporter, other] = reporters;
+    for (let i = 0; i < LIMITS.reportsPerUserPerMinute; i++) await reportAs(reporter);
+    expect(await reportAs(reporter, another)).toEqual(refused(REPORT.tooMany));
+    expect(await reportAs(other, another)).toEqual(DONE);
 
     vi.setSystemTime(new Date("2026-12-26T03:01:00Z"));
-    expect(await reportFrom("192.0.2.1", another)).toEqual(DONE);
+    expect(await reportAs(reporter, another)).toEqual(DONE);
     // 前の1分の行は残さない
     expect(await db.select().from(schema.reportUsages)).toHaveLength(1);
   });
 
   it("無い曲・おかしな値は断り、何も残さない", async () => {
-    expect(await reportFrom("192.0.2.1", crypto.randomUUID())).toEqual(refused(AUTH_ERRORS.songNotFound));
-    expect(await reportSongAction({} as string)).toEqual(refused(POST_ERRORS.invalid));
+    expect(await reportAs(reporters[0], crypto.randomUUID())).toEqual(refused(AUTH_ERRORS.songNotFound));
+    expect(await reportAs(reporters[0], {} as string)).toEqual(refused(POST_ERRORS.invalid));
     expect(await allReports()).toEqual([]);
   });
 });
@@ -154,7 +184,7 @@ describe("オーナーの操作（AC-4）", () => {
     expect(await visibleIds()).toContain(song);
     expect(await allReports()).toEqual([]);
 
-    await reportFrom("192.0.2.4");
+    await reportAs(reporters[3]);
     expect(await visibleIds()).toContain(song);
   });
 
@@ -167,7 +197,7 @@ describe("オーナーの操作（AC-4）", () => {
   });
 
   it("見えている投稿には効かない（消えず、通報の数も減らない）", async () => {
-    await reportFrom("192.0.2.1");
+    await reportAs(reporters[0]);
     loginAs(owner);
     await deleteHiddenSongAction(song);
     await restoreSongAction(song);

@@ -320,6 +320,8 @@ export const UI_STYLES = {
   ownPageLink: "text-sm text-green-900 underline hover:no-underline",
   // 曲のページの通報ボタン（ひとことの左下の、赤い旗のアイコンだけ）
   reportButton: `${SONG_ICON_RED} self-start opacity-70 hover:opacity-100`,
+  // 通報したあと、通報ボタンの代わりに同じ位置へ出す小さい文字
+  reportedNote: "self-start text-xs text-gray-500",
   // 送信ボタン
   submitButton: "rounded-lg font-semibold",
 } as const;

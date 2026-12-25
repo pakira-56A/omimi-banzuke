@@ -43,8 +43,8 @@ export const LIMITS = {
   oshiCommentMaxLength: 50,
   // 通報がこの件数たまったら、投稿を自動で隠す
   reportsToHide: 3,
-  // 1つの回線が1分に通報を送れる回数（投稿をまたいだ合計）。仮の値
-  reportsPerLinePerMinute: 10,
+  // 1人（1アカウント）が1分に通報を送れる回数（投稿をまたいだ合計）。仮の値
+  reportsPerUserPerMinute: 10,
   userNameMaxLength: 15, // 最初の名前は Google の登録名なので、「Taro Yamada」（11文字）などが切れない長さ
   iconSizePx: 128, // アイコンの縦横。ブラウザで縮めてから送る
   iconMaxBytes: 24 * 1024, // 縮めたアイコン（JPEG）の重さの上限。サーバーで確かめる
@@ -317,6 +317,8 @@ export const REPORT = {
   sending: "送っている…",
   done: "通報したよ。知らせてくれてありがとう！",
   tooMany: "通報が続いているよ。1分くらい待って、もう一度ためしてね",
+  ownSong: "自分の投稿は通報できないよ",
+  reported: "通報済み",
 } as const;
 
 // オーナーだけの画面（/owner）

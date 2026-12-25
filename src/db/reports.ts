@@ -18,7 +18,7 @@ export async function takeReport(db: AppDb, lineKey: string, windowStart: Date):
     .onConflictDoUpdate({
       target: [reportUsages.lineKey, reportUsages.windowStart],
       set: { count: sql`${reportUsages.count} + 1` },
-      setWhere: sql`${reportUsages.count} < ${LIMITS.reportsPerLinePerMinute}`,
+      setWhere: sql`${reportUsages.count} < ${LIMITS.reportsPerUserPerMinute}`,
     })
     .returning({ count: reportUsages.count });
   if (!usage) return false;
@@ -27,12 +27,27 @@ export async function takeReport(db: AppDb, lineKey: string, windowStart: Date):
   return true;
 }
 
-// 通報を1件入れ、たまっていたら隠す。同じ回線・同じ投稿の2回目からは増えない。
+// その人がその投稿をもう通報しているか（曲のページの「通報済み」の表示に使う）。key は reportKey(users.id, 曲の ID)
+export async function hasReported(db: AppDb, songId: string, key: string): Promise<boolean> {
+  const [report] = await db
+    .select({ songId: songReports.songId })
+    .from(songReports)
+    .where(and(eq(songReports.songId, songId), eq(songReports.lineKey, key)));
+  return report !== undefined;
+}
+
+// 通報を1件入れ、たまっていたら隠す。同じ人・同じ投稿の2回目からは増えない。自分の投稿は入れずに "ownSong" を返す。
 // 入れる・隠すを batch で1つにまとめないこと。まとめると、同時に来た通報がお互いの1件を見られず、3件あるのに隠れない。
 // 別々なら、最後に入った通報の「隠す」が必ず全部の件数を見る
-export async function addReport(db: AppDb, songId: string, lineKey: string): Promise<"reported" | "hidden" | "songNotFound"> {
-  const [song] = await db.select({ id: songs.id }).from(songs).where(and(eq(songs.id, songId), isNull(songs.hiddenAt)));
+export async function addReport(
+  db: AppDb,
+  songId: string,
+  reporterId: string,
+  lineKey: string,
+): Promise<"reported" | "hidden" | "songNotFound" | "ownSong"> {
+  const [song] = await db.select({ userId: songs.userId }).from(songs).where(and(eq(songs.id, songId), isNull(songs.hiddenAt)));
   if (!song) return "songNotFound";
+  if (song.userId === reporterId) return "ownSong";
   await db.insert(songReports).values({ songId, lineKey }).onConflictDoNothing();
 
   const reportCount = db.select({ count: count() }).from(songReports).where(eq(songReports.songId, songId));
