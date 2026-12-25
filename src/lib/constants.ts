@@ -41,6 +41,8 @@ export const LIMITS = {
   maxViewCount: 3_000_000,
   oshiCommentMaxLength: 50,
   userNameMaxLength: 15, // 最初の名前は Google の登録名なので、「Taro Yamada」（11文字）などが切れない長さ
+  iconSizePx: 128, // アイコンの縦横。ブラウザで縮めてから送る
+  iconMaxBytes: 24 * 1024, // 縮めたアイコン（JPEG）の重さの上限。サーバーで確かめる
   playerSizePx: 200,
   youtubeDataRetentionDays: 30,
 } as const;
@@ -100,8 +102,8 @@ export type VideoRefusal = keyof typeof VIDEO_REFUSALS;
 // Google の登録名が空のときに入れる仮の名前
 export const DEFAULT_USER_NAME = "ななしさん";
 
-// 最初のユーザー名（Google の登録名）を切る字数。ユーザー名の上限（15文字）と同じ値にする
-export const INITIAL_USER_NAME_MAX_LENGTH = 15;
+// 最初のユーザー名（Google の登録名）を切る字数。ユーザー名の上限と同じ
+export const INITIAL_USER_NAME_MAX_LENGTH = LIMITS.userNameMaxLength;
 
 // お気に入り一覧の画面の見出し
 export const FAVORITES_TITLE = "お気に入り";
@@ -119,13 +121,23 @@ export const PROFILE_EDIT = {
   iconLabel: "ユーザーアイコン",
   nameLabel: "ユーザー名",
   save: "保存する",
+  saved: "プロフィールを保存したよ",
+} as const;
+
+// プロフィールを保存できなかったときの文言
+export const PROFILE_ERRORS = {
+  loginRequired: LOGIN_REQUIRED_MESSAGE,
+  nameEmpty: "ユーザー名を入れてね",
+  nameTooLong: `ユーザー名は${LIMITS.userNameMaxLength}文字までだよ`,
+  iconInvalid: "この画像は使えないよ。別の画像を選んでね",
+  failed: "保存できなかったよ〜！時間をおいて、もう一度ためしてね",
 } as const;
 
 export const LOGOUT_LABEL = "ログアウト";
 export const LEGAL = {
   terms: { label: "利用規約", href: "/terms" },
   privacy: { label: "プライバシーポリシー", href: "/privacy" },
-  updatedAt: "2026年12月24日",
+  updatedAt: "2026年12月25日",
   // 問い合わせ先は Google フォーム（本名・住所・個人のメールアドレスは書かない）
   contact: { label: "お問い合わせフォーム", href: "https://forms.gle/FcjhxVNLfZFjMdUGA" },
 } as const;
