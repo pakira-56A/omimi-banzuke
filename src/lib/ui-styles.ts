@@ -111,6 +111,8 @@ export const UI_STYLES = {
   listenTitle: "font-bold",
   // 削除確認モーダルの、消す曲の名前（深緑の太字）
   deleteTarget: "font-bold text-green-900",
+  // 削除確認モーダルの曲名だけ左揃えにする（題と「元に戻せないよ」は中央のまま）
+  deleteTitle: "block text-left",
   // 削除確認モーダルの「元に戻せないよ」（赤・白地で 4.5:1 以上）と、削除ボタン（赤地に白文字。red-600 で 4.76、ホバーの red-700 で 6.42）
   deleteWarning: "text-sm font-normal text-red-700",
   // 赤いボタン（ホバー中は地を薄い赤にして、文字と細い枠を赤に反転する）
