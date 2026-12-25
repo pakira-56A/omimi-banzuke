@@ -221,10 +221,10 @@ export const POSTED_MESSAGE = "投稿できたよ！";
 
 // 投稿画面（/post/create）と編集画面の入力欄の文言
 export const POST_FORM = {
-  categoryLabel: "これを聞くと何が出る？",
-  oshiLabel: "これのどこ推し？",
+  categoryLabel: "聴くと何が出る？",
+  oshiLabel: "中毒ポイントは？",
   commentLabel: "ひとこと",
-  commentPlaceholder: "なんでリピートしちゃうのか...一言で！",
+  commentPlaceholder: "なーんか脳焼かれた気がする理由はある？",
   searchHeading: "YouTubeで探して投稿するなら",
   searchTitleNote: "動画タイトルが投稿タイトルに反映されるよ",
   searchPlaceholder: "曲名・歌手名",
