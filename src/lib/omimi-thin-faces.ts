@@ -1,0 +1,34 @@
+// scripts/build-thin-subsets.py が作るファイル。手で直さない。
+// 少し細くした Omimi Gothic（ドーパミン部門の書体）を、字の範囲ごとに分けて読む。ブラウザは、画面に出ている字が入ったファイルだけを取りに行く。
+// next/font は、引数をその場に書いた値でしか受け取らないので、1ファイルに1行ずつ並べている
+import localFont from "next/font/local";
+
+const omimiThin00 = localFont({ src: "../assets/fonts/omimi-thin/00.woff2", weight: "400", display: "swap", preload: false, adjustFontFallback: false, declarations: [{ prop: "unicode-range", value: "U+D-FF, U+2000-205F, U+3000-30FE, U+FF01-FFE5" }] });
+const omimiThin01 = localFont({ src: "../assets/fonts/omimi-thin/01.woff2", weight: "400", display: "swap", preload: false, adjustFontFallback: false, declarations: [{ prop: "unicode-range", value: "U+100-491, U+1D00-1D22, U+1E80-1EF9, U+2070-23CE, U+25A0-2767, U+2E2E, U+3231, U+3402-34DB, U+378D-37E2, U+3B22-3C0F, U+3E3F, U+3F72, U+4264, U+4453-445B, U+459D-45EA, U+4844, U+49B0, U+4C17, U+F91D-FB02, U+FE11-FE42, U+FFFD, U+1D11E-1D12B, U+1F310, U+2000B, U+20B9F-20BB7, U+2123D-2131B, U+2146E, U+216B4, U+218BD, U+21E34, U+231C4, U+235C4, U+2373F-23763, U+23CFE, U+247F1, U+2548E-2550E, U+25771, U+259C4, U+25DA1, U+26AFF, U+26E40, U+270F4, U+27684, U+28277, U+283CD, U+29E3D, U+2A190" }] });
+const omimiThin02 = localFont({ src: "../assets/fonts/omimi-thin/02.woff2", weight: "400", display: "swap", preload: false, adjustFontFallback: false, declarations: [{ prop: "unicode-range", value: "U+4E00-50D5" }] });
+const omimiThin03 = localFont({ src: "../assets/fonts/omimi-thin/03.woff2", weight: "400", display: "swap", preload: false, adjustFontFallback: false, declarations: [{ prop: "unicode-range", value: "U+50D6-535E" }] });
+const omimiThin04 = localFont({ src: "../assets/fonts/omimi-thin/04.woff2", weight: "400", display: "swap", preload: false, adjustFontFallback: false, declarations: [{ prop: "unicode-range", value: "U+5360-56CE" }] });
+const omimiThin05 = localFont({ src: "../assets/fonts/omimi-thin/05.woff2", weight: "400", display: "swap", preload: false, adjustFontFallback: false, declarations: [{ prop: "unicode-range", value: "U+56D1-5A35" }] });
+const omimiThin06 = localFont({ src: "../assets/fonts/omimi-thin/06.woff2", weight: "400", display: "swap", preload: false, adjustFontFallback: false, declarations: [{ prop: "unicode-range", value: "U+5A36-5DD3" }] });
+const omimiThin07 = localFont({ src: "../assets/fonts/omimi-thin/07.woff2", weight: "400", display: "swap", preload: false, adjustFontFallback: false, declarations: [{ prop: "unicode-range", value: "U+5DD6-606D" }] });
+const omimiThin08 = localFont({ src: "../assets/fonts/omimi-thin/08.woff2", weight: "400", display: "swap", preload: false, adjustFontFallback: false, declarations: [{ prop: "unicode-range", value: "U+606F-634F" }] });
+const omimiThin09 = localFont({ src: "../assets/fonts/omimi-thin/09.woff2", weight: "400", display: "swap", preload: false, adjustFontFallback: false, declarations: [{ prop: "unicode-range", value: "U+6350-6688" }] });
+const omimiThin10 = localFont({ src: "../assets/fonts/omimi-thin/10.woff2", weight: "400", display: "swap", preload: false, adjustFontFallback: false, declarations: [{ prop: "unicode-range", value: "U+6689-693D" }] });
+const omimiThin11 = localFont({ src: "../assets/fonts/omimi-thin/11.woff2", weight: "400", display: "swap", preload: false, adjustFontFallback: false, declarations: [{ prop: "unicode-range", value: "U+693F-6C82" }] });
+const omimiThin12 = localFont({ src: "../assets/fonts/omimi-thin/12.woff2", weight: "400", display: "swap", preload: false, adjustFontFallback: false, declarations: [{ prop: "unicode-range", value: "U+6C83-6FA1" }] });
+const omimiThin13 = localFont({ src: "../assets/fonts/omimi-thin/13.woff2", weight: "400", display: "swap", preload: false, adjustFontFallback: false, declarations: [{ prop: "unicode-range", value: "U+6FA3-73A9" }] });
+const omimiThin14 = localFont({ src: "../assets/fonts/omimi-thin/14.woff2", weight: "400", display: "swap", preload: false, adjustFontFallback: false, declarations: [{ prop: "unicode-range", value: "U+73AB-76B8" }] });
+const omimiThin15 = localFont({ src: "../assets/fonts/omimi-thin/15.woff2", weight: "400", display: "swap", preload: false, adjustFontFallback: false, declarations: [{ prop: "unicode-range", value: "U+76B9-7A6D" }] });
+const omimiThin16 = localFont({ src: "../assets/fonts/omimi-thin/16.woff2", weight: "400", display: "swap", preload: false, adjustFontFallback: false, declarations: [{ prop: "unicode-range", value: "U+7A70-7D61" }] });
+const omimiThin17 = localFont({ src: "../assets/fonts/omimi-thin/17.woff2", weight: "400", display: "swap", preload: false, adjustFontFallback: false, declarations: [{ prop: "unicode-range", value: "U+7D62-80FC" }] });
+const omimiThin18 = localFont({ src: "../assets/fonts/omimi-thin/18.woff2", weight: "400", display: "swap", preload: false, adjustFontFallback: false, declarations: [{ prop: "unicode-range", value: "U+80FD-8435" }] });
+const omimiThin19 = localFont({ src: "../assets/fonts/omimi-thin/19.woff2", weight: "400", display: "swap", preload: false, adjustFontFallback: false, declarations: [{ prop: "unicode-range", value: "U+8438-880E" }] });
+const omimiThin20 = localFont({ src: "../assets/fonts/omimi-thin/20.woff2", weight: "400", display: "swap", preload: false, adjustFontFallback: false, declarations: [{ prop: "unicode-range", value: "U+880F-8B4C" }] });
+const omimiThin21 = localFont({ src: "../assets/fonts/omimi-thin/21.woff2", weight: "400", display: "swap", preload: false, adjustFontFallback: false, declarations: [{ prop: "unicode-range", value: "U+8B4E-8FC2" }] });
+const omimiThin22 = localFont({ src: "../assets/fonts/omimi-thin/22.woff2", weight: "400", display: "swap", preload: false, adjustFontFallback: false, declarations: [{ prop: "unicode-range", value: "U+8FC4-92ED" }] });
+const omimiThin23 = localFont({ src: "../assets/fonts/omimi-thin/23.woff2", weight: "400", display: "swap", preload: false, adjustFontFallback: false, declarations: [{ prop: "unicode-range", value: "U+92F2-9746" }] });
+const omimiThin24 = localFont({ src: "../assets/fonts/omimi-thin/24.woff2", weight: "400", display: "swap", preload: false, adjustFontFallback: false, declarations: [{ prop: "unicode-range", value: "U+9748-9B5E" }] });
+const omimiThin25 = localFont({ src: "../assets/fonts/omimi-thin/25.woff2", weight: "400", display: "swap", preload: false, adjustFontFallback: false, declarations: [{ prop: "unicode-range", value: "U+9B66-9FA2" }] });
+
+// font-family に並べる名前（前から順に、その字を持つファイルが使われる）
+export const OMIMI_THIN_FAMILY = [omimiThin00, omimiThin01, omimiThin02, omimiThin03, omimiThin04, omimiThin05, omimiThin06, omimiThin07, omimiThin08, omimiThin09, omimiThin10, omimiThin11, omimiThin12, omimiThin13, omimiThin14, omimiThin15, omimiThin16, omimiThin17, omimiThin18, omimiThin19, omimiThin20, omimiThin21, omimiThin22, omimiThin23, omimiThin24, omimiThin25].map((face) => face.style.fontFamily).join(", ");

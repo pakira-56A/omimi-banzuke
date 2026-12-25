@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Play } from "lucide-react";
+import { CategoryIcon } from "@/components/common/category-icon";
 import { CategoryName } from "@/components/common/category-name";
 import { ChoiceOption } from "@/components/common/choice-option";
 import { ModalActionFooter, ModalHeader } from "@/components/common/modal-parts";
@@ -86,7 +87,7 @@ export function ListenDialog({ songs, categories, oshiPoints, order, target, pos
               value={filter.categories}
               onChange={(categories) => update({ categories })}
               itemClassName={UI_STYLES.selectButton}
-              renderLabel={(category) => <>{category.emoji} <CategoryName category={category} /></>}
+              renderLabel={(category) => <><CategoryIcon id={category.id} /> <CategoryName category={category} /></>}
             />
           </ListenGroup>
 

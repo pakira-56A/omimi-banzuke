@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
+import { CategoryIcon } from "@/components/common/category-icon";
 import { CategoryName } from "@/components/common/category-name";
 import { ListenDialog, type ListenPoster } from "@/components/ranking/listen-dialog";
 import { OshiFilter } from "@/components/ranking/oshi-filter";
@@ -61,7 +62,7 @@ export function RankingBoard({ songs, listenSongs = songs, poster, isOwnUserPage
       <TabsList className={UI_STYLES.tabList}>
         {CATEGORIES.map((category) => (
           <TabsTrigger key={category.id} value={category.id} className={UI_STYLES.tabTrigger}>
-            <span className="whitespace-nowrap">{category.emoji}<CategoryName category={category} className="ml-0.5" /></span>
+            <span className="whitespace-nowrap"><CategoryIcon id={category.id} /><CategoryName category={category} className="ml-0.5" /></span>
             {variant !== "ranking" && (
               <span className={UI_STYLES.tabCount}>{rankSongs(songs, category.id, oshiPoints).length}</span>
             )}

@@ -1,3 +1,4 @@
+import { CategoryIcon } from "@/components/common/category-icon";
 import { CategoryName } from "@/components/common/category-name";
 import { UserAvatar } from "@/components/common/user-avatar";
 import { FavoriteCount } from "@/components/ranking/favorite-count";
@@ -20,7 +21,7 @@ export function SongDetailCard({ song }: { song: Song }) {
         <div className={UI_STYLES.detailBadgeRow}>
           {category && (
             <span className={UI_STYLES.detailCategoryBadge}>
-              {category.emoji}
+              <CategoryIcon id={category.id} />
               <CategoryName category={category} />
             </span>
           )}
