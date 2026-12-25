@@ -19,8 +19,7 @@ const LISTEN_TARGET_BY_VARIANT: Partial<Record<RowVariant, ListenTargetId>> = { 
 
 // listenSongs は、絞り込みモーダルが絞り込む元の曲（全投稿）。渡さなければ、この画面の一覧（songs）を元にする
 // poster は、投稿者のページの投稿者。渡すと、モーダルの対象に「<名前>の投稿」が出て、開いたときに選ばれる
-// isOwnUserPage は、投稿者のページを本人が開いているか。モーダルを開いている間に変わらないように、サーバーで決めて渡す
-export function RankingBoard({ songs, listenSongs = songs, poster, isOwnUserPage = false, variant = "ranking", actions }: { songs: Song[]; listenSongs?: Song[]; poster?: ListenPoster; isOwnUserPage?: boolean; variant?: RowVariant; actions?: ReactNode }) {
+export function RankingBoard({ songs, listenSongs = songs, poster, variant = "ranking", actions }: { songs: Song[]; listenSongs?: Song[]; poster?: ListenPoster; variant?: RowVariant; actions?: ReactNode }) {
   const [oshiPoints, setOshiPoints] = useState<OshiPointId[]>([]);
   const [view, setView] = useState<HomeViewId>("posted");
   const [tab, setTab] = useState<CategoryId>(CATEGORIES[0].id);
@@ -32,9 +31,6 @@ export function RankingBoard({ songs, listenSongs = songs, poster, isOwnUserPage
     const ranked = rankSongs(songs, categoryId, oshiPoints);
     return hasToggle && view === "posted" ? sortByNewest(ranked) : ranked;
   };
-
-  // 自分のページを /users/<自分のID> で開いたときは、「<名前>の投稿」を出さず「自分の投稿」を選んでおく（同じ曲の選択肢を2つ並べない）
-  const listenPoster = isOwnUserPage ? undefined : poster;
 
   return (
     <Tabs
@@ -51,8 +47,8 @@ export function RankingBoard({ songs, listenSongs = songs, poster, isOwnUserPage
           categories={tabChanged ? [tab] : []}
           oshiPoints={oshiPoints}
           order={hasToggle ? (view === "popular" ? "popular" : "newest") : undefined}
-          target={listenPoster ? LISTEN.userTarget.id : isOwnUserPage ? "mine" : (LISTEN_TARGET_BY_VARIANT[variant] ?? "all")}
-          poster={listenPoster}
+          target={poster ? LISTEN.userTarget.id : (LISTEN_TARGET_BY_VARIANT[variant] ?? "all")}
+          poster={poster}
         />
         {actions}
       </div>
