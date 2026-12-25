@@ -126,6 +126,9 @@ export const UI_STYLES = {
   // 一覧系の画面（ホーム・お気に入り・マイページ・投稿者）の本文の幅と余白
   pageMain: "mx-auto w-full max-w-3xl flex-1 space-y-6 px-4 py-6",
   // 本文の代わりに中央へ出すお知らせ（読み込み中・読み込めなかった・ログインが必要）
+  // 一覧が空のときの文（少し濃い灰色。白地で 4.5:1 以上）と、その下の Google ログインボタンの中央寄せ
+  emptyMessage: "text-gray-600",
+  emptyLogin: "my-3 flex justify-center",
   statusMessage: "space-y-2 py-8 text-center text-green-900",
   // ページの見出し（深緑の太字）
   pageTitle: PAGE_TITLE,
