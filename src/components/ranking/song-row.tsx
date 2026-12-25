@@ -7,9 +7,10 @@ import { SongThumbnailButton } from "@/components/ranking/song-thumbnail-button"
 import { SongActions } from "@/components/ranking/song-actions";
 import { SongCard } from "@/components/ranking/song-card";
 import { CardContent } from "@/components/ui/card";
-import { OSHI_POINTS, RANKING_TEXT } from "@/lib/constants";
+import { CATEGORY_FONTS, OSHI_POINTS, RANKING_TEXT } from "@/lib/constants";
 import type { RowVariant, Song } from "@/lib/songs";
 import { UI_STYLES } from "@/lib/ui-styles";
+import { cn } from "@/lib/utils";
 
 export function SongRow({
   rank,
@@ -40,7 +41,7 @@ export function SongRow({
           )}
           <SongThumbnailButton queue={queue} index={rank - 1} />
           <div className="order-4 min-w-0 basis-full space-y-1.5 sm:order-none sm:basis-0 sm:flex-1">
-            <h2 className={UI_STYLES.songTitle}>
+            <h2 className={cn(UI_STYLES.songTitle, CATEGORY_FONTS[song.category].className)}>
               <Link
                 href={`/songs/${song.id}`}
                 className={UI_STYLES.songTitleLink}
@@ -54,7 +55,7 @@ export function SongRow({
                   song.oshiPoints.includes(point.id),
                 ).map((point) => (
                   <li key={point.id}>
-                    <span className={UI_STYLES.oshiTag}>#{point.label}</span>
+                    <span className={cn(UI_STYLES.oshiTag, CATEGORY_FONTS[song.category].className)}>#{point.label}</span>
                   </li>
                 ))}
               </ul>

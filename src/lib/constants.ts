@@ -7,9 +7,9 @@ const PRODUCTION_HOST = process.env.NEXT_PUBLIC_VERCEL_PROJECT_PRODUCTION_URL;
 export const SITE_URL = PRODUCTION_HOST ? `https://${PRODUCTION_HOST}` : "http://localhost:3000";
 
 export const CATEGORIES = [
-  { id: "serotonin", emoji: "😌", label: "セロトニン" },
-  { id: "dopamine", emoji: "🤯", label: "ドーパミン" },
-  { id: "laugh", emoji: "🤣", label: "笑い" },
+  { id: "dopamine", label: "ドーパミン" },
+  { id: "serotonin", label: "セロトニン" },
+  { id: "laugh", label: "笑い" },
 ] as const;
 
 export const OSHI_POINTS = [
@@ -50,6 +50,17 @@ export const LIMITS = {
 
 export type CategoryId = (typeof CATEGORIES)[number]["id"];
 export type OshiPointId = (typeof OSHI_POINTS)[number]["id"];
+
+// 部門ごとの書体。部門と書体の対応は、ここだけに書く（シェア画像と画面で同じ書体を使う）。
+// ogpFile はシェア画像を描くときのファイル（src/assets/fonts/）、className は画面の部門名とひとことに付けるクラス。
+// 画面の書体は layout.tsx で読み込み、globals.css の --font-category-* でつなぐ。書体に無い字は本文の書体（M PLUS Rounded 1c）で出る。
+// 太さ：セロトニン（Kaisei Decol）は 700 が一番太いので、細い縁取りを足して太らせる。ドーパミン（Omimi Gothic）と笑い（Mochiy Pop One）は、少し細くした版を使う。どちらも 400 しか無いので、
+// 親の太字を引き継いで偽の太字にならないよう font-normal と偽の太字の禁止を付ける
+export const CATEGORY_FONTS: Record<CategoryId, { ogpFile: string; className: string }> = {
+  serotonin: { ogpFile: "KaiseiDecol-Bold.ttf", className: "font-category-serotonin font-bold [-webkit-text-stroke:0.3px_currentColor]" },
+  dopamine: { ogpFile: "OmimiGothic-Thin.ttf", className: "font-category-dopamine font-normal [font-synthesis-weight:none]" },
+  laugh: { ogpFile: "MochiyPopOne-Thin.ttf", className: "font-category-laugh font-normal [font-synthesis-weight:none]" },
+};
 
 export const APP_CATCHPHRASE = "なーんか脳焼かれた気がする曲を投稿・シェアしよう！";
 

@@ -1,21 +1,18 @@
 import { commonShareImage, renderShareImage, ShareLine } from "@/components/ogp/share-image";
-import { SHARE_IMAGE, type CategoryId } from "@/lib/constants";
+import { CATEGORY_FONTS, SHARE_IMAGE, type CategoryId } from "@/lib/constants";
 import { hitokotoLines, userNameLine } from "@/lib/share-image-text";
 
 // 曲のページはお気に入りの画面と同じ紫（fuchsia-700）の地、投稿者ページは画面と同じ緑（user-page-green）の地。字はどちらもクリーム色
 const SONG_DESIGN = { base: "song-base.png", color: "#fef0a8" };
-// ひとことの書体は、部門ごとに変える（OmimiGothic は Dela Gothic One を少し細くしたもの）
-const SONG_FONTS: Record<CategoryId, string> = {
-  serotonin: "KaiseiDecol-Bold.ttf",
-  dopamine: "OmimiGothic-Regular.ttf",
-  laugh: "MochiyPopOne-Regular.ttf",
-};
-// 部門の書体に無い字（笑いの「★」、ドーパミンの「①」など）は、この2つで順に描く。渡さないと四角に化ける
-const SONG_FALLBACK_FONTS = [SONG_FONTS.dopamine, SONG_FONTS.serotonin];
+// ひとことの書体は、部門ごとに変える（対応は constants.ts の CATEGORY_FONTS。画面と同じ書体）
+const songFont = (category: CategoryId) => CATEGORY_FONTS[category].ogpFile;
+// 部門の書体に無い字（笑いの「★」、「﨑」「𠮷」など）は、この順に描く。渡さないと四角に化ける。
+// ドーパミンの Omimi Gothic（Dela Gothic One を細くした書体）は字の数が多いので、控えの先頭に置く
+const SONG_FALLBACK_FONTS = [songFont("dopamine"), songFont("serotonin")];
 // 投稿者名も、RocknRoll One に無い字（「﨑」「𠮷」など）は、部門の書体で描く
 const USER_DESIGN = {
   base: "user-base.png",
-  fonts: ["RocknRollOne-Regular.ttf", ...SONG_FALLBACK_FONTS, SONG_FONTS.laugh],
+  fonts: [...new Set(["RocknRollOne-Regular.ttf", ...SONG_FALLBACK_FONTS, songFont("laugh")])],
   color: "#fef0a8",
 };
 
@@ -24,7 +21,7 @@ export function songShareImage(song: { comment?: string; category: CategoryId } 
   if (!song?.comment) return commonShareImage();
   const { lines, fontSize } = hitokotoLines(song.comment);
   return renderShareImage(
-    { ...SONG_DESIGN, fonts: [...new Set([SONG_FONTS[song.category], ...SONG_FALLBACK_FONTS])] },
+    { ...SONG_DESIGN, fonts: [...new Set([songFont(song.category), ...SONG_FALLBACK_FONTS])] },
     lines.join(""),
     (emojis) => (
       <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", marginTop: 50 }}>

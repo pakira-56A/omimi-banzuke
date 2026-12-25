@@ -1,6 +1,6 @@
 import { date, index, integer, jsonb, pgEnum, pgTable, primaryKey, text, timestamp } from "drizzle-orm/pg-core";
 
-import { CATEGORIES, OSHI_POINTS, type CategoryId, type OshiPointId } from "@/lib/constants";
+import { OSHI_POINTS, type CategoryId, type OshiPointId } from "@/lib/constants";
 import type { VideoSearchResult } from "@/lib/youtube-api";
 
 import { createId } from "./id";
@@ -10,7 +10,8 @@ function idsOf<T extends string>(items: readonly { id: T }[]): [T, ...T[]] {
   return items.map((item) => item.id) as [T, ...T[]];
 }
 
-export const categoryEnum = pgEnum("category", idsOf<CategoryId>(CATEGORIES));
+// 部門だけは DB の型の並びをここで固定する（CATEGORIES は画面の並び。並べ替えるたびに型の作り直しが要らんように）。部門を足したらここにも足す
+export const categoryEnum = pgEnum("category", ["serotonin", "dopamine", "laugh"] as const satisfies readonly CategoryId[]);
 export const oshiPointEnum = pgEnum("oshi_point", idsOf<OshiPointId>(OSHI_POINTS));
 
 const createdAt = () => timestamp("created_at", { withTimezone: true }).notNull().defaultNow();

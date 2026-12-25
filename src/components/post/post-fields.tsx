@@ -5,7 +5,7 @@ import { MissingHighlight } from "@/components/post/missing-highlight";
 import { OshiCheckboxes } from "@/components/post/oshi-checkboxes";
 import { RequiredMark } from "@/components/post/required-mark";
 import { Textarea } from "@/components/ui/textarea";
-import { LIMITS, POST_FORM, type CategoryId, type OshiPointId } from "@/lib/constants";
+import { CATEGORY_FONTS, LIMITS, POST_FORM, type CategoryId, type OshiPointId } from "@/lib/constants";
 import { cleanHitokotoInput } from "@/lib/hitokoto";
 import { UI_STYLES } from "@/lib/ui-styles";
 
@@ -54,9 +54,11 @@ export function PostFields({ category, onCategoryChange, oshiPoints, onOshiPoint
       <RequiredField label={POST_FORM.categoryLabel} missing={!category}>
         <CategoryPicker value={category} onChange={onCategoryChange} />
       </RequiredField>
-      <RequiredField label={POST_FORM.oshiLabel} missing={oshiPoints.length === 0}>
-        <OshiCheckboxes value={oshiPoints} onChange={onOshiPointsChange} />
-      </RequiredField>
+      <div className={category ? CATEGORY_FONTS[category].className : undefined}>
+        <RequiredField label={POST_FORM.oshiLabel} missing={oshiPoints.length === 0}>
+          <OshiCheckboxes value={oshiPoints} onChange={onOshiPointsChange} />
+        </RequiredField>
+      </div>
       <div className="space-y-1">
         <label htmlFor="comment" className={UI_STYLES.formLabel}>
           {POST_FORM.commentLabel}
