@@ -73,9 +73,14 @@ export const UI_STYLES = {
   counter:
     "pointer-events-none absolute bottom-2 right-3 text-xs text-gray-500",
   // 吹き出し（入力欄の右上に、手前のボタンに被って出す。下向きのしっぽ付き）
-  bubble: `${BUBBLE_BASE} bg-green-700 font-bold text-white after:bg-green-700`,
+  bubble: `${BUBBLE_BASE} border-2 border-white bg-green-700 font-bold text-white shadow-lg after:bg-green-700`,
   // 入力エラーの吹き出し（bubble と同じ形。お知らせと同じ、濃い黄色の地に黒い太字）
   bubbleError: `${BUBBLE_BASE} border-2 border-white bg-yellow-300 font-bold text-gray-900 shadow-lg after:bg-yellow-300`,
+  // 見つかった動画を選ぶモーダル（地は画面と同じ薄紫。一覧が長いときは中で縦にスクロール）と、候補1件の白い枠・選んでいる候補の縁
+  candidateDialog: "max-h-[calc(100dvh-2rem)] grid-rows-[auto_minmax(0,1fr)] bg-background",
+  candidateScroll: "min-w-0 space-y-3 overflow-y-auto p-1",
+  candidateCard: "flex flex-col items-center gap-2 rounded-lg bg-white p-3",
+  candidateCardSelected: "ring-2 ring-orange-700",
   // 未入力の必須項目のラベルのハイライト（黄色の背景）
   missing: "rounded bg-yellow-200 px-1",
   // 必須マーク（赤）

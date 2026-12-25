@@ -1,17 +1,18 @@
 "use client";
 
-import { ExternalLinkIcon, XIcon } from "lucide-react";
+import { ExternalLinkIcon } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useState, type ReactNode } from "react";
+import { ClearableInput } from "@/components/post/clearable-input";
 import type { UrlCheck } from "@/components/post/use-url-check";
 import { buttonVariants } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import { VideoPreview } from "@/components/post/video-preview";
 import { VideoSourceSection } from "@/components/post/video-source-section";
 import { POST_FORM } from "@/lib/constants";
 import { UI_STYLES } from "@/lib/ui-styles";
 import { cn } from "@/lib/utils";
-import { stripStartTime, thumbnailUrl, youtubeSearchUrl } from "@/lib/youtube-url";
+import { stripStartTime, youtubeSearchUrl } from "@/lib/youtube-url";
 
 type Props = {
   url: string;
@@ -80,7 +81,7 @@ export function UrlSection({ url, onUrlChange, check, keyword, hasVideo, locked 
       </div>
       <div className="relative">
         <UrlHint check={check} focused={focused} />
-        <Input
+        <ClearableInput
           id="url"
           value={url}
           placeholder={POST_FORM.urlPlaceholder}
@@ -92,28 +93,15 @@ export function UrlSection({ url, onUrlChange, check, keyword, hasVideo, locked 
           }}
           aria-invalid={check.invalid || Boolean(check.error ?? check.duplicateId)}
           aria-describedby="url-hint"
-          className={cn(UI_STYLES.textInput, UI_STYLES.inputWithClear, "h-11")}
+          clearLabel={POST_FORM.urlClear}
+          onClear={() => {
+            onUrlChange("");
+            check.reset();
+          }}
         />
-        {url !== "" ? (
-          <button
-            type="button"
-            aria-label={POST_FORM.urlClear}
-            className={UI_STYLES.clearButton}
-            onClick={() => {
-              onUrlChange("");
-              check.reset();
-            }}
-          >
-            <XIcon aria-hidden="true" className="size-4" />
-          </button>
-        ) : null}
       </div>
       {check.videoId !== null && check.title !== null ? (
-        <div className="flex flex-col items-center gap-2" role="status" aria-label={POST_FORM.urlVideoLabel}>
-          {/* eslint-disable-next-line @next/next/no-img-element -- 外部の YouTube 画像。最適化は不要 */}
-          <img src={thumbnailUrl(check.videoId)} alt="" className="aspect-video w-36 max-w-full rounded-md bg-muted object-cover" />
-          <p className="max-w-full text-center text-sm font-medium break-words">{check.title}</p>
-        </div>
+        <VideoPreview videoId={check.videoId} title={check.title} />
       ) : null}
     </VideoSourceSection>
   );

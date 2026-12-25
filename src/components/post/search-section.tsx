@@ -1,16 +1,21 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { toast } from "sonner";
 import { searchVideosAction } from "@/app/post/actions";
+import { ModalHeader } from "@/components/common/modal-parts";
 import { CandidateList } from "@/components/post/candidate-list";
 import { SearchForm } from "@/components/post/search-form";
 import { shownResult } from "@/components/post/video-source";
+import { VideoPreview } from "@/components/post/video-preview";
 import { VideoSourceSection } from "@/components/post/video-source-section";
+import { Button } from "@/components/ui/button";
+import { Dialog, DialogContent } from "@/components/ui/dialog";
 import { POST_FORM } from "@/lib/constants";
 import { orFailure, type PostedSong, type SearchResult } from "@/lib/post-result";
 import { UI_STYLES } from "@/lib/ui-styles";
+import { cn } from "@/lib/utils";
 
 type Props = {
   // 今日の残りの回数
@@ -43,7 +48,7 @@ function PostedSongs({ songs }: { songs: PostedSong[] }) {
   );
 }
 
-// 「YouTubeで探して投稿するなら」の枠（キーワード検索と候補の一覧）
+// 「YouTubeで探して投稿するなら」の枠（キーワード検索と、候補の一覧のモーダル、選んだ動画）
 export function SearchSection({
   remaining,
   onRemainingChange,
@@ -57,19 +62,43 @@ export function SearchSection({
   const [latest, setLatest] = useState<SearchResult | null>(null);
   // useTransition の中でサーバーの返事を待つと、待っている間はリンクを押しても画面が移らない。待つのは外でして、印だけ持つ
   const [searching, setSearching] = useState(false);
+  // 見つかった動画の一覧のモーダルを開いているか（閉じても、検索し直さずに開き直せる）
+  const [listOpen, setListOpen] = useState(false);
+  // 何回目の検索か（× で消したあとに届いた、前の検索の結果を出さないため）
+  const runRef = useRef(0);
   const result = shownResult(latest, searching);
   const candidates = result?.status === "found" ? result.candidates : [];
 
   const search = async () => {
     onSelectedIdChange(null);
     setSearching(true);
+    const run = ++runRef.current;
     const next: SearchResult = await orFailure(searchVideosAction(keyword));
-    setSearching(false);
-    setLatest(next);
+    // 残りの回数は、探している間に × で消されていても合わせる（回数は使っているため）
     if (next.status === "usedUp") onRemainingChange(0);
     if ("remaining" in next && next.remaining !== undefined) onRemainingChange(next.remaining);
+    // 探している間に × で消されたら、結果は出さない
+    if (run !== runRef.current) return;
+    setSearching(false);
+    setLatest(next);
+    // 候補が見つかったら、一覧のモーダルを開く
+    setListOpen(next.status === "found" && next.candidates.length > 0);
     if (next.status === "error") toast.error(next.message);
   };
+
+  // 入力欄の ×：入力・検索結果・選んだ動画を消して、最初の状態に戻す（残りの回数は変えない）
+  const clear = () => {
+    onKeywordChange("");
+    onSelectedIdChange(null);
+    runRef.current += 1;
+    setSearching(false);
+    setLatest(null);
+    setListOpen(false);
+  };
+
+  const selected = candidates.find((candidate) => candidate.id === selectedId);
+  const hiddenNote =
+    result?.status === "found" && result.hiddenCount > 0 ? <p className="text-sm text-foreground/75">{POST_FORM.searchHidden}</p> : null;
 
   return (
     <VideoSourceSection heading={POST_FORM.searchHeading} hasVideo={hasVideo} locked={locked}>
@@ -80,21 +109,38 @@ export function SearchSection({
         notFound={result?.status === "found" && candidates.length === 0}
         onKeywordChange={onKeywordChange}
         onSearch={search}
+        onClear={clear}
       />
       {result?.status === "posted" ? <PostedSongs songs={result.songs} /> : null}
-      {result?.status === "found" && result.hiddenCount > 0 ? (
-        <p className="text-sm text-foreground/75">{POST_FORM.searchHidden(result.hiddenCount)}</p>
-      ) : null}
       {candidates.length > 0 ? (
         <>
-          <p className="text-sm text-foreground/75">{POST_FORM.searchTitleNote}</p>
-          <CandidateList
-            candidates={candidates}
-            selectedId={selectedId}
-            onSelect={(id) => onSelectedIdChange(id === selectedId ? null : id)}
-          />
+          {selected ? <VideoPreview videoId={selected.id} title={selected.title} /> : null}
+          <div className="flex justify-center">
+            <Button variant="outline" className={cn(UI_STYLES.secondaryButton, "min-h-11")} onClick={() => setListOpen(true)}>
+              {selected ? POST_FORM.candidateReselect : POST_FORM.candidatesOpen}
+            </Button>
+          </div>
+          {/* 選ぶ用のモーダルなので、外側のタップでは閉じない。一覧が長いときはモーダルの中で縦にスクロールする */}
+          <Dialog open={listOpen} onOpenChange={setListOpen}>
+            <DialogContent className={UI_STYLES.candidateDialog}>
+              <ModalHeader title={POST_FORM.candidatesLabel} />
+              <div className={UI_STYLES.candidateScroll}>
+                {hiddenNote}
+                <CandidateList
+                  candidates={candidates}
+                  selectedId={selectedId}
+                  onSelect={(id) => {
+                    onSelectedIdChange(id);
+                    setListOpen(false);
+                  }}
+                />
+              </div>
+            </DialogContent>
+          </Dialog>
         </>
-      ) : null}
+      ) : (
+        hiddenNote
+      )}
     </VideoSourceSection>
   );
 }
