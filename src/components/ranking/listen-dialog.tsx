@@ -86,7 +86,7 @@ export function ListenDialog({ songs, categories, oshiPoints, order, target, pos
               options={CATEGORIES}
               value={filter.categories}
               onChange={(categories) => update({ categories })}
-              itemClassName={UI_STYLES.listenChoice}
+              itemClassName={UI_STYLES.selectButton}
               renderLabel={(category) => <><CategoryIcon id={category.id} /> <CategoryName category={category} /></>}
             />
           </ListenGroup>
@@ -97,7 +97,7 @@ export function ListenDialog({ songs, categories, oshiPoints, order, target, pos
               options={OSHI_POINTS}
               value={filter.oshiPoints}
               onChange={(oshiPoints) => update({ oshiPoints })}
-              itemClassName={UI_STYLES.listenChoice}
+              itemClassName={UI_STYLES.selectButton}
             />
           </ListenGroup>
 
