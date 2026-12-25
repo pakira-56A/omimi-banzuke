@@ -1,13 +1,13 @@
-import { FlowerLotusIcon, MaskHappyIcon } from "@phosphor-icons/react/ssr";
+import { HandsClappingIcon, LeafIcon } from "@phosphor-icons/react/ssr";
 import type { CategoryId } from "@/lib/constants";
 
 const ICON_CLASS = "inline-block size-[1.25em] shrink-0 align-[-0.25em]";
 
 // 部門のアイコン。塗りつぶしで、色は字と同じ（currentColor）。
-// ドーパミン＝脳が弾ける爆発、セロトニン＝おだやかな蓮の花、笑い＝笑っているお面
+// ドーパミン＝脳が弾ける爆発、セロトニン＝おだやかな葉っぱ、笑い＝拍手
 export function CategoryIcon({ id }: { id: CategoryId }) {
-  if (id === "serotonin") return <FlowerLotusIcon aria-hidden="true" weight="fill" className={ICON_CLASS} />;
-  if (id === "laugh") return <MaskHappyIcon aria-hidden="true" weight="fill" className={ICON_CLASS} />;
+  if (id === "serotonin") return <LeafIcon aria-hidden="true" weight="fill" className={ICON_CLASS} />;
+  if (id === "laugh") return <HandsClappingIcon aria-hidden="true" weight="fill" className={ICON_CLASS} />;
   return (
     <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" className={ICON_CLASS}>
       {/* 爆発の形は Phosphor に無いので自作。とげの長さを不ぞろいにする */}
