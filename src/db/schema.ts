@@ -40,6 +40,8 @@ export const songs = pgTable(
     createdAt: createdAt(),
     // YouTube から取った情報（曲名など）を最後に取り直した日時。規約の30日以内の取り直しに使う
     fetchedAt: timestamp("fetched_at", { withTimezone: true }).notNull().defaultNow(),
+    // 通報がたまって隠した日時。null なら見えている。隠しても行は消さない（オーナーが戻すか消すかを決める）
+    hiddenAt: timestamp("hidden_at", { withTimezone: true }),
   },
   (table) => [index("songs_user_id_idx").on(table.userId)],
 );
@@ -105,4 +107,28 @@ export const favoriteUsages = pgTable(
     count: integer("count").notNull(),
   },
   (table) => [primaryKey({ columns: [table.userId, table.windowStart] })],
+);
+
+// 投稿への通報。同じ回線・同じ投稿で1件。lineKey は IP アドレスと曲の ID を混ぜて鍵つきで変換した値（src/lib/report-line.ts）。
+// 同じ回線でも曲ごとに別の値になり、日時も残さないので、だれが何を通報したかは追えない
+export const songReports = pgTable(
+  "song_reports",
+  {
+    songId: text("song_id")
+      .notNull()
+      .references(() => songs.id, { onDelete: "cascade" }),
+    lineKey: text("line_key").notNull(),
+  },
+  (table) => [primaryKey({ columns: [table.songId, table.lineKey] })],
+);
+
+// 通報を送った回数。1回線・1分の区切りで1行。lineKey は1分ごとに別の値になる。短い時間の大量の通報を断るために数える
+export const reportUsages = pgTable(
+  "report_usages",
+  {
+    lineKey: text("line_key").notNull(),
+    windowStart: timestamp("window_start", { withTimezone: true }).notNull(),
+    count: integer("count").notNull(),
+  },
+  (table) => [primaryKey({ columns: [table.lineKey, table.windowStart] })],
 );

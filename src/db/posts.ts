@@ -1,4 +1,4 @@
-import { and, eq, inArray } from "drizzle-orm";
+import { and, eq, inArray, isNotNull, isNull } from "drizzle-orm";
 
 import type { AppDb } from "@/lib/auth/users";
 import type { PostFields } from "@/lib/post-input";
@@ -9,7 +9,7 @@ import { songOshiPoints, songs } from "./schema";
 
 const pointRows = (songId: string, points: PostFields["oshiPoints"]) => points.map((oshiPoint) => ({ songId, oshiPoint }));
 
-// 投稿済みの動画だけを「動画ID → 曲のID」で返す
+// 投稿済みの動画だけを「動画ID → 曲のID」で返す。通報で隠した投稿も入る（同じ動画は投稿できないまま）
 export async function findPostedSongIds(db: AppDb, videoIds: string[]): Promise<Map<string, string>> {
   if (videoIds.length === 0) return new Map();
   const rows = await db
@@ -19,8 +19,14 @@ export async function findPostedSongIds(db: AppDb, videoIds: string[]): Promise<
   return new Map(rows.map((row) => [row.videoId, row.id]));
 }
 
+// 通報で隠した投稿か（隠した曲のページへは案内しない）
+export async function isSongHidden(db: AppDb, songId: string): Promise<boolean> {
+  const [row] = await db.select({ id: songs.id }).from(songs).where(and(eq(songs.id, songId), isNotNull(songs.hiddenAt)));
+  return row !== undefined;
+}
+
 export function selectSongTitles(db: AppDb) {
-  return db.select({ id: songs.id, title: songs.title }).from(songs);
+  return db.select({ id: songs.id, title: songs.title }).from(songs).where(isNull(songs.hiddenAt));
 }
 
 type NewSong = PostFields & { videoId: string; title: string; userId: string };
@@ -53,7 +59,7 @@ export async function updateSong(db: BatchDb, songId: string, { category, commen
   ]);
 }
 
-// お気に入りと中毒ポイントは、DB のきまり（cascade）で一緒に消える
+// お気に入り・中毒ポイント・通報の記録は、DB のきまり（cascade）で一緒に消える。通報で隠した投稿は、投稿者には消せない
 export async function deleteSong(db: AppDb, songId: string, userId: string) {
-  await db.delete(songs).where(and(eq(songs.id, songId), eq(songs.userId, userId)));
+  await db.delete(songs).where(and(eq(songs.id, songId), eq(songs.userId, userId), isNull(songs.hiddenAt)));
 }

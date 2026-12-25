@@ -41,6 +41,10 @@ export const LIMITS = {
   favoriteKeepMs: 10_000,
   maxViewCount: 3_000_000,
   oshiCommentMaxLength: 50,
+  // 通報がこの件数たまったら、投稿を自動で隠す
+  reportsToHide: 3,
+  // 1つの回線が1分に通報を送れる回数（投稿をまたいだ合計）。仮の値
+  reportsPerLinePerMinute: 10,
   userNameMaxLength: 15, // 最初の名前は Google の登録名なので、「Taro Yamada」（11文字）などが切れない長さ
   iconSizePx: 128, // アイコンの縦横。ブラウザで縮めてから送る
   iconMaxBytes: 24 * 1024, // 縮めたアイコン（JPEG）の重さの上限。サーバーで確かめる
@@ -92,6 +96,7 @@ export const AUTH_ERRORS = {
   loginRequired: "ログインが必要です",
   notOwner: "自分の投稿ではありません",
   songNotFound: "投稿が見つかりません",
+  ownerOnly: "この操作はできません",
 } as const;
 
 // 投稿・編集・削除・動画を探す処理が断るとき・失敗したときの文言
@@ -149,7 +154,7 @@ export const LOGOUT_LABEL = "ログアウト";
 export const LEGAL = {
   terms: { label: "利用規約", href: "/terms" },
   privacy: { label: "プライバシーポリシー", href: "/privacy" },
-  updatedAt: "2026年12月25日",
+  updatedAt: "2026年12月26日",
   // 問い合わせ先は Google フォーム（本名・住所・個人のメールアドレスは書かない）
   contact: { label: "お問い合わせフォーム", href: "https://forms.gle/FcjhxVNLfZFjMdUGA" },
 } as const;
@@ -300,9 +305,30 @@ export const MOCK_SONG_SECONDS = 200;
 export const SONG_DETAIL = {
   oshiPointsLabel: "中毒ポイント",
   by: "by",
-  reportLead:
-    "動画が削除・非公開になっている場合や、曲と無関係な投稿・不適切な内容を見つけた場合は、下のボタンから運営へお知らせください。",
-  reportButton: "問題を通報する",
+} as const;
+
+// 通報ボタンと、押したときの確認モーダル
+export const REPORT = {
+  label: "通報",
+  confirm: "この投稿を通報する？",
+  lead: "動画が削除・非公開になっている、曲と関係ない、悪口や個人情報など不適切な内容がある。そんな投稿を見つけたら、下の「通報する」を押して運営に知らせてね。まちがえて開いたときは「やめる」を押してね。",
+  cancel: "やめる",
+  submit: "通報する",
+  sending: "送っている…",
+  done: "通報したよ。知らせてくれてありがとう！",
+  tooMany: "通報が続いているよ。1分くらい待って、もう一度ためしてね",
+} as const;
+
+// オーナーだけの画面（/owner）
+export const OWNER_PAGE = {
+  title: "通報で隠れた投稿",
+  empty: "隠れた投稿はないよ",
+  openVideo: "YouTube で動画を見る",
+  restore: "戻す",
+  restored: "元に戻したよ",
+  remove: "完全に消す",
+  removed: "完全に消したよ",
+  confirmRemove: "この投稿を完全に消す？",
 } as const;
 
 // 開けない URL からホームへ移したときに出すお知らせ。左は URL に載せる合言葉（/?notice=song など。src/lib/notice.ts）

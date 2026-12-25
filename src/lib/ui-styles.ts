@@ -315,13 +315,8 @@ export const UI_STYLES = {
   detailComment: "text-sm text-green-900",
   // 自分の投稿一覧から、マイページへ戻るリンク
   ownPageLink: "text-sm text-green-900 underline hover:no-underline",
-  detailActionIcon: "size-4",
-  // 通報セクション（薄いクリーム地・枠線）
-  reportBox:
-    "flex flex-col gap-2 rounded-lg border border-orange-200 bg-orange-50 p-3",
-  reportText: "text-xs text-gray-600",
-  reportButton:
-    "w-full cursor-pointer gap-1 border-gray-300 bg-white text-gray-600 hover:bg-gray-100 hover:text-gray-700",
+  // 曲のページの通報ボタン（ひとことの左下の、赤い旗のアイコンだけ）
+  reportButton: `${SONG_ICON_RED} self-start`,
   // 送信ボタン
   submitButton: "rounded-lg font-semibold",
 } as const;

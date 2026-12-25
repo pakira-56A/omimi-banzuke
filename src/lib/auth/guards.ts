@@ -1,4 +1,4 @@
-import { eq } from "drizzle-orm";
+import { and, eq, isNull } from "drizzle-orm";
 
 import { auth } from "@/auth";
 import { getDb } from "@/db/client";
@@ -31,9 +31,17 @@ export async function requireUser(db?: AppDb): Promise<{ id: string }> {
   return user;
 }
 
-// 投稿の持ち主だけを通す（編集・削除の処理の最初で呼ぶ）。他人の投稿・無い投稿は断る
+// オーナー（運営）だけを通す。オーナーは環境変数 OWNER_USER_ID（users.id）で決める。設定が無ければ、だれも通さない
+export async function requireOwner(db: AppDb): Promise<void> {
+  const user = await requireUser(db);
+  const ownerId = process.env.OWNER_USER_ID?.trim();
+  if (!ownerId || user.id !== ownerId) throw new AuthError(AUTH_ERRORS.ownerOnly, 403);
+}
+
+// 投稿の持ち主だけを通す（編集・削除の処理の最初で呼ぶ）。他人の投稿・無い投稿・通報で隠した投稿は断る
 export async function requireSongOwner(db: AppDb, songId: string, userId: string) {
-  const [song] = await db.select().from(schema.songs).where(eq(schema.songs.id, songId));
+  const [song] = await db.select().from(schema.songs)
+    .where(and(eq(schema.songs.id, songId), isNull(schema.songs.hiddenAt)));
   if (!song) throw new AuthError(AUTH_ERRORS.songNotFound, 404);
   if (song.userId !== userId) throw new AuthError(AUTH_ERRORS.notOwner, 403);
   return song;
