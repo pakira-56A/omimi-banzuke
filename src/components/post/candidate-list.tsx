@@ -1,10 +1,9 @@
-import Link from "next/link";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
-import { LIMITS, POST_FORM } from "@/lib/constants";
+import { FilmSlateIcon, PlayIcon } from "@phosphor-icons/react/ssr";
+import { VideoThumb } from "@/components/post/video-preview";
+import { POST_FORM } from "@/lib/constants";
 import type { Candidate } from "@/lib/post-result";
 import { UI_STYLES } from "@/lib/ui-styles";
-import { thumbnailUrl } from "@/lib/youtube-url";
+import { cn } from "@/lib/utils";
 
 type Props = {
   candidates: Candidate[];
@@ -12,48 +11,53 @@ type Props = {
   onSelect: (id: string) => void;
 };
 
+// 候補1件の中身。左にサムネイル、右に投稿者名と再生回数の2行、右上に選ぶ丸、下に動画タイトル
+function CandidateBody({ candidate, radio }: { candidate: Candidate; radio: React.ReactNode }) {
+  return (
+    <>
+      <div className="flex items-center gap-3">
+        <VideoThumb videoId={candidate.id} />
+        <div className="min-w-0 flex-1 space-y-1">
+          <p className={UI_STYLES.candidateMeta}>
+            <FilmSlateIcon role="img" aria-label={POST_FORM.candidateChannelLabel} />
+            <span className="min-w-0 break-words">{candidate.channel}</span>
+          </p>
+          <p className={cn(UI_STYLES.candidateMeta, "tabular-nums")}>
+            <PlayIcon role="img" aria-label={POST_FORM.candidateViewsLabel} />
+            {POST_FORM.candidateViews(candidate.viewCount)}
+          </p>
+        </div>
+        {radio}
+      </div>
+      <p className="text-sm font-medium break-words">{candidate.title}</p>
+    </>
+  );
+}
+
+// 見つかった動画の一覧（モーダルの中に出す）。
+// 選べる動画はカード全体が押せて、選んでいるカードは赤い枠・クリーム色の地になる。決めるのはモーダルの下の「決定」
 export function CandidateList({ candidates, selectedId, onSelect }: Props) {
   return (
     <ul className="space-y-3" aria-label={POST_FORM.candidatesLabel}>
-      {candidates.map((candidate) => {
-        const selected = candidate.id === selectedId;
-        return (
-          <li key={candidate.id}>
-            <Card size="sm" className={selected ? "bg-accent ring-2 ring-primary" : undefined}>
-              <CardContent className="flex flex-wrap items-center gap-4">
-                {/* 再生の小窓（200×200px 以上）を入れるまでは、同じ大きさの枠にサムネイルを出す */}
-                {/* eslint-disable-next-line @next/next/no-img-element -- 外部の YouTube 画像。最適化は不要 */}
-                <img
-                  src={thumbnailUrl(candidate.id)}
-                  alt=""
-                  loading="lazy"
-                  className="shrink-0 bg-muted object-contain"
-                  style={{ width: LIMITS.playerSizePx, height: LIMITS.playerSizePx }}
+      {candidates.map((candidate) => (
+        <li key={candidate.id}>
+          <label className={cn(UI_STYLES.candidateCard, "cursor-pointer", candidate.id === selectedId && UI_STYLES.candidateCardSelected)}>
+            <CandidateBody
+              candidate={candidate}
+              radio={
+                <input
+                  type="radio"
+                  name="candidate"
+                  aria-label={POST_FORM.candidateSelect}
+                  className={UI_STYLES.candidateRadio}
+                  checked={candidate.id === selectedId}
+                  onChange={() => onSelect(candidate.id)}
                 />
-                <div className="min-w-0 flex-1 space-y-1">
-                  <h3 className="font-medium break-words">{candidate.title}</h3>
-                  <p className="text-sm text-foreground/75">{candidate.channel}</p>
-                  <p className="text-sm text-foreground/75 tabular-nums">{POST_FORM.candidateViews(candidate.viewCount)}</p>
-                  {candidate.postedSongId ? (
-                    <Link href={`/songs/${candidate.postedSongId}`} className={UI_STYLES.ownPageLink}>
-                      {POST_FORM.candidatePosted}
-                    </Link>
-                  ) : (
-                    <Button
-                      variant={selected ? "secondary" : "outline"}
-                      className="mt-2 min-h-11"
-                      aria-pressed={selected}
-                      onClick={() => onSelect(candidate.id)}
-                    >
-                      {selected ? POST_FORM.candidateSelected : POST_FORM.candidateSelect}
-                    </Button>
-                  )}
-                </div>
-              </CardContent>
-            </Card>
-          </li>
-        );
-      })}
+              }
+            />
+          </label>
+        </li>
+      ))}
     </ul>
   );
 }

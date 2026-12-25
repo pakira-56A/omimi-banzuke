@@ -3,6 +3,8 @@
 
 // 複数の部品で共通の部分。色や形を変えるときはここから直す。
 const BUTTON_BASE = "cursor-pointer text-white shadow-md hover:shadow-none";
+// オレンジのボタンの大きさ（高さ・左右の余白・太字）。どの画面でも「絞り込んで再生する」と同じにそろえる
+const ORANGE_BUTTON_SIZE = "h-10 px-5 font-bold sm:h-12 sm:px-7 sm:text-base";
 const BUBBLE_BASE =
   "pointer-events-none absolute -top-10 right-0 z-10 whitespace-nowrap rounded-lg px-3 py-1 text-xs after:absolute after:-bottom-[7px] after:right-6 after:size-3 after:rotate-45 after:content-['']";
 // 一覧カードの右下のアイコンボタン共通。色は各ボタンで足す
@@ -26,7 +28,9 @@ export const UI_STYLES = {
   searchInput:
     "h-8 w-full rounded-md bg-white border-fuchsia-500 focus-visible:border-fuchsia-500 focus-visible:ring-0 pl-2 text-green-900 font-bold shadow-none placeholder:text-xs placeholder:font-normal placeholder:text-gray-500",
   // 投稿フォームのボタン（入力欄の枠と同じオレンジ）。ホバー前は影つき＋少し薄い、ホバー後は影なし＋濃い
-  primaryButton: `${BUTTON_BASE} bg-orange-700 hover:bg-orange-100 hover:text-orange-700`,
+  // ホバーで地を薄くして、細いオレンジの枠線を出す（枠の太さぶん大きさが変わらんよう、ふだんは透明の枠）
+  primaryButton: `${BUTTON_BASE} border border-transparent bg-orange-700 hover:border-orange-700 hover:bg-orange-100 hover:text-orange-700`,
+  primaryButtonSize: ORANGE_BUTTON_SIZE,
   // YouTube へ遷移するボタン（YouTube の赤＋白ロゴ＋外部リンクアイコン。素材は templates/assets/youtube-brand。余白もここに含む）
   youtubeButton: `${BUTTON_BASE} min-h-11 gap-0 bg-[#cc0000] pl-0 pr-2 hover:bg-[#a30000]`,
   // ヘッダーの検索ボタン（紫）。ホバーの動きは primaryButton と同じ（地を薄くして、アイコンを元の地の色に反転）
@@ -73,9 +77,18 @@ export const UI_STYLES = {
   counter:
     "pointer-events-none absolute bottom-2 right-3 text-xs text-gray-500",
   // 吹き出し（入力欄の右上に、手前のボタンに被って出す。下向きのしっぽ付き）
-  bubble: `${BUBBLE_BASE} bg-orange-300 font-bold text-green-900 after:bg-orange-300`,
-  // 入力エラーの吹き出し（bubble と同じ形で、色だけ赤系）
-  bubbleError: `${BUBBLE_BASE} bg-red-100 font-bold text-red-700 after:bg-red-100`,
+  bubble: `${BUBBLE_BASE} border-2 border-white bg-green-700 font-bold text-white shadow-lg after:bg-green-700`,
+  // 入力エラーの吹き出し（bubble と同じ形。お知らせと同じ、濃い黄色の地に黒い太字）
+  bubbleError: `${BUBBLE_BASE} border-2 border-white bg-yellow-300 font-bold text-gray-900 shadow-lg after:bg-yellow-300`,
+  // 見つかった動画を選ぶモーダル（地は画面と同じ薄紫。一覧が長いときは中で縦にスクロール）と、候補1件の白い枠・選んでいる候補の縁
+  candidateDialog: "max-h-[calc(100dvh-2rem)] grid-rows-[auto_minmax(0,1fr)_auto] bg-background",
+  candidateScroll: "min-w-0 space-y-3 overflow-y-auto p-1",
+  candidateCard: "block space-y-2 rounded-lg border-2 border-transparent bg-white p-3",
+  // アイコンは、名前が折り返しても1行目の高さに置く
+  candidateMeta: "flex min-w-0 items-start gap-1 text-xs text-foreground/75 [&>svg]:size-4 [&>svg]:shrink-0",
+  // 候補を選ぶ丸（カードの右上）
+  candidateRadio: "size-6 shrink-0 self-start accent-red-600",
+  candidateCardSelected: "border-red-600 bg-amber-50",
   // 未入力の必須項目のラベルのハイライト（黄色の背景）
   missing: "rounded bg-yellow-200 px-1",
   // 必須マーク（赤）
@@ -86,9 +99,9 @@ export const UI_STYLES = {
   selectButtonCompact: `${SELECT_BASE} bg-white font-bold shadow-md px-2 py-1 sm:px-4 aria-pressed:bg-green-900 aria-pressed:font-bold aria-pressed:text-white aria-pressed:hover:bg-green-700 aria-pressed:hover:text-white`,
   // 「絞り込んで再生する」ボタンの行（中央寄せ）とボタン（スマホもPCも大きめ）
   listenTriggerRow: "flex flex-wrap items-center justify-center gap-2",
-  listenTrigger: "h-10 px-5 font-bold sm:h-12 sm:px-7 sm:text-base",
+  listenTrigger: ORANGE_BUTTON_SIZE,
   // 絞り込みモーダルの「N曲を再生」ボタン
-  listenPlay: "h-10 px-6 text-base sm:h-11 sm:px-7",
+  listenPlay: ORANGE_BUTTON_SIZE,
   // マイページの歯車ボタン（絞り込んで再生するボタンの右隣）
   gearButton: "size-10 shrink-0 cursor-pointer rounded-full border-0 bg-transparent text-green-900 hover:bg-cyan-700 hover:text-white sm:size-12",
   // プロフィール編集のアイコンのプレビュー（丸）
@@ -217,7 +230,7 @@ export const UI_STYLES = {
   // 候補の代わりに出す「読み込み中」「読み込めなかった」
   suggestStatus: "px-3 py-3 text-center text-sm text-gray-500",
   // 「自分で曲を投稿」ボタン（オレンジ。ホバー前は影つき・ホバー後は影なし）
-  newPostButton: `${BUTTON_BASE} mx-auto my-3 flex w-fit items-center rounded-lg bg-orange-700 px-4 py-2 text-sm font-semibold hover:bg-orange-100 hover:text-orange-700`,
+  newPostButton: `${BUTTON_BASE} mx-auto my-3 flex w-fit items-center rounded-lg bg-orange-700 ${ORANGE_BUTTON_SIZE} border border-transparent hover:border-orange-700 hover:bg-orange-100 hover:text-orange-700`,
   // 視聴モーダルの項目名（深緑の太字の小見出し）
   listenGroupTitle: "mb-2 text-sm font-bold text-green-900",
   // 一覧の上の「中毒ポイントで絞り込む」。見出しと選択肢を中央にそろえる
