@@ -3,7 +3,7 @@
 import { ExternalLinkIcon } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { useState, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import { ClearableInput } from "@/components/post/clearable-input";
 import type { UrlCheck } from "@/components/post/use-url-check";
 import { buttonVariants } from "@/components/ui/button";
@@ -24,7 +24,7 @@ type Props = {
 };
 
 // URL 入力欄の上の吹き出し（エラー → 確認中 → 入力中の案内 の順に1つだけ出す）
-function UrlHint({ check, focused }: { check: Props["check"]; focused: boolean }) {
+function UrlHint({ check }: { check: Props["check"] }) {
   // 理由の文は長いことがあるので、枠の幅で折り返す。投稿済みのときはリンクを押せるようにする
   const errorClassName = cn(UI_STYLES.bubbleError, "top-auto bottom-full mb-2 max-w-full whitespace-normal", (check.duplicateId || check.retry) && "pointer-events-auto");
   const error: ReactNode = check.duplicateId ? (
@@ -47,9 +47,7 @@ function UrlHint({ check, focused }: { check: Props["check"]; focused: boolean }
       ? { role: "alert", className: errorClassName, text: error }
       : check.checking
         ? { role: "status", className: UI_STYLES.bubble, text: POST_FORM.urlChecking }
-        : focused
-          ? { role: "status", className: UI_STYLES.bubble, text: POST_FORM.urlTitleNote }
-          : null;
+        : null;
   if (!hint) return null;
   return (
     <p id="url-hint" role={hint.role} className={hint.className}>
@@ -60,7 +58,6 @@ function UrlHint({ check, focused }: { check: Props["check"]; focused: boolean }
 
 // 「YouTubeのURLで投稿するなら」の枠（YouTube を開くボタンと URL の入力欄）
 export function UrlSection({ url, onUrlChange, check, keyword, hasVideo, locked }: Props) {
-  const [focused, setFocused] = useState(false);
   return (
     <VideoSourceSection heading={POST_FORM.urlHeading} hasVideo={hasVideo} locked={locked}>
       <div
@@ -80,15 +77,13 @@ export function UrlSection({ url, onUrlChange, check, keyword, hasVideo, locked 
         <p className={UI_STYLES.hintText}>{POST_FORM.urlPasteHint}</p>
       </div>
       <div className="relative">
-        <UrlHint check={check} focused={focused} />
+        <UrlHint check={check} />
         <ClearableInput
           id="url"
           value={url}
           placeholder={POST_FORM.urlPlaceholder}
           onChange={(event) => onUrlChange(event.target.value)}
-          onFocus={() => setFocused(true)}
           onBlur={() => {
-            setFocused(false);
             onUrlChange(stripStartTime(url));
           }}
           aria-invalid={check.invalid || Boolean(check.error ?? check.duplicateId)}

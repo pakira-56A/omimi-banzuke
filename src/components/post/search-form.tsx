@@ -41,8 +41,6 @@ export function SearchForm({ keyword, remaining, notFound, searching, onKeywordC
       ) : focused ? (
         <p role="status" className={cn(UI_STYLES.bubble, "-top-14")}>
           {POST_FORM.searchMusicOnly}
-          <br />
-          {POST_FORM.searchTitleNote}
         </p>
       ) : null}
       <ClearableInput
