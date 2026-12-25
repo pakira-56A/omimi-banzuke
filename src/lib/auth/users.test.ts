@@ -45,9 +45,17 @@ describe("最初のユーザー名", () => {
     expect(initialUserName("こたつ番長")).toBe("こたつ番長");
   });
 
-  it("15文字を超える名前は、15文字で切る（絵文字も1文字と数える）", () => {
+  it("15文字を超える名前は、15文字で切る", () => {
     expect(initialUserName("あいうえおかきくけこさしすせそたちつ")).toBe("あいうえおかきくけこさしすせそ");
-    expect(Array.from(initialUserName("🎧".repeat(20)))).toHaveLength(15);
+  });
+
+  // 入力欄と同じ数え方（length）で上限に収める。超えたままだと、⚙️ を開いたとき保存ボタンが押せない
+  it.each([
+    ["絵文字（1字で length が2）", "🎧".repeat(20), "🎧".repeat(7)],
+    ["𠮷（1字で length が2）", "𠮷".repeat(20), "𠮷".repeat(7)],
+    ["家族の絵文字（1字で length が11）は途中で切らず、丸ごと外す", "あいうえお👨‍👩‍👧‍👦", "あいうえお"],
+  ])("%s", (_, googleName, expected) => {
+    expect(initialUserName(googleName)).toBe(expected);
   });
 
   it("名前が無い・空白だけなら、仮の名前にする", () => {

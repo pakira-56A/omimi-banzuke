@@ -3,12 +3,15 @@
 
 // 複数の部品で共通の部分。色や形を変えるときはここから直す。
 const BUTTON_BASE = "cursor-pointer text-white shadow-md hover:shadow-none";
+// オレンジのボタンの大きさ（高さ・左右の余白・太字）。どの画面でも「絞り込んで再生する」と同じにそろえる
+const ORANGE_BUTTON_SIZE = "h-10 px-5 font-bold sm:h-12 sm:px-7 sm:text-base";
 const BUBBLE_BASE =
   "pointer-events-none absolute -top-10 right-0 z-10 whitespace-nowrap rounded-lg px-3 py-1 text-xs after:absolute after:-bottom-[7px] after:right-6 after:size-3 after:rotate-45 after:content-['']";
 // 一覧カードの右下のアイコンボタン共通。色は各ボタンで足す
 const SONG_ICON_BUTTON =
   "group inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-lg";
 const SONG_ICON_GREEN = `${SONG_ICON_BUTTON} text-green-900 hover:bg-green-900 hover:text-white`;
+const SONG_ICON_RED = `${SONG_ICON_BUTTON} text-red-700 hover:bg-red-700 hover:text-white`;
 const SONG_ICON_PINK = `${SONG_ICON_BUTTON} text-fuchsia-500 hover:bg-fuchsia-500 hover:text-white`;
 const PAGE_TITLE = "font-display text-xl text-green-900";
 const SELECT_BASE =
@@ -26,7 +29,9 @@ export const UI_STYLES = {
   searchInput:
     "h-8 w-full rounded-md bg-white border-fuchsia-500 focus-visible:border-fuchsia-500 focus-visible:ring-0 pl-2 text-green-900 font-bold shadow-none placeholder:text-xs placeholder:font-normal placeholder:text-gray-500",
   // 投稿フォームのボタン（入力欄の枠と同じオレンジ）。ホバー前は影つき＋少し薄い、ホバー後は影なし＋濃い
-  primaryButton: `${BUTTON_BASE} bg-orange-700 hover:bg-orange-100 hover:text-orange-700`,
+  // ホバーで地を薄くして、細いオレンジの枠線を出す（枠の太さぶん大きさが変わらんよう、ふだんは透明の枠）
+  primaryButton: `${BUTTON_BASE} border border-transparent bg-orange-700 hover:border-orange-700 hover:bg-orange-100 hover:text-orange-700`,
+  primaryButtonSize: ORANGE_BUTTON_SIZE,
   // YouTube へ遷移するボタン（YouTube の赤＋白ロゴ＋外部リンクアイコン。素材は templates/assets/youtube-brand。余白もここに含む）
   youtubeButton: `${BUTTON_BASE} min-h-11 gap-0 bg-[#cc0000] pl-0 pr-2 hover:bg-[#a30000]`,
   // ヘッダーの検索ボタン（紫）。ホバーの動きは primaryButton と同じ（地を薄くして、アイコンを元の地の色に反転）
@@ -73,9 +78,18 @@ export const UI_STYLES = {
   counter:
     "pointer-events-none absolute bottom-2 right-3 text-xs text-gray-500",
   // 吹き出し（入力欄の右上に、手前のボタンに被って出す。下向きのしっぽ付き）
-  bubble: `${BUBBLE_BASE} bg-orange-300 font-bold text-green-900 after:bg-orange-300`,
-  // 入力エラーの吹き出し（bubble と同じ形で、色だけ赤系）
-  bubbleError: `${BUBBLE_BASE} bg-red-100 font-bold text-red-700 after:bg-red-100`,
+  bubble: `${BUBBLE_BASE} border-2 border-white bg-green-700 font-bold text-white shadow-lg after:bg-green-700`,
+  // 入力エラーの吹き出し（bubble と同じ形。お知らせと同じ、濃い黄色の地に黒い太字）
+  bubbleError: `${BUBBLE_BASE} border-2 border-white bg-yellow-300 font-bold text-gray-900 shadow-lg after:bg-yellow-300`,
+  // 見つかった動画を選ぶモーダル（地は画面と同じ薄紫。一覧が長いときは中で縦にスクロール）と、候補1件の白い枠・選んでいる候補の縁
+  candidateDialog: "max-h-[calc(100dvh-2rem)] grid-rows-[auto_minmax(0,1fr)_auto] bg-background",
+  candidateScroll: "min-w-0 space-y-3 overflow-y-auto p-1",
+  candidateCard: "block space-y-2 rounded-lg border-2 border-transparent bg-white p-3",
+  // アイコンは、名前が折り返しても1行目の高さに置く
+  candidateMeta: "flex min-w-0 items-start gap-1 text-xs text-foreground/75 [&>svg]:size-4 [&>svg]:shrink-0",
+  // 候補を選ぶ丸（カードの右上）
+  candidateRadio: "size-6 shrink-0 self-start accent-red-600",
+  candidateCardSelected: "border-red-600 bg-amber-50",
   // 未入力の必須項目のラベルのハイライト（黄色の背景）
   missing: "rounded bg-yellow-200 px-1",
   // 必須マーク（赤）
@@ -86,9 +100,9 @@ export const UI_STYLES = {
   selectButtonCompact: `${SELECT_BASE} bg-white font-bold shadow-md px-2 py-1 sm:px-4 aria-pressed:bg-green-900 aria-pressed:font-bold aria-pressed:text-white aria-pressed:hover:bg-green-700 aria-pressed:hover:text-white`,
   // 「絞り込んで再生する」ボタンの行（中央寄せ）とボタン（スマホもPCも大きめ）
   listenTriggerRow: "flex flex-wrap items-center justify-center gap-2",
-  listenTrigger: "h-10 px-5 font-bold sm:h-12 sm:px-7 sm:text-base",
+  listenTrigger: ORANGE_BUTTON_SIZE,
   // 絞り込みモーダルの「N曲を再生」ボタン
-  listenPlay: "h-10 px-6 text-base sm:h-11 sm:px-7",
+  listenPlay: ORANGE_BUTTON_SIZE,
   // マイページの歯車ボタン（絞り込んで再生するボタンの右隣）
   gearButton: "size-10 shrink-0 cursor-pointer rounded-full border-0 bg-transparent text-green-900 hover:bg-cyan-700 hover:text-white sm:size-12",
   // プロフィール編集のアイコンのプレビュー（丸）
@@ -180,21 +194,23 @@ export const UI_STYLES = {
   songActionButton: SONG_ICON_GREEN,
   // 他の人の投稿一覧の右端（お気に入り登録/解除。紫）
   songFavoriteButton: SONG_ICON_PINK,
-  // 編集ボタン（削除の左隣）
+  // 編集ボタン（削除の右隣）
   songEditButton: SONG_ICON_GREEN,
-  // 削除ボタン（右端。左へ 編集・Xシェア の順。ボタン同士は 0.5rem あける）
+  // 削除ボタン（編集の左隣。ボタン同士は 0.5rem あける）
   songDeleteButton: SONG_ICON_GREEN,
+  // 編集画面の削除ボタン（赤。「動画は変更できないよ」の右下）
+  songDeleteButtonDanger: SONG_ICON_RED,
   // ホバー前後でアイコンを切り替える（片方を隠す）
   iconBeforeHover: "size-5 group-hover:hidden",
   iconAfterHover: "hidden size-5 group-hover:block",
-  // 詳細画面の操作ボタン用（アイコンが小さい）
-  detailIconBeforeHover: "size-4 group-hover:hidden",
-  detailIconAfterHover: "size-4 hidden group-hover:block",
   // お気に入り登録ボタン（ランキング一覧用。Xシェアの左隣。スマホでは件数の右・Xシェアの左に並べる）
   favoriteButton: SONG_ICON_PINK,
   // お気に入り数（紫。スマホでは順位の右隣に横並び）
   favoriteCount:
     "inline-flex items-center gap-1 whitespace-nowrap max-sm:flex-row sm:flex-col sm:gap-0 shrink-0 text-sm font-bold tabular-nums text-fuchsia-700",
+  // 曲のページのお気に入り数（部門・中毒ポイントの行の右端。どの幅でもハートと数字を横並び）
+  favoriteCountInline:
+    "ml-auto inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-sm font-bold tabular-nums text-fuchsia-700",
   // アイコンだけのボタンにホバーしたとき出る機能名の吹き出し（対象ボタンの真上に固定表示）
   iconTooltip:
     "pointer-events-none fixed z-[9999] -translate-x-1/2 -translate-y-full -mt-2.5 whitespace-nowrap rounded-md bg-gray-600 px-2 py-1 text-xs font-bold text-white after:-bottom-1 after:absolute after:left-1/2 after:size-2 after:-translate-x-1/2 after:rotate-45 after:bg-gray-600 after:content-['']",
@@ -217,7 +233,7 @@ export const UI_STYLES = {
   // 候補の代わりに出す「読み込み中」「読み込めなかった」
   suggestStatus: "px-3 py-3 text-center text-sm text-gray-500",
   // 「自分で曲を投稿」ボタン（オレンジ。ホバー前は影つき・ホバー後は影なし）
-  newPostButton: `${BUTTON_BASE} mx-auto my-3 flex w-fit items-center rounded-lg bg-orange-700 px-4 py-2 text-sm font-semibold hover:bg-orange-100 hover:text-orange-700`,
+  newPostButton: `${BUTTON_BASE} mx-auto my-3 flex w-fit items-center rounded-lg bg-orange-700 ${ORANGE_BUTTON_SIZE} border border-transparent hover:border-orange-700 hover:bg-orange-100 hover:text-orange-700`,
   // 視聴モーダルの項目名（深緑の太字の小見出し）
   listenGroupTitle: "mb-2 text-sm font-bold text-green-900",
   // 一覧の上の「中毒ポイントで絞り込む」。見出しと選択肢を中央にそろえる
@@ -269,6 +285,13 @@ export const UI_STYLES = {
   detailPage: "w-full flex-1",
   // 投稿の編集画面も、背景は付けず薄紫の地のまま
   editPage: "w-full flex-1",
+  // 編集画面の動画タイトル（PC は少し小さく）
+  editTitle: "font-display text-xl text-green-900 sm:text-lg",
+  // 編集画面のサムネイル（左）と、その右の注意書き・削除ボタン
+  editVideoRow: "flex items-stretch gap-3",
+  editVideoSide: "flex min-w-0 flex-1 flex-col items-end justify-between gap-2 [&>p]:self-start",
+  // 編集画面の「更新」ボタンの行（右端）
+  editSubmitRow: "flex justify-end",
   // 編集画面の小さいサムネイル（見た目だけ。再生しない）
   thumbSmall: "aspect-video w-40 shrink-0 overflow-hidden rounded-lg bg-black/10",
   detailInner: "mx-auto flex w-full max-w-3xl flex-col gap-4 px-4 py-6",
@@ -284,19 +307,9 @@ export const UI_STYLES = {
   detailTitle: "font-display text-xl text-green-900",
   // サムネイルを横いっぱい・16:9にする（thumbButton の上書き）
   thumbDetail: "order-none sm:w-full",
-  detailByRow: "flex items-center justify-between",
-  // お気に入りの数と、その右隣の X シェア（一覧のカードと同じ枠なしのアイコン）
-  detailCountRow: "flex shrink-0 items-center gap-1",
-  // お気に入りのボタンの行（横幅いっぱい。ボタンを出さないときは行ごと消す）
-  detailFavoriteRow: "grid empty:hidden",
+  // 投稿者（左）と、一覧のカードと同じアイコンのボタン群（右）
+  detailByRow: "flex items-center justify-between gap-2",
   detailComment: "text-sm text-green-900",
-  detailActions: "grid grid-cols-2 gap-2",
-  // 詳細画面の操作ボタン共通（白地・色枠・ホバーで背景色・文字白に反転。アイコンは文字色に追従）
-  detailActionBase:
-    "group inline-flex cursor-pointer items-center justify-center gap-1 rounded-lg border bg-white px-1 py-2 text-sm font-bold hover:text-white",
-  detailActionFavorite: "border-fuchsia-700 text-fuchsia-700 hover:bg-fuchsia-700",
-  // 自分の投稿の編集・削除（一覧の mine と同じ深緑）
-  detailActionOwner: "border-green-900 text-green-900 hover:bg-green-900",
   // 自分の投稿一覧から、マイページへ戻るリンク
   ownPageLink: "text-sm text-green-900 underline hover:no-underline",
   detailActionIcon: "size-4",

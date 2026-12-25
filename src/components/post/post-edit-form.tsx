@@ -37,10 +37,15 @@ export function PostEditForm({ song }: { song: Song }) {
   return (
     <>
       <section className={UI_STYLES.detailCard}>
-        <h1 className={UI_STYLES.detailTitle}>{song.title}</h1>
-        {/* eslint-disable-next-line @next/next/no-img-element -- 外部の YouTube 画像。最適化は不要 */}
-        <img src={thumbnailUrl(song.videoId)} alt={song.title} className={UI_STYLES.thumbSmall} />
-        <p className={UI_STYLES.hintText}>{POST_EDIT.videoNote}</p>
+        <h1 className={UI_STYLES.editTitle}>{song.title}</h1>
+        <div className={UI_STYLES.editVideoRow}>
+          {/* eslint-disable-next-line @next/next/no-img-element -- 外部の YouTube 画像。最適化は不要 */}
+          <img src={thumbnailUrl(song.videoId)} alt={song.title} className={UI_STYLES.thumbSmall} />
+          <div className={UI_STYLES.editVideoSide}>
+            <p className={UI_STYLES.hintText}>{POST_EDIT.videoNote}</p>
+            <DeleteButton songId={song.id} songTitle={song.title} danger />
+          </div>
+        </div>
       </section>
       <PostFields
         category={category}
@@ -50,8 +55,7 @@ export function PostEditForm({ song }: { song: Song }) {
         comment={comment}
         onCommentChange={setComment}
       />
-      <div className="flex items-center justify-between gap-2">
-        <DeleteButton songId={song.id} songTitle={song.title} />
+      <div className={UI_STYLES.editSubmitRow}>
         <SubmitButton
           disabled={category === null || oshiPoints.length === 0}
           pendingLabel={saving ? POST_EDIT.submitting : undefined}

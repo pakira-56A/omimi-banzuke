@@ -6,23 +6,21 @@ export function HoverIconSwap({
   before: Before,
   after: After,
   beforeWeight = "fill",
-  detail = false,
 }: {
   before: Icon;
   after: Icon;
   beforeWeight?: "fill" | "regular";
-  detail?: boolean;
 }) {
   return (
     <>
       <Before
         weight={beforeWeight}
-        className={detail ? UI_STYLES.detailIconBeforeHover : UI_STYLES.iconBeforeHover}
+        className={UI_STYLES.iconBeforeHover}
         aria-hidden
       />
       <After
         weight="fill"
-        className={detail ? UI_STYLES.detailIconAfterHover : UI_STYLES.iconAfterHover}
+        className={UI_STYLES.iconAfterHover}
         aria-hidden
       />
     </>

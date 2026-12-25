@@ -37,13 +37,9 @@ export async function searchVideos(db: AppDb, userId: string, keyword: string): 
   }
 }
 
-// 投稿済みの動画には曲の ID を付ける（ためた結果には入れず、毎回確かめる）
+// 投稿済みの動画は候補から外して、外した数に足す（ためた結果には入れず、毎回確かめる）
 async function found(db: AppDb, { videos, hiddenCount }: VideoSearchResult, remaining: number): Promise<SearchResult> {
   const posted = await findPostedSongIds(db, videos.map((video) => video.id));
-  return {
-    status: "found",
-    candidates: videos.map((video) => ({ ...video, postedSongId: posted.get(video.id) })),
-    hiddenCount,
-    remaining,
-  };
+  const candidates = videos.filter((video) => !posted.has(video.id));
+  return { status: "found", candidates, hiddenCount: hiddenCount + videos.length - candidates.length, remaining };
 }

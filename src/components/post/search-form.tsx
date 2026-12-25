@@ -1,5 +1,8 @@
+"use client";
+
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import { ClearableInput } from "@/components/post/clearable-input";
 import { LIMITS, POST_FORM } from "@/lib/constants";
 import { UI_STYLES } from "@/lib/ui-styles";
 import { cn } from "@/lib/utils";
@@ -11,10 +14,16 @@ type Props = {
   searching: boolean;
   onKeywordChange: (value: string) => void;
   onSearch: () => void;
+  // × を押したとき（入力・検索結果・選んだ動画を消して、最初の状態に戻す）
+  onClear: () => void;
+  // 「探す」の左に並べるボタン（検索結果を開き直すボタン）
+  beforeSearch?: React.ReactNode;
 };
 
-export function SearchForm({ keyword, remaining, notFound, searching, onKeywordChange, onSearch }: Props) {
+export function SearchForm({ keyword, remaining, notFound, searching, onKeywordChange, onSearch, onClear, beforeSearch }: Props) {
   const canSearch = keyword.trim() !== "" && remaining > 0 && !searching;
+  // 入力欄にフォーカスがある間だけ、案内の吹き出しを出す（エラー → 見つからなかった → 案内 の順に1つだけ）
+  const [focused, setFocused] = useState(false);
   return (
     <div className="relative space-y-4">
       {remaining <= 0 ? (
@@ -29,17 +38,26 @@ export function SearchForm({ keyword, remaining, notFound, searching, onKeywordC
           <br />
           {POST_FORM.searchNotFound[1]}
         </p>
+      ) : focused ? (
+        <p role="status" className={UI_STYLES.bubble}>
+          {POST_FORM.searchTitleNote}
+        </p>
       ) : null}
-      <Input
+      <ClearableInput
         aria-label={POST_FORM.searchPlaceholder}
         value={keyword}
         placeholder={POST_FORM.searchPlaceholder}
         maxLength={LIMITS.searchKeywordMaxLength}
         onChange={(event) => onKeywordChange(event.target.value)}
-        className={cn(UI_STYLES.textInput, "h-11")}
+        onFocus={() => setFocused(true)}
+        onBlur={() => setFocused(false)}
+        clearLabel={POST_FORM.searchClear}
+        onClear={onClear}
       />
-      <div>
-        <Button className={cn(UI_STYLES.primaryButton, UI_STYLES.searchButton, "min-h-11 px-6")} disabled={!canSearch} onClick={onSearch}>
+      {/* 「探す」は枠の右端に置く。検索結果を開き直すボタンは、その左。PC の2列でも1行に収まるよう、この行だけ左右の余白を詰めて折り返さない */}
+      <div className="flex items-center justify-end gap-2 [&>button]:whitespace-nowrap sm:[&>button]:px-3">
+        {beforeSearch}
+        <Button className={cn(UI_STYLES.primaryButton, UI_STYLES.primaryButtonSize)} disabled={!canSearch} onClick={onSearch}>
           {searching ? POST_FORM.searching : POST_FORM.searchButton(remaining)}
         </Button>
       </div>

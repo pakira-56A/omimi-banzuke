@@ -14,6 +14,7 @@ export const CATEGORIES = [
 
 export const OSHI_POINTS = [
   { id: "voice", label: "声" },
+  { id: "singing", label: "歌い方" },
   { id: "lyrics", label: "歌詞" },
   { id: "sound", label: "音" },
   { id: "rhythm", label: "リズム" },
@@ -32,9 +33,17 @@ export const LIMITS = {
   searchCacheHours: 24,
   // 探した言葉に当てはまる投稿済みの曲を、案内に出す数
   postedMatchCount: 5,
+  // 1人が1分にお気に入りを付ける・外す回数（両方の合計）。仮の値
+  favoriteChangesPerUserPerMinute: 30,
+  // ハートを連打したとき、次を送るまでに待つ時間（ミリ秒）。待つ間に押された分は、最後の状態だけを送る
+  favoriteResendMs: 500,
+  // お気に入りを保存したあと、押した状態を見せておく時間（ミリ秒）。取り直した一覧が届くまでに、元の表示へ戻らないようにする
+  favoriteKeepMs: 10_000,
   maxViewCount: 3_000_000,
   oshiCommentMaxLength: 50,
   userNameMaxLength: 15, // 最初の名前は Google の登録名なので、「Taro Yamada」（11文字）などが切れない長さ
+  iconSizePx: 128, // アイコンの縦横。ブラウザで縮めてから送る
+  iconMaxBytes: 24 * 1024, // 縮めたアイコン（JPEG）の重さの上限。サーバーで確かめる
   playerSizePx: 200,
   youtubeDataRetentionDays: 30,
 } as const;
@@ -94,11 +103,17 @@ export type VideoRefusal = keyof typeof VIDEO_REFUSALS;
 // Google の登録名が空のときに入れる仮の名前
 export const DEFAULT_USER_NAME = "ななしさん";
 
-// 最初のユーザー名（Google の登録名）を切る字数。ユーザー名の上限（15文字）と同じ値にする
-export const INITIAL_USER_NAME_MAX_LENGTH = 15;
+// 最初のユーザー名（Google の登録名）を切る字数。ユーザー名の上限と同じ
+export const INITIAL_USER_NAME_MAX_LENGTH = LIMITS.userNameMaxLength;
 
 // お気に入り一覧の画面の見出し
 export const FAVORITES_TITLE = "お気に入り";
+
+// お気に入りの保存を断るときの文言
+export const FAVORITE_ERRORS = {
+  ownSong: "自分の投稿はお気に入りにできないよ",
+  tooMany: "ちょっと押しすぎかも！1分くらい待ってから、もう一度ためしてね",
+} as const;
 
 // マイページのプロフィール編集モーダルの文言
 export const PROFILE_EDIT = {
@@ -107,13 +122,23 @@ export const PROFILE_EDIT = {
   iconLabel: "ユーザーアイコン",
   nameLabel: "ユーザー名",
   save: "保存する",
+  saved: "プロフィールを保存したよ",
+} as const;
+
+// プロフィールを保存できなかったときの文言
+export const PROFILE_ERRORS = {
+  loginRequired: LOGIN_REQUIRED_MESSAGE,
+  nameEmpty: "ユーザー名を入れてね",
+  nameTooLong: `ユーザー名は${LIMITS.userNameMaxLength}文字までだよ`,
+  iconInvalid: "この画像は使えないよ。別の画像を選んでね",
+  failed: "保存できなかったよ〜！時間をおいて、もう一度ためしてね",
 } as const;
 
 export const LOGOUT_LABEL = "ログアウト";
 export const LEGAL = {
   terms: { label: "利用規約", href: "/terms" },
   privacy: { label: "プライバシーポリシー", href: "/privacy" },
-  updatedAt: "2026年12月24日",
+  updatedAt: "2026年12月25日",
   // 問い合わせ先は Google フォーム（本名・住所・個人のメールアドレスは書かない）
   contact: { label: "お問い合わせフォーム", href: "https://forms.gle/FcjhxVNLfZFjMdUGA" },
 } as const;
@@ -126,6 +151,7 @@ export const HEADER = {
   loginLabel: "Googleでログイン",
   login: "ログイン",
   searchPlaceholder: "曲名・歌手名",
+  searchClear: "入力と検索結果を消す",
   searchLabel: "投稿済みの曲を探す",
   searchButton: "探す",
   suggestLabel: "曲の候補",
@@ -215,38 +241,43 @@ export const POSTED_MESSAGE = "投稿できたよ！";
 
 // 投稿画面（/post/create）と編集画面の入力欄の文言
 export const POST_FORM = {
-  categoryLabel: "これを聞くと何が出る？",
-  oshiLabel: "これのどこ推し？",
+  categoryLabel: "聴くと何が出る？",
+  oshiLabel: "中毒ポイントは？",
   commentLabel: "ひとこと",
-  commentPlaceholder: "なんでリピートしちゃうのか...一言で！",
+  commentPlaceholder: "なーんか脳焼かれた気がする理由はある？",
   searchHeading: "YouTubeで探して投稿するなら",
   searchTitleNote: "動画タイトルが投稿タイトルに反映されるよ",
   searchPlaceholder: "曲名・歌手名",
+  searchClear: "入力と検索結果を消す",
   searchButton: (remaining: number) => `探す（残り${remaining}回）`,
   searching: "探している…",
   searchUsedUp: ["今日の探せる回数を使い切ったよ。", "URL を貼れば投稿できるで"],
   searchNotFound: ["再生回数300万回以下では見つからなかった。", "隣のURL指定する方法でも投稿できるよ"],
   candidatesLabel: "見つかった動画",
-  searchHidden: (count: number) => `${count}件は有名曲やから表示してへんで`,
+  searchHidden: `再生回数${LIMITS.maxViewCount / 10_000}万回超えと投稿済みは非表示だよ`,
   searchPosted: "もう投稿されてる曲があるよ！曲のページでお気に入りしてね",
   searchPostedOther: "ほかの曲を探すなら、言葉を足すか、URL を貼ってね",
-  candidateViews: (count: number) => `再生 ${count.toLocaleString("ja-JP")}回`,
-  candidateSelected: "この動画を選んでいる",
+  candidatesHeading: "どの動画を投稿する？",
+  // 1万回以上は「N万回」（万未満は切り捨て）、それより少なければ「N,NNN回」
+  candidateViews: (count: number) => (count >= 10_000 ? `${Math.floor(count / 10_000).toLocaleString("ja-JP")}万回` : `${count.toLocaleString("ja-JP")}回`),
+  candidateChannelLabel: "投稿者",
+  candidateViewsLabel: "再生回数",
   candidateSelect: "この動画を選ぶ",
-  candidatePosted: "投稿済み。曲のページを見る",
+  candidateDecide: "決定",
+  candidatesOpen: "選び直す",
   or: "または",
   urlHeading: "YouTubeのURLで投稿するなら",
   youtubeLinkLabel: "YouTube で探す（別のタブで開く）",
   urlPasteHint: "URL をコピーして貼ってね",
   urlPlaceholder: "https://www.youtube.com/watch?v=...",
   urlInvalid: "YouTube の動画の URL を貼ってね",
-  urlPosted: "もう投稿されてるよ！曲のページを見る",
+  urlPosted: "投稿済みだから投稿できないよ！",
   urlChecking: "動画を確認中…",
   urlRetry: "もう一度確かめる",
   urlTitleNote: "動画タイトルが投稿タイトルに反映するよ",
   urlClear: "URLを消す",
   urlVideoLabel: "投稿する動画",
-  submit: "この曲を投稿する",
+  submit: "投稿する",
   submitting: "投稿している…",
   duplicate: "もう投稿されてる曲やったよ！この曲をお気に入りしてね",
 } as const;
@@ -258,8 +289,6 @@ export const MOCK_SONG_SECONDS = 200;
 export const SONG_DETAIL = {
   oshiPointsLabel: "中毒ポイント",
   by: "by",
-  favorite: "お気に入り",
-  favoriteLabel: "お気に入りに追加",
   reportLead:
     "動画が削除・非公開になっている場合や、曲と無関係な投稿・不適切な内容を見つけた場合は、下のボタンから運営へお知らせください。",
   reportButton: "問題を通報する",
@@ -298,7 +327,7 @@ export const SONG_ROW_ACTIONS = {
 export const POST_EDIT = {
   title: "投稿を編集する",
   videoNote: "動画は変更できないよ",
-  submit: "この内容で更新する",
+  submit: "更新",
   submitting: "更新している…",
   updatedMessage: "投稿を更新したよ",
 } as const;

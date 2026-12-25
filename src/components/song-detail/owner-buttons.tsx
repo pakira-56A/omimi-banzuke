@@ -4,19 +4,15 @@ import { HoverIconSwap } from "@/components/common/hover-icon-swap";
 import { DeleteButton } from "@/components/song-detail/delete-button";
 import { SONG_ROW_ACTIONS } from "@/lib/constants";
 import { UI_STYLES } from "@/lib/ui-styles";
-import { cn } from "@/lib/utils";
 
-const OWNER_BUTTON = cn(UI_STYLES.detailActionBase, UI_STYLES.detailActionOwner);
-
-// 自分の投稿の詳細画面だけに出す 編集・削除（出すかどうかは呼ぶ側の OwnerGate が決める）
+// 自分の投稿に出す 削除・編集（削除が左、編集が右。アイコンだけ。マイページの一覧と曲のページで共通。出すかどうかは呼ぶ側が決める）
 export function OwnerButtons({ songId, songTitle }: { songId: string; songTitle: string }) {
   return (
-    <div className={UI_STYLES.detailActions}>
-      <Link href={`/post/edit?id=${songId}`} className={OWNER_BUTTON}>
-        <HoverIconSwap before={PencilSimpleIcon} after={PencilSimpleLineIcon} detail />
-        {SONG_ROW_ACTIONS.edit}
-      </Link>
+    <>
       <DeleteButton songId={songId} songTitle={songTitle} />
-    </div>
+      <Link href={`/post/edit?id=${songId}`} aria-label={SONG_ROW_ACTIONS.edit} className={UI_STYLES.songEditButton}>
+        <HoverIconSwap before={PencilSimpleIcon} after={PencilSimpleLineIcon} />
+      </Link>
+    </>
   );
 }

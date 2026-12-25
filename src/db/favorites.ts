@@ -1,0 +1,43 @@
+import { and, eq, lt, sql } from "drizzle-orm";
+
+import type { AppDb } from "@/lib/auth/users";
+import { LIMITS } from "@/lib/constants";
+
+import { favorites, favoriteUsages, songs } from "./schema";
+
+const WINDOW_MS = 60 * 1000;
+
+// お気に入りを付ける・外す1回分を使う。今の1分の区切りでもう上限まで使っていたら、使わずに false。
+// 数えるのと上限の判定を1つの SQL でするので、同時に押しても上限を超えない
+export async function takeFavoriteChange(db: AppDb, userId: string, now: Date): Promise<boolean> {
+  const windowStart = new Date(Math.floor(now.getTime() / WINDOW_MS) * WINDOW_MS);
+  const [usage] = await db
+    .insert(favoriteUsages)
+    .values({ userId, windowStart, count: 1 })
+    .onConflictDoUpdate({
+      target: [favoriteUsages.userId, favoriteUsages.windowStart],
+      set: { count: sql`${favoriteUsages.count} + 1` },
+      setWhere: sql`${favoriteUsages.count} < ${LIMITS.favoriteChangesPerUserPerMinute}`,
+    })
+    .returning({ count: favoriteUsages.count });
+  if (!usage) return false;
+  // 区切りが変わった最初の1回だけ、その人の古い行を消す（行をためない）
+  if (usage.count === 1) {
+    await db.delete(favoriteUsages).where(and(eq(favoriteUsages.userId, userId), lt(favoriteUsages.windowStart, windowStart)));
+  }
+  return true;
+}
+
+// お気に入りに付ける。無い曲と自分の投稿には付けない。もう付いていれば何も変わらない（1人1曲1件）
+export async function addFavorite(db: AppDb, userId: string, songId: string): Promise<"done" | "songNotFound" | "ownSong"> {
+  const [song] = await db.select({ userId: songs.userId }).from(songs).where(eq(songs.id, songId));
+  if (!song) return "songNotFound";
+  if (song.userId === userId) return "ownSong";
+  await db.insert(favorites).values({ userId, songId }).onConflictDoNothing();
+  return "done";
+}
+
+// お気に入りを外す。付いていなければ何も変わらない
+export async function removeFavorite(db: AppDb, userId: string, songId: string) {
+  await db.delete(favorites).where(and(eq(favorites.userId, userId), eq(favorites.songId, songId)));
+}

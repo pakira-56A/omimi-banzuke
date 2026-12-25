@@ -19,20 +19,34 @@ export function IconTooltip() {
   const [tip, setTip] = useState<Tip | null>(null);
 
   useEffect(() => {
-    const show = (event: Event) => {
-      const el = findIconOnlyTarget(event.target);
-      if (!el) return;
+    const showFor = (el: HTMLElement) => {
       const rect = el.getBoundingClientRect();
       // data-tip-below が付いたボタン（虫眼鏡）だけ、吹き出しを下に出す
       const below = el.hasAttribute("data-tip-below");
-      setTip({
-        text: el.getAttribute("aria-label") ?? "",
-        x: rect.left + rect.width / 2,
-        y: below ? rect.bottom : rect.top,
-        below,
-      });
+      const next = { text: el.getAttribute("aria-label") ?? "", x: rect.left + rect.width / 2, y: below ? rect.bottom : rect.top, below };
+      // 変わっていなければ描き直さない（吹き出し自身が画面に増えたことにも、下の見張りが反応するため）
+      setTip((tip) => (tip && tip.text === next.text && tip.x === next.x && tip.y === next.y ? tip : next));
     };
-    const hide = () => setTip(null);
+    // 吹き出しを出している間だけ、画面の変化を見張る。
+    // 押して機能名が変わったとき（お気に入りに追加 → 外す）と、並べ替えでボタンが動いたときは取り直し、ボタンが消えたら吹き出しも消す
+    let target: HTMLElement | null = null;
+    const observer = new MutationObserver(() => {
+      if (target?.isConnected) showFor(target);
+      else hide();
+    });
+    const hide = () => {
+      target = null;
+      observer.disconnect();
+      setTip(null);
+    };
+    const show = (event: Event) => {
+      const el = findIconOnlyTarget(event.target);
+      if (!el) return;
+      target = el;
+      observer.disconnect();
+      observer.observe(document.body, { subtree: true, childList: true, attributeFilter: ["aria-label"] });
+      showFor(el);
+    };
     document.addEventListener("pointerover", show);
     document.addEventListener("focusin", show);
     document.addEventListener("pointerout", hide);
@@ -40,6 +54,7 @@ export function IconTooltip() {
     document.addEventListener("pointerdown", hide);
     window.addEventListener("scroll", hide, true);
     return () => {
+      observer.disconnect();
       document.removeEventListener("pointerover", show);
       document.removeEventListener("focusin", show);
       document.removeEventListener("pointerout", hide);
