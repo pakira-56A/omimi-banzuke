@@ -260,7 +260,7 @@ export const POST_FORM = {
   urlTitleNote: "動画タイトルが投稿タイトルに反映するよ",
   urlClear: "URLを消す",
   urlVideoLabel: "投稿する動画",
-  submit: "この曲を投稿する",
+  submit: "投稿する",
   submitting: "投稿している…",
   duplicate: "もう投稿されてる曲やったよ！この曲をお気に入りしてね",
 } as const;
