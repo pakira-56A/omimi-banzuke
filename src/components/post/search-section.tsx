@@ -142,7 +142,7 @@ export function SearchSection({
               {/* 1つでも選んでいる間だけ、下に「決定」を出す。押すと、その動画に決めてモーダルを閉じる */}
               {pendingId ? (
                 <Button
-                  className={cn(UI_STYLES.primaryButton, "min-h-11 w-full")}
+                  className={cn(UI_STYLES.primaryButton, UI_STYLES.primaryButtonSize, "w-full")}
                   onClick={() => {
                     onSelectedIdChange(pendingId);
                     setListOpen(false);

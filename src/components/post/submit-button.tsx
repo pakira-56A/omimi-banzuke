@@ -18,7 +18,7 @@ export function SubmitButton({
 }) {
   return (
     <Button
-      className={cn(UI_STYLES.primaryButton, UI_STYLES.submitButton, "min-h-11 px-6")}
+      className={cn(UI_STYLES.primaryButton, UI_STYLES.submitButton, UI_STYLES.primaryButtonSize)}
       disabled={disabled || pendingLabel !== undefined}
       onClick={onClick}
     >
