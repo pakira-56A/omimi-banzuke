@@ -27,7 +27,6 @@ export function ReportButton({ songId }: { songId: string }) {
       cancel={REPORT.cancel}
       confirm={REPORT.submit}
       pending={REPORT.sending}
-      confirmLeft
       onConfirm={handleReport}
     />
   );
