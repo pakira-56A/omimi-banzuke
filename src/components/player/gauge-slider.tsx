@@ -13,6 +13,7 @@ export function GaugeSlider({
   percent,
   label,
   onChange,
+  disabled = false,
   className,
 }: {
   max: number;
@@ -20,6 +21,7 @@ export function GaugeSlider({
   percent: number; // ゲージの進んだ分（0〜100）
   label: string;
   onChange: (value: number) => void;
+  disabled?: boolean;
   className: string;
 }) {
   return (
@@ -30,6 +32,7 @@ export function GaugeSlider({
       value={value}
       style={gaugeStyle(percent)}
       aria-label={label}
+      disabled={disabled}
       onChange={(e) => onChange(Number(e.target.value))}
       className={`${UI_STYLES.miniPlayerVolume} ${className}`}
     />

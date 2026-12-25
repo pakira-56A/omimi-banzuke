@@ -215,16 +215,22 @@ export const THUMBNAIL = {
 export const PLAYER = {
   label: "再生中",
   pausedLabel: "一時停止中",
+  mutedLabel: "ミュート中",
   play: "再生",
   pause: "停止",
   prev: "前へ",
   next: "次へ",
   volume: "音量",
+  mute: "ミュート",
+  unmute: "ミュート解除",
   seek: "再生位置",
   close: "終了",
   collapse: "縮小",
   expand: "拡大",
   openPost: "投稿を見る",
+  video: "YouTube のプレーヤー",
+  allFailed: "再生できる曲が無かったわｺﾞﾒﾝ",
+  loadFailed: "YouTube のプレーヤーを読み込めへんかった。通信を確かめて、もう一度押してな",
 } as const;
 
 // Xシェアボタンの名前（吹き出しと読み上げ）

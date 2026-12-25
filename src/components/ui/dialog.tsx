@@ -4,6 +4,7 @@ import * as React from "react"
 import { Dialog as DialogPrimitive } from "@base-ui/react/dialog"
 import { cn } from "cn"
 
+import { PauseWhileModalOpen } from "@/components/player/player-provider"
 import { Button } from "@/components/ui/button"
 import { XIcon } from "lucide-react"
 
@@ -63,6 +64,8 @@ function DialogContent({
 }) {
   return (
     <DialogPortal>
+      {/* 幕が再生の小窓（YouTube のプレーヤー）に重なるので、開いている間は再生を止める */}
+      <PauseWhileModalOpen />
       <DialogOverlay />
       <DialogPrimitive.Popup
         data-slot="dialog-content"

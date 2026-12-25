@@ -162,7 +162,7 @@ export const UI_STYLES = {
   // 再生中の投稿カードの縁（濃いオレンジ）と、色以外でも分かる「再生中」の小さいバッジ（カードの右上。左上の順位に重ねない）。曲のページの灰色の枠線は、再生中は消してオレンジの縁だけにする
   songCardPlaying: "border-transparent ring-2 ring-orange-700",
   playingBadge:
-    "absolute top-0 right-3 z-10 rounded-b-md bg-orange-700 px-2 text-xs font-bold leading-5 text-white",
+    "absolute top-0 right-3 z-10 inline-flex items-center gap-1 rounded-b-md bg-orange-700 px-2 text-xs font-bold leading-5 text-white",
   // 順位の数字（オレンジ）
   rankNumber:
     "shrink-0 whitespace-nowrap text-center font-display text-lg tabular-nums text-orange-700",
@@ -211,12 +211,12 @@ export const UI_STYLES = {
   // 曲のページのお気に入り数（部門・中毒ポイントの行の右端。どの幅でもハートと数字を横並び）
   favoriteCountInline:
     "ml-auto inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-sm font-bold tabular-nums text-fuchsia-700",
-  // アイコンだけのボタンにホバーしたとき出る機能名の吹き出し（対象ボタンの真上に固定表示）
+  // アイコンだけのボタンにホバーしたとき出る機能名の吹き出し（対象ボタンの真上に固定表示。グレーの地に細い白枠）
   iconTooltip:
-    "pointer-events-none fixed z-[9999] -translate-x-1/2 -translate-y-full -mt-2.5 whitespace-nowrap rounded-md bg-gray-600 px-2 py-1 text-xs font-bold text-white after:-bottom-1 after:absolute after:left-1/2 after:size-2 after:-translate-x-1/2 after:rotate-45 after:bg-gray-600 after:content-['']",
-  // 虫眼鏡ボタンだけ、吹き出しをボタンの下に出す
+    "pointer-events-none fixed z-[9999] -translate-x-1/2 -translate-y-full -mt-2.5 whitespace-nowrap rounded-md border border-white bg-gray-600 px-2 py-1 text-xs font-bold text-white after:border-b after:border-r after:border-white after:-bottom-1 after:absolute after:left-1/2 after:size-2 after:-translate-x-1/2 after:rotate-45 after:bg-gray-600 after:content-['']",
+  // 虫眼鏡ボタンと、スマホの小窓の「前へ」「次へ」は、吹き出しをボタンの下に出す
   iconTooltipBelow:
-    "pointer-events-none fixed z-[9999] -translate-x-1/2 mt-2.5 whitespace-nowrap rounded-md bg-gray-600 px-2 py-1 text-xs font-bold text-white after:-top-1 after:absolute after:left-1/2 after:size-2 after:-translate-x-1/2 after:rotate-45 after:bg-gray-600 after:content-['']",
+    "pointer-events-none fixed z-[9999] -translate-x-1/2 mt-2.5 whitespace-nowrap rounded-md border border-white bg-gray-600 px-2 py-1 text-xs font-bold text-white after:border-t after:border-l after:border-white after:-top-1 after:absolute after:left-1/2 after:size-2 after:-translate-x-1/2 after:rotate-45 after:bg-gray-600 after:content-['']",
   // 中毒ポイントの表示（「#中毒ポイント」・背景なし）
   oshiTag: "text-xs font-medium text-green-900",
   // 副ボタン（白地・オレンジ枠）
@@ -249,26 +249,29 @@ export const UI_STYLES = {
   // 小窓の曲名（深緑の太字・1行省略）
   miniPlayerTitle:
     "min-w-0 flex-1 overflow-hidden text-sm font-extrabold text-green-900",
-  // 小窓の操作ボタン（再生・停止・前後。深緑のアイコンだけ・背景なし。ホバーで少し明るい丸）
+  // 小窓の操作ボタン（前へ・次へ。深緑のアイコンだけ・背景なし。ホバーで少し明るい丸。前（次）の曲が無いときは薄い色にして押せなくする）
   miniPlayerButton:
-    "inline-flex size-10 cursor-pointer items-center justify-center rounded-full text-green-900 hover:bg-orange-200",
+    "inline-flex size-10 cursor-pointer items-center justify-center rounded-full text-green-900 hover:bg-orange-200 disabled:cursor-not-allowed disabled:text-green-900/40 disabled:hover:bg-transparent",
   // 縮小表示のとき、余白を小さくする（外枠と中身）
-  miniPlayerCompact: "px-3 py-1",
+  miniPlayerCompact: "px-3 py-1 sm:p-3",
   // 拡大表示は、右上の角を丸めない（外のつまみと地続きにして、間に白い隙間を出さない）
-  miniPlayerExpanded: "rounded-tr-none",
+  miniPlayerExpanded: "rounded-tr-none sm:rounded-tr-xl",
   miniPlayerButtonCompact: "size-9",
   miniPlayerInnerCompact: "space-y-0",
-  // 拡大表示の X シェアボタン（白地に黒アイコン。縮小ボタンと同じ右端に置く）
+  // 拡大表示の X シェアボタン（白地に黒アイコン。音量の行に並べる。ホバーは一覧の X シェアと同じ、グレーの地に白アイコン）
   miniPlayerShare:
-    "absolute right-0 inline-flex size-10 cursor-pointer items-center justify-center rounded-full bg-white hover:bg-orange-200",
-  // 拡大表示の「投稿を見る」ボタン（X シェアと左右対称に左端へ置く。白地に深緑のアイコン。ホバーで X シェアと同じ地にして、アイコンを塗りつぶしに）
+    "group inline-flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full bg-white hover:bg-gray-600",
+  // 拡大表示の「投稿を見る」ボタン（音量の行に X シェアと並べる。白地に深緑のアイコン。ホバーで深緑の地・白い塗りつぶしのアイコン）
   miniPlayerOpenPost:
-    "group absolute left-0 inline-flex size-10 cursor-pointer items-center justify-center rounded-full bg-white text-green-900 hover:bg-orange-200",
+    "group inline-flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full bg-white text-green-900 hover:bg-green-900 hover:text-white focus-visible:bg-green-900 focus-visible:text-white",
   miniPlayerClose:
     "inline-flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full text-green-900 hover:bg-orange-200",
-  // 拡大表示の縮小ボタン（小窓の外の右上に、小窓と同じ薄いオレンジ地のつまみ型で載せる。右側は画面の端で切れて見えるよう、右の角を丸めず右の枠も付けない）
+  // 小窓の終了ボタン（赤いアイコン。ホバーで赤地に白）
+  miniPlayerStop:
+    "inline-flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-full text-red-700 hover:bg-red-700 hover:text-white focus-visible:bg-red-700 focus-visible:text-white",
+  // 拡大表示の縮小ボタン（スマホだけ。PC は縮小表示が無いので出さない。小窓の外の右上に、小窓と同じ薄いオレンジ地のつまみ型で載せる。右側は画面の端で切れて見えるよう、右の角を丸めず右の枠も付けない）
   miniPlayerCloseOutside:
-    "absolute right-0 -top-11 inline-flex h-11 w-12 cursor-pointer items-center justify-center rounded-tl-xl border-4 border-r-0 border-b-0 border-white bg-orange-300 pr-1 text-green-900 hover:bg-orange-200",
+    "absolute right-0 -top-11 inline-flex sm:hidden h-11 w-12 cursor-pointer items-center justify-center rounded-tl-xl border-4 border-r-0 border-b-0 border-white bg-orange-300 pr-1 text-green-900 hover:bg-orange-200",
   // 音量スライダー（つまみと軌道をオレンジに）
   miniPlayerVolume: "mini-player-gauge w-full cursor-pointer",
   // サムネイルボタン（16:9・角丸・読み込み前は薄いグレー。ホバーで少し拡大）
