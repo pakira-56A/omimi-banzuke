@@ -25,9 +25,17 @@ export async function findOrCreateUser(db: AppDb, profile: GoogleProfile) {
 
 // 最初のユーザー名は Google の登録名。長ければ上限の字数で切り、空なら仮の名前にする（本人がマイページで変えられる）
 export function initialUserName(googleName: string | null | undefined) {
-  const name = Array.from(googleName?.trim() ?? "")
-    .slice(0, INITIAL_USER_NAME_MAX_LENGTH)
-    .join("")
-    .trim();
-  return name || DEFAULT_USER_NAME;
+  return cutName(googleName?.trim() ?? "").trim() || DEFAULT_USER_NAME;
+}
+
+const segmenter = new Intl.Segmenter("ja", { granularity: "grapheme" });
+
+// 入力欄と同じ数え方（length）で上限に収める。絵文字などは途中で切らず、入りきらなければ丸ごと外す
+function cutName(text: string) {
+  let kept = "";
+  for (const { segment } of segmenter.segment(text)) {
+    if (kept.length + segment.length > INITIAL_USER_NAME_MAX_LENGTH) break;
+    kept += segment;
+  }
+  return kept;
 }
