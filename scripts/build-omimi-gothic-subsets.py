@@ -3,18 +3,23 @@
 
 元の src/assets/fonts/OmimiGothic-Regular.ttf は約3MBあり、シェア画像を描くときだけ使う。
 画面では、ここで作った小分けのファイルを unicode-range つきで読ませ、出ている字の分だけ取りに行かせる。
+画面の小さい字は太くて読みにくいので、小分けのファイルだけ、輪郭を THIN だけ内側へ削って細くする。
 
 使い方（書体を作り直したときだけ回す）:
-  python3 -m venv /tmp/omimi-venv && /tmp/omimi-venv/bin/pip install fonttools brotli
+  python3 -m venv /tmp/omimi-venv && /tmp/omimi-venv/bin/pip install fonttools brotli skia-pathops
   /tmp/omimi-venv/bin/python scripts/build-omimi-gothic-subsets.py
 
 作る物:
   src/assets/fonts/omimi-gothic/NN.woff2
   src/lib/omimi-gothic-faces.ts（next/font/local の定義。手で直さない）
 """
+import tempfile
 from pathlib import Path
 
+import pathops
 from fontTools import subset
+from fontTools.pens.cu2quPen import Cu2QuPen
+from fontTools.pens.ttGlyphPen import TTGlyphPen
 from fontTools.ttLib import TTFont
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -27,6 +32,33 @@ KANJI = (0x4E00, 0x9FFF)
 KANJI_PER_FILE = 320
 # かな・英数字・よく使う記号。部門名「ドーパミン」はここに入る
 BASE_RANGES = [(0x0000, 0x00FF), (0x2000, 0x206F), (0x3000, 0x30FF), (0xFF00, 0xFFEF)]
+# 輪郭の片側を削る幅（書体の単位。1000 で1字分）
+THIN = 10
+
+
+def thin_font(out_path):
+    """元の書体の全部の字を、THIN だけ細くして out_path に保存する"""
+    font = TTFont(SOURCE)
+    glyphs = font.getGlyphSet()
+    glyf = font["glyf"]
+    thinned = {}
+    for name in font.getGlyphOrder():
+        path = pathops.Path()
+        glyphs[name].draw(path.getPen(glyphSet=glyphs))
+        if not list(path.segments):
+            continue
+        edge = pathops.Path(path)
+        edge.stroke(THIN * 2, pathops.LineCap.BUTT_CAP, pathops.LineJoin.MITER_JOIN, 4)
+        edge.convertConicsToQuads()
+        result = pathops.op(path, edge, pathops.PathOp.DIFFERENCE)
+        pen = TTGlyphPen(None)
+        result.draw(Cu2QuPen(pen, max_err=1.0, reverse_direction=False))
+        thinned[name] = pen.glyph()
+    for name, glyph in thinned.items():
+        glyf[name] = glyph
+        glyph.recalcBounds(glyf)
+        font["hmtx"][name] = (font["hmtx"][name][0], getattr(glyph, "xMin", 0))
+    font.save(out_path)
 
 
 def in_ranges(cp, ranges):
@@ -64,11 +96,15 @@ def main():
     for old in OUT_DIR.glob("*.woff2"):
         old.unlink()
 
+    thin_dir = tempfile.TemporaryDirectory()
+    thin_source = Path(thin_dir.name) / "thin.ttf"
+    thin_font(thin_source)
+
     lines = []
     for index, group in enumerate(groups):
         name = f"{index:02d}"
         options = subset.Options(flavor="woff2", layout_features=["*"], notdef_outline=True)
-        font = subset.load_font(str(SOURCE), options)
+        font = subset.load_font(str(thin_source), options)
         subsetter = subset.Subsetter(options)
         subsetter.populate(unicodes=group)
         subsetter.subset(font)

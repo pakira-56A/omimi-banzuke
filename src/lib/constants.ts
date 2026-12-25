@@ -7,8 +7,8 @@ const PRODUCTION_HOST = process.env.NEXT_PUBLIC_VERCEL_PROJECT_PRODUCTION_URL;
 export const SITE_URL = PRODUCTION_HOST ? `https://${PRODUCTION_HOST}` : "http://localhost:3000";
 
 export const CATEGORIES = [
-  { id: "serotonin", emoji: "😌", label: "セロトニン" },
   { id: "dopamine", emoji: "🤯", label: "ドーパミン" },
+  { id: "serotonin", emoji: "😌", label: "セロトニン" },
   { id: "laugh", emoji: "🤣", label: "笑い" },
 ] as const;
 
