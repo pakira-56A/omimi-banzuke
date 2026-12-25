@@ -6,12 +6,16 @@ import type { Song } from "@/lib/songs";
 
 type PlayerContextValue = PlayerState & {
   current: Song | null;
+  // 前（次）の曲があるか。無ければ「前へ」「次へ」を押せなくする
+  canPrev: boolean;
+  canNext: boolean;
   start: (queue: Song[]) => void;
   playFrom: (queue: Song[], index: number) => void;
   toggle: () => void;
   next: () => void;
   prev: () => void;
   setVolume: (volume: number) => void;
+  toggleMute: () => void;
   stop: () => void;
   // 消した曲を並びから外す
   remove: (songId: string) => void;
@@ -20,6 +24,7 @@ type PlayerContextValue = PlayerState & {
   reportPaused: () => void;
   reportEnded: (loadId: number) => void;
   reportFailed: (loadId: number) => void;
+  reportVolume: (volume: number, muted: boolean) => void;
   // モーダルが開いた・閉じた（PauseWhileModalOpen だけが呼ぶ）
   reportModalOpened: () => void;
   reportModalClosed: () => void;
@@ -39,19 +44,30 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
       next: () => dispatch({ type: "next" }),
       prev: () => dispatch({ type: "prev" }),
       setVolume: (volume: number) => dispatch({ type: "setVolume", volume }),
+      toggleMute: () => dispatch({ type: "toggleMute" }),
       stop: () => dispatch({ type: "stop" }),
       remove: (songId: string) => dispatch({ type: "remove", songId }),
       reportPlayed: () => dispatch({ type: "played" }),
       reportPaused: () => dispatch({ type: "paused" }),
       reportEnded: (loadId: number) => dispatch({ type: "ended", loadId }),
       reportFailed: (loadId: number) => dispatch({ type: "failed", loadId }),
+      reportVolume: (volume: number, muted: boolean) => dispatch({ type: "volumeObserved", volume, muted }),
       reportModalOpened: () => dispatch({ type: "modalOpened" }),
       reportModalClosed: () => dispatch({ type: "modalClosed" }),
     }),
     [],
   );
 
-  const value = useMemo<PlayerContextValue>(() => ({ ...state, current: state.queue[state.index] ?? null, ...actions }), [state, actions]);
+  const value = useMemo<PlayerContextValue>(
+    () => ({
+      ...state,
+      current: state.queue[state.index] ?? null,
+      canPrev: state.index > 0,
+      canNext: state.index < state.queue.length - 1,
+      ...actions,
+    }),
+    [state, actions],
+  );
 
   return <PlayerContext.Provider value={value}>{children}</PlayerContext.Provider>;
 }

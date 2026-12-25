@@ -7,25 +7,30 @@ type Handlers = {
   onPlayed: () => void;
   onPaused: () => void;
   onEnded: (loadId: number) => void;
+  // プレーヤーの中の音量・ミュートを動かした
+  onVolumeObserved: (volume: number, muted: boolean) => void;
   onFailed: (loadId: number) => void;
   // YouTube のスクリプト自体を読めなかった（通信が切れている・広告ブロックなど）
   onApiFailed: () => void;
 };
 
-type Options = { videoId: string; loadId: number; playing: boolean; volume: number } & Handlers;
+type Options = { videoId: string; loadId: number; playing: boolean; volume: number; muted: boolean } & Handlers;
 
 const POSITION_INTERVAL_MS = 500;
+// 小窓からプレーヤーへ音量を当てた直後、プレーヤーから読んだ音量を無視する時間。
+// 当てた値がプレーヤーに届く前の古い値を読んで、小窓の音量を戻してしまうのを防ぐ
+const VOLUME_SETTLE_MS = 1000;
 
-// 小窓の状態（曲・再生／停止・音量）を、YouTube のプレーヤーにつなぐ。
+// 小窓の状態（曲・再生／停止・音量・ミュート）を、YouTube のプレーヤーにつなぐ。
 // プレーヤーは1回だけ作り、曲が替わっても作り直さず loadVideoById で中身だけ替える。
-export function useYouTubePlayer({ videoId, loadId, playing, volume, ...handlers }: Options) {
+export function useYouTubePlayer({ videoId, loadId, playing, volume, muted, ...handlers }: Options) {
   const mountRef = useRef<HTMLDivElement>(null);
   const playerRef = useRef<YouTubePlayer | null>(null);
   const [ready, setReady] = useState(false);
   const [position, setPosition] = useState(0);
   const [duration, setDuration] = useState(0);
   // いちばん新しい値（プレーヤーからの知らせは、作ったときの値ではなく今の値で受ける）
-  const latest = useRef({ videoId, loadId, playing, volume, ...handlers });
+  const latest = useRef({ videoId, loadId, playing, volume, muted, ...handlers });
   // プレーヤーに読み込ませた曲の番号
   const loadedId = useRef(loadId);
   const loadedVideoId = useRef(videoId);
@@ -33,10 +38,23 @@ export function useYouTubePlayer({ videoId, loadId, playing, volume, ...handlers
   const observedPlaying = useRef(false);
   // 曲を替えている途中か。YouTube は曲を替えるとき、前の曲の「停止」を知らせてくるので、その知らせを停止ボタンと取り違えない
   const switching = useRef(false);
+  // プレーヤーに最後に当てた（または最後に読んだ）音量・ミュートと、当てた時刻
+  const syncedVolume = useRef({ volume, muted });
+  const volumeAppliedAt = useRef(0);
 
   useEffect(() => {
-    latest.current = { videoId, loadId, playing, volume, ...handlers };
+    latest.current = { videoId, loadId, playing, volume, muted, ...handlers };
   });
+
+  // 小窓の音量・ミュートを、プレーヤーに当てる
+  const applyVolume = useCallback((player: YouTubePlayer) => {
+    const now = latest.current;
+    syncedVolume.current = { volume: now.volume, muted: now.muted };
+    volumeAppliedAt.current = Date.now();
+    player.setVolume(now.volume);
+    if (now.muted) player.mute();
+    else player.unMute();
+  }, []);
 
   const load = useCallback((player: YouTubePlayer) => {
     const now = latest.current;
@@ -76,7 +94,7 @@ export function useYouTubePlayer({ videoId, loadId, playing, volume, ...handlers
             onReady: () => {
               if (cancelled || !player) return;
               playerRef.current = player;
-              player.setVolume(latest.current.volume);
+              applyVolume(player);
               // 作っている間に曲が替わっていたら、今の曲を読み込み直す
               if (latest.current.loadId !== loadedId.current) load(player);
               else if (!latest.current.playing) player.pauseVideo();
@@ -112,7 +130,7 @@ export function useYouTubePlayer({ videoId, loadId, playing, volume, ...handlers
               if (isOtherVideo(playerUrl, loadedVideoId.current)) return;
               latest.current.onFailed(loadedId.current);
             },
-            // ブラウザが自動再生を止めたときは「停止中」にそろえる（再生ボタンか、プレーヤーを押せば流れる）
+            // ブラウザが自動再生を止めたときは「停止中」にそろえる（プレーヤーを押せば流れる）
             onAutoplayBlocked: () => {
               observedPlaying.current = false;
               latest.current.onPaused();
@@ -131,7 +149,7 @@ export function useYouTubePlayer({ videoId, loadId, playing, volume, ...handlers
       player?.destroy();
       mount.replaceChildren();
     };
-  }, [load]);
+  }, [load, applyVolume]);
 
   // 曲が替わった（または同じ曲を頭から流し直す）
   useEffect(() => {
@@ -149,11 +167,15 @@ export function useYouTubePlayer({ videoId, loadId, playing, volume, ...handlers
     else player.pauseVideo();
   }, [ready, playing]);
 
+  // 音量・ミュート。プレーヤーから読んでそろえただけのときは、当て直さない
   useEffect(() => {
-    if (ready) playerRef.current?.setVolume(volume);
-  }, [ready, volume]);
+    const player = playerRef.current;
+    if (!ready || !player) return;
+    if (volume === syncedVolume.current.volume && muted === syncedVolume.current.muted) return;
+    applyVolume(player);
+  }, [ready, volume, muted, applyVolume]);
 
-  // 再生位置と曲の長さを、プレーヤーから定期的に読む
+  // 再生位置と曲の長さ、音量・ミュートを、プレーヤーから定期的に読む
   useEffect(() => {
     if (!ready) return;
     const timer = setInterval(() => {
@@ -161,6 +183,14 @@ export function useYouTubePlayer({ videoId, loadId, playing, volume, ...handlers
       if (!player) return;
       setPosition(Math.floor(player.getCurrentTime() || 0));
       setDuration(Math.floor(player.getDuration() || 0));
+      // プレーヤーの中で音量・ミュートを動かしたら、小窓に知らせる
+      if (Date.now() - volumeAppliedAt.current < VOLUME_SETTLE_MS) return;
+      const observedVolume = player.getVolume();
+      if (typeof observedVolume !== "number" || Number.isNaN(observedVolume)) return;
+      const observed = { volume: Math.round(observedVolume), muted: player.isMuted() === true };
+      if (observed.volume === syncedVolume.current.volume && observed.muted === syncedVolume.current.muted) return;
+      syncedVolume.current = observed;
+      latest.current.onVolumeObserved(observed.volume, observed.muted);
     }, POSITION_INTERVAL_MS);
     return () => clearInterval(timer);
   }, [ready]);

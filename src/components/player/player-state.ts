@@ -6,6 +6,7 @@ export type PlayerState = {
   index: number;
   playing: boolean;
   volume: number; // 0〜100
+  muted: boolean; // 音量アイコンで切り替える。音量の値は覚えたまま、音だけ消す
   // 曲を読み込み直すたびに1つ増える番号。同じ曲をもう一度頭から流すときも増える
   loadId: number;
   // 続けて再生できなかった曲の数。1曲でも流れたら0に戻す
@@ -22,6 +23,7 @@ export type PlayerAction =
   | { type: "next" }
   | { type: "prev" }
   | { type: "setVolume"; volume: number }
+  | { type: "toggleMute" }
   | { type: "stop" }
   | { type: "remove"; songId: string }
   | { type: "modalOpened" }
@@ -30,9 +32,11 @@ export type PlayerAction =
   | { type: "played" }
   | { type: "paused" }
   | { type: "ended"; loadId: number }
-  | { type: "failed"; loadId: number };
+  | { type: "failed"; loadId: number }
+  // プレーヤーの中の音量・ミュートを動かした（読んだ値をそのまま入れる）
+  | { type: "volumeObserved"; volume: number; muted: boolean };
 
-export const INITIAL_PLAYER_STATE: PlayerState = { queue: [], index: 0, playing: false, volume: 70, loadId: 0, failures: 0, modals: 0, heldByModal: false };
+export const INITIAL_PLAYER_STATE: PlayerState = { queue: [], index: 0, playing: false, volume: 70, muted: false, loadId: 0, failures: 0, modals: 0, heldByModal: false };
 
 // 並びの全曲が続けて再生できなかったか（次の1回の失敗で、ひと回りするか）
 export function isLastFailure(state: PlayerState): boolean {
@@ -43,14 +47,21 @@ function begin(state: PlayerState, queue: Song[]): PlayerState {
   return { ...state, queue, index: 0, playing: queue.length > 0, loadId: state.loadId + 1, failures: 0, heldByModal: false };
 }
 
-// 末尾で次へ→先頭、先頭で前へ→末尾
-function move(state: PlayerState, step: 1 | -1): PlayerState {
+// 前へ・次へのボタン。端（先頭で前へ・末尾で次へ）では何もしない（回り込まない）
+function step(state: PlayerState, by: 1 | -1): PlayerState {
+  const index = state.index + by;
+  if (index < 0 || index >= state.queue.length) return state;
+  return { ...state, index, loadId: state.loadId + 1, failures: 0 };
+}
+
+// 曲が終わった・再生できなかったときの自動送り。末尾の次は先頭へ回る
+function advance(state: PlayerState): PlayerState {
   if (state.queue.length === 0) return state;
-  return { ...state, index: (state.index + step + state.queue.length) % state.queue.length, loadId: state.loadId + 1 };
+  return { ...state, index: (state.index + 1) % state.queue.length, loadId: state.loadId + 1 };
 }
 
 function stopped(state: PlayerState): PlayerState {
-  return { ...INITIAL_PLAYER_STATE, volume: state.volume, modals: state.modals, loadId: state.loadId + 1 };
+  return { ...INITIAL_PLAYER_STATE, volume: state.volume, muted: state.muted, modals: state.modals, loadId: state.loadId + 1 };
 }
 
 // 消した曲を並びから外す。今の曲でなければ、流している曲はそのまま（読み込み直さない）。
@@ -69,17 +80,20 @@ export function playerReducer(state: PlayerState, action: PlayerAction): PlayerS
   switch (action.type) {
     case "start":
       return begin(state, action.queue);
-    // 一覧の表示順のまま、index の曲から再生する（index より前の曲は末尾に回る）
+    // 一覧の表示順のまま、index の曲から再生する（並びは回さない。前の曲へは「前へ」で戻れる）
     case "playFrom":
-      return begin(state, [...action.queue.slice(action.index), ...action.queue.slice(0, action.index)]);
+      return { ...begin(state, action.queue), index: action.index };
     case "toggle":
       return { ...state, playing: !state.playing, heldByModal: false };
     case "next":
-      return { ...move(state, 1), failures: 0 };
+      return step(state, 1);
     case "prev":
-      return { ...move(state, -1), failures: 0 };
+      return step(state, -1);
     case "setVolume":
-      return { ...state, volume: action.volume };
+      // ゲージを動かしたら、ミュートは解ける
+      return { ...state, volume: action.volume, muted: false };
+    case "toggleMute":
+      return { ...state, muted: !state.muted };
     case "stop":
       return stopped(state);
     case "remove":
@@ -100,11 +114,14 @@ export function playerReducer(state: PlayerState, action: PlayerAction): PlayerS
     // 曲が終わったら次の曲を流す。1曲だけの並びでも、同じ曲を頭から流し直す。前の曲の知らせが遅れて届いたら捨てる
     case "ended":
       if (action.loadId !== state.loadId) return state;
-      return { ...move(state, 1), playing: true };
+      return { ...advance(state), playing: true };
     // 再生できない曲（削除・埋め込み不可）は次の曲へ進む。並びの全曲がだめなら、回り続けずに終える
     case "failed":
       if (action.loadId !== state.loadId || state.queue.length === 0) return state;
       if (isLastFailure(state)) return stopped(state);
-      return { ...move(state, 1), failures: state.failures + 1 };
+      return { ...advance(state), failures: state.failures + 1 };
+    case "volumeObserved":
+      if (action.volume === state.volume && action.muted === state.muted) return state;
+      return { ...state, volume: action.volume, muted: action.muted };
   }
 }
