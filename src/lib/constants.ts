@@ -107,7 +107,6 @@ export const POST_ERRORS = {
 export const VIDEO_REFUSALS = {
   unavailable: "投稿できへん動画やわ（非公開・埋め込み不可など）",
   over: `${LIMITS.maxViewCount / 10_000}万回より多く再生されてる有名曲やから、投稿できへんわｺﾞﾒﾝ`,
-  notMusic: "YouTube の「音楽」の動画だけ投稿できるよ",
 } as const;
 export type VideoRefusal = keyof typeof VIDEO_REFUSALS;
 
@@ -259,11 +258,12 @@ export const POST_FORM = {
   searchHeading: "YouTubeで探して投稿するなら",
   searchTitleNote: "動画タイトルが投稿タイトルに反映されるよ",
   searchPlaceholder: "曲名・歌手名",
+  searchMusicOnly: "YouTube で「音楽」に分類された動画だけ出るよ",
   searchClear: "入力と検索結果を消す",
   searchButton: (remaining: number) => `探す（残り${remaining}回）`,
   searching: "探している…",
   searchUsedUp: ["今日の探せる回数を使い切ったよ。", "URL を貼れば投稿できるで"],
-  searchNotFound: ["再生回数300万回以下では見つからなかった。", "隣のURL指定する方法でも投稿できるよ"],
+  searchNotFound: ["「音楽」の300万回以下では見つからなかった。", "URL なら「音楽」以外も投稿できるよ"],
   candidatesLabel: "見つかった動画",
   searchHidden: `再生回数${LIMITS.maxViewCount / 10_000}万回超えと投稿済みは非表示だよ`,
   searchPosted: "もう投稿されてる曲があるよ！曲のページでお気に入りしてね",
@@ -279,7 +279,7 @@ export const POST_FORM = {
   or: "または",
   urlHeading: "YouTubeのURLで投稿するなら",
   youtubeLinkLabel: "YouTube で探す（別のタブで開く）",
-  urlPasteHint: "URL をコピーして貼ってね",
+  urlPasteHint: "曲の動画の URL をコピーして貼ってね",
   urlPlaceholder: "https://www.youtube.com/watch?v=...",
   urlInvalid: "YouTube の動画の URL を貼ってね",
   urlPosted: "投稿済みだから投稿できないよ！",

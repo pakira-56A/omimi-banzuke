@@ -36,7 +36,7 @@ const videosSchema = z.object({
   items: z.array(
     z.object({
       id: z.string(),
-      snippet: z.object({ title: z.string(), channelTitle: z.string(), categoryId: z.string() }),
+      snippet: z.object({ title: z.string(), channelTitle: z.string() }),
       status: z.object({ privacyStatus: z.string(), embeddable: z.boolean() }),
       // 再生回数を隠している動画には viewCount が無い
       statistics: z.object({ viewCount: z.coerce.number().optional() }).optional(),
@@ -96,7 +96,6 @@ function judge(item: VideoItem | undefined): Video | VideoRefusal {
   const viewCount = item?.statistics?.viewCount;
   if (!item || item.status.privacyStatus !== "public" || !item.status.embeddable || viewCount === undefined) return "unavailable";
   if (viewCount > LIMITS.maxViewCount) return "over";
-  if (item.snippet.categoryId !== MUSIC_CATEGORY_ID) return "notMusic";
   return { id: item.id, title: item.snippet.title, channel: item.snippet.channelTitle, viewCount };
 }
 
@@ -106,7 +105,7 @@ export async function fetchVideo(id: string): Promise<Video | VideoRefusal> {
   return judge(items.find((item) => item.id === id));
 }
 
-// 言葉で探す（音楽の分類だけ）。検索の返事には再生回数が無いので、動画の情報を取り直して確かめる
+// 言葉で探す（音楽の分類だけ。URL で投稿するときは、分類を問わない）。検索の返事には再生回数が無いので、動画の情報を取り直して確かめる
 export async function searchYouTube(keyword: string): Promise<VideoSearchResult> {
   const found = await callApi(
     "search",
