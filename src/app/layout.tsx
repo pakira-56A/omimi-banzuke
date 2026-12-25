@@ -15,17 +15,18 @@ import { OMIMI_THIN_FAMILY } from "@/lib/omimi-thin-faces";
 import { cn } from "@/lib/utils";
 
 // 本文・ボタン・タブ・フッター：見出し（RocknRoll One）と丸みをそろえるため、角の丸いゴシックにする。
-// 可変フォントでないので、使っている太さ（normal〜extrabold）だけ読む。light はスマホで細すぎたので使わへん。semibold は近い 700 で出る
+// 可変フォントでないので、使っている太さ（normal〜extrabold）だけ読む。light はスマホで細すぎたので使わへん。semibold は近い 700 で出る。
+// 先読みすると、小分けのファイルを全部（約310個）取りに行って最初の表示が重くなるので、見出しともに先読みしない
 const sans = M_PLUS_Rounded_1c({
-  subsets: ["latin"],
   weight: ["400", "500", "700", "800"],
   display: "swap",
+  preload: false,
   variable: "--font-sans",
 });
 const display = RocknRoll_One({
-  subsets: ["latin"],
   weight: "400",
   display: "swap",
+  preload: false,
   variable: "--font-display",
 });
 
