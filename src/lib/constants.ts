@@ -54,11 +54,11 @@ export type OshiPointId = (typeof OSHI_POINTS)[number]["id"];
 // 部門ごとの書体。部門と書体の対応は、ここだけに書く（シェア画像と画面で同じ書体を使う）。
 // ogpFile はシェア画像を描くときのファイル（src/assets/fonts/）、className は画面の部門名とひとことに付けるクラス。
 // 画面の書体は layout.tsx で読み込み、globals.css の --font-category-* でつなぐ。書体に無い字は本文の書体（M PLUS Rounded 1c）で出る。
-// 太さ：セロトニン（Kaisei Decol）は 700 が一番太いので、細い縁取りを足して太らせる。ドーパミン（RocknRoll One）と笑い（Mochiy Pop One を少し細くした版）は 400 しか無いので、
+// 太さ：セロトニン（Kaisei Decol）は 700 が一番太いので、細い縁取りを足して太らせる。ドーパミンは本文と同じ M PLUS Rounded 1c の 700。笑い（Mochiy Pop One を少し細くした版）は 400 しか無いので、
 // 親の太字を引き継いで偽の太字にならないよう font-normal と偽の太字の禁止を付ける
 export const CATEGORY_FONTS: Record<CategoryId, { ogpFile: string; className: string }> = {
   serotonin: { ogpFile: "KaiseiDecol-Bold.ttf", className: "font-category-serotonin font-bold [-webkit-text-stroke:0.3px_currentColor]" },
-  dopamine: { ogpFile: "RocknRollOne-Regular.ttf", className: "font-category-dopamine font-normal [font-synthesis-weight:none] [-webkit-text-stroke:0.3px_currentColor]" },
+  dopamine: { ogpFile: "MPLUSRounded1c-Bold.ttf", className: "font-category-dopamine font-bold" },
   laugh: { ogpFile: "MochiyPopOne-Thin.ttf", className: "font-category-laugh font-normal [font-synthesis-weight:none]" },
 };
 
