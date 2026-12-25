@@ -49,7 +49,7 @@ export function PlayerLinks({ current, children }: { current: Song; children: Re
         target="_blank"
         rel="noopener noreferrer"
         aria-label={X_SHARE_LABEL}
-        className={`${UI_STYLES.miniPlayerShare} sm:order-last`}
+        className={UI_STYLES.miniPlayerShare}
       >
         <Image src="/x-logo-black.png" alt="" width={14} height={14} className="group-hover:hidden" />
         <Image src="/x-logo-white.png" alt="" width={14} height={14} className="hidden group-hover:block" />
