@@ -54,8 +54,8 @@ export function SearchForm({ keyword, remaining, notFound, searching, onKeywordC
         clearLabel={POST_FORM.searchClear}
         onClear={onClear}
       />
-      {/* 「探す」は枠の右端に置く。検索結果を開き直すボタンは、その左 */}
-      <div className="flex flex-wrap items-center justify-end gap-3">
+      {/* 「探す」は枠の右端に置く。検索結果を開き直すボタンは、その左。PC の2列でも1行に収まるよう、この行だけ左右の余白を詰めて折り返さない */}
+      <div className="flex items-center justify-end gap-2 [&>button]:whitespace-nowrap sm:[&>button]:px-3">
         {beforeSearch}
         <Button className={cn(UI_STYLES.primaryButton, UI_STYLES.primaryButtonSize)} disabled={!canSearch} onClick={onSearch}>
           {searching ? POST_FORM.searching : POST_FORM.searchButton(remaining)}
