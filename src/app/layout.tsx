@@ -9,8 +9,8 @@ import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { APP_CATCHPHRASE, APP_NAME, SITE_URL } from "@/lib/constants";
 import "./globals.css";
-import { Kaisei_Decol, M_PLUS_Rounded_1c, Mochiy_Pop_One, RocknRoll_One } from "next/font/google";
-import { OMIMI_GOTHIC_FAMILY } from "@/lib/omimi-gothic-faces";
+import { Kaisei_Decol, M_PLUS_Rounded_1c, RocknRoll_One } from "next/font/google";
+import { MOCHIY_THIN_FAMILY } from "@/lib/mochiy-thin-faces";
 import { cn } from "@/lib/utils";
 
 // 本文・ボタン・タブ・フッター：見出し（RocknRoll One）と丸みをそろえるため、角の丸いゴシックにする。
@@ -31,9 +31,8 @@ const display = RocknRoll_One({
 // 部門ごとの書体（部門名とひとこと用。対応は constants.ts の CATEGORY_FONTS、つなぎは globals.css の --font-category-*）。
 // 使う太さだけ読む。字の範囲ごとに分かれて配られるので、画面に出ている字の分だけ取りに行く。出ない画面もあるので先読みはしない
 const kaiseiDecol = Kaisei_Decol({ weight: "700", display: "swap", preload: false, variable: "--font-kaisei-decol" });
-const mochiyPopOne = Mochiy_Pop_One({ weight: "400", display: "swap", preload: false, variable: "--font-mochiy-pop-one" });
-// Omimi Gothic は自作の書体で Google Fonts に無いので、小分けにしたファイル（omimi-gothic-faces.ts）の名前を並べて渡す
-const omimiGothic = { "--font-omimi-gothic": OMIMI_GOTHIC_FAMILY } as CSSProperties;
+// 笑いの書体は細くした自前のファイルを使うので、小分けにしたファイル（mochiy-thin-faces.ts）の名前を並べて渡す
+const mochiyThin = { "--font-mochiy-thin": MOCHIY_THIN_FAMILY } as CSSProperties;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -48,8 +47,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="ja"
-      className={cn("h-full antialiased", "font-sans", sans.variable, display.variable, kaiseiDecol.variable, mochiyPopOne.variable)}
-      style={omimiGothic}
+      className={cn("h-full antialiased", "font-sans", sans.variable, display.variable, kaiseiDecol.variable)}
+      style={mochiyThin}
     >
       <body className="min-h-full flex flex-col pb-[calc(4.5rem+env(safe-area-inset-bottom))]">
         <LoginStateProvider>

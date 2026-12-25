@@ -4,14 +4,15 @@ import { hitokotoLines, userNameLine } from "@/lib/share-image-text";
 
 // 曲のページはお気に入りの画面と同じ紫（fuchsia-700）の地、投稿者ページは画面と同じ緑（user-page-green）の地。字はどちらもクリーム色
 const SONG_DESIGN = { base: "song-base.png", color: "#fef0a8" };
-// ひとことの書体は、部門ごとに変える（対応は constants.ts の CATEGORY_FONTS。OmimiGothic は Dela Gothic One を少し細くしたもの）
+// ひとことの書体は、部門ごとに変える（対応は constants.ts の CATEGORY_FONTS。画面と同じ書体）
 const songFont = (category: CategoryId) => CATEGORY_FONTS[category].ogpFile;
-// 部門の書体に無い字（笑いの「★」、ドーパミンの「①」など）は、この2つで順に描く。渡さないと四角に化ける
-const SONG_FALLBACK_FONTS = [songFont("dopamine"), songFont("serotonin")];
+// 部門の書体に無い字（笑いの「★」、「﨑」「𠮷」など）は、この順に描く。渡さないと四角に化ける。
+// OmimiGothic は Dela Gothic One を少し細くした書体で、字の数が多いので最後の控えにする
+const SONG_FALLBACK_FONTS = [songFont("dopamine"), songFont("serotonin"), "OmimiGothic-Regular.ttf"];
 // 投稿者名も、RocknRoll One に無い字（「﨑」「𠮷」など）は、部門の書体で描く
 const USER_DESIGN = {
   base: "user-base.png",
-  fonts: ["RocknRollOne-Regular.ttf", ...SONG_FALLBACK_FONTS, songFont("laugh")],
+  fonts: [...new Set(["RocknRollOne-Regular.ttf", ...SONG_FALLBACK_FONTS, songFont("laugh")])],
   color: "#fef0a8",
 };
 
