@@ -94,10 +94,10 @@ export const UI_STYLES = {
   missing: "rounded bg-yellow-200 px-1",
   // 必須マーク（赤）
   requiredMark: "ml-1 text-xs font-bold text-destructive",
-  // 部門ボタン（選択式のボタン。選択済みは深緑背景・太字白文字。選んでいない物はホバー中に枠を濃くする）
-  selectButton: `${SELECT_BASE} not-aria-pressed:hover:border-gray-400 px-2 py-1 sm:px-4 aria-pressed:bg-green-900 aria-pressed:font-bold aria-pressed:text-white aria-pressed:hover:bg-green-700 aria-pressed:hover:text-white`,
-  // 絞り込み用の中毒ポイントボタン（上下の余白を縮める。薄い緑のホバーの地では元の薄い灰色の枠が見えなくなるので、ホバー中は枠を濃くする）
-  selectButtonCompact: `${SELECT_BASE} not-aria-pressed:hover:border-gray-400 bg-white font-bold shadow-md px-2 py-1 sm:px-4 aria-pressed:bg-green-900 aria-pressed:font-bold aria-pressed:text-white aria-pressed:hover:bg-green-700 aria-pressed:hover:text-white`,
+  // 部門ボタン（選択式のボタン。選択済みは深緑背景・太字白文字。選んでいない物はホバー中は枠を文字と同じ深緑にする）
+  selectButton: `${SELECT_BASE} not-aria-pressed:hover:border-green-900 px-2 py-1 sm:px-4 aria-pressed:bg-green-900 aria-pressed:font-bold aria-pressed:text-white aria-pressed:hover:bg-green-700 aria-pressed:hover:text-white`,
+  // 絞り込み用の中毒ポイントボタン（上下の余白を縮める。薄い緑のホバーの地では元の薄い灰色の枠が見えなくなるので、ホバー中は枠を文字と同じ深緑にする）
+  selectButtonCompact: `${SELECT_BASE} not-aria-pressed:hover:border-green-900 bg-white font-bold shadow-md px-2 py-1 sm:px-4 aria-pressed:bg-green-900 aria-pressed:font-bold aria-pressed:text-white aria-pressed:hover:bg-green-700 aria-pressed:hover:text-white`,
   // 「絞り込んで再生する」ボタンの行（中央寄せ）とボタン（スマホもPCも大きめ）
   listenTriggerRow: "flex flex-wrap items-center justify-center gap-2",
   listenTrigger: ORANGE_BUTTON_SIZE,
@@ -117,7 +117,7 @@ export const UI_STYLES = {
   deleteWarning: "text-sm font-normal text-red-700",
   dangerButton: `${BUTTON_BASE} bg-red-600 hover:bg-red-700`,
   // 中毒ポイントのチェックボックス（選択済みは部門ボタンと同じ見た目）
-  selectCheckbox: `flex cursor-pointer items-center gap-1 rounded-lg border px-2 py-1 sm:gap-2 sm:px-3 ${SELECT_BASE} has-[:not(:checked)]:hover:border-gray-400 has-[:not(:checked)]:hover:bg-green-100 has-[:checked]:bg-green-900 has-[:checked]:hover:bg-green-700 has-[:checked]:font-bold has-[:checked]:text-white`,
+  selectCheckbox: `flex cursor-pointer items-center gap-1 rounded-lg border px-2 py-1 sm:gap-2 sm:px-3 ${SELECT_BASE} has-[:not(:checked)]:hover:border-green-900 has-[:not(:checked)]:hover:bg-green-100 has-[:checked]:bg-green-900 has-[:checked]:hover:bg-green-700 has-[:checked]:font-bold has-[:checked]:text-white`,
   // チェックボックス本体
   checkbox: "size-4 accent-green-900",
   // 入力欄の横の補足文（オレンジの小さい文字）
