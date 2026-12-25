@@ -96,6 +96,8 @@ export const UI_STYLES = {
   requiredMark: "ml-1 text-xs font-bold text-destructive",
   // 部門ボタン（選択式のボタン。選択済みは深緑背景・太字白文字）
   selectButton: `${SELECT_BASE} px-2 py-1 sm:px-4 aria-pressed:bg-green-900 aria-pressed:font-bold aria-pressed:text-white aria-pressed:hover:bg-green-700 aria-pressed:hover:text-white`,
+  // 絞り込みモーダルの部門・中毒ポイントのボタン（部門ボタンと同じ見た目で、選んでいない物はホバー中に枠を濃くする）
+  listenChoice: `${SELECT_BASE} not-aria-pressed:hover:border-gray-400 px-2 py-1 sm:px-4 aria-pressed:bg-green-900 aria-pressed:font-bold aria-pressed:text-white aria-pressed:hover:bg-green-700 aria-pressed:hover:text-white`,
   // 絞り込み用の中毒ポイントボタン（上下の余白を縮める。薄い緑のホバーの地では元の薄い灰色の枠が見えなくなるので、ホバー中は枠を濃くする）
   selectButtonCompact: `${SELECT_BASE} not-aria-pressed:hover:border-gray-400 bg-white font-bold shadow-md px-2 py-1 sm:px-4 aria-pressed:bg-green-900 aria-pressed:font-bold aria-pressed:text-white aria-pressed:hover:bg-green-700 aria-pressed:hover:text-white`,
   // 「絞り込んで再生する」ボタンの行（中央寄せ）とボタン（スマホもPCも大きめ）
