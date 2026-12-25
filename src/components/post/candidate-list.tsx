@@ -42,7 +42,7 @@ export function CandidateList({ candidates, selectedId, onSelect }: Props) {
               {POST_FORM.candidatePosted}
             </Link>
           ) : (
-            <div className="flex">
+            <div className={UI_STYLES.candidateChoice}>
               <ChoiceOption type="radio" name="candidate" checked={candidate.id === selectedId} onChange={() => onSelect(candidate.id)}>
                 {POST_FORM.candidateSelect}
               </ChoiceOption>

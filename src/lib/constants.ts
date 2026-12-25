@@ -235,7 +235,7 @@ export const POST_FORM = {
   searchUsedUp: ["今日の探せる回数を使い切ったよ。", "URL を貼れば投稿できるで"],
   searchNotFound: ["再生回数300万回以下では見つからなかった。", "隣のURL指定する方法でも投稿できるよ"],
   candidatesLabel: "見つかった動画",
-  searchHidden: `再生回数${LIMITS.maxViewCount / 10_000}万回超えは非表示中`,
+  searchHidden: `再生回数${LIMITS.maxViewCount / 10_000}万回超えは非表示だよ`,
   searchPosted: "もう投稿されてる曲があるよ！曲のページでお気に入りしてね",
   searchPostedOther: "ほかの曲を探すなら、言葉を足すか、URL を貼ってね",
   candidatesHeading: (count: number) => `見つかった動画 ${count}件`,

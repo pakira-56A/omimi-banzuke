@@ -80,7 +80,10 @@ export const UI_STYLES = {
   candidateDialog: "max-h-[calc(100dvh-2rem)] grid-rows-[auto_minmax(0,1fr)] bg-background",
   candidateScroll: "min-w-0 space-y-3 overflow-y-auto p-1",
   candidateCard: "space-y-2 rounded-lg bg-white p-3",
-  candidateMeta: "flex min-w-0 items-center gap-1 text-xs text-foreground/75 [&>svg]:size-4 [&>svg]:shrink-0",
+  // アイコンは、名前が折り返しても1行目の高さに置く
+  candidateMeta: "flex min-w-0 items-start gap-1 text-xs text-foreground/75 [&>svg]:size-4 [&>svg]:shrink-0",
+  // 候補を選ぶラジオボタン（右端・太字。選ぶ前から薄い黄色の地を付けて、押せる所だと分かるようにする）
+  candidateChoice: "flex justify-end font-bold [&>label:not(:has(:checked))]:bg-yellow-200",
   candidateCardSelected: "ring-2 ring-orange-700",
   // 未入力の必須項目のラベルのハイライト（黄色の背景）
   missing: "rounded bg-yellow-200 px-1",
