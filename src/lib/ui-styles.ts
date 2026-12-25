@@ -117,7 +117,7 @@ export const UI_STYLES = {
   deleteWarning: "text-sm font-normal text-red-700",
   dangerButton: `${BUTTON_BASE} bg-red-600 hover:bg-red-700`,
   // 中毒ポイントのチェックボックス（選択済みは部門ボタンと同じ見た目）
-  selectCheckbox: `flex cursor-pointer items-center gap-1 rounded-lg border px-2 py-1 sm:gap-2 sm:px-3 ${SELECT_BASE} has-[:not(:checked)]:hover:bg-green-100 has-[:checked]:bg-green-900 has-[:checked]:hover:bg-green-700 has-[:checked]:font-bold has-[:checked]:text-white`,
+  selectCheckbox: `flex cursor-pointer items-center gap-1 rounded-lg border px-2 py-1 sm:gap-2 sm:px-3 ${SELECT_BASE} has-[:not(:checked)]:hover:border-gray-400 has-[:not(:checked)]:hover:bg-green-100 has-[:checked]:bg-green-900 has-[:checked]:hover:bg-green-700 has-[:checked]:font-bold has-[:checked]:text-white`,
   // チェックボックス本体
   checkbox: "size-4 accent-green-900",
   // 入力欄の横の補足文（オレンジの小さい文字）
