@@ -16,9 +16,11 @@ type Props = {
   onSearch: () => void;
   // × を押したとき（入力・検索結果・選んだ動画を消して、最初の状態に戻す）
   onClear: () => void;
+  // 「探す」の左に並べるボタン（検索結果を開き直すボタン）
+  beforeSearch?: React.ReactNode;
 };
 
-export function SearchForm({ keyword, remaining, notFound, searching, onKeywordChange, onSearch, onClear }: Props) {
+export function SearchForm({ keyword, remaining, notFound, searching, onKeywordChange, onSearch, onClear, beforeSearch }: Props) {
   const canSearch = keyword.trim() !== "" && remaining > 0 && !searching;
   // 入力欄にフォーカスがある間だけ、案内の吹き出しを出す（エラー → 見つからなかった → 案内 の順に1つだけ）
   const [focused, setFocused] = useState(false);
@@ -52,8 +54,9 @@ export function SearchForm({ keyword, remaining, notFound, searching, onKeywordC
         clearLabel={POST_FORM.searchClear}
         onClear={onClear}
       />
-      {/* 「探す」は枠の右端に置く */}
-      <div className="flex justify-end">
+      {/* 「探す」は枠の右端に置く。検索結果を開き直すボタンは、その左 */}
+      <div className="flex flex-wrap items-center justify-end gap-3">
+        {beforeSearch}
         <Button className={cn(UI_STYLES.primaryButton, UI_STYLES.primaryButtonSize)} disabled={!canSearch} onClick={onSearch}>
           {searching ? POST_FORM.searching : POST_FORM.searchButton(remaining)}
         </Button>

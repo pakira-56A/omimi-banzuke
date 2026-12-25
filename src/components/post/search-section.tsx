@@ -1,5 +1,6 @@
 "use client";
 
+import { ListMagnifyingGlassIcon } from "@phosphor-icons/react/ssr";
 import Link from "next/link";
 import { useRef, useState } from "react";
 import { toast } from "sonner";
@@ -117,16 +118,19 @@ export function SearchSection({
         onKeywordChange={onKeywordChange}
         onSearch={search}
         onClear={clear}
+        beforeSearch={
+          candidates.length > 0 ? (
+            <Button variant="outline" className={cn(UI_STYLES.secondaryButton, UI_STYLES.primaryButtonSize)} onClick={openList}>
+              <ListMagnifyingGlassIcon aria-hidden />
+              {POST_FORM.candidatesOpen}
+            </Button>
+          ) : null
+        }
       />
       {result?.status === "posted" ? <PostedSongs songs={result.songs} /> : null}
       {candidates.length > 0 ? (
         <>
           {selected ? <VideoPreview videoId={selected.id} title={selected.title} /> : null}
-          <div className="flex justify-center">
-            <Button variant="outline" className={cn(UI_STYLES.secondaryButton, "min-h-11")} onClick={openList}>
-              {selected ? POST_FORM.candidateReselect : POST_FORM.candidatesOpen}
-            </Button>
-          </div>
           {/* 選ぶ用のモーダルなので、外側のタップでは閉じない。一覧が長いときはモーダルの中で縦にスクロールする */}
           <Dialog open={listOpen} onOpenChange={setListOpen}>
             <DialogContent className={UI_STYLES.candidateDialog}>
