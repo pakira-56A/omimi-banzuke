@@ -1,12 +1,13 @@
 import { beforeEach, describe, expect, it } from "vitest";
 
+import { jpegDataUrl } from "@/lib/profile/test-jpeg";
 import { DEFAULT_LISTEN_FILTER, pickListenSongs } from "@/lib/listen-filter";
 import { rankSongs, songsPostedBy, sortByNewest } from "@/lib/ranking";
 
 import * as schema from "./schema";
 import { selectSongById, selectSongs } from "./songs";
 import { createTestDb, type TestDb } from "./test-db";
-import { selectUserProfile } from "./users";
+import { selectUserIconValue, selectUserProfile, updateUserProfile } from "./users";
 
 let db: TestDb;
 
@@ -131,6 +132,22 @@ describe("1曲・1人を ID で取る", () => {
       postedAt: "2026-12-01T00:00:00.000Z",
     });
     expect(await selectUserProfile(db, user.id)).toEqual({ id: user.id, name: "投稿者", iconUrl: "https://example.com/sub-1.png" });
+  });
+
+  it("#42: 保存したアイコン（data URL）は、一覧にも1人の情報にも画像そのものを入れず、同じ短い URL で渡す", async () => {
+    const user = await addUser("sub-1");
+    const icon = jpegDataUrl({ padding: 5000 });
+    await updateUserProfile(db, user.id, { name: "投稿者", iconUrl: icon });
+    await addSong(user.id, "曲1", 1);
+    await addSong(user.id, "曲2", 2);
+
+    const songs = await selectSongs(db, null);
+    const profile = await selectUserProfile(db, user.id);
+
+    expect(JSON.stringify([songs, profile])).not.toContain("data:");
+    expect(new Set([...songs.map((song) => song.postedByIconUrl), profile?.iconUrl]).size).toBe(1);
+    expect(profile?.iconUrl).toMatch(new RegExp(`^/api/users/${user.id}/icon\\?v=`));
+    expect(await selectUserIconValue(db, user.id)).toBe(icon);
   });
 
   it("無い ID なら undefined（画面は 404 にする）", async () => {

@@ -1,9 +1,9 @@
 import { LIMITS, PROFILE_ERRORS } from "@/lib/constants";
+import { ICON_DATA_PREFIX } from "@/lib/user-icon";
 
 type CheckedProfile = { name: string; iconUrl?: string };
 type CheckResult = { ok: true; profile: CheckedProfile } | { ok: false; message: string };
 
-const ICON_PREFIX = "data:image/jpeg;base64,";
 const VISIBLE_CHARACTER = /[\p{L}\p{N}\p{P}\p{S}]/u;
 
 // 保存する前に、サーバー側で入力を確かめる。ブラウザを通さず直接送られることもあるので、型も信じない。
@@ -22,8 +22,8 @@ export function checkProfile(input: unknown): CheckResult {
 
 // ブラウザで縮めたアイコン（shrink-icon.ts が作る、決まった大きさの JPEG）だけを通す。SVG やほかの種類は断る
 function isIconDataUrl(value: unknown): value is string {
-  if (typeof value !== "string" || !value.startsWith(ICON_PREFIX)) return false;
-  const base64 = value.slice(ICON_PREFIX.length);
+  if (typeof value !== "string" || !value.startsWith(ICON_DATA_PREFIX)) return false;
+  const base64 = value.slice(ICON_DATA_PREFIX.length);
   if (base64.length > Math.ceil(LIMITS.iconMaxBytes / 3) * 4) return false;
 
   const bytes = Buffer.from(base64, "base64");

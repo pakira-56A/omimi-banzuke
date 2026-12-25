@@ -3,11 +3,12 @@ import { and, desc, eq, sql } from "drizzle-orm";
 import type { AppDb } from "@/lib/auth/users";
 import type { OshiPointId } from "@/lib/constants";
 import type { Song } from "@/lib/songs";
+import { iconSrc } from "@/lib/user-icon";
 
 import { favorites, songOshiPoints, songs, users } from "./schema";
 
 // 曲を画面用の形で取る。お気に入りの数は favorites を数える。viewerId は見ている本人の users.id（未ログインなら null）。
-// 投稿者から画面に渡すのは ID・名前・アイコンだけ（google_sub は取らない）
+// 投稿者から画面に渡すのは ID・名前・アイコンだけ（google_sub は取らない）。アイコンは画像そのものでなく、画像の URL にして渡す（iconSrc）
 function songQuery(db: AppDb, viewerId: string | null) {
   const mine = and(eq(favorites.songId, songs.id), eq(favorites.userId, viewerId ?? ""));
   return db
@@ -36,7 +37,7 @@ type SongRecord = Awaited<ReturnType<typeof songQuery>>[number];
 function toSong({ iconUrl, comment, createdAt, favoriteCount, myFavoriteCount, oshiPoints, ...rest }: SongRecord): Song {
   return {
     ...rest,
-    postedByIconUrl: iconUrl ?? undefined,
+    postedByIconUrl: iconSrc(rest.postedById, iconUrl) ?? undefined,
     comment: comment ?? undefined,
     postedAt: createdAt.toISOString(),
     favoriteCount: Number(favoriteCount),
