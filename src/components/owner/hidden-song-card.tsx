@@ -45,8 +45,7 @@ export function HiddenSongCard({ song }: { song: Song }) {
           align="center"
           description={
             <span className={UI_STYLES.deleteTarget}>
-              {song.title}
-              <br />
+              <span className={UI_STYLES.deleteTitle}>{song.title}</span>
               <span className={UI_STYLES.deleteWarning}>{DELETE_POST.irreversible}</span>
             </span>
           }

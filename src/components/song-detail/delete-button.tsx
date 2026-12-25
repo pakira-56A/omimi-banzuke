@@ -38,8 +38,7 @@ export function DeleteButton({ songId, songTitle, danger = false }: { songId: st
       align="center"
       description={
         <span className={UI_STYLES.deleteTarget}>
-          {songTitle}
-          <br />
+          <span className={UI_STYLES.deleteTitle}>{songTitle}</span>
           <span className={UI_STYLES.deleteWarning}>{DELETE_POST.irreversible}</span>
         </span>
       }
