@@ -9,13 +9,21 @@ import { isLastFailure } from "@/components/player/player-state";
 import { SeekGauge } from "@/components/player/seek-gauge";
 import { useYouTubePlayer } from "@/components/player/use-youtube-player";
 import { VolumeControl } from "@/components/player/volume-control";
-import { PLAYER, PLAYER_VIDEO_PX } from "@/lib/constants";
+import { PLAYER } from "@/lib/constants";
 import type { Song } from "@/lib/songs";
 import { UI_STYLES } from "@/lib/ui-styles";
 
-// 小窓が出ている間、本文が隠れんようにする下の余白。小窓の高さ（プレーヤー 200px＋余白と枠）に合わせる
-const SPACER_COLLAPSED = "h-[13.25rem] shrink-0";
-const SPACER_EXPANDED = "h-[17.5rem] shrink-0";
+// 小窓が出ている間、本文が隠れんようにする下の余白。小窓の高さに合わせる
+// （縮小表示と PC はプレーヤー 200px＋余白と枠。スマホの拡大表示はプレーヤーが横幅いっぱいの 16:9 で、その下に曲名と操作が並ぶ）
+const SPACER_COLLAPSED = "h-[19rem] shrink-0 sm:h-[13.25rem]";
+const SPACER_EXPANDED = "h-[calc((100vw_-_1.5rem)_*_0.5625_+_12.5rem)] shrink-0 sm:h-[17.5rem]";
+// YouTube のプレーヤーの枠。規約の下限（縦横とも 200px 以上）より小さくはできない。
+// 縮小・拡大のどちらも、動画と同じ 16:9 にして黒い帯を出さない。
+// 縮小表示は、16:9 で規約を守れるいちばん小さい 356×200px（スマホは中央に置く。画面がそれより狭ければ横幅いっぱい）。
+// 拡大表示は、スマホは横幅いっぱい＋高さ 200px 以上、PC は 356×200px
+const VIDEO_FRAME_COLLAPSED = "mx-auto h-[200px] w-[356px] max-w-full shrink-0 bg-black sm:mx-0";
+const VIDEO_FRAME_EXPANDED =
+  "aspect-video min-h-[200px] w-full shrink-0 bg-black sm:aspect-auto sm:h-[200px] sm:min-h-0 sm:w-[356px]";
 
 // 再生の小窓。スマホ・PC とも、フッターのすぐ上に横長で固定し、拡大／縮小を切り替えられる（#3）。
 // 曲を流している間だけ中身を出す。layout に置くので、ページを移ってもプレーヤーは作り直されへん
@@ -70,18 +78,17 @@ function MiniPlayerBody({ current }: { current: Song }) {
           </button>
         )}
         <div className={UI_STYLES.miniPlayerInner}>
-          <div className="flex gap-3">
-            {/* YouTube のプレーヤー。規約どおり、縮小・拡大のどちらでも 200×200px のまま見せ、上に何も重ねない
+          <div className="flex flex-col gap-3 sm:flex-row">
+            {/* YouTube のプレーヤー。規約どおり、縮小・拡大のどちらでも 200px 以上で見せ、上に何も重ねない
                 （角を丸めると四隅が欠けるので、丸めない）。縮小・拡大を切り替えても同じ要素のままなので、曲は途切れへん */}
             <div
               ref={mountRef}
               role="group"
               aria-label={PLAYER.video}
               data-player-video
-              style={{ width: PLAYER_VIDEO_PX, height: PLAYER_VIDEO_PX }}
-              className="shrink-0 bg-black"
+              className={collapsed ? VIDEO_FRAME_COLLAPSED : VIDEO_FRAME_EXPANDED}
             />
-            {/* プレーヤーの横：曲名・操作ボタン・再生位置と残り時間 */}
+            {/* プレーヤーの横（スマホは下）：曲名・操作ボタン・再生位置と残り時間 */}
             <div className="flex min-w-0 flex-1 flex-col justify-center gap-2">
               <div className="flex items-center gap-1">
                 <p className={UI_STYLES.miniPlayerTitle} title={current.title}>
@@ -105,7 +112,10 @@ function MiniPlayerBody({ current }: { current: Song }) {
                 )}
               </div>
               <PlayerControls playing={playing} onPrev={prev} onToggle={toggle} onNext={next} />
-              <SeekGauge position={position} duration={duration} onSeek={seekTo} />
+              {/* スマホの縮小表示は、小窓を低くするために再生位置を出さない（動画の中のゲージで動かせる） */}
+              <div className={collapsed ? "hidden sm:block" : undefined}>
+                <SeekGauge position={position} duration={duration} onSeek={seekTo} />
+              </div>
             </div>
           </div>
           {!collapsed && (

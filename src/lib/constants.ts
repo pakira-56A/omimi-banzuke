@@ -230,9 +230,6 @@ export const PLAYER = {
   loadFailed: "YouTube のプレーヤーを読み込めへんかった。通信を確かめて、もう一度押してな",
 } as const;
 
-// 小窓に出す YouTube のプレーヤーの1辺（px）。YouTube の規約で 200×200px より小さくできない
-export const PLAYER_VIDEO_PX = 200;
-
 // Xシェアボタンの名前（吹き出しと読み上げ）
 export const X_SHARE_LABEL = "Xでシェア";
 
