@@ -258,7 +258,7 @@ export const POST_FORM = {
   searchHeading: "YouTubeで探して投稿するなら",
   searchTitleNote: "動画タイトルが投稿タイトルに反映されるよ",
   searchPlaceholder: "曲名・歌手名",
-  searchMusicOnly: "YouTube で「音楽」に分類された動画だけ出るよ",
+  searchMusicOnly: "音楽カテゴリーでアップされた動画がヒットするよ",
   searchClear: "入力と検索結果を消す",
   searchButton: (remaining: number) => `探す（残り${remaining}回）`,
   searching: "探している…",

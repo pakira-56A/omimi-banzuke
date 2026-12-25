@@ -39,7 +39,9 @@ export function SearchForm({ keyword, remaining, notFound, searching, onKeywordC
           {POST_FORM.searchNotFound[1]}
         </p>
       ) : focused ? (
-        <p role="status" className={UI_STYLES.bubble}>
+        <p role="status" className={cn(UI_STYLES.bubble, "-top-14")}>
+          {POST_FORM.searchMusicOnly}
+          <br />
           {POST_FORM.searchTitleNote}
         </p>
       ) : null}
@@ -54,7 +56,6 @@ export function SearchForm({ keyword, remaining, notFound, searching, onKeywordC
         clearLabel={POST_FORM.searchClear}
         onClear={onClear}
       />
-      <p className={UI_STYLES.hintText}>{POST_FORM.searchMusicOnly}</p>
       {/* 「探す」は枠の右端に置く。検索結果を開き直すボタンは、その左。PC の2列でも1行に収まるよう、この行だけ左右の余白を詰めて折り返さない */}
       <div className="flex items-center justify-end gap-2 [&>button]:whitespace-nowrap sm:[&>button]:px-3">
         {beforeSearch}
