@@ -1,10 +1,11 @@
+import { CategoryName } from "@/components/common/category-name";
 import { UserAvatar } from "@/components/common/user-avatar";
 import { FavoriteCount } from "@/components/ranking/favorite-count";
 import { XShareButton } from "@/components/ranking/x-share-button";
 import { SongThumbnailButton } from "@/components/ranking/song-thumbnail-button";
 import { DetailCardFrame } from "@/components/song-detail/detail-card-frame";
 import { ActionButtons } from "@/components/song-detail/action-buttons";
-import { CATEGORIES, OSHI_POINTS, SONG_DETAIL } from "@/lib/constants";
+import { CATEGORIES, CATEGORY_FONTS, OSHI_POINTS, SONG_DETAIL } from "@/lib/constants";
 import type { Song } from "@/lib/songs";
 import { UI_STYLES } from "@/lib/ui-styles";
 import { buildXShareUrl } from "@/lib/x-share";
@@ -19,7 +20,7 @@ export function SongDetailCard({ song }: { song: Song }) {
         {category && (
           <span className={UI_STYLES.detailCategoryBadge}>
             {category.emoji}
-            {category.label}
+            <CategoryName category={category} />
           </span>
         )}
         <ul className={UI_STYLES.oshiList} aria-label={SONG_DETAIL.oshiPointsLabel}>
@@ -45,7 +46,7 @@ export function SongDetailCard({ song }: { song: Song }) {
           <XShareButton href={buildXShareUrl(song.title, song.id)} />
         </div>
       </div>
-      {song.comment && <p className={`${UI_STYLES.detailComment} break-words`}>{song.comment}</p>}
+      {song.comment && <p className={`${UI_STYLES.detailComment} break-words ${CATEGORY_FONTS[song.category].className}`}>{song.comment}</p>}
       <ActionButtons song={song} />
     </DetailCardFrame>
   );

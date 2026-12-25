@@ -1,4 +1,5 @@
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
+import { CategoryName } from "@/components/common/category-name";
 import { UI_STYLES } from "@/lib/ui-styles";
 import { CATEGORIES, POST_FORM, type CategoryId } from "@/lib/constants";
 
@@ -22,7 +23,7 @@ export function CategoryPicker({ value, onChange }: Props) {
           value={category.id}
           className={UI_STYLES.selectButton}
         >
-          {category.emoji} {category.label}
+          {category.emoji} <CategoryName category={category} />
         </ToggleGroupItem>
       ))}
     </ToggleGroup>
