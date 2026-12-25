@@ -131,9 +131,9 @@ export const UI_STYLES = {
   pageTitle: PAGE_TITLE,
   // 中央寄せの見出し（お気に入り・規約などの画面）
   pageTitleCenter: `${PAGE_TITLE} text-center`,
-  // マイページ・投稿者の画面の見出し（アイコン＋名前）と、その中のアイコン（見出しの書体は太字が無いので、頭文字は本文の書体）
+  // マイページ・投稿者の画面の見出し（アイコン＋名前）と、その中のアイコン（白い枠線つき。見出しの書体は太字が無いので、頭文字は本文の書体）
   userPageTitle: `${PAGE_TITLE} flex min-w-0 items-center justify-center gap-1.5 text-center`,
-  titleAvatar: "size-7 font-sans text-sm",
+  titleAvatar: "size-7 font-sans text-sm ring-2 ring-white",
   // ホームの見出し（合体ロゴの画像を入れる。スマホは画面幅の半分くらい、PC は少し大きめ）
   homeLogoTitle: "flex justify-center",
   homeLogoImage: "h-auto w-1/2 max-w-[280px] sm:max-w-[320px]",
