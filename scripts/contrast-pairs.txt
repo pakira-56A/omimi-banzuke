@@ -32,3 +32,4 @@ gray-600 white 4.5 a
 gray-700 gray-100 4.5 a
 green-100 green-900 4.5 a
 gray-900 yellow-300 4.5 お知らせ（フラッシュメッセージ）
+white green-700 4.5 入力欄の案内の吹き出し

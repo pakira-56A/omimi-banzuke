@@ -246,7 +246,7 @@ export const POST_FORM = {
   urlPasteHint: "URL をコピーして貼ってね",
   urlPlaceholder: "https://www.youtube.com/watch?v=...",
   urlInvalid: "YouTube の動画の URL を貼ってね",
-  urlPosted: "もう投稿されてるよ！曲のページを見る",
+  urlPosted: "投稿済みだから投稿できないよ！",
   urlChecking: "動画を確認中…",
   urlRetry: "もう一度確かめる",
   urlTitleNote: "動画タイトルが投稿タイトルに反映するよ",
