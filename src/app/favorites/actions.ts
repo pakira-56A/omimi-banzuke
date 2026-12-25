@@ -5,7 +5,7 @@ import { z } from "zod";
 
 import { getDb } from "@/db/client";
 import { addFavorite, removeFavorite, takeFavoriteChange } from "@/db/favorites";
-import { AuthError, requireUser } from "@/lib/auth/guards";
+import { requireUser, toFailure } from "@/lib/auth/guards";
 import { AUTH_ERRORS, FAVORITE_ERRORS, POST_ERRORS } from "@/lib/constants";
 import { songIdSchema } from "@/lib/post-input";
 import type { SaveResult } from "@/lib/post-result";
@@ -34,9 +34,6 @@ export async function setFavoriteAction(songId: string, favorite: boolean): Prom
     revalidatePath("/", "layout");
     return { status: "done" };
   } catch (error) {
-    if (error instanceof AuthError) return refuse(error.message);
-    // 想定外のエラーの中身は、画面には出さずログにだけ残す
-    console.error(error);
-    return refuse(POST_ERRORS.failed);
+    return toFailure(error);
   }
 }

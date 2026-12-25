@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 
 import { getDb } from "@/db/client";
 import { addReport, reportWindow, takeReport } from "@/db/reports";
-import { AuthError, requireUser } from "@/lib/auth/guards";
+import { requireUser, toFailure } from "@/lib/auth/guards";
 import { AUTH_ERRORS, POST_ERRORS, REPORT } from "@/lib/constants";
 import { songIdSchema } from "@/lib/post-input";
 import type { SaveResult } from "@/lib/post-result";
@@ -30,9 +30,6 @@ export async function reportSongAction(songId: string): Promise<SaveResult> {
     if (result === "hidden") revalidatePath("/", "layout");
     return { status: "done" };
   } catch (error) {
-    if (error instanceof AuthError) return refuse(error.message);
-    // 想定外のエラーの中身は、画面には出さずログにだけ残す
-    console.error(error);
-    return refuse(POST_ERRORS.failed);
+    return toFailure(error);
   }
 }

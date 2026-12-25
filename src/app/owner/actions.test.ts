@@ -14,14 +14,11 @@ import { reportKey } from "@/lib/report-key";
 import { deleteHiddenSongAction, restoreSongAction } from "./actions";
 
 // 差し替えるのは、今のセッション・DB のつなぎ先・画面の取り直しだけ。本人確認・検査・SQL は本物を通す
-const { auth, getDb, revalidatePath } = vi.hoisted(() => ({
-  auth: vi.fn(),
-  getDb: vi.fn(),
-  revalidatePath: vi.fn(),
-}));
-vi.mock("next/cache", () => ({ revalidatePath }));
-vi.mock("@/db/client", () => ({ getDb }));
-vi.mock("@/auth", () => ({ auth }));
+const mocks = vi.hoisted(() => ({ auth: vi.fn(), getDb: vi.fn(), revalidatePath: vi.fn() }));
+vi.mock("next/cache", () => ({ revalidatePath: mocks.revalidatePath }));
+vi.mock("@/db/client", () => ({ getDb: mocks.getDb }));
+vi.mock("@/auth", () => ({ auth: mocks.auth }));
+const { auth, getDb, revalidatePath } = mocks;
 
 const DONE = { status: "done" };
 const refused = (message: string) => ({ status: "error", message });
@@ -50,13 +47,13 @@ async function hide(songId = song) {
   for (const userId of reporters.slice(0, LIMITS.reportsToHide)) await reportAs(userId, songId);
 }
 
-async function insertUser(googleSub: string) {
-  return (await db.insert(schema.users).values({ googleSub, name: googleSub }).returning())[0].id;
-}
-
 async function insertSong(title: string, youtubeVideoId: string) {
   const values = { title, userId: poster, youtubeVideoId, category: "laugh" as const };
   return (await db.insert(schema.songs).values(values).returning())[0].id;
+}
+
+async function insertUser(googleSub: string) {
+  return (await db.insert(schema.users).values({ googleSub, name: googleSub }).returning())[0].id;
 }
 
 beforeEach(async () => {
