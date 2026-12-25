@@ -282,7 +282,6 @@ export const MOCK_SONG_SECONDS = 200;
 export const SONG_DETAIL = {
   oshiPointsLabel: "中毒ポイント",
   by: "by",
-  favorite: "お気に入り",
   reportLead:
     "動画が削除・非公開になっている場合や、曲と無関係な投稿・不適切な内容を見つけた場合は、下のボタンから運営へお知らせください。",
   reportButton: "問題を通報する",
@@ -321,7 +320,7 @@ export const SONG_ROW_ACTIONS = {
 export const POST_EDIT = {
   title: "投稿を編集する",
   videoNote: "動画は変更できないよ",
-  submit: "この内容で更新する",
+  submit: "更新",
   submitting: "更新している…",
   updatedMessage: "投稿を更新したよ",
 } as const;

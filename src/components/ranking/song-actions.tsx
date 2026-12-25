@@ -1,11 +1,7 @@
-import Link from "next/link";
-import { PencilSimpleIcon, PencilSimpleLineIcon } from "@phosphor-icons/react/ssr";
-import { HoverIconSwap } from "@/components/common/hover-icon-swap";
 import { FavoriteButton } from "@/components/ranking/favorite-button";
 import { FavoriteGate } from "@/components/ranking/favorite-gate";
 import { XShareButton } from "@/components/ranking/x-share-button";
-import { DeleteButton } from "@/components/song-detail/delete-button";
-import { SONG_ROW_ACTIONS } from "@/lib/constants";
+import { OwnerButtons } from "@/components/song-detail/owner-buttons";
 import type { RowVariant, Song } from "@/lib/songs";
 import { UI_STYLES } from "@/lib/ui-styles";
 import { buildXShareUrl } from "@/lib/x-share";
@@ -22,14 +18,7 @@ export function SongActions({ song, variant }: { song: Song; variant: RowVariant
         </FavoriteGate>
       )}
       {variant === "favorites" && <FavoriteButton className={UI_STYLES.songActionButton} />}
-      {variant === "mine" && (
-        <>
-          <Link href={`/post/edit?id=${song.id}`} aria-label={SONG_ROW_ACTIONS.edit} className={UI_STYLES.songEditButton}>
-            <HoverIconSwap before={PencilSimpleIcon} after={PencilSimpleLineIcon} />
-          </Link>
-          <DeleteButton songId={song.id} songTitle={song.title} iconOnly />
-        </>
-      )}
+      {variant === "mine" && <OwnerButtons songId={song.id} songTitle={song.title} />}
     </div>
   );
 }
