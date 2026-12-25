@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { loadYouTubeApi, YT_STATE, type YouTubePlayer } from "@/components/player/youtube-api";
+import { isOtherVideo, loadYouTubeApi, YT_STATE, type YouTubePlayer } from "@/components/player/youtube-api";
 
 type Handlers = {
   onPlayed: () => void;
@@ -28,6 +28,7 @@ export function useYouTubePlayer({ videoId, loadId, playing, volume, ...handlers
   const latest = useRef({ videoId, loadId, playing, volume, ...handlers });
   // プレーヤーに読み込ませた曲の番号
   const loadedId = useRef(loadId);
+  const loadedVideoId = useRef(videoId);
   // プレーヤーが実際に流しているか。知らせで状態がそろっただけのときに、命令を出し直さないために持つ
   const observedPlaying = useRef(false);
   // 曲を替えている途中か。YouTube は曲を替えるとき、前の曲の「停止」を知らせてくるので、その知らせを停止ボタンと取り違えない
@@ -40,6 +41,7 @@ export function useYouTubePlayer({ videoId, loadId, playing, volume, ...handlers
   const load = useCallback((player: YouTubePlayer) => {
     const now = latest.current;
     loadedId.current = now.loadId;
+    loadedVideoId.current = now.videoId;
     observedPlaying.current = now.playing;
     switching.current = true;
     setPosition(0);
@@ -57,6 +59,7 @@ export function useYouTubePlayer({ videoId, loadId, playing, volume, ...handlers
     let player: YouTubePlayer | null = null;
     const created = latest.current;
     loadedId.current = created.loadId;
+    loadedVideoId.current = created.videoId;
 
     loadYouTubeApi()
       .then((YT) => {
@@ -98,7 +101,17 @@ export function useYouTubePlayer({ videoId, loadId, playing, volume, ...handlers
               }
             },
             // 削除・非公開・埋め込み不可などで再生できない
-            onError: () => latest.current.onFailed(loadedId.current),
+            // 曲を替えた直後に届いた、前の曲のエラーは捨てる（今の曲まで飛ばさない）
+            onError: () => {
+              let playerUrl = "";
+              try {
+                playerUrl = player?.getVideoUrl() ?? "";
+              } catch {
+                // 読めなければ、今の曲のエラーとして扱う
+              }
+              if (isOtherVideo(playerUrl, loadedVideoId.current)) return;
+              latest.current.onFailed(loadedId.current);
+            },
             // ブラウザが自動再生を止めたときは「停止中」にそろえる（再生ボタンか、プレーヤーを押せば流れる）
             onAutoplayBlocked: () => {
               observedPlaying.current = false;

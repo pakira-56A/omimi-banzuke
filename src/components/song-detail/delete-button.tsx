@@ -7,7 +7,7 @@ import { toast } from "sonner";
 import { deletePostAction } from "@/app/post/actions";
 import { HoverIconSwap } from "@/components/common/hover-icon-swap";
 import { usePlayer } from "@/components/player/player-provider";
-import { dialogOpenWhile, queueWithout } from "@/components/song-detail/delete-flow";
+import { dialogOpenWhile } from "@/components/song-detail/delete-flow";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -32,16 +32,6 @@ export function DeleteButton({ songId, songTitle, iconOnly = false }: { songId: 
   const [open, setOpen] = useState(false);
   const [deleting, setDeleting] = useState(false);
 
-  // 消した曲が小窓に残ると、もう無い曲を流し続け、「投稿を見る」も開けない
-  function removeFromPlayer() {
-    const rest = queueWithout(player.queue, player.index, songId);
-    if (rest === null) return;
-    if (rest.length === 0) return player.stop();
-    player.playFrom(rest, 0);
-    // playFrom は再生を始めるので、止めていたなら止めたままに戻す
-    if (!player.playing) player.toggle();
-  }
-
   async function handleDelete() {
     setDeleting(true);
     const result = await orFailure(deletePostAction(songId));
@@ -50,7 +40,8 @@ export function DeleteButton({ songId, songTitle, iconOnly = false }: { songId: 
       toast.error(result.message);
       return;
     }
-    removeFromPlayer();
+    // 消した曲が小窓に残ると、もう無い曲を流し続け、「投稿を見る」も開けない
+    player.remove(songId);
     setOpen(false);
     toast.success(DELETE_POST.done);
     router.push("/mypage");

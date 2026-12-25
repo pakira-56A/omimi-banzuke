@@ -10,6 +10,7 @@ export type YouTubePlayer = {
   setVolume: (volume: number) => void;
   getCurrentTime: () => number;
   getDuration: () => number;
+  getVideoUrl: () => string;
   destroy: () => void;
 };
 
@@ -37,6 +38,17 @@ declare global {
 
 // プレーヤーの状態の番号（onStateChange で届く）
 export const YT_STATE = { ended: 0, playing: 1, paused: 2, buffering: 3, cued: 5 } as const;
+
+// プレーヤーが今持っている動画（getVideoUrl の v=）が、読み込ませた動画と別物か。
+// 曲を替えた直後に、前の曲のエラーが遅れて届いたのを見分ける。URL から読めなければ、同じ動画とみなす
+export function isOtherVideo(playerUrl: string, videoId: string): boolean {
+  try {
+    const playerVideoId = new URL(playerUrl).searchParams.get("v");
+    return !!playerVideoId && playerVideoId !== videoId;
+  } catch {
+    return false;
+  }
+}
 
 const SCRIPT_SRC = "https://www.youtube.com/iframe_api";
 

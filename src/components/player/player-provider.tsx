@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useMemo, useReducer, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useMemo, useReducer, type ReactNode } from "react";
 import { INITIAL_PLAYER_STATE, playerReducer, type PlayerState } from "@/components/player/player-state";
 import type { Song } from "@/lib/songs";
 
@@ -13,11 +13,16 @@ type PlayerContextValue = PlayerState & {
   prev: () => void;
   setVolume: (volume: number) => void;
   stop: () => void;
+  // 消した曲を並びから外す
+  remove: (songId: string) => void;
   // YouTube のプレーヤーから届く知らせ（小窓だけが呼ぶ）
   reportPlayed: () => void;
   reportPaused: () => void;
   reportEnded: (loadId: number) => void;
   reportFailed: (loadId: number) => void;
+  // モーダルが開いた・閉じた（PauseWhileModalOpen だけが呼ぶ）
+  reportModalOpened: () => void;
+  reportModalClosed: () => void;
 };
 
 const PlayerContext = createContext<PlayerContextValue | null>(null);
@@ -35,10 +40,13 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
       prev: () => dispatch({ type: "prev" }),
       setVolume: (volume: number) => dispatch({ type: "setVolume", volume }),
       stop: () => dispatch({ type: "stop" }),
+      remove: (songId: string) => dispatch({ type: "remove", songId }),
       reportPlayed: () => dispatch({ type: "played" }),
       reportPaused: () => dispatch({ type: "paused" }),
       reportEnded: (loadId: number) => dispatch({ type: "ended", loadId }),
       reportFailed: (loadId: number) => dispatch({ type: "failed", loadId }),
+      reportModalOpened: () => dispatch({ type: "modalOpened" }),
+      reportModalClosed: () => dispatch({ type: "modalClosed" }),
     }),
     [],
   );
@@ -52,4 +60,17 @@ export function usePlayer(): PlayerContextValue {
   const value = useContext(PlayerContext);
   if (!value) throw new Error("usePlayer は PlayerProvider の中で使う");
   return value;
+}
+
+// モーダルが開いている間、再生を止める印。モーダルの中身（開いている間だけ描かれる所）に置く。
+// モーダルの幕が YouTube のプレーヤーに重なるため（規約「重ねない」）。PlayerProvider の外では何もしない
+export function PauseWhileModalOpen() {
+  const value = useContext(PlayerContext);
+  const opened = value?.reportModalOpened;
+  const closed = value?.reportModalClosed;
+  useEffect(() => {
+    opened?.();
+    return () => closed?.();
+  }, [opened, closed]);
+  return null;
 }

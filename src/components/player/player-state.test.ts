@@ -128,3 +128,102 @@ describe("playerReducer：プレーヤーからの知らせ", () => {
     expect(state.loadId).toBeGreaterThan(started.loadId);
   });
 });
+
+describe("playerReducer：消した曲を並びから外す", () => {
+  const playingB = run([{ type: "playFrom", queue: QUEUE, index: 1 }, { type: "played" }]); // 並びは b, c, a で b を再生中
+
+  it("並びに無い曲なら、何も変えない", () => {
+    expect(playerReducer(playingB, { type: "remove", songId: "x" })).toBe(playingB);
+  });
+
+  it("ほかの曲を消しても、今の曲は読み込み直さない（頭に戻さない）", () => {
+    for (const songId of ["c", "a"]) {
+      const state = playerReducer(playingB, { type: "remove", songId });
+      expect(currentId(state)).toBe("b");
+      expect(state.loadId).toBe(playingB.loadId);
+      expect(state.playing).toBe(true);
+      expect(state.queue.map((s) => s.id)).not.toContain(songId);
+    }
+  });
+
+  it("今の曲より前の曲を消しても、今の曲は変わらない", () => {
+    const playingC = playerReducer(playingB, { type: "next" });
+    const state = playerReducer(playingC, { type: "remove", songId: "b" });
+    expect(currentId(state)).toBe("c");
+    expect(state.loadId).toBe(playingC.loadId);
+  });
+
+  it("今の曲を消したら、次の曲を読み込む", () => {
+    const state = playerReducer(playingB, { type: "remove", songId: "b" });
+    expect(currentId(state)).toBe("c");
+    expect(state.loadId).toBeGreaterThan(playingB.loadId);
+    expect(state.playing).toBe(true);
+  });
+
+  it("末尾の今の曲を消したら、先頭の曲へ回る", () => {
+    const playingA = run([{ type: "prev" }], playingB);
+    expect(currentId(playingA)).toBe("a");
+    expect(currentId(playerReducer(playingA, { type: "remove", songId: "a" }))).toBe("b");
+  });
+
+  it("止めている間に今の曲を消したら、止めたまま次の曲に替える", () => {
+    const paused = playerReducer(playingB, { type: "toggle" });
+    const state = playerReducer(paused, { type: "remove", songId: "b" });
+    expect(currentId(state)).toBe("c");
+    expect(state.playing).toBe(false);
+  });
+
+  it("1曲だけの並びでその曲を消したら、小窓を閉じる", () => {
+    const state = run([{ type: "start", queue: [song("a")] }, { type: "remove", songId: "a" }]);
+    expect(state.queue).toEqual([]);
+    expect(state.playing).toBe(false);
+  });
+});
+
+describe("playerReducer：モーダルが開いている間は止める", () => {
+  const started = run([{ type: "start", queue: QUEUE }]);
+
+  it("再生中にモーダルが開いたら止め、閉じたら続きから流す（読み込み直さない）", () => {
+    const opened = playerReducer(started, { type: "modalOpened" });
+    expect(opened.playing).toBe(false);
+    const closed = playerReducer(opened, { type: "modalClosed" });
+    expect(closed.playing).toBe(true);
+    expect(closed.loadId).toBe(started.loadId);
+  });
+
+  it("自分で止めていた曲は、モーダルを閉じても流さない", () => {
+    const state = run([{ type: "toggle" }, { type: "modalOpened" }, { type: "modalClosed" }], started);
+    expect(state.playing).toBe(false);
+  });
+
+  it("モーダルが2枚重なっている間は、1枚閉じても止めたまま", () => {
+    const one = run([{ type: "modalOpened" }, { type: "modalOpened" }, { type: "modalClosed" }], started);
+    expect(one.playing).toBe(false);
+    expect(playerReducer(one, { type: "modalClosed" }).playing).toBe(true);
+  });
+
+  it("モーダルの中で今の曲を消したら、閉じたあと次の曲を流す", () => {
+    const state = run([{ type: "modalOpened" }, { type: "remove", songId: "a" }, { type: "modalClosed" }], started);
+    expect(currentId(state)).toBe("b");
+    expect(state.playing).toBe(true);
+  });
+
+  it("モーダルの中で最後の1曲を消して小窓を閉じたら、閉じたあとも流さない", () => {
+    const state = run([{ type: "start", queue: [song("a")] }, { type: "modalOpened" }, { type: "remove", songId: "a" }, { type: "modalClosed" }]);
+    expect(state.queue).toEqual([]);
+    expect(state.playing).toBe(false);
+    expect(state.modals).toBe(0);
+  });
+
+  it("モーダルの中から再生を始めたら、閉じても止めない・二重に流さない", () => {
+    const state = run([{ type: "modalOpened" }, { type: "start", queue: QUEUE }, { type: "modalClosed" }], started);
+    expect(state.playing).toBe(true);
+    expect(state.heldByModal).toBe(false);
+  });
+
+  it("何も流していないときは、モーダルを開け閉めしても何も流さない", () => {
+    const state = run([{ type: "modalOpened" }, { type: "modalClosed" }]);
+    expect(state.playing).toBe(false);
+    expect(state.queue).toEqual([]);
+  });
+});
