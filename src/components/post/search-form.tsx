@@ -39,8 +39,8 @@ export function SearchForm({ keyword, remaining, notFound, searching, onKeywordC
           {POST_FORM.searchNotFound[1]}
         </p>
       ) : focused ? (
-        <p role="status" className={UI_STYLES.bubble}>
-          {POST_FORM.searchTitleNote}
+        <p role="status" className={cn(UI_STYLES.bubble, "-top-14")}>
+          {POST_FORM.searchMusicOnly}
         </p>
       ) : null}
       <ClearableInput
