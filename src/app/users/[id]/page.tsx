@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { LoadingMessage } from "@/components/common/status-message";
+import { UserPageHeading } from "@/components/common/user-page-heading";
 import { OwnPageLink } from "@/components/ranking/own-page-link";
 import { RankingBoard } from "@/components/ranking/ranking-board";
 import { noticePath } from "@/lib/notice";
@@ -32,7 +33,7 @@ async function UserPosts({ params }: Pick<Props, "params">) {
   const [songs, viewerId] = await Promise.all([getSongs(), getViewerId()]);
   return (
     <>
-      <h1 className={`wrap-anywhere ${UI_STYLES.pageTitleCenter}`}>{user.name}の投稿</h1>
+      <UserPageHeading user={user} suffix="の投稿" />
       <OwnPageLink userId={user.id} />
       <RankingBoard songs={songsPostedBy(songs, user.id)} listenSongs={songs} poster={{ id: user.id, name: user.name }} isOwnUserPage={user.id === viewerId} variant="user" />
     </>

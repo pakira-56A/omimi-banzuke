@@ -1,13 +1,14 @@
 "use client";
 
+import { cn } from "cn";
 import { useState } from "react";
 import { UI_STYLES } from "@/lib/ui-styles";
 
 // 投稿者の丸いアイコン。画像があれば画像、無い・読み込めないときは名前の頭文字
-export function UserAvatar({ name, iconUrl }: { name: string; iconUrl?: string }) {
+export function UserAvatar({ name, iconUrl, className }: { name: string; iconUrl?: string; className?: string }) {
   const [failedUrl, setFailedUrl] = useState<string>();
   return (
-    <span className={UI_STYLES.avatar} aria-hidden="true">
+    <span className={cn(UI_STYLES.avatar, className)} aria-hidden="true">
       {iconUrl && iconUrl !== failedUrl ? (
         // 外部（Google など）の画像URLをそのまま出すので next/image は使わない
         // eslint-disable-next-line @next/next/no-img-element
