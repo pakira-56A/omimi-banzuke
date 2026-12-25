@@ -14,6 +14,7 @@ export const CATEGORIES = [
 
 export const OSHI_POINTS = [
   { id: "voice", label: "声" },
+  { id: "singing", label: "歌い方" },
   { id: "lyrics", label: "歌詞" },
   { id: "sound", label: "音" },
   { id: "rhythm", label: "リズム" },
