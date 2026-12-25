@@ -77,14 +77,14 @@ export const UI_STYLES = {
   // 入力エラーの吹き出し（bubble と同じ形。お知らせと同じ、濃い黄色の地に黒い太字）
   bubbleError: `${BUBBLE_BASE} border-2 border-white bg-yellow-300 font-bold text-gray-900 shadow-lg after:bg-yellow-300`,
   // 見つかった動画を選ぶモーダル（地は画面と同じ薄紫。一覧が長いときは中で縦にスクロール）と、候補1件の白い枠・選んでいる候補の縁
-  candidateDialog: "max-h-[calc(100dvh-2rem)] grid-rows-[auto_minmax(0,1fr)] bg-background",
+  candidateDialog: "max-h-[calc(100dvh-2rem)] grid-rows-[auto_minmax(0,1fr)_auto] bg-background",
   candidateScroll: "min-w-0 space-y-3 overflow-y-auto p-1",
-  candidateCard: "space-y-2 rounded-lg bg-white p-3",
+  candidateCard: "block space-y-2 rounded-lg border-2 border-transparent bg-white p-3",
   // アイコンは、名前が折り返しても1行目の高さに置く
   candidateMeta: "flex min-w-0 items-start gap-1 text-xs text-foreground/75 [&>svg]:size-4 [&>svg]:shrink-0",
-  // 候補を選ぶラジオボタン（右端・太字。選ぶ前から薄い黄色の地を付けて、押せる所だと分かるようにする）
-  candidateChoice: "flex justify-end font-bold [&>label:not(:has(:checked))]:bg-yellow-200",
-  candidateCardSelected: "ring-2 ring-orange-700",
+  // 候補を選ぶ丸（カードの右上）
+  candidateRadio: "size-6 shrink-0 self-start accent-red-600",
+  candidateCardSelected: "border-red-600 bg-amber-50",
   // 未入力の必須項目のラベルのハイライト（黄色の背景）
   missing: "rounded bg-yellow-200 px-1",
   // 必須マーク（赤）

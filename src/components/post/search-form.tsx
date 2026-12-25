@@ -52,7 +52,8 @@ export function SearchForm({ keyword, remaining, notFound, searching, onKeywordC
         clearLabel={POST_FORM.searchClear}
         onClear={onClear}
       />
-      <div>
+      {/* 「探す」は枠の右端に置く */}
+      <div className="flex justify-end">
         <Button className={cn(UI_STYLES.primaryButton, UI_STYLES.searchButton, "min-h-11 px-6")} disabled={!canSearch} onClick={onSearch}>
           {searching ? POST_FORM.searching : POST_FORM.searchButton(remaining)}
         </Button>

@@ -64,6 +64,12 @@ export function SearchSection({
   const [searching, setSearching] = useState(false);
   // 見つかった動画の一覧のモーダルを開いているか（閉じても、検索し直さずに開き直せる）
   const [listOpen, setListOpen] = useState(false);
+  // モーダルの中で選んでいる動画（「決定」を押すまでは、投稿する動画にしない）
+  const [pendingId, setPendingId] = useState<string | null>(null);
+  const openList = () => {
+    setPendingId(selectedId);
+    setListOpen(true);
+  };
   // 何回目の検索か（× で消したあとに届いた、前の検索の結果を出さないため）
   const runRef = useRef(0);
   const result = shownResult(latest, searching);
@@ -82,6 +88,7 @@ export function SearchSection({
     setSearching(false);
     setLatest(next);
     // 候補が見つかったら、一覧のモーダルを開く
+    setPendingId(null);
     setListOpen(next.status === "found" && next.candidates.length > 0);
     if (next.status === "error") toast.error(next.message);
   };
@@ -116,25 +123,34 @@ export function SearchSection({
         <>
           {selected ? <VideoPreview videoId={selected.id} title={selected.title} /> : null}
           <div className="flex justify-center">
-            <Button variant="outline" className={cn(UI_STYLES.secondaryButton, "min-h-11")} onClick={() => setListOpen(true)}>
+            <Button variant="outline" className={cn(UI_STYLES.secondaryButton, "min-h-11")} onClick={openList}>
               {selected ? POST_FORM.candidateReselect : POST_FORM.candidatesOpen}
             </Button>
           </div>
           {/* 選ぶ用のモーダルなので、外側のタップでは閉じない。一覧が長いときはモーダルの中で縦にスクロールする */}
           <Dialog open={listOpen} onOpenChange={setListOpen}>
             <DialogContent className={UI_STYLES.candidateDialog}>
-              <ModalHeader title={POST_FORM.candidatesHeading(candidates.length)} />
+              <ModalHeader title={POST_FORM.candidatesHeading} />
               <div className={UI_STYLES.candidateScroll}>
                 {hiddenNote}
                 <CandidateList
                   candidates={candidates}
-                  selectedId={selectedId}
-                  onSelect={(id) => {
-                    onSelectedIdChange(id);
-                    setListOpen(false);
-                  }}
+                  selectedId={pendingId}
+                  onSelect={setPendingId}
                 />
               </div>
+              {/* 1つでも選んでいる間だけ、下に「決定」を出す。押すと、その動画に決めてモーダルを閉じる */}
+              {pendingId ? (
+                <Button
+                  className={cn(UI_STYLES.primaryButton, "min-h-11 w-full")}
+                  onClick={() => {
+                    onSelectedIdChange(pendingId);
+                    setListOpen(false);
+                  }}
+                >
+                  {POST_FORM.candidateDecide}
+                </Button>
+              ) : null}
             </DialogContent>
           </Dialog>
         </>
