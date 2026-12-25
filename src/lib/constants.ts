@@ -21,6 +21,17 @@ export const OSHI_POINTS = [
 
 export const LIMITS = {
   searchesPerUserPerDay: 5,
+  // YouTube に1回で頼む件数（再生回数の多い動画などを外す前の数）
+  searchResultCount: 20,
+  searchKeywordMaxLength: 100,
+  // 1人が1日に、YouTube へ動画の情報を聞ける回数（URL の確認と、投稿するときの確かめ直しの合計）。アプリ全体の枠は1日約1万回
+  videoLookupsPerUserPerDay: 120,
+  // 上の回数のうち、投稿のために残しておく分。URL の確認は、残りがこの数になったら断る（確認だけ通って、投稿で断られる形にしない）
+  videoLookupsKeptForPosting: 20,
+  // 同じ言葉の検索結果を使い回す時間
+  searchCacheHours: 24,
+  // 探した言葉に当てはまる投稿済みの曲を、案内に出す数
+  postedMatchCount: 5,
   maxViewCount: 3_000_000,
   oshiCommentMaxLength: 50,
   userNameMaxLength: 15, // 最初の名前は Google の登録名なので、「Taro Yamada」（11文字）などが切れない長さ
@@ -62,6 +73,23 @@ export const AUTH_ERRORS = {
   notOwner: "自分の投稿ではありません",
   songNotFound: "投稿が見つかりません",
 } as const;
+
+// 投稿・編集・削除・動画を探す処理が断るとき・失敗したときの文言
+export const POST_ERRORS = {
+  invalid: "入力した内容を確かめて、もう一度ためしてね",
+  failed: "うまくいかなかったよ〜！時間をおいて、もう一度ためしてね",
+  youtubeFailed: "YouTube に確かめられなかったよ〜！時間をおいて、もう一度ためしてね",
+  videoLookupsUsedUp: "今日確かめられる動画の数を使い切ったよ。日付が変わったら、またためしてね",
+  youtubeQuota: "今日の検索枠は終わり。URL を貼れば投稿できるで",
+} as const;
+
+// 投稿できない動画の理由
+export const VIDEO_REFUSALS = {
+  unavailable: "投稿できへん動画やわ（非公開・埋め込み不可など）",
+  over: `${LIMITS.maxViewCount / 10_000}万回より多く再生されてる有名曲やから、投稿できへんわｺﾞﾒﾝ`,
+  notMusic: "YouTube の「音楽」の動画だけ投稿できるよ",
+} as const;
+export type VideoRefusal = keyof typeof VIDEO_REFUSALS;
 
 // Google の登録名が空のときに入れる仮の名前
 export const DEFAULT_USER_NAME = "ななしさん";
@@ -189,24 +217,32 @@ export const POST_FORM = {
   searchTitleNote: "動画タイトルが投稿タイトルに反映されるよ",
   searchPlaceholder: "曲名・歌手名",
   searchButton: (remaining: number) => `探す（残り${remaining}回）`,
-  searchUsedUp: ["今日の探せる回数を使い切ったよ。", "URLを貼る方法なら投稿できるよ"],
+  searching: "探している…",
+  searchUsedUp: ["今日の探せる回数を使い切ったよ。", "URL を貼れば投稿できるで"],
   searchNotFound: ["再生回数300万回以下では見つからなかった。", "隣のURL指定する方法でも投稿できるよ"],
   candidatesLabel: "見つかった動画",
-  candidatePlayerBox: "再生の小窓",
+  searchHidden: (count: number) => `${count}件は有名曲やから表示してへんで`,
+  searchPosted: "もう投稿されてる曲があるよ！曲のページでお気に入りしてね",
+  searchPostedOther: "ほかの曲を探すなら、言葉を足すか、URL を貼ってね",
   candidateViews: (count: number) => `再生 ${count.toLocaleString("ja-JP")}回`,
   candidateSelected: "この動画を選んでいる",
   candidateSelect: "この動画を選ぶ",
+  candidatePosted: "投稿済み。曲のページを見る",
   or: "または",
   urlHeading: "YouTubeのURLで投稿するなら",
   youtubeLinkLabel: "YouTube で探す（別のタブで開く）",
   urlPasteHint: "URL をコピーして貼ってね",
   urlPlaceholder: "https://www.youtube.com/watch?v=...",
   urlInvalid: "YouTube の動画の URL を貼ってね",
-  urlOver: "300万回以上再生されてる有名曲やから、投稿できへんわｺﾞﾒﾝ",
-  urlChecking: "再生回数を確認中…",
+  urlPosted: "もう投稿されてるよ！曲のページを見る",
+  urlChecking: "動画を確認中…",
+  urlRetry: "もう一度確かめる",
   urlTitleNote: "動画タイトルが投稿タイトルに反映するよ",
   urlClear: "URLを消す",
+  urlVideoLabel: "投稿する動画",
   submit: "この曲を投稿する",
+  submitting: "投稿している…",
+  duplicate: "もう投稿されてる曲やったよ！この曲をお気に入りしてね",
 } as const;
 
 // モック用の1曲の長さ（秒）。本実装では YouTube の動画情報に差し替える
@@ -223,12 +259,25 @@ export const SONG_DETAIL = {
   reportButton: "問題を通報する",
 } as const;
 
+// 開けない URL からホームへ移したときに出すお知らせ。左は URL に載せる合言葉（/?notice=song など。src/lib/notice.ts）
+export const NOTICE_MESSAGES = {
+  // 見られない投稿。理由（消した・もともと無いなど）の違いは書かない
+  song: "この投稿は見られなくなったよ",
+  user: "このユーザーは見つからなかったよ",
+  // 無い投稿・他人の投稿の編集画面
+  edit: "この投稿は編集できないよ",
+  page: "そのページは見つからなかったよ",
+} as const;
+// お知らせを出しておく長さ（ミリ秒）。シェアのリンクから来た人が読み落とさないよう、ほかのメッセージ（4秒）より長くする
+export const NOTICE_DURATION_MS = 8000;
+
 // 投稿の削除（aruaru-game と同じ文言）
 export const DELETE_POST = {
   confirm: "えぇ〜 消しちゃうの？",
   cancel: "やめる",
   done: "消したよ〜 また投稿してね！",
   irreversible: "消したら元に戻せないよ",
+  deleting: "消している…",
 } as const;
 
 // 一覧の各行にあるボタンの読み上げ名
@@ -244,6 +293,7 @@ export const POST_EDIT = {
   title: "投稿を編集する",
   videoNote: "動画は変更できないよ",
   submit: "この内容で更新する",
+  submitting: "更新している…",
   updatedMessage: "投稿を更新したよ",
 } as const;
 

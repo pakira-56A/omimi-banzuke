@@ -8,6 +8,20 @@
       "when": 1798110444908,
       "tag": "0000_sad_puck",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1798123886121,
+      "tag": "0001_searches",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798125484732,
+      "tag": "0002_video_lookups",
+      "breakpoints": true
     }
   ]
 }

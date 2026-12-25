@@ -1,6 +1,7 @@
 import { LIMITS } from "@/lib/constants";
 
-const removeSpaces = (text: string) => text.replace(/\s+/g, "");
+// 改行と空白（全角・半角、文字の間も）を取り除く
+export const removeSpaces = (text: string) => text.replace(/\s+/g, "");
 const segmenter = new Intl.Segmenter("ja", { granularity: "grapheme" });
 
 // 上限の文字数まで残す。家族の絵文字や国旗など、いくつもの字でできた1字は途中で切らず、入りきらなければ丸ごと外す
@@ -13,7 +14,7 @@ function cut(text: string, length: number): string {
   return kept;
 }
 
-// ひとことを、改行と空白（全角・半角、文字の間も）の無い、上限の文字数までの文にそろえる。保存するときの検査にも使う
+// ひとことを、改行と空白（全角・半角、文字の間も）の無い、上限の文字数までの文にそろえる。上限を超えた分は切るので、保存するときの検査には使わない（post-input.ts が断る）
 export function cleanHitokoto(text: string): string {
   return cut(removeSpaces(text), LIMITS.oshiCommentMaxLength);
 }

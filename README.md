@@ -68,7 +68,7 @@ flowchart LR
 
 - 公開の URL: https://omimi-banzuke.vercel.app （main にマージすると自動で新しくなる）
 - 設計書: [docs/design.md](docs/design.md)
-- 今の段階: Google ログインは本物（Auth.js）。ホーム・曲のページ・お気に入り・マイページ・投稿者の投稿一覧・ヘッダーの検索は、DB の中身を出す。投稿・編集・削除・お気に入り・プロフィールの保存と、動画を探す機能・再生の小窓はまだモック（押しても保存されず、音も鳴らない）。本実装の残り（投稿・お気に入りなどの保存）はまだ
+- 今の段階: Google ログインは本物（Auth.js）。ホーム・曲のページ・お気に入り・マイページ・投稿者の投稿一覧・ヘッダーの検索は、DB の中身を出す。曲の投稿・編集・削除と、YouTube で動画を探す機能も本物。利用規約・プライバシーポリシーの画面もある。お気に入り・プロフィールの保存と再生の小窓はまだモック（押しても保存されず、音も鳴らない）。本実装の残り（お気に入り・プロフィールの保存など）はまだ
 
 ## 本実装の進め方
 
@@ -106,10 +106,15 @@ Vercel の Node は `package.json` の `engines` で決まる（22系に固定�
 | `npm run db:generate` | `src/db/schema.ts` を変えたあと、テーブルを作る・変える SQL を `drizzle/` に作る（DB にはつながない） |
 | `npm run db:migrate` | `drizzle/` の SQL を、`DATABASE_URL` の DB に流す |
 
+- **`drizzle/` に SQL を足した PR は、マージの前に本番の DB へ流す。** main にマージするとすぐ公開され、テーブルや列が無いままだとその画面が落ちる（例：`search_usages` が無いと投稿画面が開けない）。順番は次のとおり。
+  1. PR のブランチを手元に出し、`DATABASE_URL` が本番の DB を指しているのを確かめる。
+  2. `npm run db:migrate` を流し、エラーなしで終わるのを確かめる（流し済みの SQL は飛ばされる）。
+  3. PR をマージする。
 - 環境変数の名前は `.env.example` にある。手元では `.env.local` を作って値を書く（git 管理外）。公開先は Vercel の環境変数に入れる。
 - `DATABASE_URL` やログインの環境変数が無くても `npm run check` は通る（DB への接続は、使うときまで作らない）。
 - `DATABASE_URL` が無いまま `npm run dev` で開くと、一覧の代わりに「データを読み込めなかったよ〜！」が出る。
 - Google ログインを手元で試すには、`.env.local` に `DATABASE_URL`・`AUTH_SECRET`・`AUTH_GOOGLE_ID`・`AUTH_GOOGLE_SECRET` を書いて `npm run dev` で開く。Google Cloud の「承認済みのリダイレクト URI」には `http://localhost:3000/api/auth/callback/google`（手元）と `https://omimi-banzuke.vercel.app/api/auth/callback/google`（公開先）を登録する。
+- 投稿と動画を探す機能を手元で試すには、さらに `YOUTUBE_API_KEY`（YouTube Data API v3 の鍵）も書く。無いと「YouTube に確かめられなかったよ〜！」が出る。テストは偽の返事を使うので、鍵は要らない。
 - `npm run start`（本番と同じ動かし方）を手元で使うときだけ、`AUTH_TRUST_HOST=true` も要る（`npm run dev` と Vercel では要らない）。
 - Vercel の PR ごとの試し用 URL では Google ログインはできない（その URL を Google Cloud に登録していないため）。
 - push の前に `npm run check` が自動で回る。

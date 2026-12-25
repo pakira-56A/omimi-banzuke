@@ -1,12 +1,14 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useState, useTransition } from "react";
 import { toast } from "sonner";
+import { updatePostAction } from "@/app/post/actions";
 import { DeleteButton } from "@/components/song-detail/delete-button";
 import { PostFields } from "@/components/post/post-fields";
 import { SubmitButton } from "@/components/post/submit-button";
 import { POST_EDIT, type CategoryId, type OshiPointId } from "@/lib/constants";
+import { orFailure } from "@/lib/post-result";
 import type { Song } from "@/lib/songs";
 import { UI_STYLES } from "@/lib/ui-styles";
 import { thumbnailUrl } from "@/lib/youtube-url";
@@ -17,6 +19,20 @@ export function PostEditForm({ song }: { song: Song }) {
   const [category, setCategory] = useState<CategoryId | null>(song.category);
   const [oshiPoints, setOshiPoints] = useState<OshiPointId[]>(song.oshiPoints);
   const [comment, setComment] = useState(song.comment ?? "");
+  const [saving, startSaving] = useTransition();
+
+  const save = () => {
+    if (category === null) return;
+    startSaving(async () => {
+      const result = await orFailure(updatePostAction({ songId: song.id, category, oshiPoints, comment }));
+      if (result.status === "error") {
+        toast.error(result.message);
+        return;
+      }
+      toast.success(POST_EDIT.updatedMessage);
+      router.push("/mypage");
+    });
+  };
 
   return (
     <>
@@ -35,13 +51,11 @@ export function PostEditForm({ song }: { song: Song }) {
         onCommentChange={setComment}
       />
       <div className="flex items-center justify-between gap-2">
-        <DeleteButton songTitle={song.title} />
+        <DeleteButton songId={song.id} songTitle={song.title} />
         <SubmitButton
           disabled={category === null || oshiPoints.length === 0}
-          onClick={() => {
-            toast.success(POST_EDIT.updatedMessage);
-            router.push("/mypage");
-          }}
+          pendingLabel={saving ? POST_EDIT.submitting : undefined}
+          onClick={save}
         >
           {POST_EDIT.submit}
         </SubmitButton>
