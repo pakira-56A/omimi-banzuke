@@ -21,12 +21,11 @@ import {
 import { DELETE_POST, SONG_ROW_ACTIONS } from "@/lib/constants";
 import { orFailure } from "@/lib/post-result";
 import { UI_STYLES } from "@/lib/ui-styles";
-import { cn } from "@/lib/utils";
 
 // 削除ボタン。押すと確認モーダル→「削除」で投稿を消し、完了メッセージを出してマイページへ。失敗したらモーダルを開いたまま理由を出す。
 // 消している間は「やめる」を押せず、モーダルも閉じない（送った削除は取り消せないため）。消した曲は、再生の小窓からも外す。
-// 詳細画面は文字つきのボタン、マイページ一覧（iconOnly）はごみ箱のアイコンだけ。モーダルと完了メッセージは同じ
-export function DeleteButton({ songId, songTitle, iconOnly = false }: { songId: string; songTitle: string; iconOnly?: boolean }) {
+// どの画面でも、ごみ箱のアイコンだけのボタン。編集画面（danger）だけ赤にする
+export function DeleteButton({ songId, songTitle, danger = false }: { songId: string; songTitle: string; danger?: boolean }) {
   const router = useRouter();
   const player = usePlayer();
   const [open, setOpen] = useState(false);
@@ -59,19 +58,9 @@ export function DeleteButton({ songId, songTitle, iconOnly = false }: { songId: 
   return (
     <Dialog open={open} onOpenChange={(requested) => setOpen(dialogOpenWhile(deleting, requested))} closeOnOutsideTap>
       <DialogTrigger
-        render={
-          iconOnly ? (
-            <button type="button" aria-label={SONG_ROW_ACTIONS.remove} className={UI_STYLES.songDeleteButton} />
-          ) : (
-            <button
-              type="button"
-              className={cn(UI_STYLES.detailActionBase, UI_STYLES.detailActionOwner, "px-4")}
-            />
-          )
-        }
+        render={<button type="button" aria-label={SONG_ROW_ACTIONS.remove} className={danger ? UI_STYLES.songDeleteButtonDanger : UI_STYLES.songDeleteButton} />}
       >
-        <HoverIconSwap before={TrashSimpleIcon} after={TrashIcon} detail={!iconOnly} />
-        {!iconOnly && SONG_ROW_ACTIONS.remove}
+        <HoverIconSwap before={TrashSimpleIcon} after={TrashIcon} />
       </DialogTrigger>
       <DialogContent>
         <DialogHeader className={UI_STYLES.listenHeader}>

@@ -11,6 +11,7 @@ const BUBBLE_BASE =
 const SONG_ICON_BUTTON =
   "group inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-lg";
 const SONG_ICON_GREEN = `${SONG_ICON_BUTTON} text-green-900 hover:bg-green-900 hover:text-white`;
+const SONG_ICON_RED = `${SONG_ICON_BUTTON} text-red-700 hover:bg-red-700 hover:text-white`;
 const SONG_ICON_PINK = `${SONG_ICON_BUTTON} text-fuchsia-500 hover:bg-fuchsia-500 hover:text-white`;
 const PAGE_TITLE = "font-display text-xl text-green-900";
 const SELECT_BASE =
@@ -193,21 +194,23 @@ export const UI_STYLES = {
   songActionButton: SONG_ICON_GREEN,
   // 他の人の投稿一覧の右端（お気に入り登録/解除。紫）
   songFavoriteButton: SONG_ICON_PINK,
-  // 編集ボタン（削除の左隣）
+  // 編集ボタン（削除の右隣）
   songEditButton: SONG_ICON_GREEN,
-  // 削除ボタン（右端。左へ 編集・Xシェア の順。ボタン同士は 0.5rem あける）
+  // 削除ボタン（編集の左隣。ボタン同士は 0.5rem あける）
   songDeleteButton: SONG_ICON_GREEN,
+  // 編集画面の削除ボタン（赤。「動画は変更できないよ」の右下）
+  songDeleteButtonDanger: SONG_ICON_RED,
   // ホバー前後でアイコンを切り替える（片方を隠す）
   iconBeforeHover: "size-5 group-hover:hidden",
   iconAfterHover: "hidden size-5 group-hover:block",
-  // 詳細画面の操作ボタン用（アイコンが小さい）
-  detailIconBeforeHover: "size-4 group-hover:hidden",
-  detailIconAfterHover: "size-4 hidden group-hover:block",
   // お気に入り登録ボタン（ランキング一覧用。Xシェアの左隣。スマホでは件数の右・Xシェアの左に並べる）
   favoriteButton: SONG_ICON_PINK,
   // お気に入り数（紫。スマホでは順位の右隣に横並び）
   favoriteCount:
     "inline-flex items-center gap-1 whitespace-nowrap max-sm:flex-row sm:flex-col sm:gap-0 shrink-0 text-sm font-bold tabular-nums text-fuchsia-700",
+  // 曲のページのお気に入り数（部門・中毒ポイントの行の右端。どの幅でもハートと数字を横並び）
+  favoriteCountInline:
+    "ml-auto inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-sm font-bold tabular-nums text-fuchsia-700",
   // アイコンだけのボタンにホバーしたとき出る機能名の吹き出し（対象ボタンの真上に固定表示）
   iconTooltip:
     "pointer-events-none fixed z-[9999] -translate-x-1/2 -translate-y-full -mt-2.5 whitespace-nowrap rounded-md bg-gray-600 px-2 py-1 text-xs font-bold text-white after:-bottom-1 after:absolute after:left-1/2 after:size-2 after:-translate-x-1/2 after:rotate-45 after:bg-gray-600 after:content-['']",
@@ -282,6 +285,13 @@ export const UI_STYLES = {
   detailPage: "w-full flex-1",
   // 投稿の編集画面も、背景は付けず薄紫の地のまま
   editPage: "w-full flex-1",
+  // 編集画面の動画タイトル（PC は少し小さく）
+  editTitle: "font-display text-xl text-green-900 sm:text-lg",
+  // 編集画面のサムネイル（左）と、その右の注意書き・削除ボタン
+  editVideoRow: "flex items-stretch gap-3",
+  editVideoSide: "flex min-w-0 flex-1 flex-col items-end justify-between gap-2 [&>p]:self-start",
+  // 編集画面の「更新」ボタンの行（右端）
+  editSubmitRow: "flex justify-end",
   // 編集画面の小さいサムネイル（見た目だけ。再生しない）
   thumbSmall: "aspect-video w-40 shrink-0 overflow-hidden rounded-lg bg-black/10",
   detailInner: "mx-auto flex w-full max-w-3xl flex-col gap-4 px-4 py-6",
@@ -297,19 +307,9 @@ export const UI_STYLES = {
   detailTitle: "font-display text-xl text-green-900",
   // サムネイルを横いっぱい・16:9にする（thumbButton の上書き）
   thumbDetail: "order-none sm:w-full",
-  detailByRow: "flex items-center justify-between",
-  // お気に入りの数と、その右隣の X シェア（一覧のカードと同じ枠なしのアイコン）
-  detailCountRow: "flex shrink-0 items-center gap-1",
-  // お気に入りのボタンの行（横幅いっぱい。ボタンを出さないときは行ごと消す）
-  detailFavoriteRow: "grid empty:hidden",
+  // 投稿者（左）と、一覧のカードと同じアイコンのボタン群（右）
+  detailByRow: "flex items-center justify-between gap-2",
   detailComment: "text-sm text-green-900",
-  detailActions: "grid grid-cols-2 gap-2",
-  // 詳細画面の操作ボタン共通（白地・色枠・ホバーで背景色・文字白に反転。アイコンは文字色に追従）
-  detailActionBase:
-    "group inline-flex cursor-pointer items-center justify-center gap-1 rounded-lg border bg-white px-1 py-2 text-sm font-bold hover:text-white",
-  detailActionFavorite: "border-fuchsia-700 text-fuchsia-700 hover:bg-fuchsia-700",
-  // 自分の投稿の編集・削除（一覧の mine と同じ深緑）
-  detailActionOwner: "border-green-900 text-green-900 hover:bg-green-900",
   // 自分の投稿一覧から、マイページへ戻るリンク
   ownPageLink: "text-sm text-green-900 underline hover:no-underline",
   detailActionIcon: "size-4",

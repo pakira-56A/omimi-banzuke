@@ -32,6 +32,12 @@ export const LIMITS = {
   searchCacheHours: 24,
   // 探した言葉に当てはまる投稿済みの曲を、案内に出す数
   postedMatchCount: 5,
+  // 1人が1分にお気に入りを付ける・外す回数（両方の合計）。仮の値
+  favoriteChangesPerUserPerMinute: 30,
+  // ハートを連打したとき、次を送るまでに待つ時間（ミリ秒）。待つ間に押された分は、最後の状態だけを送る
+  favoriteResendMs: 500,
+  // お気に入りを保存したあと、押した状態を見せておく時間（ミリ秒）。取り直した一覧が届くまでに、元の表示へ戻らないようにする
+  favoriteKeepMs: 10_000,
   maxViewCount: 3_000_000,
   oshiCommentMaxLength: 50,
   userNameMaxLength: 15, // 最初の名前は Google の登録名なので、「Taro Yamada」（11文字）などが切れない長さ
@@ -101,6 +107,12 @@ export const INITIAL_USER_NAME_MAX_LENGTH = LIMITS.userNameMaxLength;
 
 // お気に入り一覧の画面の見出し
 export const FAVORITES_TITLE = "お気に入り";
+
+// お気に入りの保存を断るときの文言
+export const FAVORITE_ERRORS = {
+  ownSong: "自分の投稿はお気に入りにできないよ",
+  tooMany: "ちょっと押しすぎかも！1分くらい待ってから、もう一度ためしてね",
+} as const;
 
 // マイページのプロフィール編集モーダルの文言
 export const PROFILE_EDIT = {
@@ -270,8 +282,6 @@ export const MOCK_SONG_SECONDS = 200;
 export const SONG_DETAIL = {
   oshiPointsLabel: "中毒ポイント",
   by: "by",
-  favorite: "お気に入り",
-  favoriteLabel: "お気に入りに追加",
   reportLead:
     "動画が削除・非公開になっている場合や、曲と無関係な投稿・不適切な内容を見つけた場合は、下のボタンから運営へお知らせください。",
   reportButton: "問題を通報する",
@@ -310,7 +320,7 @@ export const SONG_ROW_ACTIONS = {
 export const POST_EDIT = {
   title: "投稿を編集する",
   videoNote: "動画は変更できないよ",
-  submit: "この内容で更新する",
+  submit: "更新",
   submitting: "更新している…",
   updatedMessage: "投稿を更新したよ",
 } as const;
