@@ -1,0 +1,1 @@
+ALTER TYPE "public"."oshi_point" ADD VALUE 'singing' BEFORE 'lyrics';
