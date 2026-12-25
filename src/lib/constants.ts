@@ -218,7 +218,6 @@ export type ListenTargetId = (typeof LISTEN.targets)[number]["id"] | typeof LIST
 export const USER_PAGE = {
   shareLabel: "投稿一覧をシェア",
   shareText: "の投稿一覧",
-  mypageLink: "マイページで編集する",
 } as const;
 
 // 曲カードのサムネイルボタンの文言
