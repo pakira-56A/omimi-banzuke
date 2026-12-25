@@ -138,9 +138,9 @@
     scroll-padding-top: 4rem;
     scroll-padding-bottom: calc(5rem + env(safe-area-inset-bottom));
   }
-  /* 再生の小窓が出ている間は、小窓の高さぶん（スマホの展開時で最大 15rem）も足す */
+  /* 再生の小窓が出ている間は、小窓の高さぶん（スマホの展開時で最大 17.5rem）も足す */
   html:has([data-mini-player]) {
-    scroll-padding-bottom: calc(20rem + env(safe-area-inset-bottom));
+    scroll-padding-bottom: calc(22.5rem + env(safe-area-inset-bottom));
   }
   button:not(:disabled),
   [role="button"]:not([aria-disabled="true"]),

@@ -1,82 +1,65 @@
-import { Pause, Play, SkipBack, SkipForward, type LucideIcon } from "lucide-react";
+import { SkipBack, SkipForward } from "lucide-react";
 import { ChatCenteredIcon } from "@phosphor-icons/react/ssr";
 import Image from "next/image";
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { PLAYER, X_SHARE_LABEL } from "@/lib/constants";
 import type { Song } from "@/lib/songs";
 import { UI_STYLES } from "@/lib/ui-styles";
 import { buildXShareUrl } from "@/lib/x-share";
 
-// 前へ・再生/停止・次へ の1つ（白い塗りつぶしアイコン）
-function ControlButton({
-  label,
-  icon: Icon,
-  onClick,
-  collapsed,
+// 再生位置の行。ゲージ（children）の左に「前へ」、右に「次へ」を置く。
+// 再生／停止のボタンは置かない（YouTube のプレーヤーの中のボタンを使う）。
+// 前（次）の曲が無いときは、そのボタンをグレーアウトして押せなくする
+export function SeekRow({
+  canPrev,
+  canNext,
+  onPrev,
+  onNext,
+  children,
 }: {
-  label: string;
-  icon: LucideIcon;
-  onClick: () => void;
-  collapsed: boolean;
+  canPrev: boolean;
+  canNext: boolean;
+  onPrev: () => void;
+  onNext: () => void;
+  children: ReactNode;
 }) {
-  // 縮小表示のときだけ、ボタンとアイコンを少し小さくする
-  const iconSize = collapsed ? "size-5" : "size-6";
+  const button = `${UI_STYLES.miniPlayerButton} ${UI_STYLES.miniPlayerButtonCompact} shrink-0`;
   return (
-    <button
-      type="button"
-      aria-label={label}
-      onClick={onClick}
-      className={`${UI_STYLES.miniPlayerButton} ${collapsed ? UI_STYLES.miniPlayerButtonCompact : ""}`}
-    >
-      <Icon className={iconSize} fill="currentColor" aria-hidden />
-    </button>
+    <div className="flex items-center gap-1">
+      <button type="button" aria-label={PLAYER.prev} data-tip-below="mobile" disabled={!canPrev} onClick={onPrev} className={button}>
+        <SkipBack className="size-5" fill="currentColor" aria-hidden />
+      </button>
+      <div className="min-w-0 flex-1">{children}</div>
+      <button type="button" aria-label={PLAYER.next} data-tip-below="mobile" disabled={!canNext} onClick={onNext} className={button}>
+        <SkipForward className="size-5" fill="currentColor" aria-hidden />
+      </button>
+    </div>
   );
 }
 
-type Props = {
-  current: Song;
-  playing: boolean;
-  collapsed: boolean;
-  onPrev: () => void;
-  onToggle: () => void;
-  onNext: () => void;
-};
-
-// 小窓の操作ボタンの行。拡大表示のときだけ、今再生中の投稿を X でシェアするボタンも出す
-export function PlayerControls({ current, playing, collapsed, onPrev, onToggle, onNext }: Props) {
+// 拡大表示だけに出す行。左に children（音量）、その右に X シェアと「投稿を見る」を置く
+// （スマホは X シェア→投稿を見る、PC は投稿を見る→X シェアの順）
+export function PlayerLinks({ current, children }: { current: Song; children: ReactNode }) {
   return (
-    <div className={`relative flex items-center justify-center ${collapsed ? "gap-1" : "gap-6"}`}>
-      <ControlButton label={PLAYER.prev} icon={SkipBack} onClick={onPrev} collapsed={collapsed} />
-      <ControlButton
-        label={playing ? PLAYER.pause : PLAYER.play}
-        icon={playing ? Pause : Play}
-        onClick={onToggle}
-        collapsed={collapsed}
-      />
-      <ControlButton label={PLAYER.next} icon={SkipForward} onClick={onNext} collapsed={collapsed} />
-      {/* 拡大表示の左端：再生中の投稿（曲のページ）へ移る。アイコンはフッターの「投稿」と同じ */}
-      {!collapsed && (
-        <Link
-          href={`/songs/${current.id}`}
-          aria-label={PLAYER.openPost}
-          className={UI_STYLES.miniPlayerOpenPost}
-        >
-          {/* ふだんは線だけ、ホバー・フォーカスで塗りつぶし */}
-          <ChatCenteredIcon weight="regular" className="size-5 group-hover:hidden group-focus-visible:hidden" aria-hidden />
-          <ChatCenteredIcon weight="fill" className="hidden size-5 group-hover:block group-focus-visible:block" aria-hidden />
-        </Link>
-      )}
-      {!collapsed && (
-        <a
-          href={buildXShareUrl(current.title, current.id)}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={X_SHARE_LABEL}
-          className={UI_STYLES.miniPlayerShare}
-        >
-          <Image src="/x-logo-black.png" alt="" width={14} height={14} />
-        </a>
-      )}
+    <div className="flex min-h-10 items-center gap-2">
+      {children}
+      <a
+        href={buildXShareUrl(current.title, current.id)}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={X_SHARE_LABEL}
+        className={UI_STYLES.miniPlayerShare}
+      >
+        <Image src="/x-logo-black.png" alt="" width={14} height={14} className="group-hover:hidden" />
+        <Image src="/x-logo-white.png" alt="" width={14} height={14} className="hidden group-hover:block" />
+      </a>
+      {/* 再生中の投稿（曲のページ）へ移る。アイコンはフッターの「投稿」と同じ */}
+      <Link href={`/songs/${current.id}`} aria-label={PLAYER.openPost} className={UI_STYLES.miniPlayerOpenPost}>
+        {/* ふだんは線だけ、ホバー・フォーカスで塗りつぶし */}
+        <ChatCenteredIcon weight="regular" className="size-5 group-hover:hidden group-focus-visible:hidden" aria-hidden />
+        <ChatCenteredIcon weight="fill" className="hidden size-5 group-hover:block group-focus-visible:block" aria-hidden />
+      </Link>
     </div>
   );
 }
