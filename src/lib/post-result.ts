@@ -5,8 +5,8 @@ import type { Video } from "@/lib/youtube-api";
 
 type Failure = { status: "error"; message: string };
 
-// postedSongId は、投稿済みの動画のときだけ入る（選べない）
-export type Candidate = Video & { postedSongId?: string };
+// 探して見つかった動画（投稿済みの動画は入らない）
+export type Candidate = Video;
 export type PostedSong = { id: string; title: string };
 
 // 今日の残りの検索回数と、それがいつの分か（日本時間の日付）

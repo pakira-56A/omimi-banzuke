@@ -354,13 +354,14 @@ describe("YouTube を探す", () => {
     expect(await selectSearchesLeft(db, me, new Date())).toBe(LIMITS.searchesPerUserPerDay);
   });
 
-  it("有名曲は外して件数だけ返し、投稿済みの動画には曲の ID を付ける", async () => {
-    youtube = { [VIDEO_ID]: {}, [OTHER_VIDEO_ID]: { viewCount: "99999999" }, abcdefghi03: { embeddable: false } };
-    const songId = await addSong(other, VIDEO_ID);
+  it("有名曲と投稿済みの動画は候補から外して、外した数だけ返す", async () => {
+    const free = "abcdefghi04";
+    youtube = { [VIDEO_ID]: {}, [OTHER_VIDEO_ID]: { viewCount: "99999999" }, abcdefghi03: { embeddable: false }, [free]: {} };
+    await addSong(other, VIDEO_ID);
 
     const result = await searchVideosAction("言葉");
 
-    expect(result).toMatchObject({ status: "found", hiddenCount: 1, candidates: [{ id: VIDEO_ID, postedSongId: songId }] });
+    expect(result).toMatchObject({ status: "found", hiddenCount: 2, candidates: [{ id: free }] });
     expect(result).toHaveProperty("candidates.length", 1);
   });
 

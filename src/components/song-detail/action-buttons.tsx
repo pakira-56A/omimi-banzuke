@@ -1,36 +1,24 @@
-import { HeartIcon, HeartbeatIcon } from "@phosphor-icons/react/ssr";
-import { HoverIconSwap } from "@/components/common/hover-icon-swap";
 import { OwnerGate } from "@/components/layout/login-state";
+import { FavoriteButton } from "@/components/ranking/favorite-button";
 import { FavoriteGate } from "@/components/ranking/favorite-gate";
+import { XShareButton } from "@/components/ranking/x-share-button";
 import { OwnerButtons } from "@/components/song-detail/owner-buttons";
-import { SONG_DETAIL } from "@/lib/constants";
 import type { Song } from "@/lib/songs";
 import { UI_STYLES } from "@/lib/ui-styles";
-import { cn } from "@/lib/utils";
+import { buildXShareUrl } from "@/lib/x-share";
 
-// お気に入りのボタン（横幅いっぱい）。一覧と同じく「ログイン中かつ自分の投稿ではない」ときだけ出す（モックなので押しても何も起きない）。
-// 編集・削除は「ログイン中かつ自分の投稿」のときだけ出す
+// 曲のページの右下のボタン群（一覧のカードと同じアイコンだけのボタン）。X シェアはいつも右端に出す。
+// お気に入りは「ログイン中かつ自分の投稿ではない」とき、編集・削除は「ログイン中かつ自分の投稿」のときだけ出す
 export function ActionButtons({ song }: { song: Song }) {
   return (
-    <>
-      <div className={UI_STYLES.detailFavoriteRow}>
-        <FavoriteGate postedById={song.postedById}>
-          <button
-            type="button"
-            aria-label={SONG_DETAIL.favoriteLabel}
-            className={cn(
-              UI_STYLES.detailActionBase,
-              UI_STYLES.detailActionFavorite,
-            )}
-          >
-            <HoverIconSwap before={HeartIcon} after={HeartbeatIcon} detail />
-            {SONG_DETAIL.favorite}
-          </button>
-        </FavoriteGate>
-      </div>
+    <div className={UI_STYLES.songActions}>
+      <FavoriteGate postedById={song.postedById}>
+        <FavoriteButton className={UI_STYLES.songFavoriteButton} />
+      </FavoriteGate>
       <OwnerGate postedById={song.postedById}>
         <OwnerButtons songId={song.id} songTitle={song.title} />
       </OwnerGate>
-    </>
+      <XShareButton href={buildXShareUrl(song.title, song.id)} />
+    </div>
   );
 }
