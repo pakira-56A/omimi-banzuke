@@ -118,7 +118,7 @@ export const UI_STYLES = {
   // 削除確認モーダルの「元に戻せないよ」（赤・白地で 4.5:1 以上）と、削除ボタン（赤地に白文字。red-600 で 4.76、ホバーの red-700 で 6.42）
   deleteWarning: "text-sm font-normal text-red-700",
   // 赤いボタン（ホバー中は地を薄い赤にして、文字と細い枠を赤に反転する）
-  dangerButton: `${BUTTON_BASE} border border-red-600 bg-red-600 hover:bg-red-50 hover:text-red-600`,
+  dangerButton: `${BUTTON_BASE} border border-red-600 bg-red-600 hover:border-red-700 hover:bg-red-50 hover:text-red-700`,
   // 確認モーダルの「やめる」（ホバー中は地を薄い緑、細い枠を緑にする）
   cancelButton: "cursor-pointer hover:border-green-900 hover:bg-green-100 hover:text-green-900",
   // 中毒ポイントのチェックボックス（選択済みは部門ボタンと同じ見た目）
