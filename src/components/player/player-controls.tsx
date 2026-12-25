@@ -27,11 +27,11 @@ export function SeekRow({
   const button = `${UI_STYLES.miniPlayerButton} ${UI_STYLES.miniPlayerButtonCompact} shrink-0`;
   return (
     <div className="flex items-center gap-1">
-      <button type="button" aria-label={PLAYER.prev} disabled={!canPrev} onClick={onPrev} className={button}>
+      <button type="button" aria-label={PLAYER.prev} data-tip-below disabled={!canPrev} onClick={onPrev} className={button}>
         <SkipBack className="size-5" fill="currentColor" aria-hidden />
       </button>
       <div className="min-w-0 flex-1">{children}</div>
-      <button type="button" aria-label={PLAYER.next} disabled={!canNext} onClick={onNext} className={button}>
+      <button type="button" aria-label={PLAYER.next} data-tip-below disabled={!canNext} onClick={onNext} className={button}>
         <SkipForward className="size-5" fill="currentColor" aria-hidden />
       </button>
     </div>

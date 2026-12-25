@@ -21,7 +21,7 @@ export function IconTooltip() {
   useEffect(() => {
     const showFor = (el: HTMLElement) => {
       const rect = el.getBoundingClientRect();
-      // data-tip-below が付いたボタン（虫眼鏡）だけ、吹き出しを下に出す
+      // data-tip-below が付いたボタン（虫眼鏡・小窓の「前へ」「次へ」）だけ、吹き出しを下に出す
       const below = el.hasAttribute("data-tip-below");
       const next = { text: el.getAttribute("aria-label") ?? "", x: rect.left + rect.width / 2, y: below ? rect.bottom : rect.top, below };
       // 変わっていなければ描き直さない（吹き出し自身が画面に増えたことにも、下の見張りが反応するため）
