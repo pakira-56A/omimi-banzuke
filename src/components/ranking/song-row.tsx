@@ -44,6 +44,12 @@ export function SongRow({
             <div className={UI_STYLES.songMainRow}>
               <Link href={`/songs/${song.id}`} data-song-link data-tip={RANKING_TEXT.detailTip} className={UI_STYLES.songMainLink}>
                 <h2 className={cn(UI_STYLES.songTitle, CATEGORY_FONTS[song.category].className, UI_STYLES.songTitleBold)}>{song.title}</h2>
+                {song.comment && <p className={UI_STYLES.cardComment}>{headOfComment(song.comment)}</p>}
+              </Link>
+            </div>
+            {/* 下の段。左端に #中毒ポイント、右にボタン群。投稿者ページとマイページでは投稿者名を出さない */}
+            <div className={UI_STYLES.songFooter}>
+              <Link href={`/songs/${song.id}`} data-song-link data-tip={RANKING_TEXT.detailTip} className={cn(UI_STYLES.songFooterOshi, !hideByline && UI_STYLES.songFooterOshiWithByline)}>
                 <ul className={UI_STYLES.oshiList} aria-label={RANKING_TEXT.oshiListLabel}>
                   {OSHI_POINTS.filter((point) =>
                     song.oshiPoints.includes(point.id),
@@ -53,14 +59,9 @@ export function SongRow({
                     </li>
                   ))}
                 </ul>
-                {song.comment && <p className={UI_STYLES.cardComment}>{headOfComment(song.comment)}</p>}
               </Link>
-            </div>
-            {/* 下の段。投稿者ページとマイページでは投稿者名を出さず、ボタン群だけを右に置く */}
-            <div className={UI_STYLES.songFooter}>
               {!hideByline && (
                 <p className={cn(UI_STYLES.byline, UI_STYLES.cardBylineWide)}>
-                  by{" "}
                   <PosterLink userId={song.postedById} tip={RANKING_TEXT.posterTip}>
                     <UserAvatar
                       name={song.postedBy}

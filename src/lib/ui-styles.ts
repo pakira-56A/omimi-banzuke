@@ -194,7 +194,11 @@ export const UI_STYLES = {
   // カードの文字側（曲名・中毒ポイント・投稿者・ボタン群を縦に並べる。スマホはサムネイルの下に折り返す。PC はカードの高さいっぱいに伸ばし、ボタン群をカードの右下に置く）
   songBody: "order-4 flex min-w-0 basis-full flex-col gap-1.5 sm:order-none sm:basis-0 sm:flex-1 sm:self-stretch",
   // カード最下段（左に投稿者、右にボタン群。全画面共通・重ならない。曲名が1行でも下端に寄せる）
-  songFooter: "mt-auto flex items-center justify-between gap-2",
+  songFooter: "mt-auto flex flex-wrap items-center justify-between gap-x-2 gap-y-1",
+  // 下の段の左端に置く #中毒ポイント（押すと曲のページへ）
+  songFooterOshi: "min-w-0",
+  // 投稿者名を出すカード用。スマホでは #中毒ポイントだけで1行を使い、次の行に投稿者名（左）とボタン群（右）を置く。PC では1行で、投稿者名がボタン群のすぐ左に来る
+  songFooterOshiWithByline: "basis-full sm:flex-1",
   songActions: "ml-auto flex shrink-0 items-center gap-2",
   // 曲名・中毒ポイント・ひとことをまとめた、曲のページへのリンク（ここに乗っている間、カードの地が少し透けて、深緑の縁が出る）
   songMainLink: "flex min-w-0 flex-1 flex-col gap-1.5",

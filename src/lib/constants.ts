@@ -253,7 +253,7 @@ export const PLAYER = {
 } as const;
 
 // Xシェアボタンの名前（吹き出しと読み上げ）
-export const X_SHARE_LABEL = "Xでシェア";
+export const X_SHARE_LABEL = "投稿をシェア";
 
 // 投稿できたときのフラッシュメッセージ
 export const POSTED_MESSAGE = "投稿できたよ！";
