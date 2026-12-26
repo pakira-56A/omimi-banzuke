@@ -122,7 +122,7 @@ export const UI_STYLES = {
   // 確認モーダルの「やめる」（ホバー中は地を薄い緑、細い枠を緑にする）
   cancelButton: "cursor-pointer hover:border-green-900 hover:bg-green-100 hover:text-green-900",
   // 中毒ポイントのチェックボックス（選択済みは部門ボタンと同じ見た目）
-  selectCheckbox: `flex cursor-pointer items-center gap-1 rounded-lg border px-2 py-1 sm:gap-2 sm:px-3 ${SELECT_BASE} has-[:not(:checked)]:hover:border-green-900 has-[:not(:checked)]:hover:bg-green-100 has-[:checked]:bg-green-900 has-[:checked]:hover:bg-green-700 has-[:checked]:font-bold has-[:checked]:text-white`,
+  selectCheckbox: `flex cursor-pointer items-center gap-1 rounded-lg border px-2 py-1 sm:gap-2 sm:px-3 ${SELECT_BASE} has-[:not(:checked)]:hover:border-green-900 has-[:not(:checked)]:hover:bg-green-100 has-[:checked]:bg-green-900 has-[:checked]:hover:bg-green-700 has-[:checked]:font-bold has-[:checked]:text-white has-[:disabled]:pointer-events-none has-[:disabled]:opacity-40`,
   // チェックボックス本体
   checkbox: "size-4 accent-green-900",
   // 入力欄の横の補足文（オレンジの小さい文字）
@@ -345,8 +345,9 @@ export const UI_STYLES = {
   detailComment: "text-sm text-green-900",
   // 自分の投稿一覧から、マイページへ戻るリンク
   ownPageLink: "text-sm text-green-900 underline hover:no-underline",
-  // 曲のページの通報ボタン（ひとことの左下の、赤い旗のアイコンだけ）
-  reportButton: `${SONG_ICON_RED} self-start opacity-70 hover:opacity-100`,
+  // 曲のページの通報ボタン（ひとことの左下の、赤い旗のアイコンと「曲じゃないかも？」の文字）
+  reportButton:
+    "inline-flex cursor-pointer items-center gap-1 self-start rounded-lg px-2 py-1 text-xs text-red-700 opacity-70 hover:bg-red-700 hover:text-white hover:opacity-100",
   // 通報したあと、通報ボタンの代わりに同じ位置へ出す小さい文字
   reportedNote: "self-start text-xs text-gray-500",
   // 送信ボタン

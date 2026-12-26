@@ -13,16 +13,18 @@ export function ListenGroup({ title, children }: { title: string; children: Reac
 }
 
 // 1つだけ選ぶ選択肢の並び（対象・再生順）
-export function RadioGroup<T extends string>({ name, options, value, onChange }: {
+export function RadioGroup<T extends string>({ name, options, value, onChange, disabledIds = [] }: {
   name: string;
   options: readonly { id: T; label: string }[];
   value: T;
   onChange: (value: T) => void;
+  // 押せない選択肢の id（灰色で出す）
+  disabledIds?: readonly T[];
 }) {
   return (
     <div className="flex flex-wrap gap-2">
       {options.map((option) => (
-        <ChoiceOption key={option.id} type="radio" name={name} checked={value === option.id} onChange={() => onChange(option.id)}>
+        <ChoiceOption key={option.id} type="radio" name={name} checked={value === option.id} disabled={disabledIds.includes(option.id)} onChange={() => onChange(option.id)}>
           {option.label}
         </ChoiceOption>
       ))}
