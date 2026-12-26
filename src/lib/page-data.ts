@@ -41,10 +41,17 @@ export const getSong = cache(async (id: string) => {
   return selectSongById(getDb(), id, viewerId);
 });
 
-// ログイン中の本人が、その投稿をもう通報しているか（未ログインなら false）
+// ログイン中の本人が、その投稿をもう通報しているか（未ログインなら false）。
+// 調べるのに失敗しても曲のページは出す（false にしてログに残す）。getViewerId は Next.js の合図（throw）を出すので try に入れない
 export const getHasReported = cache(async (songId: string) => {
   const viewerId = await getViewerId();
-  return viewerId ? hasReported(getDb(), songId, reportKey(viewerId, songId)) : false;
+  if (!viewerId) return false;
+  try {
+    return await hasReported(getDb(), songId, reportKey(viewerId, songId));
+  } catch (error) {
+    console.error(error);
+    return false;
+  }
 });
 
 // 今日、YouTube をあと何回探せるか（投稿画面のボタンに出す）

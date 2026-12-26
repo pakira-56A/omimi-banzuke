@@ -28,7 +28,9 @@ export default function SongDetailPage({ params }: Props) {
 
 async function SongDetail({ params }: Pick<Props, "params">) {
   const { id } = await params;
-  const [song, reported] = await Promise.all([getSong(id), getHasReported(id)]);
+  const song = await getSong(id);
   if (!song) redirect(noticePath("song"));
+  // 通報済みかは、曲があったときだけ調べる
+  const reported = await getHasReported(id);
   return <SongDetailCard song={song} reported={reported} />;
 }

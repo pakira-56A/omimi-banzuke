@@ -36,39 +36,52 @@ export async function hasReported(db: AppDb, songId: string, key: string): Promi
   return report !== undefined;
 }
 
-// 通報を1件入れ、たまっていたら隠す。同じ人・同じ投稿の2回目からは増えない。自分の投稿は入れずに "ownSong" を返す。
-// 入れる・隠すを batch で1つにまとめないこと。まとめると、同時に来た通報がお互いの1件を見られず、3件あるのに隠れない。
-// 別々なら、最後に入った通報の「隠す」が必ず全部の件数を見る
-export async function addReport(
-  db: AppDb,
-  songId: string,
-  reporterId: string,
-  lineKey: string,
-): Promise<"reported" | "hidden" | "songNotFound" | "ownSong"> {
+// 通報できる投稿かを確かめる。無い・隠れている投稿は "songNotFound"、自分の投稿は "ownSong"。
+// 通報の枠（takeReport）を使う前に呼ぶので、断る通報では枠が減らない
+export async function checkReportTarget(db: AppDb, songId: string, reporterId: string): Promise<"ok" | "songNotFound" | "ownSong"> {
   const [song] = await db.select({ userId: songs.userId }).from(songs).where(and(eq(songs.id, songId), isNull(songs.hiddenAt)));
   if (!song) return "songNotFound";
-  if (song.userId === reporterId) return "ownSong";
-  await db.insert(songReports).values({ songId, lineKey }).onConflictDoNothing();
+  return song.userId === reporterId ? "ownSong" : "ok";
+}
+
+// 通報を1件入れ、たまっていたら隠す。同じ人・同じ投稿の2回目からは増えない。
+// 入れるのは、その投稿がまだ隠れていないときだけ（オーナーの「戻す」と重なっても、通報の行だけ残らない）。
+// 入れる・隠すを batch で1つにまとめないこと。まとめると、同時に来た通報がお互いの1件を見られず、3件あるのに隠れない。
+// 別々なら、最後に入った通報の「隠す」が必ず全部の件数を見る
+export async function addReport(db: AppDb, songId: string, lineKey: string): Promise<void> {
+  const visibleSong = db
+    .select({ songId: songs.id, lineKey: sql<string>`${lineKey}::text`.as("line_key") })
+    .from(songs)
+    .where(and(eq(songs.id, songId), isNull(songs.hiddenAt)));
+  await db.insert(songReports).select(visibleSong).onConflictDoNothing();
 
   const reportCount = db.select({ count: count() }).from(songReports).where(eq(songReports.songId, songId));
-  const hidden = await db
+  await db
     .update(songs)
     .set({ hiddenAt: new Date() })
-    .where(and(eq(songs.id, songId), isNull(songs.hiddenAt), gte(sql`(${reportCount})`, LIMITS.reportsToHide)))
-    .returning({ id: songs.id });
-  return hidden.length > 0 ? "hidden" : "reported";
+    .where(and(eq(songs.id, songId), isNull(songs.hiddenAt), gte(sql`(${reportCount})`, LIMITS.reportsToHide)));
 }
 
-// 隠した投稿を元に戻す。通報の記録も消すので、古い通報ですぐ隠れ直さない（次に隠れるのは、また3件たまったとき）
-export async function restoreSong(db: BatchDb, songId: string) {
+// 隠した投稿を元に戻す。通報の記録も消すので、古い通報ですぐ隠れ直さない（次に隠れるのは、また3件たまったとき）。
+// 隠れた投稿が無ければ（見えている・無い）何もせず false
+export async function restoreSong(db: BatchDb, songId: string): Promise<boolean> {
   const hiddenSong = db.select({ id: songs.id }).from(songs).where(and(eq(songs.id, songId), isNotNull(songs.hiddenAt)));
-  await db.batch([
+  const [, restored] = await db.batch([
     db.delete(songReports).where(sql`${songReports.songId} in (${hiddenSong})`),
-    db.update(songs).set({ hiddenAt: null }).where(eq(songs.id, songId)),
+    db
+      .update(songs)
+      .set({ hiddenAt: null })
+      .where(and(eq(songs.id, songId), isNotNull(songs.hiddenAt)))
+      .returning({ id: songs.id }),
   ]);
+  return restored.length > 0;
 }
 
-// 隠した投稿を完全に消す。見えている投稿は消さない。通報の記録・お気に入り・中毒ポイントは、DB のきまり（cascade）で一緒に消える
-export async function deleteHiddenSong(db: AppDb, songId: string) {
-  await db.delete(songs).where(and(eq(songs.id, songId), isNotNull(songs.hiddenAt)));
+// 隠した投稿を完全に消す。見えている投稿は消さず false。通報の記録・お気に入り・中毒ポイントは、DB のきまり（cascade）で一緒に消える
+export async function deleteHiddenSong(db: AppDb, songId: string): Promise<boolean> {
+  const deleted = await db
+    .delete(songs)
+    .where(and(eq(songs.id, songId), isNotNull(songs.hiddenAt)))
+    .returning({ id: songs.id });
+  return deleted.length > 0;
 }

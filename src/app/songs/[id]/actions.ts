@@ -1,9 +1,7 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
-
 import { getDb } from "@/db/client";
-import { addReport, reportWindow, takeReport } from "@/db/reports";
+import { addReport, checkReportTarget, reportWindow, takeReport } from "@/db/reports";
 import { requireUser, toFailure } from "@/lib/auth/guards";
 import { AUTH_ERRORS, POST_ERRORS, REPORT } from "@/lib/constants";
 import { songIdSchema } from "@/lib/post-input";
@@ -22,12 +20,13 @@ export async function reportSongAction(songId: string): Promise<SaveResult> {
     const user = await requireUser(db);
     const input = songIdSchema.safeParse(songId);
     if (!input.success) return refuse(POST_ERRORS.invalid);
+    // 断る通報（無い曲・自分の投稿）では、1分の枠を使わない
+    const target = await checkReportTarget(db, input.data, user.id);
+    if (target !== "ok") return refuse(REFUSALS[target]);
     const windowStart = reportWindow(new Date());
     if (!(await takeReport(db, reportUsageKey(user.id, windowStart), windowStart))) return refuse(REPORT.tooMany);
-    const result = await addReport(db, input.data, user.id, reportKey(user.id, input.data));
-    if (result === "songNotFound" || result === "ownSong") return refuse(REFUSALS[result]);
-    // 隠したときだけ、一覧・検索・曲のページを取り直させる
-    if (result === "hidden") revalidatePath("/", "layout");
+    // 隠れても画面は取り直さない（取り直すと、3件目の人だけすぐ「見られなくなった」へ飛び、自分の通報で隠れたと分かる）
+    await addReport(db, input.data, reportKey(user.id, input.data));
     return { status: "done" };
   } catch (error) {
     return toFailure(error);

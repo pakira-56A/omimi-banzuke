@@ -36,9 +36,12 @@ export function ConfirmDialog({ trigger, triggerContent, title, description, ali
 
   async function handleConfirm() {
     setSending(true);
-    const done = await onConfirm();
-    setSending(false);
-    if (done) setOpen(false);
+    try {
+      // 途中で失敗（throw）しても、ボタンを押せないままにしない。そのときは閉じない
+      if (await onConfirm()) setOpen(false);
+    } finally {
+      setSending(false);
+    }
   }
 
   return (

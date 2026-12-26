@@ -34,6 +34,7 @@ let reporters: string[];
 
 const loginAs = (id: string | null) => auth.mockResolvedValue(id && { user: { id }, expires: "" });
 const allReports = () => db.select().from(schema.songReports);
+const allUsages = () => db.select().from(schema.reportUsages);
 const visibleIds = async () => (await selectSongs(db, null)).map(({ id }) => id);
 const hiddenIds = async () => (await selectHiddenSongs(db)).map(({ id }) => id);
 
@@ -85,7 +86,7 @@ describe("通報", () => {
 
     const rows = await allReports();
     expect(rows).toHaveLength(1);
-    expect(JSON.stringify([rows, await db.select().from(schema.reportUsages)])).not.toContain(reporter);
+    expect(JSON.stringify([rows, await allUsages()])).not.toContain(reporter);
     expect(await visibleIds()).toContain(song);
   });
 
@@ -95,12 +96,13 @@ describe("通報", () => {
     expect(await reportAs(crypto.randomUUID())).toEqual(refused(AUTH_ERRORS.loginRequired));
 
     expect(await allReports()).toEqual([]);
-    expect(await db.select().from(schema.reportUsages)).toEqual([]);
+    expect(await allUsages()).toEqual([]);
   });
 
-  it("自分の投稿は断り、通報は入らない", async () => {
+  it("自分の投稿は断り、通報は入らず、1分の枠も使わない", async () => {
     expect(await reportAs(poster)).toEqual(refused(REPORT.ownSong));
     expect(await allReports()).toEqual([]);
+    expect(await allUsages()).toEqual([]);
   });
 
   it("通報済みかどうかは、通報した本人とその曲だけ true になる", async () => {
@@ -116,7 +118,6 @@ describe("通報", () => {
     await reportAs(reporters[0]);
     await reportAs(reporters[1]);
     expect(await selectSongById(db, song, null)).toBeDefined();
-    expect(revalidatePath).not.toHaveBeenCalled();
 
     expect(await reportAs(reporters[2])).toEqual(DONE);
 
@@ -124,14 +125,22 @@ describe("通報", () => {
     expect((await selectSongTitles(db)).map(({ id }) => id)).toEqual([another]);
     expect(await selectSongById(db, song, null)).toBeUndefined();
     expect(await hiddenIds()).toEqual([song]);
-    expect(revalidatePath).toHaveBeenCalledWith("/", "layout");
+    // 3件目の人にだけ隠れたと分からないよう、画面は取り直さない
+    expect(revalidatePath).not.toHaveBeenCalled();
   });
 
-  it("同時に3件届いても隠れる。3件より多く同時に来ても、隠すのは1回だけ", async () => {
+  it("同時に3件より多く届いても隠れる", async () => {
     await Promise.all(reporters.map((userId) => reportAs(userId)));
 
     expect(await hiddenIds()).toEqual([song]);
-    expect(revalidatePath).toHaveBeenCalledTimes(1);
+    expect(revalidatePath).not.toHaveBeenCalled();
+  });
+
+  it("隠れた曲には通報が入らない（4人目は断り、3件のまま）", async () => {
+    await hide();
+    expect(await reportAs(reporters[3])).toEqual(refused(AUTH_ERRORS.songNotFound));
+    expect(await allReports()).toHaveLength(LIMITS.reportsToHide);
+    expect(await allUsages()).toHaveLength(LIMITS.reportsToHide);
   });
 
   it("1人の通報は、1分の上限を超えたら断り、次の1分でまた送れる", async () => {
@@ -143,13 +152,14 @@ describe("通報", () => {
     vi.setSystemTime(new Date("2026-12-26T03:01:00Z"));
     expect(await reportAs(reporter, another)).toEqual(DONE);
     // 前の1分の行は残さない
-    expect(await db.select().from(schema.reportUsages)).toHaveLength(1);
+    expect(await allUsages()).toHaveLength(1);
   });
 
   it("無い曲・おかしな値は断り、何も残さない", async () => {
     expect(await reportAs(reporters[0], crypto.randomUUID())).toEqual(refused(AUTH_ERRORS.songNotFound));
     expect(await reportAs(reporters[0], {} as string)).toEqual(refused(POST_ERRORS.invalid));
     expect(await allReports()).toEqual([]);
+    expect(await allUsages()).toEqual([]);
   });
 });
 
@@ -178,6 +188,7 @@ describe("オーナーの操作（AC-4）", () => {
     await hide();
     loginAs(owner);
     expect(await restoreSongAction(song)).toEqual(DONE);
+    expect(revalidatePath).toHaveBeenCalledWith("/", "layout");
     expect(await visibleIds()).toContain(song);
     expect(await allReports()).toEqual([]);
 
@@ -193,11 +204,14 @@ describe("オーナーの操作（AC-4）", () => {
     expect(await allReports()).toEqual([]);
   });
 
-  it("見えている投稿には効かない（消えず、通報の数も減らない）", async () => {
+  it("見えている投稿・無い投稿は断り、画面も取り直さない（消えず、通報の数も減らない）", async () => {
     await reportAs(reporters[0]);
     loginAs(owner);
-    await deleteHiddenSongAction(song);
-    await restoreSongAction(song);
+    for (const songId of [song, crypto.randomUUID()]) {
+      expect(await deleteHiddenSongAction(songId)).toEqual(refused(AUTH_ERRORS.songNotFound));
+      expect(await restoreSongAction(songId)).toEqual(refused(AUTH_ERRORS.songNotFound));
+    }
+    expect(revalidatePath).not.toHaveBeenCalled();
     expect(await visibleIds()).toContain(song);
     expect(await allReports()).toHaveLength(1);
   });
