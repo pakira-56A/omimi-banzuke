@@ -7,7 +7,7 @@ import { SongThumbnailButton } from "@/components/ranking/song-thumbnail-button"
 import { SongActions } from "@/components/ranking/song-actions";
 import { SongCard } from "@/components/ranking/song-card";
 import { CardContent } from "@/components/ui/card";
-import { CATEGORY_FONTS, OSHI_POINTS, RANKING_TEXT } from "@/lib/constants";
+import { CATEGORY_FONTS, LIMITS, OSHI_POINTS, RANKING_TEXT } from "@/lib/constants";
 import type { RowVariant, Song } from "@/lib/songs";
 import { UI_STYLES } from "@/lib/ui-styles";
 import { cn } from "@/lib/utils";
@@ -49,6 +49,7 @@ export function SongRow({
                 {song.title}
               </Link>
             </h2>
+            {song.comment && <p className={UI_STYLES.cardComment}>{headOfComment(song.comment)}</p>}
             <div className={hideByline ? UI_STYLES.bylineRowWithActions : UI_STYLES.bylineRow}>
               <ul className={UI_STYLES.oshiList} aria-label={RANKING_TEXT.oshiListLabel}>
                 {OSHI_POINTS.filter((point) =>
@@ -81,4 +82,10 @@ export function SongRow({
       </SongCard>
     </FavoriteProvider>
   );
+}
+
+// ひとことの頭の部分。上限を超えた分は「...」にする（絵文字を途中で切らないよう、文字単位で数える）
+function headOfComment(comment: string) {
+  const chars = Array.from(comment);
+  return chars.length > LIMITS.cardCommentLength ? `${chars.slice(0, LIMITS.cardCommentLength).join("")}...` : comment;
 }

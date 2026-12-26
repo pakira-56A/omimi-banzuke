@@ -241,6 +241,8 @@ export const UI_STYLES = {
   // 部門の書体のクラスの後ろに重ねて、中毒ポイントを細く見せる（セロトニンの縁取りを外す。ほかの部門は元から細い書体）
   oshiTagThin: "[-webkit-text-stroke:0]",
   // 部門の書体のクラスの後ろに重ねて、カードの曲名を太く見せる（部門の書体は太さが1つしか無いので、縁取りで太らせる）
+  // 投稿カードに出す、ひとことの頭の部分
+  cardComment: "text-xs break-words text-gray-500",
   songTitleBold: "[-webkit-text-stroke:0.5px_currentColor]",
   // 副ボタン（白地・オレンジ枠）
   secondaryButton:
