@@ -17,6 +17,8 @@ function songQuery(db: AppDb, viewerId: string | null, where: SQL | undefined) {
       id: songs.id,
       videoId: songs.youtubeVideoId,
       title: songs.title,
+      channelTitle: songs.channelTitle,
+      viewCount: songs.viewCount,
       postedById: users.id,
       postedBy: users.name,
       iconUrl: users.iconUrl,
@@ -36,10 +38,12 @@ function songQuery(db: AppDb, viewerId: string | null, where: SQL | undefined) {
 
 type SongRecord = Awaited<ReturnType<typeof songQuery>>[number];
 
-function toSong({ iconUrl, comment, createdAt, favoriteCount, myFavoriteCount, oshiPoints, ...rest }: SongRecord): Song {
+function toSong({ iconUrl, channelTitle, viewCount, comment, createdAt, favoriteCount, myFavoriteCount, oshiPoints, ...rest }: SongRecord): Song {
   return {
     ...rest,
     postedByIconUrl: iconSrc(rest.postedById, iconUrl) ?? undefined,
+    channel: channelTitle ?? undefined,
+    viewCount: viewCount ?? undefined,
     comment: comment ?? undefined,
     postedAt: createdAt.toISOString(),
     favoriteCount: Number(favoriteCount),
