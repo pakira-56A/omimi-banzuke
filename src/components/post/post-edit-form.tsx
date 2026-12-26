@@ -57,7 +57,7 @@ export function PostEditForm({ song }: { song: Song }) {
       />
       <div className={UI_STYLES.editSubmitRow}>
         <SubmitButton
-          disabled={category === null || oshiPoints.length === 0}
+          disabled={category === null || oshiPoints.length === 0 || comment === ""}
           pendingLabel={saving ? POST_EDIT.submitting : undefined}
           onClick={save}
         >

@@ -16,11 +16,17 @@ function videoIdPart(url: URL): string | null | undefined {
   return /^\/(?:shorts|live)\/([^/]+)/.exec(url.pathname)?.[1];
 }
 
-// YouTube の動画の URL（watch?v=・youtu.be/・shorts/・live/）から動画の ID を取り出す。動画の URL でなければ null
+// 頭の「https://」「http://」が無い入力（youtu.be/… や www.youtube.com/… だけ）には「https://」を補う
+function withScheme(input: string): string {
+  const trimmed = input.trim();
+  return /^[a-z][a-z\d+.-]*:/i.test(trimmed) ? trimmed : `https://${trimmed}`;
+}
+
+// YouTube の動画の URL（watch?v=・youtu.be/・shorts/・live/）から動画の ID を取り出す。頭の「https://」は無くてもよい。動画の URL でなければ null
 export function videoIdFromUrl(input: string): string | null {
   let url: URL;
   try {
-    url = new URL(input.trim());
+    url = new URL(withScheme(input));
   } catch {
     return null;
   }
@@ -43,7 +49,7 @@ export function thumbnailUrl(videoId: string): string {
 // 再生地点の指定（t・start・time_continue）を取り除いた URL にする（動画 URL でなければそのまま返す）
 export function stripStartTime(input: string): string {
   if (!videoIdFromUrl(input)) return input;
-  const url = new URL(input.trim());
+  const url = new URL(withScheme(input));
   for (const key of ["t", "start", "time_continue"])
     url.searchParams.delete(key);
   url.hash = url.hash.replace(/^#t=.*/, "");

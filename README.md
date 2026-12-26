@@ -1,6 +1,6 @@
 # お耳が中毒番付
 
-> なーんか脳焼かれた気がする曲を投稿・シェアしよう！
+> なーんか脳を焼かれた気がするなら、腹いせに布教しよう
 
 マイナーだけど脳に残る中毒性のある曲を、投稿・お気に入りして再生・シェアするアプリです。
 動画の面白さやなく、**耳で中毒になるか**でお気に入りする（お気に入り数が順位になる。投票ボタンは無い）。
@@ -11,33 +11,39 @@
 
 ```mermaid
 flowchart LR
-  A["<div style='text-align:left'>① ホーム（番付）<br>・全投稿一覧／人気順の切替<br>・部門と中毒ポイントで絞る<br>・絞り込んで再生する</div>"]
-  B["<div style='text-align:left'>② 曲のページ<br>・再生<br>・お気に入り、Xシェア<br>・自分の投稿なら編集・削除</div>"]
-  C["<div style='text-align:left'>③ 投稿（要ログイン）<br>・YouTubeを探すか、URLを貼る</div>"]
-  D["<div style='text-align:left'>④ マイページ（要ログイン）<br>・自分の投稿、プロフィール編集</div>"]
-  F["<div style='text-align:left'>⑤ お気に入り（要ログイン）</div>"]
-  G["<div style='text-align:left'>⑥ 投稿者の投稿一覧</div>"]
-  H["<div style='text-align:left'>⑦ 投稿の編集（要ログイン）</div>"]
-  E["<div style='text-align:left'>⑧ 利用規約・プライバシーポリシー</div>"]
+  A["① ホーム"]
+  B["② 曲のページ"]
+  C["③ 投稿"]
+  D["④ マイページ"]
+  F["⑤ お気に入り"]
+  G["⑥ 投稿者の一覧"]
+  H["⑦ 投稿の編集"]
+  E["⑧ 規約"]
 
-  A -->|曲名・検索の候補| B
-  A -->|フッター「投稿」| C
-  A -->|フッター「マイページ」| D
-  A -->|フッター「お気に入り」| F
-  A -->|他の人の投稿者名（URL はユーザーID）| G
+  A -->|曲名| B
+  A -->|投稿| C
   A -->|自分の名前| D
-  A -->|「その他」メニュー| E
+  A -->|お気に入り| F
+  A -->|投稿者名| G
+  A -->|その他| E
   C -->|投稿する| G
-  B -->|編集| H
-  D -->|編集| H
-  D -->|曲を選ぶ| B
-  F -->|曲を選ぶ| B
-  G -->|曲を選ぶ| B
+  D & F & G -->|曲を選ぶ| B
+  B & D -->|編集| H
   H -->|更新する| D
-
-  classDef l text-align:left
-  class A,B,C,D,E,F,G,H l
 ```
+
+| 画面 | できること |
+|---|---|
+| ① ホーム（番付） | 全投稿一覧と人気順を切り替える。部門と中毒ポイントで絞る。絞り込んで再生する |
+| ② 曲のページ | 再生、お気に入り、X シェア。自分の投稿なら編集・削除 |
+| ③ 投稿（要ログイン） | YouTube を探すか、URL を貼って投稿する |
+| ④ マイページ（要ログイン） | 自分の投稿を見る。プロフィールを編集する |
+| ⑤ お気に入り（要ログイン） | お気に入りにした曲を見る |
+| ⑥ 投稿者の投稿一覧 | その人の投稿を見る（URL はユーザーID） |
+| ⑦ 投稿の編集（要ログイン） | 自分の投稿を直す |
+| ⑧ 利用規約・プライバシーポリシー | 「その他」メニューから開く |
+
+「投稿」「マイページ」「お気に入り」はフッターから、検索の候補からは曲のページへ移る。
 
 ## 全画面の共通部分
 
@@ -50,6 +56,77 @@ flowchart LR
 | リンクを貼ったときの画像 | 曲のページはひとこと、投稿者ページはユーザー名入り。ほかは共通の1枚（耳のイラスト・アプリ名・キャッチコピー） |
 | モーダル | 選ぶ・変える・入力するモーダルは、外側をタップしても閉じない（×ボタンと中のボタンで閉じる）。削除の確認だけは、外側のタップでも閉じる |
 | 文字のフォント | 見出し・ロゴ・順位の数字は RocknRoll One、本文・ボタン・タブ・入力欄は M PLUS Rounded 1c（見出しと丸みをそろえる）。部門名と曲のページのひとことは、シェア画像と同じ部門ごとの書体（セロトニン＝Kaisei Decol、ドーパミン＝少し細くした Omimi Gothic、微笑み＝少し細くした Mochiy Pop One） |
+
+## DB の表（ER 図）
+
+定義は `src/db/schema.ts`。
+
+```mermaid
+erDiagram
+  direction LR
+  users ||--o{ songs : "投稿する"
+  users ||--o{ favorites : "お気に入りにする"
+  songs ||--o{ favorites : "お気に入りにされる"
+  songs ||--o{ song_oshi_points : "中毒ポイントを持つ"
+  songs ||--o{ song_reports : "通報される"
+  users ||--o{ search_usages : "検索の回数"
+  users ||--o{ favorite_usages : "お気に入りの回数"
+
+  users {
+    text id PK
+    text google_sub UK
+    text name
+    text icon_url "空でもよい"
+    timestamptz created_at
+  }
+  songs {
+    text id PK
+    text youtube_video_id UK
+    text title
+    category category "部門"
+    text comment "ひとこと。空でもよい"
+    text user_id FK
+    timestamptz created_at
+    timestamptz fetched_at
+    timestamptz hidden_at "通報で隠れた時刻"
+  }
+  song_oshi_points {
+    text song_id PK, FK
+    oshi_point oshi_point PK
+  }
+  favorites {
+    text user_id PK, FK
+    text song_id PK, FK
+    timestamptz created_at
+  }
+  song_reports {
+    text song_id PK, FK
+    text line_key PK "通報した回線の印"
+  }
+  search_usages {
+    text user_id PK, FK
+    date day PK
+    integer count
+    integer video_lookups
+  }
+  favorite_usages {
+    text user_id PK, FK
+    timestamptz window_start PK
+    integer count
+  }
+  search_caches {
+    text keyword PK
+    jsonb result
+    timestamptz fetched_at
+  }
+  report_usages {
+    text line_key PK
+    timestamptz window_start PK
+    integer count
+  }
+```
+
+`search_caches`（検索結果の控え）と `report_usages`（通報の回数）は、ほかの表とつながらない。
 
 ## 制作時間
 
@@ -69,6 +146,7 @@ flowchart LR
 
 - 公開の URL: https://omimi-banzuke.vercel.app （main にマージすると自動で新しくなる）
 - 設計書: [docs/design.md](docs/design.md)
+- 開発の手順（コマンド・環境変数・DB の反映の順番）: [docs/development.md](docs/development.md)
 - 今の段階: Google ログインは本物（Auth.js）。ホーム・曲のページ・お気に入り・マイページ・投稿者の投稿一覧・ヘッダーの検索は、DB の中身を出す。曲の投稿・編集・削除、お気に入りの保存、YouTube で動画を探す機能、マイページの ⚙️ で変えた名前とアイコンの保存も本物。再生の小窓は YouTube のプレーヤーで実際に曲が流れる。利用規約・プライバシーポリシーの画面もある。
 
 ## 本実装の進め方
@@ -81,40 +159,47 @@ RUNTEQ祭の応募（2026-12-26 23:59 締め切り）に間に合わせる順番
 ### 進み具合（2026-12-26 時点）
 
 ```mermaid
-flowchart LR
-  subgraph S1["✅ 済んだ"]
-    direction TB
-    A1["<div style='text-align:left'><b>① Vercel に公開した</b><br>12/24</div>"]
-    A2["<div style='text-align:left'><b>② YouTube の API キーを発行した</b><br>12/24</div>"]
-    A3["<div style='text-align:left'><b>③ DB を作り、一覧を DB から出した</b><br>12/24</div>"]
-    A4["<div style='text-align:left'><b>④ Google ログインを作った</b><br>12/24</div>"]
-    A5["<div style='text-align:left'><b>⑤ 曲の投稿・編集・削除を作った</b><br>12/25</div>"]
-    A6["<div style='text-align:left'><b>⑥ お気に入り・再生の小窓・部門の書体を作った</b><br>12/25</div>"]
-    A7["<div style='text-align:left'><b>⑦ URL なら「音楽」以外の動画も投稿できるようにした</b><br>12/26。PR #56</div>"]
-    A8["<div style='text-align:left'><b>⑧ 「笑い」を「微笑み」に変え、見た目を直した</b><br>12/26。Issue #54</div>"]
-    A9["<div style='text-align:left'><b>⑨ 通報が3件たまった投稿を自動で隠すようにした</b><br>12/26。Issue #40</div>"]
-    A10["<div style='text-align:left'><b>⑩ 全体をレビューし、本番で通しで確かめた</b><br>12/26</div>"]
-    A1 --> A2 --> A3 --> A4 --> A5 --> A6 --> A7 --> A8 --> A9 --> A10
-  end
-  subgraph S2["🔄 今やっている"]
-    direction TB
-    B1["<div style='text-align:left'><b>⑪ RUNTEQ祭に応募する</b><br>12/26 23:59 まで</div>"]
-  end
-  subgraph S3["⏳ これから（応募のあと）"]
-    direction TB
-    C1["<div style='text-align:left'><b>⑫ 画面の細かい直し</b><br>Issue #60</div>"]
-    C2["<div style='text-align:left'><b>⑬ 守りの残りを直す</b><br>Issue #59</div>"]
-    C3["<div style='text-align:left'><b>⑭ 画面の動きのテストを書く</b><br>Issue #19</div>"]
-    C1 --> C2 --> C3
-  end
-  S1 --> S2 --> S3
-
-  classDef done fill:#bfe6b8,stroke:#3f9a4a,color:#1a1a1a,text-align:left
-  classDef doing fill:#ffd59e,stroke:#e08a1e,color:#1a1a1a,text-align:left
-  classDef todo fill:#f4f4f4,stroke:#9a9a9a,color:#1a1a1a,text-align:left
-  class A1,A2,A3,A4,A5,A6,A7,A8,A9,A10 done
-  class B1 doing
-  class C1,C2,C3 todo
+%%{init: {'theme':'base',
+ 'gantt':{'barHeight':26,'barGap':10,'topPadding':50,'leftPadding':150,'displayMode':'compact'},
+ 'themeCSS':'.taskText,.taskTextOutsideRight,.taskTextOutsideLeft,.sectionTitle{font-weight:800 !important;} .grid .tick text{display:none !important;} rect[id*=-w]{fill:#ececec !important;stroke:#9a9a9a !important;} .critText0,.critText1,.critText2,.critText3,.activeText0,.activeText1,.activeText2,.activeText3{fill:#fff !important;} .taskTextOutsideRight,.taskTextOutsideLeft{fill:#1a1a1a !important;} .sectionTitle0{fill:#6b6b6b !important;} .sectionTitle1{fill:#3f9a4a !important;} .sectionTitle2{fill:#b32d2f !important;} .sectionTitle3{fill:#e08a1e !important;}',
+ 'themeVariables':{
+  'taskBkgColor':'#ffd59e','taskBorderColor':'#e08a1e',
+  'activeTaskBkgColor':'#2a7fd6','activeTaskBorderColor':'#1c5fa8',
+  'doneTaskBkgColor':'#bfe6b8','doneTaskBorderColor':'#3f9a4a',
+  'critBkgColor':'#e0484a','critBorderColor':'#b32d2f',
+  'taskTextColor':'#1a1a1a','taskTextDarkColor':'#1a1a1a','taskTextLightColor':'#1a1a1a','taskTextOutsideColor':'#1a1a1a',
+  'sectionBkgColor':'#f4f4f4','altSectionBkgColor':'#ffffff','sectionBkgColor2':'#f4f4f4'
+ }}}%%
+gantt
+    title お耳が中毒番付の進み具合（2026年12月）
+    dateFormat YYYY-MM-DD
+    axisFormat %m/%d
+    tickInterval 1day
+    weekday monday
+    section 📅 日付
+    12/24(木) :w1, 2026-12-24, 1d
+    12/25(金) :w2, 2026-12-25, 1d
+    12/26(土) :w3, 2026-12-26, 1d
+    12/27(日) :w4, 2026-12-27, 1d
+    12/28(月) :w5, 2026-12-28, 1d
+    12/29(火) :w6, 2026-12-29, 1d
+    section ✅ 済んだ
+    ① Vercel に公開した                       :done, a1, 2026-12-24, 6h
+    ② YouTube の API キーを発行した            :done, a2, after a1, 6h
+    ③ DB を作り、一覧を DB から出した          :done, a3, after a2, 6h
+    ④ Google ログインを作った                  :done, a4, after a3, 6h
+    ⑤ 曲の投稿・編集・削除を作った             :done, a5, 2026-12-25, 12h
+    ⑥ お気に入り・再生の小窓・部門の書体を作った :done, a6, after a5, 12h
+    ⑦ URL なら音楽以外の動画も投稿できるようにした :done, a7, 2026-12-26, 4h
+    ⑧ 笑いを微笑みに変え、見た目を直した        :done, a8, after a7, 4h
+    ⑨ 通報が3件たまった投稿を自動で隠すようにした :done, a9, after a8, 4h
+    ⑩ 全体をレビューし、本番で通しで確かめた     :done, a10, after a9, 4h
+    section 🔄 今やっている（12/26（土）23時59分まで）
+    ⑪ 画面の細かい直しを入れる（Issue 60） :active, b1, 2026-12-26T16:00, 6h
+    ⑫ オーナーが RUNTEQ祭に応募する        :crit, b2, 2026-12-26T20:00, 4h
+    section ⏳ これから（応募のあと。日は未定）
+    ⑬ 守りの残りを直す（Issue 59）          :c1, 2026-12-27, 1d
+    ⑭ 画面の動きのテストを書く（Issue 19）  :c2, 2026-12-28, 2d
 ```
 
 最初の5つをこの順にした理由は次のとおり。
@@ -136,29 +221,13 @@ flowchart LR
 
 ## 開発
 
-Node は `.nvmrc` の版を使う。
-Vercel の Node は `package.json` の `engines` で決まる（22系に固定。上げるときは両方直す）。
-
-| コマンド | すること |
-|---|---|
-| `npm install` | 依存を入れる。push 前の確認（git フック）もここで有効になる |
-| `npm run dev` | 手元で画面を開く |
-| `npm run check` | 次をまとめて回す<br>・lint<br>・型チェック<br>・未使用コード<br>・重複<br>・テスト<br>・build |
-| `npm test` | テストだけ回す（DB のきまりは、メモリ上の Postgres に `drizzle/` の SQL を流して確かめる。本物の DB にはつながない） |
-| `npm run db:generate` | `src/db/schema.ts` を変えたあと、テーブルを作る・変える SQL を `drizzle/` に作る（DB にはつながない） |
-| `npm run db:migrate` | `drizzle/` の SQL を、`DATABASE_URL` の DB に流す |
-
-- **`drizzle/` に SQL を足した PR は、マージの前に本番の DB へ流す。** main にマージするとすぐ公開され、テーブルや列が無いままだとその画面が落ちる（例：`search_usages` が無いと投稿画面が開けない）。順番は次のとおり。
-  1. PR のブランチを手元に出し、`DATABASE_URL` が本番の DB を指しているのを確かめる。
-  2. `npm run db:migrate` を流し、エラーなしで終わるのを確かめる（流し済みの SQL は飛ばされる）。
-  3. PR をマージする。
-- 環境変数の名前は `.env.example` にある。手元では `.env.local` を作って値を書く（git 管理外）。公開先は Vercel の環境変数に入れる。
-- `DATABASE_URL` やログインの環境変数が無くても `npm run check` は通る（DB への接続は、使うときまで作らない）。
-- `DATABASE_URL` が無いまま `npm run dev` で開くと、一覧の代わりに「データを読み込めなかったよ〜！」が出る。
-- Google ログインを手元で試すには、`.env.local` に `DATABASE_URL`・`AUTH_SECRET`・`AUTH_GOOGLE_ID`・`AUTH_GOOGLE_SECRET` を書いて `npm run dev` で開く。Google Cloud の「承認済みのリダイレクト URI」には `http://localhost:3000/api/auth/callback/google`（手元）と `https://omimi-banzuke.vercel.app/api/auth/callback/google`（公開先）を登録する。
-- 投稿と動画を探す機能を手元で試すには、さらに `YOUTUBE_API_KEY`（YouTube Data API v3 の鍵）も書く。無いと「YouTube に確かめられなかったよ〜！」が出る。テストは偽の返事を使うので、鍵は要らない。
-- `npm run start`（本番と同じ動かし方）を手元で使うときだけ、`AUTH_TRUST_HOST=true` も要る（`npm run dev` と Vercel では要らない）。
-- Vercel の PR ごとの試し用 URL では Google ログインはできない（その URL を Google Cloud に登録していないため）。
-- push の前に `npm run check` が自動で回る。
-- CI は下書きでない PR だけで回る。文書だけの変更では回らない。
-- 部門名・中毒ポイント・上限値は `src/lib/constants.ts` にまとめる。
+| カテゴリ | 技術 |
+| ---- | ---- |
+| フロントエンド | Next.js 16（App Router）, React 19, TypeScript, Tailwind CSS 4, shadcn/ui |
+| バックエンド | Next.js の Server Actions（Node 22）, zod |
+| データベース | PostgreSQL（[Neon](https://neon.com/)）, Drizzle ORM |
+| インフラ | [Vercel](https://vercel.com/) |
+| 認証 | [Auth.js](https://authjs.dev/)（Google ログイン） |
+| API | YouTube Data API v3, YouTube IFrame Player API |
+| テスト | Vitest, PGlite（メモリ上の Postgres） |
+| 検査・CI | ESLint, knip, jscpd, husky, GitHub Actions |

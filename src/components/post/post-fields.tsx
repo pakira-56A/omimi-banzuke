@@ -8,6 +8,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { CATEGORY_FONTS, LIMITS, POST_FORM, type CategoryId, type OshiPointId } from "@/lib/constants";
 import { cleanHitokotoInput } from "@/lib/hitokoto";
 import { UI_STYLES } from "@/lib/ui-styles";
+import { cn } from "@/lib/utils";
 
 type Props = {
   category: CategoryId | null;
@@ -18,14 +19,25 @@ type Props = {
   onCommentChange: (value: string) => void;
 };
 
+type RequiredFieldProps = {
+  label: string;
+  missing: boolean;
+  // 入力欄の id。渡すと、名前を押したときにその欄へ移る
+  htmlFor?: string;
+  // 名前に足す見た目（部門の書体など）
+  labelClassName?: string;
+  children: ReactNode;
+};
+
 // 必須項目の名前（未入力ならハイライト）と入力欄のまとまり
-function RequiredField({ label, missing, children }: { label: string; missing: boolean; children: ReactNode }) {
+function RequiredField({ label, missing, htmlFor, labelClassName, children }: RequiredFieldProps) {
+  const Label = htmlFor ? "label" : "p";
   return (
     <div className="space-y-1">
-      <p className={UI_STYLES.formLabel}>
+      <Label htmlFor={htmlFor} className={cn(UI_STYLES.formLabel, labelClassName)}>
         <MissingHighlight missing={missing}>{label}</MissingHighlight>
         <RequiredMark />
-      </p>
+      </Label>
       {children}
     </div>
   );
@@ -49,25 +61,23 @@ function tidyField(field: HTMLTextAreaElement): string {
 
 // 部門・中毒ポイント・ひとことの入力欄（投稿画面と編集画面で共通）
 export function PostFields({ category, onCategoryChange, oshiPoints, onOshiPointsChange, comment, onCommentChange }: Props) {
+  // 選んだ部門の書体。部門を選ぶ前は、元の書体のまま
+  const categoryFont = category ? CATEGORY_FONTS[category].className : undefined;
   return (
     <section className={UI_STYLES.sectionBox}>
       <RequiredField label={POST_FORM.categoryLabel} missing={!category}>
         <CategoryPicker value={category} onChange={onCategoryChange} />
       </RequiredField>
-      <div className={category ? CATEGORY_FONTS[category].className : undefined}>
-        <RequiredField label={POST_FORM.oshiLabel} missing={oshiPoints.length === 0}>
+      <RequiredField label={POST_FORM.oshiLabel} missing={oshiPoints.length === 0} labelClassName={categoryFont}>
+        <div className={categoryFont}>
           <OshiCheckboxes value={oshiPoints} onChange={onOshiPointsChange} />
-        </RequiredField>
-      </div>
-      <div className="space-y-1">
-        <label htmlFor="comment" className={UI_STYLES.formLabel}>
-          {POST_FORM.commentLabel}
-        </label>
+        </div>
+      </RequiredField>
+      <RequiredField label={POST_FORM.commentLabel} missing={comment === ""} htmlFor="comment" labelClassName={categoryFont}>
         <CharCounter count={comment.length} max={LIMITS.oshiCommentMaxLength} multilineText={comment}>
           <Textarea
             id="comment"
             value={comment}
-            placeholder={POST_FORM.commentPlaceholder}
             onKeyDown={blockBreakAndSpace}
             onChange={(event) => {
               // 変換中に書き換えると変換が壊れるので、確定（onCompositionEnd）してからそろえる
@@ -75,10 +85,10 @@ export function PostFields({ category, onCategoryChange, oshiPoints, onOshiPoint
               onCommentChange(composing ? event.target.value : tidyField(event.target));
             }}
             onCompositionEnd={(event) => onCommentChange(tidyField(event.currentTarget))}
-            className={UI_STYLES.textInput}
+            className={cn(UI_STYLES.textInput, categoryFont)}
           />
         </CharCounter>
-      </div>
+      </RequiredField>
     </section>
   );
 }

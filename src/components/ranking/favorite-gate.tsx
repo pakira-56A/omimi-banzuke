@@ -1,9 +1,10 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { useIsOwner, useLoginState } from "@/components/layout/login-state";
+import { useIsOwner } from "@/components/layout/login-state";
 
-// お気に入りボタンは、ログイン中で、かつ自分の投稿ではないカードにだけ出す（一覧・詳細で共通）
+// お気に入りボタンは、自分の投稿ではないカードにだけ出す（一覧・詳細で共通）。
+// 未ログインの人にも出す（押したときのお知らせは FavoriteButton）
 export function FavoriteGate({
   postedById,
   children,
@@ -11,8 +12,5 @@ export function FavoriteGate({
   postedById: string;
   children: ReactNode;
 }) {
-  const { loggedIn } = useLoginState();
-  const isOwner = useIsOwner(postedById);
-  if (!loggedIn || isOwner) return null;
-  return children;
+  return useIsOwner(postedById) ? null : children;
 }

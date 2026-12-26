@@ -139,10 +139,13 @@ describe("投稿する", () => {
     expect((await allSongs())[0].comment).toBe(max);
   });
 
-  it("空白だけのひとことは「無し」で保存する", async () => {
-    await createPostAction(input({ comment: " \n" }));
-
-    expect((await allSongs())[0].comment).toBeNull();
+  it.each<[string, string]>([
+    ["空", ""],
+    ["空白と改行だけ", " \n\u3000"],
+  ])("ひとことが無い投稿は、YouTube を呼ばずに断る（%s）", async (_, comment) => {
+    expect(await createPostAction(input({ comment }))).toEqual({ status: "error", message: POST_ERRORS.commentRequired });
+    expect(await allSongs()).toHaveLength(0);
+    expect(mocks.fetch).not.toHaveBeenCalled();
   });
 
   it.each<[string, object]>([
@@ -296,7 +299,7 @@ describe("編集・削除する", () => {
   it("長すぎる曲IDは、編集でも削除でも DB を見ずに断る", async () => {
     const longId = "a".repeat(LIMITS.idMaxLength + 1);
 
-    expect(await updatePostAction({ songId: longId, ...edit, oshiPoints: ["voice"], comment: "" })).toEqual({ status: "error", message: POST_ERRORS.invalid });
+    expect(await updatePostAction({ songId: longId, ...edit, oshiPoints: ["voice"] })).toEqual({ status: "error", message: POST_ERRORS.invalid });
     expect(await deletePostAction(longId)).toEqual({ status: "error", message: POST_ERRORS.invalid });
   });
 
@@ -306,6 +309,17 @@ describe("編集・削除する", () => {
 
     expect(await updatePostAction({ songId, ...edit, oshiPoints: ["voice"], comment })).toEqual({ status: "error", message: POST_ERRORS.invalid });
     expect((await allSongs())[0].comment).toBeNull();
+  });
+
+  it.each<[string, string]>([
+    ["空", ""],
+    ["空白と改行だけ", " \n\u3000"],
+  ])("編集でも、ひとことが無ければ保存しない（%s）", async (_, comment) => {
+    const songId = await addSong(me, VIDEO_ID);
+    const before = await allSongs();
+
+    expect(await updatePostAction({ songId, ...edit, oshiPoints: ["voice"], comment })).toEqual({ status: "error", message: POST_ERRORS.commentRequired });
+    expect(await allSongs()).toEqual(before);
   });
 });
 

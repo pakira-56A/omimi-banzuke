@@ -9,6 +9,7 @@ import { POST_ERRORS, VIDEO_REFUSALS } from "@/lib/constants";
 import {
   createPostSchema,
   keywordSchema,
+  refusalMessage,
   songIdSchema,
   updatePostSchema,
   videoIdSchema,
@@ -77,7 +78,7 @@ export async function createPostAction(input: CreatePostInput): Promise<CreateRe
     const db = getDb();
     const user = await requireUser(db);
     const post = createPostSchema.safeParse(input);
-    if (!post.success) return INVALID;
+    if (!post.success) return { status: "error", message: refusalMessage(post.error) } as const;
     const { videoId } = post.data;
 
     const postedId = (await findPostedSongIds(db, [videoId])).get(videoId);
@@ -97,7 +98,7 @@ export async function updatePostAction(input: UpdatePostInput): Promise<SaveResu
     const db = getDb();
     const user = await requireUser(db);
     const post = updatePostSchema.safeParse(input);
-    if (!post.success) return INVALID;
+    if (!post.success) return { status: "error", message: refusalMessage(post.error) } as const;
     await requireSongOwner(db, post.data.songId, user.id);
     await updateSong(db, post.data.songId, post.data);
     refreshAll();

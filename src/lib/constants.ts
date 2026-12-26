@@ -43,6 +43,8 @@ export const LIMITS = {
   favoriteKeepMs: 10_000,
   maxViewCount: 3_000_000,
   oshiCommentMaxLength: 50,
+  // 投稿カードに出す、ひとことの頭の文字数。超えた分は「...」にする
+  cardCommentLength: 20,
   // 通報がこの件数たまったら、投稿を自動で隠す
   reportsToHide: 3,
   // 1人（1アカウント）が1分に通報を送れる回数（投稿をまたいだ合計）。仮の値
@@ -68,7 +70,7 @@ export const CATEGORY_FONTS: Record<CategoryId, { ogpFile: string; className: st
   laugh: { ogpFile: "MochiyPopOne-Thin.ttf", className: "font-category-laugh font-normal [font-synthesis-weight:none]" },
 };
 
-export const APP_CATCHPHRASE = "なーんか脳焼かれた気がする曲を投稿・シェアしよう！";
+export const APP_CATCHPHRASE = "なーんか脳を焼かれた気がするなら、腹いせに布教しよう";
 
 export const FOOTER_NAV = [
   { id: "home", label: "ホーム", href: "/", needsLogin: false },
@@ -104,6 +106,7 @@ export const AUTH_ERRORS = {
 // 投稿・編集・削除・動画を探す処理が断るとき・失敗したときの文言
 export const POST_ERRORS = {
   invalid: "入力した内容を確かめて、もう一度ためしてね",
+  commentRequired: "ひとことを書いてね",
   failed: "うまくいかなかったよ〜！時間をおいて、もう一度ためしてね",
   youtubeFailed: "YouTube に確かめられなかったよ〜！時間をおいて、もう一度ためしてね",
   videoLookupsUsedUp: "今日確かめられる動画の数を使い切ったよ。日付が変わったら、またためしてね",
@@ -259,8 +262,7 @@ export const POSTED_MESSAGE = "投稿できたよ！";
 export const POST_FORM = {
   categoryLabel: "聴くと何が出るとおもう？",
   oshiLabel: "中毒ポイントは？",
-  commentLabel: "ひとこと",
-  commentPlaceholder: "なーんか脳焼かれた気がする理由は？",
+  commentLabel: "なんで中毒なんだろう？",
   searchHeading: "YouTubeで探して投稿するなら",
   searchPlaceholder: "曲名・歌手名",
   searchMusicOnly: "音楽カテゴリーでアップされた動画がヒットするよ",
@@ -374,9 +376,14 @@ export const POST_EDIT = {
 export const RANKING_TEXT = {
   rankSuffix: "位",
   oshiListLabel: "中毒ポイント",
+  // 投稿カードの曲名・中毒ポイント・ひとことに乗せたときの吹き出し
+  detailTip: "詳細を見る",
+  // 投稿カードの投稿者名に乗せたときの吹き出し
+  posterTip: "他の投稿を見る",
   oshiFilterLabel: "中毒ポイントで絞り込む",
   empty: "当てはまる曲はまだないで",
   postFirst: "投稿する",
+  findSongs: "探そう！",
 } as const;
 
 // 曲のページ・投稿者ページのシェア画像（OGP）の文言

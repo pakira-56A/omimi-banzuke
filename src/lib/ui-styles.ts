@@ -97,7 +97,7 @@ export const UI_STYLES = {
   // 部門ボタン（選択式のボタン。選択済みは深緑背景・太字白文字。選んでいない物はホバー中は枠を文字と同じ深緑にする）
   selectButton: `${SELECT_BASE} not-aria-pressed:hover:border-green-900 px-2 py-1 sm:px-4 aria-pressed:bg-green-900 aria-pressed:font-bold aria-pressed:text-white aria-pressed:hover:bg-green-700 aria-pressed:hover:text-white`,
   // 絞り込み用の中毒ポイントボタン（上下の余白を縮める。薄い緑のホバーの地では元の薄い灰色の枠が見えなくなるので、ホバー中は枠を文字と同じ深緑にする）
-  selectButtonCompact: `${SELECT_BASE} not-aria-pressed:hover:border-green-900 bg-white font-bold shadow-md px-2 py-1 sm:px-4 aria-pressed:bg-green-900 aria-pressed:font-bold aria-pressed:text-white aria-pressed:hover:bg-green-700 aria-pressed:hover:text-white`,
+  selectButtonCompact: `${SELECT_BASE} not-aria-pressed:hover:border-green-900 bg-white font-bold shadow-md hover:shadow-none px-2 py-1 sm:px-4 aria-pressed:bg-green-900 aria-pressed:font-bold aria-pressed:text-white aria-pressed:hover:bg-green-700 aria-pressed:hover:text-white`,
   // 「絞り込んで再生する」ボタンの行（中央寄せ）とボタン（スマホもPCも大きめ）
   listenTriggerRow: "flex flex-wrap items-center justify-center gap-2",
   listenTrigger: ORANGE_BUTTON_SIZE,
@@ -171,7 +171,8 @@ export const UI_STYLES = {
   recordBoxHot:
     "-mt-4 rounded-b-xl border-2 border-t-[10px] border-green-900 bg-pink-200 p-3 shadow-none",
   // ランキングの1曲の枠（白地・外枠なし）
-  songCard: "relative bg-white ring-0",
+  songCard:
+    "relative bg-white ring-0 has-[[data-song-link]:hover]:bg-white/80 has-[[data-song-link]:hover]:ring-2 has-[[data-song-link]:hover]:ring-green-900",
   // 再生中の投稿カードの縁（濃いオレンジ）と、色以外でも分かる「再生中」の小さいバッジ（カードの右上。左上の順位に重ねない）。曲のページの灰色の枠線は、再生中は消してオレンジの縁だけにする
   songCardPlaying: "border-transparent ring-2 ring-orange-700",
   playingBadge:
@@ -185,18 +186,24 @@ export const UI_STYLES = {
   // タブ名の件数バッジ（スマホはタブ名の下、それ以外は右隣）（選択中は白地・緑文字に反転）
   tabCount:
     "ml-1 max-sm:ml-0 inline-flex min-w-5 items-center justify-center rounded-full bg-green-900 px-1.5 text-xs font-bold text-white group-data-active/count:bg-white group-data-active/count:text-green-900",
-  // 曲名（深緑の太字）
-  songTitle: "line-clamp-2 font-display break-words text-green-900",
+  // 曲名（深緑の太字。部門の書体のクラスを後ろに重ねるので、太さが400しか無い部門の書体では太くならない）
+  songTitle: "line-clamp-2 font-display text-base font-bold break-words text-green-900",
   // 投稿者名のリンク（アイコン＋名前。ふだんは少し太い字で影つき、ホバーで影を消して太字・クリーム色の背景）
   userLink:
     "inline-flex cursor-pointer items-center gap-1 rounded-full px-2 py-0.5 font-medium drop-shadow-md hover:bg-amber-100 hover:font-bold hover:no-underline hover:drop-shadow-none",
-  // カード最下段（左に投稿者、右にボタン群。全画面共通・重ならない）
-  songFooter: "flex items-center justify-between gap-2",
+  // カードの文字側（曲名・中毒ポイント・投稿者・ボタン群を縦に並べる。スマホはサムネイルの下に折り返す。PC はカードの高さいっぱいに伸ばし、ボタン群をカードの右下に置く）
+  songBody: "order-4 flex min-w-0 basis-full flex-col gap-1.5 sm:order-none sm:basis-0 sm:flex-1 sm:self-stretch",
+  // カード最下段（左に投稿者、右にボタン群。全画面共通・重ならない。曲名が1行でも下端に寄せる）
+  songFooter: "mt-auto flex items-center justify-between gap-2",
   songActions: "ml-auto flex shrink-0 items-center gap-2",
-  // 中毒ポイントと投稿者の行（同じ行の左右。中毒ポイントが左端、投稿者名が右端）
-  bylineRow: "flex flex-wrap items-center gap-2",
+  // 曲名・中毒ポイント・ひとことをまとめた、曲のページへのリンク（ここに乗っている間、カードの地が少し透けて、深緑の縁が出る）
+  songMainLink: "flex min-w-0 flex-1 flex-col gap-1.5",
+  // 上のリンクと、投稿者名を出さない一覧（マイページ・投稿者の投稿一覧）のボタン群（下端の右）を並べる行
+  songMainRow: "flex flex-1 items-end gap-2",
   oshiList: "flex flex-wrap justify-start gap-1",
   byline: "flex items-center gap-1 text-xs font-normal text-green-900",
+  // 投稿カードの投稿者名に重ねる（リンクの押せる範囲を広げる）
+  cardBylineWide: "[&_a]:px-3 [&_a]:py-1.5",
   // 投稿者のアイコン（丸・画像が無いときは頭文字）
   avatar:
     "flex size-5 shrink-0 items-center justify-center overflow-hidden rounded-full bg-orange-700 text-[10px] font-bold text-white",
@@ -231,7 +238,15 @@ export const UI_STYLES = {
   iconTooltipBelow:
     "pointer-events-none fixed z-[9999] -translate-x-1/2 mt-2.5 whitespace-nowrap rounded-md border border-white bg-gray-600 px-2 py-1 text-xs font-bold text-white after:border-t after:border-l after:border-white after:-top-1 after:absolute after:left-1/2 after:size-2 after:-translate-x-1/2 after:rotate-45 after:bg-gray-600 after:content-['']",
   // 中毒ポイントの表示（「#中毒ポイント」・背景なし）
-  oshiTag: "text-xs font-medium text-green-900",
+  oshiTag: "text-xs font-normal text-green-900",
+  // 部門の書体のクラスの後ろに重ねて、中毒ポイントを細く見せる（セロトニンの縁取りを外す。ほかの部門は元から細い書体）
+  oshiTagThin: "[-webkit-text-stroke:0]",
+  // 部門の書体のクラスの後ろに重ねて、カードの曲名を太く見せる（部門の書体は太さが1つしか無いので、縁取りで太らせる）
+  // 投稿カードに出す、ひとことの頭の部分
+  cardComment: "text-sm font-medium break-words text-gray-600",
+  // 投稿カードの中毒ポイントは灰色にして、ひとことを目立たせる（曲のページは緑のまま）
+  oshiTagGray: "text-[#757575]",
+  songTitleBold: "[-webkit-text-stroke:0.5px_currentColor]",
   // 副ボタン（白地・オレンジ枠）
   secondaryButton:
     "cursor-pointer border-orange-600 bg-white text-orange-700 shadow-md hover:bg-orange-50 hover:text-orange-700 hover:shadow-none",
@@ -318,8 +333,6 @@ export const UI_STYLES = {
   // 部門バッジ（深緑地・白文字）
   detailCategoryBadge:
     "rounded-full bg-green-900 px-3 py-0.5 text-xs font-bold text-white",
-  // 曲名のリンク（詳細画面へ）。ホバーで下線
-  songTitleLink: "hover:underline",
   detailTitle: "font-display text-xl text-green-900",
   // サムネイルを横いっぱい・16:9にする（thumbButton の上書き）
   thumbDetail: "order-none sm:w-full",

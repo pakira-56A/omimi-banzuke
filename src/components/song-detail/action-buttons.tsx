@@ -8,7 +8,7 @@ import { UI_STYLES } from "@/lib/ui-styles";
 import { buildXShareUrl } from "@/lib/x-share";
 
 // 曲のページの右下のボタン群（一覧のカードと同じアイコンだけのボタン）。X シェアはいつも右端に出す。
-// お気に入りは「ログイン中かつ自分の投稿ではない」とき、編集・削除は「ログイン中かつ自分の投稿」のときだけ出す
+// お気に入りは「自分の投稿ではない」とき（未ログインでも出し、押すとログインのお知らせ）、編集・削除は「ログイン中かつ自分の投稿」のときだけ出す
 export function ActionButtons({ song }: { song: Song }) {
   return (
     <div className={UI_STYLES.songActions}>

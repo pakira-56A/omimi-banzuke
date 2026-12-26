@@ -7,7 +7,7 @@ import { SongThumbnailButton } from "@/components/ranking/song-thumbnail-button"
 import { SongActions } from "@/components/ranking/song-actions";
 import { SongCard } from "@/components/ranking/song-card";
 import { CardContent } from "@/components/ui/card";
-import { CATEGORY_FONTS, OSHI_POINTS, RANKING_TEXT } from "@/lib/constants";
+import { CATEGORY_FONTS, LIMITS, OSHI_POINTS, RANKING_TEXT } from "@/lib/constants";
 import type { RowVariant, Song } from "@/lib/songs";
 import { UI_STYLES } from "@/lib/ui-styles";
 import { cn } from "@/lib/utils";
@@ -40,32 +40,28 @@ export function SongRow({
             </div>
           )}
           <SongThumbnailButton queue={queue} index={rank - 1} />
-          <div className="order-4 min-w-0 basis-full space-y-1.5 sm:order-none sm:basis-0 sm:flex-1">
-            <h2 className={cn(UI_STYLES.songTitle, CATEGORY_FONTS[song.category].className)}>
-              <Link
-                href={`/songs/${song.id}`}
-                className={UI_STYLES.songTitleLink}
-              >
-                {song.title}
+          <div className={UI_STYLES.songBody}>
+            <div className={UI_STYLES.songMainRow}>
+              <Link href={`/songs/${song.id}`} data-song-link data-tip={RANKING_TEXT.detailTip} className={UI_STYLES.songMainLink}>
+                <h2 className={cn(UI_STYLES.songTitle, CATEGORY_FONTS[song.category].className, UI_STYLES.songTitleBold)}>{song.title}</h2>
+                <ul className={UI_STYLES.oshiList} aria-label={RANKING_TEXT.oshiListLabel}>
+                  {OSHI_POINTS.filter((point) =>
+                    song.oshiPoints.includes(point.id),
+                  ).map((point) => (
+                    <li key={point.id}>
+                      <span className={cn(UI_STYLES.oshiTag, CATEGORY_FONTS[song.category].className, UI_STYLES.oshiTagThin, UI_STYLES.oshiTagGray)}>#{point.label}</span>
+                    </li>
+                  ))}
+                </ul>
+                {song.comment && <p className={UI_STYLES.cardComment}>{headOfComment(song.comment)}</p>}
               </Link>
-            </h2>
-            <div className={UI_STYLES.bylineRow}>
-              <ul className={UI_STYLES.oshiList} aria-label={RANKING_TEXT.oshiListLabel}>
-                {OSHI_POINTS.filter((point) =>
-                  song.oshiPoints.includes(point.id),
-                ).map((point) => (
-                  <li key={point.id}>
-                    <span className={cn(UI_STYLES.oshiTag, CATEGORY_FONTS[song.category].className)}>#{point.label}</span>
-                  </li>
-                ))}
-              </ul>
-              {hideByline && actions}
             </div>
-            {!hideByline && (
-              <div className={UI_STYLES.songFooter}>
-                <p className={UI_STYLES.byline}>
+            {/* 下の段。投稿者ページとマイページでは投稿者名を出さず、ボタン群だけを右に置く */}
+            <div className={UI_STYLES.songFooter}>
+              {!hideByline && (
+                <p className={cn(UI_STYLES.byline, UI_STYLES.cardBylineWide)}>
                   by{" "}
-                  <PosterLink userId={song.postedById}>
+                  <PosterLink userId={song.postedById} tip={RANKING_TEXT.posterTip}>
                     <UserAvatar
                       name={song.postedBy}
                       iconUrl={song.postedByIconUrl}
@@ -73,12 +69,18 @@ export function SongRow({
                     {song.postedBy}
                   </PosterLink>
                 </p>
-                {actions}
-              </div>
-            )}
+              )}
+              {actions}
+            </div>
           </div>
         </CardContent>
       </SongCard>
     </FavoriteProvider>
   );
+}
+
+// ひとことの頭の部分。上限を超えた分は「...」にする（絵文字を途中で切らないよう、文字単位で数える）
+function headOfComment(comment: string) {
+  const chars = Array.from(comment);
+  return chars.length > LIMITS.cardCommentLength ? `${chars.slice(0, LIMITS.cardCommentLength).join("")}...` : comment;
 }
