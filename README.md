@@ -1,10 +1,8 @@
-https://omimi-banzuke.vercel.app
+# [お耳が中毒番付](https://omimi-banzuke.vercel.app)
+なーんか脳を焼かれた気がする曲を、布教しよう！
 
 ![お耳が中毒番付](src/app/opengraph-image.png)
 
-# お耳が中毒番付
-
-> なーんか脳を焼かれた気がする曲を、布教しよう！
 
 ## 概要
 
@@ -45,9 +43,52 @@ https://omimi-banzuke.vercel.app
 - 投稿できるのは、再生回数が300万回以下の動画だけです
 - X でシェアすると、投稿者のひとことが OGP 画像に反映されます
 
-**断念したこと**
-
+**断念したこと**😭
 - 再生中の映像を隠して音だけで聴けるようにしたかったのですが、YouTube の規定で非表示にできないため、断念しました
+
+
+
+## 機能一覧
+
+- ホーム（番付）で、全投稿一覧と人気順を切り替える
+- 部門と中毒ポイントで絞り、絞り込んだ曲を再生する
+- 投稿カードと曲のページに、曲名・動画の投稿者名・再生回数・ひとことを出す
+- ヘッダーの検索で、曲名・投稿者名・動画の投稿者名（YouTube のチャンネル名）から曲を探す
+- 曲のページで、再生・お気に入り・X シェアをする（ページタイトルは「お耳が中毒番付-<動画タイトル>」）
+- 再生の小窓は、画面を移っても、ログイン・ログアウトしても、同じ位置から再生が続く
+- YouTube を探すか URL を貼って投稿する（要ログイン）
+- 自分の投稿を編集・削除する（要ログイン）
+- マイページで、自分の投稿を見て、プロフィールを編集する（要ログイン）
+- お気に入りにした曲を見る（要ログイン）
+- 投稿者ごとの投稿一覧を見る（URL はユーザーID）
+- 他人の投稿を「🏴 曲じゃないかも？」で通報する（要ログイン）
+- 通報で隠れた投稿を、戻すか消すか決める（`/owner`。オーナーだけ）
+- 利用規約・プライバシーポリシーを「その他」メニューから開く
+
+
+## 制作時間
+
+作業した日の合計で、オーナーの申告。
+**合計 32時間半〜**（時間が未記録の日を除く）。
+
+```mermaid
+%%{init: {'theme':'base', 'gantt':{'barHeight':28,'barGap':10,'leftPadding':90}, 'themeCSS':'.taskText,.taskTextOutsideRight,.taskTextOutsideLeft,.sectionTitle{font-weight:800 !important;}', 'themeVariables':{'doneTaskBkgColor':'#bfe6b8','doneTaskBorderColor':'#3f9a4a','taskBkgColor':'#ffd59e','taskBorderColor':'#e08a1e','taskTextColor':'#1a1a1a','taskTextDarkColor':'#1a1a1a','taskTextOutsideColor':'#1a1a1a'}}}%%
+gantt
+    dateFormat YYYY-MM-DD
+    axisFormat %m／%d(月)
+    tickInterval 1week
+    weekday monday
+    section 準備
+    12/14(月) 設計（時間は未記録）              :d1, 2026-12-14, 1d
+    12/15(火) 土台と番付画面のモック（未記録）  :d2, 2026-12-15, 1d
+    12/22(火) 投稿画面のモック（未記録）        :d3, 2026-12-22, 1d
+    section 制作
+    12/23(水) 全画面のモックと見直し 9時間      :done, d4, 2026-12-23, 1d
+    12/24(木) 公開、DB と Google ログイン 9時間 :done, d5, 2026-12-24, 1d
+    12/25(金) 投稿・お気に入り・再生の小窓 7時間 :done, d6, 2026-12-25, 1d
+    12/26(土) 通報、見た目の直し、応募の準備 7時間半 :done, d7, 2026-12-26, 1d
+```
+
 
 ## 画面と画面遷移
 
@@ -75,24 +116,7 @@ flowchart LR
   H -->|更新する| D
 ```
 
-## 機能一覧
-
-- ホーム（番付）で、全投稿一覧と人気順を切り替える
-- 部門と中毒ポイントで絞り、絞り込んだ曲を再生する
-- 投稿カードと曲のページに、曲名・動画の投稿者名・再生回数・ひとことを出す
-- ヘッダーの検索で、曲名・投稿者名・動画の投稿者名（YouTube のチャンネル名）から曲を探す
-- 曲のページで、再生・お気に入り・X シェアをする（ページタイトルは「お耳が中毒番付-<動画タイトル>」）
-- 再生の小窓は、画面を移っても、ログイン・ログアウトしても、同じ位置から再生が続く
-- YouTube を探すか URL を貼って投稿する（要ログイン）
-- 自分の投稿を編集・削除する（要ログイン）
-- マイページで、自分の投稿を見て、プロフィールを編集する（要ログイン）
-- お気に入りにした曲を見る（要ログイン）
-- 投稿者ごとの投稿一覧を見る（URL はユーザーID）
-- 他人の投稿を「🏴 曲じゃないかも？」で通報する（要ログイン）
-- 通報で隠れた投稿を、戻すか消すか決める（`/owner`。オーナーだけ）
-- 利用規約・プライバシーポリシーを「その他」メニューから開く
-
-## DB の表（ER 図）
+## ER 図（データベース）
 
 定義は `src/db/schema.ts`。
 
@@ -164,29 +188,6 @@ erDiagram
 ```
 
 `search_caches`（検索結果の控え）と `report_usages`（通報の回数）は、ほかの表とつながらない。
-
-## 制作時間
-
-作業した日の合計で、オーナーの申告。
-**合計 32時間半〜**（時間が未記録の日を除く）。
-
-```mermaid
-%%{init: {'theme':'base', 'gantt':{'barHeight':28,'barGap':10,'leftPadding':90}, 'themeCSS':'.taskText,.taskTextOutsideRight,.taskTextOutsideLeft,.sectionTitle{font-weight:800 !important;}', 'themeVariables':{'doneTaskBkgColor':'#bfe6b8','doneTaskBorderColor':'#3f9a4a','taskBkgColor':'#ffd59e','taskBorderColor':'#e08a1e','taskTextColor':'#1a1a1a','taskTextDarkColor':'#1a1a1a','taskTextOutsideColor':'#1a1a1a'}}}%%
-gantt
-    dateFormat YYYY-MM-DD
-    axisFormat %m／%d(月)
-    tickInterval 1week
-    weekday monday
-    section 準備
-    12/14(月) 設計（時間は未記録）              :d1, 2026-12-14, 1d
-    12/15(火) 土台と番付画面のモック（未記録）  :d2, 2026-12-15, 1d
-    12/22(火) 投稿画面のモック（未記録）        :d3, 2026-12-22, 1d
-    section 制作
-    12/23(水) 全画面のモックと見直し 9時間      :done, d4, 2026-12-23, 1d
-    12/24(木) 公開、DB と Google ログイン 9時間 :done, d5, 2026-12-24, 1d
-    12/25(金) 投稿・お気に入り・再生の小窓 7時間 :done, d6, 2026-12-25, 1d
-    12/26(土) 通報、見た目の直し、応募の準備 7時間半 :done, d7, 2026-12-26, 1d
-```
 
 ## 技術
 
