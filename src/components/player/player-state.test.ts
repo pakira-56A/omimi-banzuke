@@ -395,7 +395,13 @@ describe("ページを読み直しても続きから流す：復元", () => {
   it("曲を替えたら、途中からではなく頭から流す", () => {
     expect(resumeOf(run([{ type: "restore", saved }, { type: "prev" }]))).toBeNull();
     expect(resumeOf(run([{ type: "restore", saved }, { type: "ended", loadId: 1 }]))).toBeNull();
-    expect(resumeOf(run([{ type: "restore", saved }, { type: "playFrom", queue: QUEUE, index: 2 }]))).toBeNull();
+    expect(resumeOf(run([{ type: "restore", saved }, { type: "playFrom", queue: QUEUE, index: 0 }]))).toBeNull();
+  });
+
+  it("流している曲のサムネイルを押したら、位置を保ったまま止める", () => {
+    const state = run([{ type: "restore", saved }, { type: "playFrom", queue: QUEUE, index: 2 }]);
+    expect(state.playing).toBe(false);
+    expect(resumeOf(state)?.position).toBe(45);
   });
 
   it("もう曲を流し始めていたら、復元しない", () => {
