@@ -37,6 +37,8 @@ export const songs = pgTable(
     // 投稿した時点の、YouTube の動画の投稿者名と再生回数（投稿カードに出す）。この列を足す前の投稿は null で、カードに出さない
     channelTitle: text("channel_title"),
     viewCount: integer("view_count"),
+    // 再生を始める秒（投稿した URL の t= など）。null なら頭から
+    startSeconds: integer("start_seconds"),
     userId: text("user_id")
       .notNull()
       .references(() => users.id),

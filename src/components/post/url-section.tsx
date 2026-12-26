@@ -12,7 +12,7 @@ import { VideoSourceSection } from "@/components/post/video-source-section";
 import { POST_FORM } from "@/lib/constants";
 import { UI_STYLES } from "@/lib/ui-styles";
 import { cn } from "@/lib/utils";
-import { stripStartTime, youtubeSearchUrl } from "@/lib/youtube-url";
+import { youtubeSearchUrl } from "@/lib/youtube-url";
 
 type Props = {
   url: string;
@@ -83,9 +83,6 @@ export function UrlSection({ url, onUrlChange, check, keyword, hasVideo, locked 
           value={url}
           placeholder={POST_FORM.urlPlaceholder}
           onChange={(event) => onUrlChange(event.target.value)}
-          onBlur={() => {
-            onUrlChange(stripStartTime(url));
-          }}
           aria-invalid={check.invalid || Boolean(check.error ?? check.duplicateId)}
           aria-describedby="url-hint"
           clearLabel={POST_FORM.urlClear}

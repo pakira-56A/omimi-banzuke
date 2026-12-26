@@ -32,7 +32,11 @@ export const keywordSchema = z
   .max(LIMITS.searchKeywordMaxLength)
   .refine((keyword) => normalizeForSearch(keyword) !== "");
 
-export const createPostSchema = postFieldsSchema.extend({ videoId: videoIdSchema });
+export const createPostSchema = postFieldsSchema.extend({
+  videoId: videoIdSchema,
+  // 再生を始める秒。指定が無ければ送られてこない
+  startSeconds: z.number().int().min(1).max(LIMITS.maxStartSeconds).optional(),
+});
 export const updatePostSchema = postFieldsSchema.extend({ songId: songIdSchema });
 export type CreatePostInput = z.input<typeof createPostSchema>;
 export type UpdatePostInput = z.input<typeof updatePostSchema>;

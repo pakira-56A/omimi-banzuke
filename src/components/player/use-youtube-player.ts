@@ -22,7 +22,7 @@ type Options = {
   playing: boolean;
   volume: number;
   muted: boolean;
-  // 曲を途中から始める位置（秒）と、そのときの曲の長さ（秒）。ページを読み直して続きから流すときだけ 0 より大きい
+  // 曲を途中から始める位置（秒）と、そのときの曲の長さ（秒）。開始秒つきの曲と、ページを読み直して続きから流すとき 0 より大きい（長さは、続きのときだけ）
   startSeconds: number;
   startDuration: number;
 } & Handlers;
@@ -169,7 +169,7 @@ export function useYouTubePlayer({ videoId, loadId, playing, volume, muted, star
     };
   }, [load, applyVolume]);
 
-  // 曲が替わった（または同じ曲を頭から流し直す）
+  // 曲が替わった（または同じ曲を流し直す）
   useEffect(() => {
     const player = playerRef.current;
     if (!ready || !player || loadId === loadedId.current) return;

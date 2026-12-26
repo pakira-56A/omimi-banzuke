@@ -31,7 +31,7 @@ export function PostForm({ searchesLeft }: { searchesLeft: SearchesLeft }) {
   const [posting, startPosting] = useTransition();
   const urlCheck = useUrlCheck(url);
 
-  const { videoId, searchLocked, urlLocked } = videoSource(selectedId, urlCheck);
+  const { videoId, startSeconds, searchLocked, urlLocked } = videoSource(selectedId, urlCheck);
   const hasVideo = videoId !== null;
   const canPost = videoId !== null && category !== null && oshiPoints.length > 0 && comment !== "";
 
@@ -49,7 +49,7 @@ export function PostForm({ searchesLeft }: { searchesLeft: SearchesLeft }) {
   const submit = () => {
     if (!canPost) return;
     startPosting(async () => {
-      const result = await orFailure(createPostAction({ videoId, category, oshiPoints, comment }));
+      const result = await orFailure(createPostAction({ videoId, startSeconds, category, oshiPoints, comment }));
       if (result.status === "error") {
         toast.error(result.message);
         return;

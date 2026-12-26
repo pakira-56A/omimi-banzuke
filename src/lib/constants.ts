@@ -42,6 +42,8 @@ export const LIMITS = {
   // お気に入りを保存したあと、押した状態を見せておく時間（ミリ秒）。取り直した一覧が届くまでに、元の表示へ戻らないようにする
   favoriteKeepMs: 10_000,
   maxViewCount: 3_000_000,
+  // 曲の再生を始める秒（URL の t= など）として受け付ける上限（24時間）
+  maxStartSeconds: 24 * 60 * 60,
   oshiCommentMaxLength: 50,
   // 投稿カードに出す、ひとことの頭の文字数。超えた分は「...」にする
   cardCommentLength: 20,
@@ -238,8 +240,8 @@ export const PLAYER_STORAGE = {
   version: 1,
   // 保存する並びの曲数の上限。超える分は、今の曲のまわりだけを残す
   maxQueue: 200,
-  // 再生位置・曲の長さとして受け付ける秒数の上限（24時間）
-  maxSeconds: 24 * 60 * 60,
+  // 再生位置・曲の長さとして受け付ける秒数の上限。開始秒もそのまま再生位置になるので、同じ値にそろえる
+  maxSeconds: LIMITS.maxStartSeconds,
   // YouTube の動画 ID として受け付ける文字
   videoIdPattern: /^[\w-]{1,64}$/,
 } as const;

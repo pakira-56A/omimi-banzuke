@@ -50,6 +50,13 @@
       "when": 1798263201264,
       "tag": "0006_video_meta",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1798308079872,
+      "tag": "0007_familiar_starbolt",
+      "breakpoints": true
     }
   ]
 }

@@ -16,6 +16,8 @@ const QUOTA_STATUS = "RESOURCE_EXHAUSTED";
 type ApiPath = "search" | "videos";
 
 export type Video = { id: string; title: string; channel: string; viewCount: number };
+// 1本だけ聞いたときの形。durationSeconds は動画の長さ（秒）。配信中など、長さが決まっていない動画には無い
+export type VideoDetail = Video & { durationSeconds?: number };
 // hiddenCount は、再生回数が上限を超えていて候補から外した数
 export type VideoSearchResult = { videos: Video[]; hiddenCount: number };
 
@@ -38,6 +40,8 @@ const videosSchema = z.object({
       id: z.string(),
       snippet: z.object({ title: z.string(), channelTitle: z.string() }),
       status: z.object({ privacyStatus: z.string(), embeddable: z.boolean() }),
+      // 長さは「PT3M20S」の形。長さが決まっていない動画には無いか「P0D」になる
+      contentDetails: z.object({ duration: z.string().optional() }).optional(),
       // 再生回数を隠している動画には viewCount が無い
       statistics: z.object({ viewCount: z.coerce.number().optional() }).optional(),
     }),
@@ -87,7 +91,7 @@ async function callApi<T>(path: ApiPath, params: Record<string, string>, schema:
 
 async function fetchItems(ids: string[]): Promise<VideoItem[]> {
   if (ids.length === 0) return [];
-  const { items } = await callApi("videos", { part: "snippet,statistics,status", id: ids.join(",") }, videosSchema);
+  const { items } = await callApi("videos", { part: "snippet,statistics,status,contentDetails", id: ids.join(",") }, videosSchema);
   return items;
 }
 
@@ -99,10 +103,19 @@ function judge(item: VideoItem | undefined): Video | VideoRefusal {
   return { id: item.id, title: item.snippet.title, channel: item.snippet.channelTitle, viewCount };
 }
 
+// YouTube の長さの書き方（PT1H2M3S・P1DT2H など）を秒にする。読めない・0 は undefined
+function parseDuration(value = ""): number | undefined {
+  const match = /^P(?:(\d+)D)?(?:T(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?)?$/.exec(value);
+  if (!match) return undefined;
+  const [days, hours, minutes, seconds] = match.slice(1).map((part) => Number(part ?? 0));
+  return ((days * 24 + hours) * 60 + minutes) * 60 + seconds || undefined;
+}
+
 // 1本の動画。検索の回数は減らない
-export async function fetchVideo(id: string): Promise<Video | VideoRefusal> {
-  const items = await fetchItems([id]);
-  return judge(items.find((item) => item.id === id));
+export async function fetchVideo(id: string): Promise<VideoDetail | VideoRefusal> {
+  const item = (await fetchItems([id])).find((found) => found.id === id);
+  const video = judge(item);
+  return typeof video === "string" ? video : { ...video, durationSeconds: parseDuration(item?.contentDetails?.duration) };
 }
 
 // 言葉で探す（音楽の分類だけ。URL で投稿するときは、分類を問わない）。検索の返事には再生回数が無いので、動画の情報を取り直して確かめる

@@ -1,3 +1,5 @@
+import { LIMITS } from "@/lib/constants";
+
 const YOUTUBE_HOSTS = new Set([
   "youtube.com",
   "www.youtube.com",
@@ -46,12 +48,19 @@ export function thumbnailUrl(videoId: string): string {
   return `https://i.ytimg.com/vi/${videoId}/mqdefault.jpg`;
 }
 
-// 再生地点の指定（t・start・time_continue）を取り除いた URL にする（動画 URL でなければそのまま返す）
-export function stripStartTime(input: string): string {
-  if (!videoIdFromUrl(input)) return input;
-  const url = new URL(withScheme(input));
-  for (const key of ["t", "start", "time_continue"])
-    url.searchParams.delete(key);
-  url.hash = url.hash.replace(/^#t=.*/, "");
-  return url.toString();
+// 「90」「90s」「1m30s」「1h2m3s」を秒にする。読めない・0・上限超えは undefined
+function parseStartTime(value: string | null): number | undefined {
+  const match = /^(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s?)?$/.exec(value ?? "");
+  if (!match) return undefined;
+  const [hours, minutes, seconds] = match.slice(1).map((part) => Number(part ?? 0));
+  const total = hours * 3600 + minutes * 60 + seconds;
+  return total > 0 && total <= LIMITS.maxStartSeconds ? total : undefined;
+}
+
+// 動画の URL から、再生を始める秒（t・start・time_continue・#t=）を読む。複数あれば、この順で最初に読めた物。指定が無ければ undefined
+export function startSecondsFromUrl(input: string): number | undefined {
+  if (!videoIdFromUrl(input)) return undefined;
+  const { searchParams, hash } = new URL(withScheme(input));
+  const values = [...["t", "start", "time_continue"].map((key) => searchParams.get(key)), new URLSearchParams(hash.slice(1)).get("t")];
+  return values.map(parseStartTime).find((seconds) => seconds !== undefined);
 }
