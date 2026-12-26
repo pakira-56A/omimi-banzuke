@@ -39,6 +39,9 @@ export function ListenDialog({ songs, categories, oshiPoints, order, target, pos
   const { start } = usePlayer();
   const { userId } = useLoginState();
   const people = { viewerId: userId, posterId: poster?.id };
+  // 未ログインでは「お気に入り」「自分の投稿」が無いので、対象と除外のその選択肢は押せない（灰色）
+  const loggedOut = userId === undefined;
+  const loginOnlyTargets: ListenTargetId[] = loggedOut ? ["favorites", "mine"] : [];
 
   // 画面描画中は乱数を使えんので、曲数は新着順で数える（順番で数は変わらん）
   const count = pickListenSongs(songs, { ...filter, order: "newest" }, people).length;
@@ -53,7 +56,7 @@ export function ListenDialog({ songs, categories, oshiPoints, order, target, pos
 
   // 開くたびに、部門・中毒ポイント・対象・再生順を画面の今の状態で入れ直す（除外は、対象とぶつからなければ前のまま。画面側は変えない）
   function handleOpenChange(next: boolean) {
-    if (next) update({ categories, oshiPoints, ...(order ? { order } : {}), ...targetPatch(target) });
+    if (next) update({ categories, oshiPoints, ...(order ? { order } : {}), ...(loggedOut ? { target: "all", excludeFavorites: false, excludeMine: false } : targetPatch(target)) });
     setOpen(next);
   }
 
@@ -102,15 +105,15 @@ export function ListenDialog({ songs, categories, oshiPoints, order, target, pos
           </ListenGroup>
 
           <ListenGroup title={LISTEN.targetLabel}>
-            <RadioGroup<ListenTargetId> name="listen-target" options={targetOptions} value={filter.target} onChange={(next) => update(targetPatch(next))} />
+            <RadioGroup<ListenTargetId> name="listen-target" options={targetOptions} value={filter.target} onChange={(next) => update(targetPatch(next))} disabledIds={loginOnlyTargets} />
           </ListenGroup>
 
           <ListenGroup title={LISTEN.excludeLabel}>
             <div className="flex flex-wrap gap-2">
-              <ChoiceOption type="checkbox" checked={filter.excludeFavorites} onChange={handleExcludeFavoritesChange}>
+              <ChoiceOption type="checkbox" checked={filter.excludeFavorites} onChange={handleExcludeFavoritesChange} disabled={loggedOut}>
                 {LISTEN.excludeFavorites}
               </ChoiceOption>
-              <ChoiceOption type="checkbox" checked={filter.excludeMine} onChange={handleExcludeMineChange}>
+              <ChoiceOption type="checkbox" checked={filter.excludeMine} onChange={handleExcludeMineChange} disabled={loggedOut}>
                 {LISTEN.excludeMine}
               </ChoiceOption>
             </div>

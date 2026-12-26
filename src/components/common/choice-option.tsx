@@ -7,12 +7,15 @@ export function ChoiceOption({
   name,
   checked,
   onChange,
+  disabled,
   children,
 }: {
   type: "checkbox" | "radio";
   name?: string;
   checked: boolean;
   onChange: (checked: boolean) => void;
+  // 押せない選択肢（灰色で出す）
+  disabled?: boolean;
   children: ReactNode;
 }) {
   return (
@@ -21,6 +24,7 @@ export function ChoiceOption({
         type={type}
         name={name}
         checked={checked}
+        disabled={disabled}
         onChange={(event) => onChange(event.target.checked)}
         className={UI_STYLES.checkbox}
       />
