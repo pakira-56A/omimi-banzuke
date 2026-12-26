@@ -74,7 +74,6 @@ export function SongRow({
               </Link>
               {!hideByline && (
                 <p className={cn(UI_STYLES.byline, UI_STYLES.cardBylineWide)}>
-                  by{" "}
                   <PosterLink
                     userId={song.postedById}
                     tip={RANKING_TEXT.posterTip}
