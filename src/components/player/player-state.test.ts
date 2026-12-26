@@ -36,9 +36,29 @@ describe("playerReducer：再生の始め方", () => {
     expect(state.playing).toBe(true);
   });
 
-  it("同じ曲をもう一度押しても、読み込み直しの番号が増える（頭から流し直す）", () => {
+  it("小窓に出ている曲をもう一度押すと、頭から流し直さず、一時停止と再生を切り替える", () => {
     const first = run([{ type: "playFrom", queue: QUEUE, index: 0 }]);
-    const second = playerReducer(first, { type: "playFrom", queue: QUEUE, index: 0 });
+    const paused = playerReducer(first, { type: "playFrom", queue: QUEUE, index: 0 });
+    expect(paused.playing).toBe(false);
+    expect(paused.loadId).toBe(first.loadId);
+    const resumed = playerReducer(paused, { type: "playFrom", queue: QUEUE, index: 0 });
+    expect(resumed.playing).toBe(true);
+    expect(resumed.loadId).toBe(first.loadId);
+  });
+
+  it("別の一覧から小窓に出ている曲を押しても、並びは替えずに切り替える", () => {
+    const first = run([{ type: "playFrom", queue: QUEUE, index: 1 }]);
+    const other = playerReducer(first, { type: "playFrom", queue: [song("b"), song("z")], index: 0 });
+    expect(other.queue.map((s) => s.id)).toEqual(["a", "b", "c"]);
+    expect(other.playing).toBe(false);
+    expect(other.loadId).toBe(first.loadId);
+  });
+
+  it("小窓に出ていない曲を押すと、その曲を頭から流す", () => {
+    const first = run([{ type: "playFrom", queue: QUEUE, index: 0 }, { type: "paused" }]);
+    const second = playerReducer(first, { type: "playFrom", queue: QUEUE, index: 2 });
+    expect(currentId(second)).toBe("c");
+    expect(second.playing).toBe(true);
     expect(second.loadId).toBeGreaterThan(first.loadId);
   });
 
