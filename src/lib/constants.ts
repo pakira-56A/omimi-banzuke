@@ -25,6 +25,8 @@ export const LIMITS = {
   // YouTube に1回で頼む件数（再生回数の多い動画などを外す前の数）
   searchResultCount: 20,
   searchKeywordMaxLength: 100,
+  // ブラウザから届く ID（曲など）の長さの上限。実際の ID は12文字。長すぎる値を DB まで通さない
+  idMaxLength: 64,
   // 1人が1日に、YouTube へ動画の情報を聞ける回数（URL の確認と、投稿するときの確かめ直しの合計）。アプリ全体の枠は1日約1万回
   videoLookupsPerUserPerDay: 120,
   // 上の回数のうち、投稿のために残しておく分。URL の確認は、残りがこの数になったら断る（確認だけ通って、投稿で断られる形にしない）
