@@ -17,7 +17,7 @@ type Props = {
   reported: boolean; // ログイン中の本人が、この投稿をもう通報しているか（サーバーで調べた値）
 };
 
-// 通報ボタン（赤い旗の線のアイコンだけ。少し透かす）。押すと、通報の説明つきの確認モーダルを出す。
+// 通報ボタン（赤い旗のアイコンと「曲じゃないかも？」の文字。少し透かす）。押すと、通報の説明つきの確認モーダルを出す。
 // 通報できるのはログイン中の人だけ。未ログインの人と自分の投稿には出さず、通報したあとは「通報済み」の文字に替える
 export function ReportButton({ songId, postedById, reported }: Props) {
   const { loading, loggedIn } = useLoginState();
@@ -41,8 +41,13 @@ export function ReportButton({ songId, postedById, reported }: Props) {
 
   return (
     <ConfirmDialog
-      trigger={<button type="button" aria-label={REPORT.label} className={UI_STYLES.reportButton} />}
-      triggerContent={<FlagIcon className="size-5" aria-hidden />}
+      trigger={<button type="button" className={UI_STYLES.reportButton} />}
+      triggerContent={
+        <>
+          <FlagIcon className="size-4" aria-hidden />
+          {REPORT.label}
+        </>
+      }
       title={REPORT.confirm}
       description={REPORT.lead}
       cancel={REPORT.cancel}

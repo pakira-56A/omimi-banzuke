@@ -267,7 +267,7 @@ export const PLAYER = {
 } as const;
 
 // Xシェアボタンの名前（吹き出しと読み上げ）
-export const X_SHARE_LABEL = "Xでシェア";
+export const X_SHARE_LABEL = "投稿をシェア";
 
 // 投稿できたときのフラッシュメッセージ
 export const POSTED_MESSAGE = "投稿できたよ！";
@@ -324,9 +324,9 @@ export const SONG_DETAIL = {
 
 // 通報ボタンと、押したときの確認モーダル
 export const REPORT = {
-  label: "通報",
+  label: "曲じゃないかも？",
   confirm: "この投稿を通報する？",
-  lead: "動画が削除・非公開になっている、曲と関係ない、悪口や個人情報など不適切な内容がある。\nそんな投稿を見つけたら、下の「通報する」を押して運営に知らせてね。",
+  lead: "・曲じゃない動画が投稿されてる\n・投稿した動画がYoutubeで削除・非公開になってる\n・悪口や個人情報など、不適切な投稿されてる\nそんな投稿を見つけたら、下のボタンを押して知らせてね",
   cancel: "やめる",
   submit: "通報する",
   sending: "送っている…",
