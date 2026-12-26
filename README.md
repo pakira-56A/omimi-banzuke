@@ -90,19 +90,21 @@ flowchart LR
     A4["<div style='text-align:left'><b>④ Google ログインを作った</b><br>12/24</div>"]
     A5["<div style='text-align:left'><b>⑤ 曲の投稿・編集・削除を作った</b><br>12/25</div>"]
     A6["<div style='text-align:left'><b>⑥ お気に入り・再生の小窓・部門の書体を作った</b><br>12/25</div>"]
-    A1 --> A2 --> A3 --> A4 --> A5 --> A6
+    A7["<div style='text-align:left'><b>⑦ URL なら「音楽」以外の動画も投稿できるようにした</b><br>12/26。PR #56</div>"]
+    A8["<div style='text-align:left'><b>⑧ 「笑い」を「微笑み」に変え、見た目を直した</b><br>12/26。Issue #54</div>"]
+    A9["<div style='text-align:left'><b>⑨ 通報が3件たまった投稿を自動で隠すようにした</b><br>12/26。Issue #40</div>"]
+    A10["<div style='text-align:left'><b>⑩ 全体をレビューし、本番で通しで確かめた</b><br>12/26</div>"]
+    A1 --> A2 --> A3 --> A4 --> A5 --> A6 --> A7 --> A8 --> A9 --> A10
   end
-  subgraph S2["🔄 今やっている（応募の前に入れる）"]
+  subgraph S2["🔄 今やっている"]
     direction TB
-    B1["<div style='text-align:left'><b>⑦ URL なら「音楽」以外の動画も投稿できる</b><br>PR #56</div>"]
-    B2["<div style='text-align:left'><b>⑧ 「笑い」を「微笑み」に変え、見た目を直す</b><br>Issue #54</div>"]
-    B3["<div style='text-align:left'><b>⑨ 通報が3件たまった投稿を自動で隠す</b><br>Issue #40</div>"]
+    B1["<div style='text-align:left'><b>⑪ RUNTEQ祭に応募する</b><br>12/26 23:59 まで</div>"]
   end
-  subgraph S3["⏳ これから"]
+  subgraph S3["⏳ これから（応募のあと）"]
     direction TB
-    C1["<div style='text-align:left'><b>⑩ 全体のレビューと本番での通し確認</b><br>12/26</div>"]
-    C2["<div style='text-align:left'><b>⑪ RUNTEQ祭に応募する</b><br>12/26 23:59 まで</div>"]
-    C3["<div style='text-align:left'><b>⑫ 画面の動きのテストを書く</b><br>応募のあと。Issue #19</div>"]
+    C1["<div style='text-align:left'><b>⑫ 画面の細かい直し</b><br>Issue #60</div>"]
+    C2["<div style='text-align:left'><b>⑬ 守りの残りを直す</b><br>Issue #59</div>"]
+    C3["<div style='text-align:left'><b>⑭ 画面の動きのテストを書く</b><br>Issue #19</div>"]
     C1 --> C2 --> C3
   end
   S1 --> S2 --> S3
@@ -110,8 +112,8 @@ flowchart LR
   classDef done fill:#bfe6b8,stroke:#3f9a4a,color:#1a1a1a,text-align:left
   classDef doing fill:#ffd59e,stroke:#e08a1e,color:#1a1a1a,text-align:left
   classDef todo fill:#f4f4f4,stroke:#9a9a9a,color:#1a1a1a,text-align:left
-  class A1,A2,A3,A4,A5,A6 done
-  class B1,B2,B3 doing
+  class A1,A2,A3,A4,A5,A6,A7,A8,A9,A10 done
+  class B1 doing
   class C1,C2,C3 todo
 ```
 
@@ -125,10 +127,10 @@ flowchart LR
 | 4 | Google ログイン | 投稿は「誰の投稿か」が要るので、投稿より先に作った |
 | 5 | 曲の投稿と編集と削除 | 前の3つがそろってから作れる |
 
-- テストは、機能を1つ作るたびに一緒に書く。ログインと投稿の「壊れたら困る所」に絞る。画面を通しでなぞるテストは応募のあとに回す。
-- 画面（フロント）とデザインシステムのテストは、応募のあと（12/27 以降）に書く。応募までは画面の形が変わるので、今書くと書き直しになる。
-  - デザインシステムは、すでに `npm run check` が色の読みやすさ・型・未使用の部品・重複を見ている。
-  - 応募のあとに足すのは、再生の小窓の動き（再生・停止・拡大／縮小）のテストと、画面を通しでなぞるテスト。
+- テストは、機能を1つ作るたびに一緒に書いている。2026-12-26 時点で 30 ファイル・327 件あり、`npm test` で全部通る。
+  - 書いてある所：ログイン、投稿・編集・削除、お気に入り、通報とオーナーの操作、プロフィールの変更、DB のきまり、YouTube の URL の読み取り、シェア画像の文字、再生の小窓の状態、守りのヘッダー。
+  - まだ無い所：ブラウザで画面を通しでなぞるテストと、再生の小窓の動き（再生・停止・拡大／縮小）を画面で確かめるテスト。応募のあとに書く（Issue #19）。応募までは画面の形が変わるので、先に書くと書き直しになるため。
+  - デザインシステムは、`npm run check` が色の読みやすさ・型・未使用の部品・重複を見ている。
 - テストを書いたら `npm run check` に足す。PR の CI（GitHub Actions）は今あるものを使い、新しく作らない。
 - デプロイ用の GitHub Actions は作らない。main にマージされたら Vercel が自動で公開する。
 
