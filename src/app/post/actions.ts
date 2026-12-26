@@ -6,6 +6,7 @@ import { getDb } from "@/db/client";
 import { deleteSong, findPostedSongIds, insertSong, isSongHidden, updateSong } from "@/db/posts";
 import { AuthError, requireSongOwner, requireUser } from "@/lib/auth/guards";
 import { AUTH_ERRORS, POST_ERRORS, VIDEO_REFUSALS } from "@/lib/constants";
+import { logError } from "@/lib/log-error";
 import {
   createPostSchema,
   keywordSchema,
@@ -35,7 +36,7 @@ async function guarded<T>(work: () => Promise<T>) {
       console.error(error.message);
       return { status: "error", message: POST_ERRORS.youtubeFailed } as const;
     }
-    console.error(error);
+    logError(error);
     return { status: "error", message: POST_ERRORS.failed } as const;
   }
 }

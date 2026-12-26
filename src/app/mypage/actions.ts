@@ -1,12 +1,12 @@
 "use server";
 
-import { DrizzleQueryError } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 
 import { getDb } from "@/db/client";
 import { updateUserProfile } from "@/db/users";
 import { AuthError, requireUser } from "@/lib/auth/guards";
 import { PROFILE_ERRORS } from "@/lib/constants";
+import { logError } from "@/lib/log-error";
 import { checkProfile } from "@/lib/profile/check-profile";
 
 type SaveProfileResult = { status: "done" } | { status: "error"; message: string };
@@ -23,8 +23,7 @@ export async function saveProfileAction(input: { name: string; icon?: string }):
     await updateUserProfile(db, user.id, checked.profile);
   } catch (error) {
     if (error instanceof AuthError) return { status: "error", message: PROFILE_ERRORS.loginRequired };
-    // DB のエラー文には保存しようとした名前と画像が丸ごと入るので、元の原因だけをログに残す
-    console.error(error instanceof DrizzleQueryError ? error.cause : error);
+    logError(error);
     return { status: "error", message: PROFILE_ERRORS.failed };
   }
   // 名前とアイコンは一覧や曲のページにも出るので、全部の画面を取り直す

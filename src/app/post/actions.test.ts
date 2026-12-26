@@ -1,3 +1,5 @@
+import { inspect } from "node:util";
+
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { updateSong } from "@/db/posts";
@@ -338,6 +340,16 @@ describe("編集・削除する", () => {
     expect(await updatePostAction({ songId, ...edit, oshiPoints: [...edit.oshiPoints] })).toEqual({ status: "error", message: POST_ERRORS.failed });
     expect(await allSongs()).toEqual(before);
     expect(await allPoints()).toEqual(["voice"]);
+  });
+
+  it("DB の失敗をログに残すとき、保存しようとしたひとことと利用者の ID は出さない", async () => {
+    await db.execute("alter table songs drop column comment");
+
+    expect(await createPostAction(input({ comment: "ひみつのひとこと" }))).toEqual({ status: "error", message: POST_ERRORS.failed });
+    const logged = inspect(vi.mocked(console.error).mock.calls);
+    expect(logged).toContain("comment");
+    expect(logged).not.toContain("ひみつのひとこと");
+    expect(logged).not.toContain(me);
   });
 
   it("長すぎる曲IDは、編集でも削除でも DB を見ずに断る", async () => {
