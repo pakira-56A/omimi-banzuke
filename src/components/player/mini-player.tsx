@@ -5,7 +5,7 @@ import { useState } from "react";
 import { toast } from "sonner";
 import { PlayerLinks, SeekRow } from "@/components/player/player-controls";
 import { usePlayer } from "@/components/player/player-provider";
-import { isLastFailure } from "@/components/player/player-state";
+import { isLastFailure, resumeOf } from "@/components/player/player-state";
 import { SeekGauge } from "@/components/player/seek-gauge";
 import { useYouTubePlayer } from "@/components/player/use-youtube-player";
 import { VolumeControl } from "@/components/player/volume-control";
@@ -38,12 +38,17 @@ function MiniPlayerBody({ current }: { current: Song }) {
   const { playing, volume, muted, canPrev, canNext, next, prev, setVolume, toggleMute, stop } = player;
   // 縮小表示はスマホだけ（曲名・拡大ボタン・プレーヤー）。PC は使う広さが変わらへんので、いつも拡大表示の中身を出す
   const [collapsed, setCollapsed] = useState(true);
+  // ページを読み直す前に流していた位置（読み直した直後の曲だけ。曲を替えたら頭から）
+  const resume = resumeOf(player);
   const { mountRef, position, duration, seekTo } = useYouTubePlayer({
     videoId: current.videoId,
     loadId: player.loadId,
     playing,
     volume,
     muted,
+    startSeconds: resume?.position ?? 0,
+    startDuration: resume?.duration ?? 0,
+    onProgress: player.reportProgress,
     onPlayed: player.reportPlayed,
     onPaused: player.reportPaused,
     onEnded: player.reportEnded,

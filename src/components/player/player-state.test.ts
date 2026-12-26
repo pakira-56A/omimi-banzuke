@@ -1,5 +1,15 @@
 import { describe, expect, it } from "vitest";
-import { INITIAL_PLAYER_STATE, isLastFailure, playerReducer, type PlayerAction, type PlayerState } from "@/components/player/player-state";
+import {
+  INITIAL_PLAYER_STATE,
+  isLastFailure,
+  parseSavedPlayer,
+  playerReducer,
+  resumeOf,
+  serializePlayer,
+  type PlayerAction,
+  type PlayerState,
+} from "@/components/player/player-state";
+import { PLAYER_STORAGE } from "@/lib/constants";
 import type { Song } from "@/lib/songs";
 
 function song(id: string): Song {
@@ -272,5 +282,148 @@ describe("playerReducer：モーダルが開いている間は止める", () => 
     const state = run([{ type: "modalOpened" }, { type: "modalClosed" }]);
     expect(state.playing).toBe(false);
     expect(state.queue).toEqual([]);
+  });
+});
+
+describe("ページを読み直しても続きから流す：保存", () => {
+  const playingB = run([{ type: "playFrom", queue: QUEUE, index: 1 }, { type: "setVolume", volume: 40 }, { type: "toggleMute" }]);
+  const at = (state: PlayerState, position: number) => ({ loadId: state.loadId, position, duration: 200 });
+
+  it("並び・番号・流していたか・音量・ミュート・再生位置を保存して、同じ値で読み戻せる", () => {
+    const saved = parseSavedPlayer(serializePlayer(playingB, at(playingB, 83)));
+    expect(saved).toEqual({ queue: QUEUE, index: 1, playing: true, volume: 40, muted: true, position: 83, duration: 200 });
+  });
+
+  it("止めていたら、止めていたと保存する", () => {
+    const paused = playerReducer(playingB, { type: "toggle" });
+    expect(parseSavedPlayer(serializePlayer(paused, at(paused, 10)))?.playing).toBe(false);
+  });
+
+  it("モーダルのせいで止めている間は、流していたと保存する", () => {
+    const held = playerReducer(playingB, { type: "modalOpened" });
+    expect(parseSavedPlayer(serializePlayer(held, null))?.playing).toBe(true);
+  });
+
+  it("前の曲の再生位置は使わない（曲を替えた直後は頭から）", () => {
+    const next = playerReducer(playingB, { type: "next" });
+    expect(parseSavedPlayer(serializePlayer(next, at(playingB, 83)))?.position).toBe(0);
+  });
+
+  it("終了したあとは、保存を消す（null を返す）", () => {
+    const stopped = playerReducer(playingB, { type: "stop" });
+    expect(serializePlayer(stopped, at(playingB, 83))).toBeNull();
+    expect(serializePlayer(INITIAL_PLAYER_STATE, null)).toBeNull();
+  });
+
+  it("並びが上限より長いときは、今の曲のまわりだけを残す", () => {
+    const long = Array.from({ length: PLAYER_STORAGE.maxQueue + 50 }, (_, i) => song(`s${i}`));
+    for (const index of [0, 120, long.length - 1]) {
+      const state = run([{ type: "playFrom", queue: long, index }]);
+      const saved = parseSavedPlayer(serializePlayer(state, null));
+      expect(saved?.queue).toHaveLength(PLAYER_STORAGE.maxQueue);
+      expect(saved?.queue[saved.index].id).toBe(`s${index}`);
+    }
+  });
+});
+
+describe("ページを読み直しても続きから流す：読み込んだ値の確かめ", () => {
+  const good = { version: PLAYER_STORAGE.version, queue: QUEUE, index: 1, playing: true, volume: 70, muted: false, position: 12, duration: 200 };
+  const parse = (value: unknown) => parseSavedPlayer(JSON.stringify(value));
+
+  it("正しい値は通す。知らない項目は捨てる", () => {
+    const saved = parse({ ...good, extra: 1, queue: [{ ...QUEUE[0], extra: "x" }, QUEUE[1]] });
+    expect(saved).toEqual({ queue: [QUEUE[0], QUEUE[1]], index: 1, playing: true, volume: 70, muted: false, position: 12, duration: 200 });
+  });
+
+  it("保存が無い・JSON でない・オブジェクトでない値は捨てる", () => {
+    for (const raw of [null, "", "{", "null", "[]", "42", '"text"']) expect(parseSavedPlayer(raw)).toBeNull();
+  });
+
+  it("形の合わない値は捨てる", () => {
+    const broken = [
+      { ...good, version: PLAYER_STORAGE.version + 1 },
+      { ...good, queue: [] },
+      { ...good, queue: "abc" },
+      { ...good, queue: [null] },
+      { ...good, queue: [{ ...QUEUE[0], videoId: "a b<script>" }] },
+      { ...good, queue: [{ ...QUEUE[0], id: 1 }] },
+      { ...good, queue: [{ ...QUEUE[0], category: "unknown" }] },
+      { ...good, queue: [{ ...QUEUE[0], oshiPoints: ["unknown"] }] },
+      { ...good, queue: [QUEUE[0], { id: "only-id" }] },
+      { ...good, queue: Array.from({ length: PLAYER_STORAGE.maxQueue + 1 }, () => QUEUE[0]) },
+      { ...good, playing: "yes" },
+      { ...good, muted: 1 },
+      { ...good, volume: 101 },
+      { ...good, volume: -1 },
+      { ...good, volume: "70" },
+      { ...good, position: -5 },
+      { ...good, position: null },
+      { ...good, position: PLAYER_STORAGE.maxSeconds + 1 },
+      { ...good, duration: "long" },
+    ];
+    for (const value of broken) expect(parse(value)).toBeNull();
+  });
+
+  it("番号が範囲外・整数でない値は捨てる", () => {
+    for (const index of [-1, QUEUE.length, 1.5, "1", null]) expect(parse({ ...good, index })).toBeNull();
+  });
+});
+
+describe("ページを読み直しても続きから流す：復元", () => {
+  const saved = { queue: QUEUE, index: 2, playing: true, volume: 30, muted: true, position: 45, duration: 180 };
+
+  it("保存した曲・音量・ミュートに戻り、同じ位置から流す", () => {
+    const state = run([{ type: "restore", saved }]);
+    expect(currentId(state)).toBe("c");
+    expect(state).toMatchObject({ playing: true, volume: 30, muted: true });
+    expect(resumeOf(state)).toMatchObject({ position: 45, duration: 180 });
+  });
+
+  it("止めていたなら、止めたまま同じ位置で戻る", () => {
+    const state = run([{ type: "restore", saved: { ...saved, playing: false } }]);
+    expect(state.playing).toBe(false);
+    expect(resumeOf(state)?.position).toBe(45);
+  });
+
+  it("自動再生を止められたら（paused の知らせ）、同じ位置のまま止まる", () => {
+    const state = run([{ type: "restore", saved }, { type: "paused" }]);
+    expect(state.playing).toBe(false);
+    expect(currentId(state)).toBe("c");
+    expect(resumeOf(state)?.position).toBe(45);
+  });
+
+  it("曲を替えたら、途中からではなく頭から流す", () => {
+    expect(resumeOf(run([{ type: "restore", saved }, { type: "prev" }]))).toBeNull();
+    expect(resumeOf(run([{ type: "restore", saved }, { type: "ended", loadId: 1 }]))).toBeNull();
+    expect(resumeOf(run([{ type: "restore", saved }, { type: "playFrom", queue: QUEUE, index: 0 }]))).toBeNull();
+  });
+
+  it("流している曲のサムネイルを押したら、位置を保ったまま止める", () => {
+    const state = run([{ type: "restore", saved }, { type: "playFrom", queue: QUEUE, index: 2 }]);
+    expect(state.playing).toBe(false);
+    expect(resumeOf(state)?.position).toBe(45);
+  });
+
+  it("もう曲を流し始めていたら、復元しない", () => {
+    const state = run([{ type: "start", queue: QUEUE }, { type: "restore", saved }]);
+    expect(currentId(state)).toBe("a");
+    expect(resumeOf(state)).toBeNull();
+  });
+
+  it("モーダルが開いている間に戻ったら止めておき、閉じたら流す", () => {
+    const held = run([{ type: "modalOpened" }, { type: "restore", saved }]);
+    expect(held.playing).toBe(false);
+    expect(playerReducer(held, { type: "modalClosed" }).playing).toBe(true);
+  });
+
+  it("復元した状態を保存し直しても、プレーヤーが位置を答えるまでは元の位置を保つ", () => {
+    const state = run([{ type: "restore", saved }]);
+    expect(parseSavedPlayer(serializePlayer(state, null))).toEqual(saved);
+  });
+
+  it("終了したあとは、保存が消えるので復元されない", () => {
+    const stopped = run([{ type: "restore", saved }, { type: "stop" }]);
+    expect(stopped.queue).toEqual([]);
+    expect(parseSavedPlayer(serializePlayer(stopped, null))).toBeNull();
   });
 });

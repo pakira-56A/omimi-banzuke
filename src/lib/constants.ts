@@ -231,6 +231,19 @@ export const THUMBNAIL = {
   pauseLabel: "一時停止",
 } as const;
 
+// 再生の小窓の状態を、ページの読み直し（ログイン・ログアウト）をまたいで保つための置き場（sessionStorage。タブを閉じると消える）
+export const PLAYER_STORAGE = {
+  key: "omimi-banzuke:player",
+  // 保存する形を変えたら増やす（古い形の値は捨てる）
+  version: 1,
+  // 保存する並びの曲数の上限。超える分は、今の曲のまわりだけを残す
+  maxQueue: 200,
+  // 再生位置・曲の長さとして受け付ける秒数の上限（24時間）
+  maxSeconds: 24 * 60 * 60,
+  // YouTube の動画 ID として受け付ける文字
+  videoIdPattern: /^[\w-]{1,64}$/,
+} as const;
+
 // 再生中の小窓の文言
 export const PLAYER = {
   label: "再生中",

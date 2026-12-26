@@ -1,4 +1,8 @@
+import { CATEGORIES, OSHI_POINTS, PLAYER_STORAGE } from "@/lib/constants";
 import type { Song } from "@/lib/songs";
+
+// 曲のどこまで流したか（秒）と、曲の長さ（秒）。loadId は、どの読み込みの値かの印
+export type PlayerProgress = { loadId: number; position: number; duration: number };
 
 // 再生の状態と、その進め方（次の曲の決め方・再生できない曲の飛ばし方）。画面や YouTube に触らない計算だけを置く
 export type PlayerState = {
@@ -14,6 +18,19 @@ export type PlayerState = {
   // 開いているモーダルの数と、モーダルが開いたせいで止めているか（閉じたら続きから流す）
   modals: number;
   heldByModal: boolean;
+  // ページを読み直す前に流していた位置。読み直したあと、同じ loadId の曲をここから続ける（曲を替えたら使わない）
+  resume: PlayerProgress | null;
+};
+
+// ページを読み直しても続きから流せるように、sessionStorage へ置く中身
+export type SavedPlayer = {
+  queue: Song[];
+  index: number;
+  playing: boolean; // 流していたか（モーダルのせいで止めていた間も、流していた扱い）
+  volume: number;
+  muted: boolean;
+  position: number;
+  duration: number;
 };
 
 export type PlayerAction =
@@ -26,6 +43,8 @@ export type PlayerAction =
   | { type: "toggleMute" }
   | { type: "stop" }
   | { type: "remove"; songId: string }
+  // ページを読み直したあと、sessionStorage に残っていた状態へ戻す
+  | { type: "restore"; saved: SavedPlayer }
   | { type: "modalOpened" }
   | { type: "modalClosed" }
   // ここから下は、YouTube のプレーヤーから届く知らせ
@@ -36,7 +55,7 @@ export type PlayerAction =
   // プレーヤーの中の音量・ミュートを動かした（読んだ値をそのまま入れる）
   | { type: "volumeObserved"; volume: number; muted: boolean };
 
-export const INITIAL_PLAYER_STATE: PlayerState = { queue: [], index: 0, playing: false, volume: 70, muted: false, loadId: 0, failures: 0, modals: 0, heldByModal: false };
+export const INITIAL_PLAYER_STATE: PlayerState = { queue: [], index: 0, playing: false, volume: 70, muted: false, loadId: 0, failures: 0, modals: 0, heldByModal: false, resume: null };
 
 // 並びの全曲が続けて再生できなかったか（次の1回の失敗で、ひと回りするか）
 export function isLastFailure(state: PlayerState): boolean {
@@ -76,6 +95,92 @@ function without(state: PlayerState, songId: string): PlayerState {
   return { ...state, queue, index: before % queue.length, loadId: state.loadId + 1, failures: 0 };
 }
 
+// 読み直す前の状態へ戻す。もう曲を流し始めていたら、そちらを優先して何もしない。
+// モーダルが開いている間に戻ったら、止めておいて、閉じたら流す
+function restored(state: PlayerState, saved: SavedPlayer): PlayerState {
+  if (state.queue.length > 0) return state;
+  const loadId = state.loadId + 1;
+  const held = saved.playing && state.modals > 0;
+  return {
+    ...state,
+    queue: saved.queue,
+    index: saved.index,
+    playing: saved.playing && !held,
+    heldByModal: held,
+    volume: saved.volume,
+    muted: saved.muted,
+    loadId,
+    failures: 0,
+    resume: { loadId, position: saved.position, duration: saved.duration },
+  };
+}
+
+// 今の曲を、途中から続けるための位置。読み直す前の曲のままのときだけ返す
+export function resumeOf(state: Pick<PlayerState, "loadId" | "resume">): PlayerProgress | null {
+  return state.resume?.loadId === state.loadId ? state.resume : null;
+}
+
+// sessionStorage へ置く文字列を作る。曲が無い（終了した）ときは null（保存を消す）。
+// reported は、プレーヤーから読んだ今の位置。今の曲の値でなければ使わない
+export function serializePlayer(state: PlayerState, reported: PlayerProgress | null): string | null {
+  if (state.queue.length === 0) return null;
+  const progress = reported?.loadId === state.loadId ? reported : resumeOf(state);
+  // 並びが長すぎるときは、今の曲のまわりだけを残す
+  const from = Math.max(0, Math.min(state.index - Math.floor(PLAYER_STORAGE.maxQueue / 2), state.queue.length - PLAYER_STORAGE.maxQueue));
+  const saved: SavedPlayer = {
+    queue: state.queue.slice(from, from + PLAYER_STORAGE.maxQueue),
+    index: state.index - from,
+    playing: state.playing || state.heldByModal,
+    volume: state.volume,
+    muted: state.muted,
+    position: progress?.position ?? 0,
+    duration: progress?.duration ?? 0,
+  };
+  return JSON.stringify({ version: PLAYER_STORAGE.version, ...saved });
+}
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+const isText = (value: unknown): value is string => typeof value === "string" && value.length > 0;
+const isOptionalText = (value: unknown): value is string | undefined => value === undefined || typeof value === "string";
+// 0 以上 max 以下の数か（NaN・無限大・文字列などは通さない）
+const isWithin = (value: unknown, max: number): value is number => typeof value === "number" && value >= 0 && value <= max;
+const isCategory = (value: unknown): value is Song["category"] => CATEGORIES.some((category) => category.id === value);
+const isOshiPoint = (value: unknown): value is Song["oshiPoints"][number] => OSHI_POINTS.some((point) => point.id === value);
+
+// 保存されていた1曲を確かめる。形が合わなければ null。知らない項目は捨てる
+function parseSong(value: unknown): Song | null {
+  if (!isRecord(value)) return null;
+  const { id, videoId, title, postedById, isFavorite, postedBy, postedByIconUrl, category, oshiPoints, favoriteCount, comment, postedAt } = value;
+  if (!isText(id) || !isText(videoId) || !PLAYER_STORAGE.videoIdPattern.test(videoId) || !isText(title)) return null;
+  if (!isText(postedById) || typeof postedBy !== "string" || typeof postedAt !== "string" || typeof isFavorite !== "boolean") return null;
+  if (!isCategory(category) || !Array.isArray(oshiPoints) || !oshiPoints.every(isOshiPoint)) return null;
+  if (!isWithin(favoriteCount, Number.MAX_SAFE_INTEGER) || !isOptionalText(postedByIconUrl) || !isOptionalText(comment)) return null;
+  return { id, videoId, title, postedById, isFavorite, postedBy, postedByIconUrl, category, oshiPoints, favoriteCount, comment, postedAt };
+}
+
+// sessionStorage から読んだ文字列を確かめる。壊れた値・形の合わない値・範囲外の番号は捨てて null を返す（例外は出さない）
+export function parseSavedPlayer(raw: string | null): SavedPlayer | null {
+  if (!raw) return null;
+  let value: unknown;
+  try {
+    value = JSON.parse(raw);
+  } catch {
+    return null;
+  }
+  if (!isRecord(value) || value.version !== PLAYER_STORAGE.version) return null;
+  const { queue, index, playing, volume, muted, position, duration } = value;
+  if (!Array.isArray(queue) || queue.length === 0 || queue.length > PLAYER_STORAGE.maxQueue) return null;
+  const songs = queue.map(parseSong).filter((song) => song !== null);
+  if (songs.length !== queue.length) return null;
+  if (!isWithin(index, songs.length - 1) || !Number.isInteger(index)) return null;
+  if (typeof playing !== "boolean" || typeof muted !== "boolean" || !isWithin(volume, 100)) return null;
+  if (!isWithin(position, PLAYER_STORAGE.maxSeconds) || !isWithin(duration, PLAYER_STORAGE.maxSeconds)) return null;
+  return { queue: songs, index, playing, volume: Math.round(volume), muted, position: Math.floor(position), duration: Math.floor(duration) };
+}
+
 export function playerReducer(state: PlayerState, action: PlayerAction): PlayerState {
   switch (action.type) {
     case "start":
@@ -100,6 +205,8 @@ export function playerReducer(state: PlayerState, action: PlayerAction): PlayerS
       return stopped(state);
     case "remove":
       return without(state, action.songId);
+    case "restore":
+      return restored(state, action.saved);
     // モーダルの幕は YouTube のプレーヤーに重なるので、開いている間は止め、閉じたら続きから流す。
     // 自分で止めていた曲は、閉じても流さない
     case "modalOpened":
