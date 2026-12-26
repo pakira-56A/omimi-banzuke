@@ -2,8 +2,9 @@
 // 出典: https://developers.google.com/youtube/iframe_api_reference
 
 export type YouTubePlayer = {
-  loadVideoById: (videoId: string) => void;
-  cueVideoById: (videoId: string) => void;
+  // startSeconds を渡すと、その位置（秒）から始める
+  loadVideoById: (videoId: string, startSeconds?: number) => void;
+  cueVideoById: (videoId: string, startSeconds?: number) => void;
   playVideo: () => void;
   pauseVideo: () => void;
   seekTo: (seconds: number, allowSeekAhead: boolean) => void;

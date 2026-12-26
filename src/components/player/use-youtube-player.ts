@@ -9,12 +9,23 @@ type Handlers = {
   onEnded: (loadId: number) => void;
   // プレーヤーの中の音量・ミュートを動かした
   onVolumeObserved: (volume: number, muted: boolean) => void;
+  // 今の再生位置と曲の長さ（秒）を読んだ
+  onProgress: (loadId: number, position: number, duration: number) => void;
   onFailed: (loadId: number) => void;
   // YouTube のスクリプト自体を読めなかった（通信が切れている・広告ブロックなど）
   onApiFailed: () => void;
 };
 
-type Options = { videoId: string; loadId: number; playing: boolean; volume: number; muted: boolean } & Handlers;
+type Options = {
+  videoId: string;
+  loadId: number;
+  playing: boolean;
+  volume: number;
+  muted: boolean;
+  // 曲を途中から始める位置（秒）と、そのときの曲の長さ（秒）。ページを読み直して続きから流すときだけ 0 より大きい
+  startSeconds: number;
+  startDuration: number;
+} & Handlers;
 
 const POSITION_INTERVAL_MS = 500;
 // 小窓からプレーヤーへ音量を当てた直後、プレーヤーから読んだ音量を無視する時間。
@@ -23,14 +34,14 @@ const VOLUME_SETTLE_MS = 1000;
 
 // 小窓の状態（曲・再生／停止・音量・ミュート）を、YouTube のプレーヤーにつなぐ。
 // プレーヤーは1回だけ作り、曲が替わっても作り直さず loadVideoById で中身だけ替える。
-export function useYouTubePlayer({ videoId, loadId, playing, volume, muted, ...handlers }: Options) {
+export function useYouTubePlayer({ videoId, loadId, playing, volume, muted, startSeconds, startDuration, ...handlers }: Options) {
   const mountRef = useRef<HTMLDivElement>(null);
   const playerRef = useRef<YouTubePlayer | null>(null);
   const [ready, setReady] = useState(false);
-  const [position, setPosition] = useState(0);
-  const [duration, setDuration] = useState(0);
+  const [position, setPosition] = useState(startSeconds);
+  const [duration, setDuration] = useState(startDuration);
   // いちばん新しい値（プレーヤーからの知らせは、作ったときの値ではなく今の値で受ける）
-  const latest = useRef({ videoId, loadId, playing, volume, muted, ...handlers });
+  const latest = useRef({ videoId, loadId, playing, volume, muted, startSeconds, startDuration, ...handlers });
   // プレーヤーに読み込ませた曲の番号
   const loadedId = useRef(loadId);
   const loadedVideoId = useRef(videoId);
@@ -41,9 +52,12 @@ export function useYouTubePlayer({ videoId, loadId, playing, volume, muted, ...h
   // プレーヤーに最後に当てた（または最後に読んだ）音量・ミュートと、当てた時刻
   const syncedVolume = useRef({ volume, muted });
   const volumeAppliedAt = useRef(0);
+  // 途中から始める曲が、まだ流れ出していない間の位置と長さ（自動再生を止められた・止めたまま戻った）。
+  // その間プレーヤーは位置を 0 と答えるので、この値を出す。流れ出すか、ゲージを動かしたら null
+  const waitingAt = useRef(startSeconds > 0 ? { position: startSeconds, duration: startDuration } : null);
 
   useEffect(() => {
-    latest.current = { videoId, loadId, playing, volume, muted, ...handlers };
+    latest.current = { videoId, loadId, playing, volume, muted, startSeconds, startDuration, ...handlers };
   });
 
   // 小窓の音量・ミュートを、プレーヤーに当てる
@@ -62,11 +76,12 @@ export function useYouTubePlayer({ videoId, loadId, playing, volume, muted, ...h
     loadedVideoId.current = now.videoId;
     observedPlaying.current = now.playing;
     switching.current = true;
-    setPosition(0);
-    setDuration(0);
+    waitingAt.current = now.startSeconds > 0 ? { position: now.startSeconds, duration: now.startDuration } : null;
+    setPosition(now.startSeconds);
+    setDuration(now.startDuration);
     // 止めている間に前へ・次へを押したときは、流さずに曲だけ替える
-    if (now.playing) player.loadVideoById(now.videoId);
-    else player.cueVideoById(now.videoId);
+    if (now.playing) player.loadVideoById(now.videoId, now.startSeconds);
+    else player.cueVideoById(now.videoId, now.startSeconds);
   }, []);
 
   // プレーヤーを作る（小窓が出ている間は1つだけ。小窓を終了したら片づける）
@@ -89,7 +104,8 @@ export function useYouTubePlayer({ videoId, loadId, playing, volume, muted, ...h
           width: "100%",
           height: "100%",
           videoId: created.videoId,
-          playerVars: { autoplay: 1, playsinline: 1, rel: 0 },
+          // 流していたなら自動で流す。止めたまま戻ったときは、流さずに同じ位置で待つ
+          playerVars: { autoplay: created.playing ? 1 : 0, playsinline: 1, rel: 0, start: created.startSeconds },
           events: {
             onReady: () => {
               if (cancelled || !player) return;
@@ -97,12 +113,14 @@ export function useYouTubePlayer({ videoId, loadId, playing, volume, muted, ...h
               applyVolume(player);
               // 作っている間に曲が替わっていたら、今の曲を読み込み直す
               if (latest.current.loadId !== loadedId.current) load(player);
-              else if (!latest.current.playing) player.pauseVideo();
+              // 流し始めてから止められたときだけ止める（止めたまま作ったときは、もう止まっている）
+              else if (created.playing && !latest.current.playing) player.pauseVideo();
               setReady(true);
             },
             onStateChange: ({ data }) => {
               if (data === YT_STATE.playing) {
                 switching.current = false;
+                waitingAt.current = null;
                 observedPlaying.current = true;
                 latest.current.onPlayed();
               } else if (data === YT_STATE.buffering) {
@@ -181,8 +199,12 @@ export function useYouTubePlayer({ videoId, loadId, playing, volume, muted, ...h
     const timer = setInterval(() => {
       const player = playerRef.current;
       if (!player) return;
-      setPosition(Math.floor(player.getCurrentTime() || 0));
-      setDuration(Math.floor(player.getDuration() || 0));
+      const waiting = waitingAt.current;
+      const seconds = waiting ? waiting.position : Math.floor(player.getCurrentTime() || 0);
+      const length = Math.floor(player.getDuration() || 0) || (waiting?.duration ?? 0);
+      setPosition(seconds);
+      setDuration(length);
+      latest.current.onProgress(loadedId.current, seconds, length);
       // プレーヤーの中で音量・ミュートを動かしたら、小窓に知らせる
       if (Date.now() - volumeAppliedAt.current < VOLUME_SETTLE_MS) return;
       const observedVolume = player.getVolume();
@@ -196,6 +218,7 @@ export function useYouTubePlayer({ videoId, loadId, playing, volume, muted, ...h
   }, [ready]);
 
   const seekTo = useCallback((seconds: number) => {
+    waitingAt.current = null;
     playerRef.current?.seekTo(seconds, true);
     setPosition(seconds);
   }, []);

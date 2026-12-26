@@ -1,7 +1,8 @@
 "use client";
 
-import { createContext, useContext, useEffect, useMemo, useReducer, type ReactNode } from "react";
-import { INITIAL_PLAYER_STATE, playerReducer, type PlayerState } from "@/components/player/player-state";
+import { createContext, useContext, useEffect, useMemo, useReducer, useRef, type ReactNode } from "react";
+import { INITIAL_PLAYER_STATE, playerReducer, serializePlayer, type PlayerProgress, type PlayerState } from "@/components/player/player-state";
+import { readSavedPlayer, writeSavedPlayer } from "@/components/player/player-storage";
 import type { Song } from "@/lib/songs";
 
 type PlayerContextValue = PlayerState & {
@@ -25,6 +26,8 @@ type PlayerContextValue = PlayerState & {
   reportEnded: (loadId: number) => void;
   reportFailed: (loadId: number) => void;
   reportVolume: (volume: number, muted: boolean) => void;
+  // 今の再生位置と曲の長さ（秒）。ページを読み直しても続きから流せるように保存する
+  reportProgress: (loadId: number, position: number, duration: number) => void;
   // モーダルが開いた・閉じた（PauseWhileModalOpen だけが呼ぶ）
   reportModalOpened: () => void;
   reportModalClosed: () => void;
@@ -33,8 +36,25 @@ type PlayerContextValue = PlayerState & {
 const PlayerContext = createContext<PlayerContextValue | null>(null);
 
 // 再生状態をアプリ全体で持つ。layout に置くので、ページを移っても消えへん。
+// ログイン・ログアウトでページを読み直すときは、sessionStorage に置いた状態から続ける
 export function PlayerProvider({ children }: { children: ReactNode }) {
   const [state, dispatch] = useReducer(playerReducer, INITIAL_PLAYER_STATE);
+  // いちばん新しい状態と、プレーヤーから読んだ再生位置（位置は 0.5 秒ごとに届くので、画面を描き直さないよう state に入れない）
+  const latestState = useRef(state);
+  const progress = useRef<PlayerProgress | null>(null);
+
+  // 状態が変わるたびに保存する。終了したら保存を消す。
+  // まだ何もしていない間（最初の状態のまま）は触らない（下の読み込みより先に、保存を消してしまわないように）
+  useEffect(() => {
+    latestState.current = state;
+    if (state !== INITIAL_PLAYER_STATE) writeSavedPlayer(serializePlayer(state, progress.current));
+  }, [state]);
+
+  // 読み直す前の状態へ戻す。サーバーが描いた画面とずれないよう、画面が出たあとに読む
+  useEffect(() => {
+    const saved = readSavedPlayer();
+    if (saved) dispatch({ type: "restore", saved });
+  }, []);
 
   const actions = useMemo(
     () => ({
@@ -52,6 +72,13 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
       reportEnded: (loadId: number) => dispatch({ type: "ended", loadId }),
       reportFailed: (loadId: number) => dispatch({ type: "failed", loadId }),
       reportVolume: (volume: number, muted: boolean) => dispatch({ type: "volumeObserved", volume, muted }),
+      reportProgress: (loadId: number, position: number, duration: number) => {
+        const last = progress.current;
+        if (last && last.loadId === loadId && last.position === position && last.duration === duration) return;
+        progress.current = { loadId, position, duration };
+        const now = latestState.current;
+        if (now.queue.length > 0) writeSavedPlayer(serializePlayer(now, progress.current));
+      },
       reportModalOpened: () => dispatch({ type: "modalOpened" }),
       reportModalClosed: () => dispatch({ type: "modalClosed" }),
     }),
