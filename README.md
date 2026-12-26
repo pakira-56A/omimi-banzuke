@@ -127,17 +127,25 @@ erDiagram
 ## 制作時間
 
 作業した日の合計で、オーナーの申告。
+**合計 32時間半〜**（時間が未記録の日を除く）。
 
-| 日付 | 時間 | やったこと |
-|---|---|---|
-| 2026-12-14 | 未記録 | 設計 |
-| 2026-12-15 | 未記録 | 土台と番付画面のモック |
-| 2026-12-22 | 未記録 | 投稿画面のモック |
-| 2026-12-23 | 9時間 | 全画面のモックと見直し |
-| 2026-12-24 | 9時間 | 公開、DB と Google ログイン |
-| 2026-12-25 | 7時間 | 投稿・お気に入り・再生の小窓 |
-| 2026-12-26 | 7時間半 | 通報、見た目の直し、応募の準備 |
-| **合計** | **32時間半〜** | 未記録の日を除く |
+```mermaid
+%%{init: {'theme':'base', 'gantt':{'barHeight':28,'barGap':10,'leftPadding':90}, 'themeCSS':'.taskText,.taskTextOutsideRight,.taskTextOutsideLeft,.sectionTitle{font-weight:800 !important;}', 'themeVariables':{'doneTaskBkgColor':'#bfe6b8','doneTaskBorderColor':'#3f9a4a','taskBkgColor':'#ffd59e','taskBorderColor':'#e08a1e','taskTextColor':'#1a1a1a','taskTextDarkColor':'#1a1a1a','taskTextOutsideColor':'#1a1a1a'}}}%%
+gantt
+    dateFormat YYYY-MM-DD
+    axisFormat %m／%d(月)
+    tickInterval 1week
+    weekday monday
+    section 準備
+    12/14(月) 設計（時間は未記録）              :d1, 2026-12-14, 1d
+    12/15(火) 土台と番付画面のモック（未記録）  :d2, 2026-12-15, 1d
+    12/22(火) 投稿画面のモック（未記録）        :d3, 2026-12-22, 1d
+    section 制作
+    12/23(水) 全画面のモックと見直し 9時間      :done, d4, 2026-12-23, 1d
+    12/24(木) 公開、DB と Google ログイン 9時間 :done, d5, 2026-12-24, 1d
+    12/25(金) 投稿・お気に入り・再生の小窓 7時間 :done, d6, 2026-12-25, 1d
+    12/26(土) 通報、見た目の直し、応募の準備 7時間半 :done, d7, 2026-12-26, 1d
+```
 
 ## 技術
 
