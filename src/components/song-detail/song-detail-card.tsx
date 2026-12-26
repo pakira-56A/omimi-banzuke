@@ -14,7 +14,7 @@ import { UI_STYLES } from "@/lib/ui-styles";
 import { cn } from "@/lib/utils";
 import { PosterLink } from "@/components/common/poster-link";
 
-// 投稿詳細の白い枠（部門・中毒ポイント・お気に入り数・サムネイル・曲名・動画の投稿者名と再生回数・投稿者・操作ボタン・ひとこと・通報ボタン）。
+// 投稿詳細の白い枠（部門・中毒ポイント・お気に入り数・サムネイル・曲名・動画の投稿者名と再生回数・ひとこと・投稿者・操作ボタン・通報ボタン）。
 // reported は、ログイン中の本人がこの投稿をもう通報しているか
 export function SongDetailCard({ song, reported }: { song: Song; reported: boolean }) {
   const category = CATEGORIES.find((c) => c.id === song.category);
@@ -45,6 +45,7 @@ export function SongDetailCard({ song, reported }: { song: Song; reported: boole
             {song.viewCount !== undefined && <VideoViews viewCount={song.viewCount} />}
           </div>
         )}
+        {song.comment && <p className={`${UI_STYLES.detailComment} break-words`}>{song.comment}</p>}
         <div className={UI_STYLES.detailByRow}>
           <p className={cn(UI_STYLES.byline, UI_STYLES.cardBylineWide)}>
             <PosterLink userId={song.postedById}>
@@ -54,7 +55,6 @@ export function SongDetailCard({ song, reported }: { song: Song; reported: boole
           </p>
           <ActionButtons song={song} />
         </div>
-        {song.comment && <p className={`${UI_STYLES.detailComment} break-words`}>{song.comment}</p>}
         <ReportButton songId={song.id} postedById={song.postedById} reported={reported} />
       </DetailCardFrame>
     </FavoriteProvider>

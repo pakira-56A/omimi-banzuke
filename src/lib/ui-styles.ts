@@ -349,7 +349,7 @@ export const UI_STYLES = {
   detailComment: "text-sm text-green-900",
   // 自分の投稿一覧から、マイページへ戻るリンク
   ownPageLink: "text-sm text-green-900 underline hover:no-underline",
-  // 曲のページの通報ボタン（ひとことの左下の、赤い旗のアイコンと「曲じゃないかも？」の文字）
+  // 曲のページの通報ボタン（投稿者名の行の左下の、赤い旗のアイコンと「曲じゃないかも？」の文字）
   reportButton:
     "inline-flex cursor-pointer items-center gap-1 self-start rounded-lg px-2 py-1 text-xs text-red-700 opacity-70 hover:bg-red-700 hover:text-white hover:opacity-100",
   // 通報したあと、通報ボタンの代わりに同じ位置へ出す小さい文字
