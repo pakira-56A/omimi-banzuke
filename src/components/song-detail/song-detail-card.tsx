@@ -46,7 +46,7 @@ export function SongDetailCard({ song, reported }: { song: Song; reported: boole
           </div>
         )}
         <div className={UI_STYLES.detailByRow}>
-          <p className={UI_STYLES.byline}>
+          <p className={cn(UI_STYLES.byline, UI_STYLES.cardBylineWide)}>
             <PosterLink userId={song.postedById}>
               <UserAvatar name={song.postedBy} iconUrl={song.postedByIconUrl} />
               {song.postedBy}
@@ -54,7 +54,7 @@ export function SongDetailCard({ song, reported }: { song: Song; reported: boole
           </p>
           <ActionButtons song={song} />
         </div>
-        {song.comment && <p className={`${UI_STYLES.detailComment} break-words ${CATEGORY_FONTS[song.category].className}`}>{song.comment}</p>}
+        {song.comment && <p className={`${UI_STYLES.detailComment} break-words`}>{song.comment}</p>}
         <ReportButton songId={song.id} postedById={song.postedById} reported={reported} />
       </DetailCardFrame>
     </FavoriteProvider>

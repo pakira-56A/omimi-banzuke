@@ -85,7 +85,7 @@ export function PostFields({ category, onCategoryChange, oshiPoints, onOshiPoint
               onCommentChange(composing ? event.target.value : tidyField(event.target));
             }}
             onCompositionEnd={(event) => onCommentChange(tidyField(event.currentTarget))}
-            className={cn(UI_STYLES.textInput, categoryFont)}
+            className={UI_STYLES.textInput}
           />
         </CharCounter>
       </RequiredField>

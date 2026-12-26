@@ -245,10 +245,8 @@ export const UI_STYLES = {
   oshiTag: "text-xs font-normal text-green-900",
   // 部門の書体のクラスの後ろに重ねて、中毒ポイントを細く見せる（セロトニンの縁取りを外す。ほかの部門は元から細い書体）
   oshiTagThin: "[-webkit-text-stroke:0]",
-  // 投稿カードで、動画の投稿者名・再生回数・中毒ポイントを左から横に並べる段（入りきらなければ折り返す）
-  cardMetaRow: "flex min-w-0 flex-wrap items-start gap-y-1",
-  // 投稿カードで、動画の投稿者名と再生回数を横に並べる（中毒ポイントの左。中毒ポイントとは少し離す）
-  cardVideoMeta: "mr-3 flex min-w-0 items-start gap-x-2",
+  // 投稿カードで、動画の投稿者名と再生回数を横1行に並べる（曲名のすぐ下、ひとことの上）
+  cardVideoMeta: "flex min-w-0 items-start gap-x-2",
   // 投稿カードに出す、ひとことの頭の部分
   cardComment: "text-sm font-medium break-words text-gray-600",
   // 投稿カードの中毒ポイントは灰色にして、ひとことを目立たせる（曲のページは緑のまま）
@@ -345,8 +343,8 @@ export const UI_STYLES = {
   // サムネイルを横いっぱい・16:9にする（thumbButton の上書き）
   thumbDetail: "order-none sm:w-full",
   // 投稿者（左）と、一覧のカードと同じアイコンのボタン群（右）
-  // 投稿詳細で、曲名の下に動画の投稿者名と再生回数を縦に並べる（投稿画面の動画の候補と同じ形）
-  detailVideoMeta: "flex min-w-0 flex-col gap-1",
+  // 投稿詳細で、曲名の下に動画の投稿者名と再生回数を1行で並べる（投稿カードと同じ形。縦に並べるのは投稿画面のモーダルだけ）
+  detailVideoMeta: "flex min-w-0 items-start gap-x-2",
   detailByRow: "flex items-center justify-between gap-2",
   detailComment: "text-sm text-green-900",
   // 自分の投稿一覧から、マイページへ戻るリンク
