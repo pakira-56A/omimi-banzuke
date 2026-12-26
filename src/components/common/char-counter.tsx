@@ -1,4 +1,4 @@
-import { cloneElement, type ReactElement } from "react";
+import { cloneElement, type ReactElement, type ReactNode } from "react";
 import { UI_STYLES } from "@/lib/ui-styles";
 import { cn } from "@/lib/utils";
 
@@ -16,6 +16,8 @@ type Props = {
   max: number;
   // 複数行の欄（Textarea。見た目は UI_STYLES.textInput）だけ、欄に入っている文を渡す
   multilineText?: string;
+  // 複数行の欄の1行目の頭に置くアイコン。渡すと、高さを決める写しも1行目だけ字を下げる（欄の側にも同じ字下げを付ける）
+  leadingIcon?: ReactNode;
   // Input か Textarea を1つ
   children: ReactElement<{ maxLength?: number }>;
 };
@@ -23,7 +25,7 @@ type Props = {
 // 文字数カウンターつきの入力欄。欄を包んで使うと、内側の右下に残りの文字数を出す。
 // 文言・位置・色は全アプリで同じなので、使う側では変えられない。
 // 上限より多くは入力させない。1行の欄は、ここで maxLength を付ける。複数行の欄は、改行などを取り除いてから数えることがあるので、使う側で収める
-export function CharCounter({ count, max, multilineText, children }: Props) {
+export function CharCounter({ count, max, multilineText, leadingIcon, children }: Props) {
   if (multilineText === undefined) {
     return (
       <div className="relative w-full *:data-[slot=input]:h-15 *:data-[slot=input]:pt-1 *:data-[slot=input]:pb-6">
@@ -40,12 +42,14 @@ export function CharCounter({ count, max, multilineText, children }: Props) {
         className={cn(
           UI_STYLES.textInput,
           "invisible min-h-[calc(3lh+1rem+4px)] px-2.5 py-2 wrap-break-word whitespace-pre-wrap",
+          leadingIcon !== undefined && UI_STYLES.commentInputIndent,
         )}
       >
         {multilineText}
         <CounterText count={count} max={max} className="ml-2 inline-block align-top text-xs leading-5" />
       </div>
       {children}
+      {leadingIcon}
       <CounterText count={count} max={max} className={cn(UI_STYLES.counter, "bottom-[calc(0.5rem+2px)] leading-5")} />
     </div>
   );

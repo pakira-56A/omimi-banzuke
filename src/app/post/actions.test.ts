@@ -103,7 +103,7 @@ describe("投稿する", () => {
 
     // ブラウザから曲名を足して送っても使わない
     expect(await createPostAction({ ...input(), title: "にせの曲名" } as CreatePostInput)).toEqual({ status: "done" });
-    expect(await allSongs()).toMatchObject([{ youtubeVideoId: VIDEO_ID, title: "YouTube の曲名", userId: me, category: "laugh", comment: "最高" }]);
+    expect(await allSongs()).toMatchObject([{ youtubeVideoId: VIDEO_ID, title: "YouTube の曲名", channelTitle: "歌手", viewCount: 100, userId: me, category: "laugh", comment: "最高" }]);
     expect(await allPoints()).toEqual(["sound", "voice"]);
     expect(mocks.revalidatePath).toHaveBeenCalledWith("/", "layout");
   });

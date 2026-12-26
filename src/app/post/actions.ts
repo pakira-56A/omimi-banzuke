@@ -72,7 +72,7 @@ export async function checkVideoAction(videoId: string): Promise<VideoCheckResul
   });
 }
 
-// 曲名はブラウザから受け取らず、ここで YouTube から取った物を保存する
+// 曲名・動画の投稿者名・再生回数はブラウザから受け取らず、ここで YouTube から取った物を保存する
 export async function createPostAction(input: CreatePostInput): Promise<CreateResult> {
   return guarded(async () => {
     const db = getDb();
@@ -86,7 +86,7 @@ export async function createPostAction(input: CreatePostInput): Promise<CreateRe
     const found = await lookUpVideo(db, user.id, videoId, "post");
     if (found.status === "error") return found;
 
-    const { duplicateId } = await insertSong(db, { ...post.data, title: found.video.title, userId: user.id });
+    const { duplicateId } = await insertSong(db, { ...post.data, title: found.video.title, channel: found.video.channel, viewCount: found.video.viewCount, userId: user.id });
     if (duplicateId) return duplicateOf(db, duplicateId);
     refreshAll();
     return { status: "done" };

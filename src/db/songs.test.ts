@@ -104,6 +104,22 @@ describe("一覧に出す曲", () => {
     expect(await isFavorite(poster.id)).toBe(false);
     expect(await isFavorite(null)).toBe(false);
   });
+
+  it("#62: 投稿した時点の動画の投稿者名と再生回数が付く。列を足す前の投稿（空）は、値なしで返る", async () => {
+    const user = await addUser("sub-1");
+    await addSong(user.id, "前からある曲", 1);
+    await db
+      .insert(schema.songs)
+      .values({ userId: user.id, title: "新しい曲", youtubeVideoId: "new", category: "laugh", channelTitle: "歌手", viewCount: 0, createdAt: new Date(Date.UTC(2026, 11, 2)) });
+
+    const [added, old] = await selectSongs(db, null);
+
+    // 再生回数 0 回も「値あり」として返す（空とは別に扱う）
+    expect(added).toMatchObject({ title: "新しい曲", channel: "歌手", viewCount: 0 });
+    expect(old.title).toBe("前からある曲");
+    expect(old.channel).toBeUndefined();
+    expect(old.viewCount).toBeUndefined();
+  });
 });
 
 describe("1曲・1人を ID で取る", () => {

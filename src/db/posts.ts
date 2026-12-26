@@ -29,15 +29,15 @@ export function selectSongTitles(db: AppDb) {
   return db.select({ id: songs.id, title: songs.title }).from(songs).where(isNull(songs.hiddenAt));
 }
 
-type NewSong = PostFields & { videoId: string; title: string; userId: string };
+type NewSong = PostFields & { videoId: string; title: string; channel: string; viewCount: number; userId: string };
 
 // 曲と中毒ポイントを一緒に入れる。同じ動画がすでにあれば入れずに、その曲の ID を返す（ほぼ同時に2人が投稿しても、DB の重複禁止で1つになる）
 export async function insertSong(db: BatchDb, song: NewSong): Promise<{ duplicateId?: string }> {
   const id = createId();
-  const { videoId, title, category, comment, userId, oshiPoints } = song;
+  const { videoId, title, channel, viewCount, category, comment, userId, oshiPoints } = song;
   try {
     await db.batch([
-      db.insert(songs).values({ id, youtubeVideoId: videoId, title, category, comment, userId }),
+      db.insert(songs).values({ id, youtubeVideoId: videoId, title, channelTitle: channel, viewCount, category, comment, userId }),
       db.insert(songOshiPoints).values(pointRows(id, oshiPoints)),
     ]);
     return {};

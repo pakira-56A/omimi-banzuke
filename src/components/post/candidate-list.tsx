@@ -1,4 +1,4 @@
-import { FilmSlateIcon, PlayIcon } from "@phosphor-icons/react/ssr";
+import { VideoChannel, VideoViews } from "@/components/common/video-meta";
 import { VideoThumb } from "@/components/post/video-preview";
 import { POST_FORM } from "@/lib/constants";
 import type { Candidate } from "@/lib/post-result";
@@ -18,14 +18,8 @@ function CandidateBody({ candidate, radio }: { candidate: Candidate; radio: Reac
       <div className="flex items-center gap-3">
         <VideoThumb videoId={candidate.id} />
         <div className="min-w-0 flex-1 space-y-1">
-          <p className={UI_STYLES.candidateMeta}>
-            <FilmSlateIcon role="img" aria-label={POST_FORM.candidateChannelLabel} />
-            <span className="min-w-0 break-words">{candidate.channel}</span>
-          </p>
-          <p className={cn(UI_STYLES.candidateMeta, "tabular-nums")}>
-            <PlayIcon role="img" aria-label={POST_FORM.candidateViewsLabel} />
-            {POST_FORM.candidateViews(candidate.viewCount)}
-          </p>
+          <VideoChannel channel={candidate.channel} />
+          <VideoViews viewCount={candidate.viewCount} />
         </div>
         {radio}
       </div>

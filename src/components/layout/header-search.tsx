@@ -7,11 +7,12 @@ import { NewPostLink } from "@/components/post/new-post-link";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { HEADER, PAGE_DATA, SEARCH_EMPTY_MESSAGE, SEARCH_NEW_POST_LABEL } from "@/lib/constants";
-import { normalizeForSearch } from "@/lib/search-text";
+import { matchesSearch, normalizeForSearch } from "@/lib/search-text";
 import { UI_STYLES } from "@/lib/ui-styles";
 import { cn } from "@/lib/utils";
 
-export type Suggestion = { id: string; title: string; postedBy: string };
+// channel は YouTube の動画の投稿者名（チャンネル名）。まだ取れていない曲には無い
+export type Suggestion = { id: string; title: string; postedBy: string; channel?: string };
 
 const MAX_SUGGESTIONS = 8;
 
@@ -30,7 +31,7 @@ export function HeaderSearch({ titles }: { titles: Promise<Suggestion[] | null> 
   const key = normalizeForSearch(value);
   const hits = key && songs
     ? songs
-        .filter((song) => normalizeForSearch(`${song.title}${song.postedBy}`).includes(key))
+        .filter((song) => matchesSearch([song.title, song.postedBy, song.channel], key))
         .slice(0, MAX_SUGGESTIONS)
     : [];
   const showList = open && key !== "";

@@ -1,5 +1,6 @@
 "use client";
 
+import { SongComment } from "@/components/common/song-comment";
 import { useState } from "react";
 import { toast } from "sonner";
 
@@ -30,7 +31,7 @@ export function HiddenSongCard({ song }: { song: Song }) {
       <p className={UI_STYLES.byline}>
         {CATEGORIES.find((category) => category.id === song.category)?.label}・{song.postedBy}
       </p>
-      {song.comment && <p className={`${UI_STYLES.detailComment} break-words`}>{song.comment}</p>}
+      {song.comment && <SongComment text={song.comment} className={UI_STYLES.detailComment} />}
       <a href={`https://www.youtube.com/watch?v=${song.videoId}`} target="_blank" rel="noopener noreferrer" className={UI_STYLES.ownPageLink}>
         {OWNER_PAGE.openVideo}
       </a>
