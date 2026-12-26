@@ -228,6 +228,7 @@ export const USER_PAGE = {
 // 曲カードのサムネイルボタンの文言
 export const THUMBNAIL = {
   playLabel: () => "再生",
+  pauseLabel: "一時停止",
 } as const;
 
 // 再生中の小窓の文言
