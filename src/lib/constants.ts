@@ -70,7 +70,7 @@ export const CATEGORY_FONTS: Record<CategoryId, { ogpFile: string; className: st
   laugh: { ogpFile: "MochiyPopOne-Thin.ttf", className: "font-category-laugh font-normal [font-synthesis-weight:none]" },
 };
 
-export const APP_CATCHPHRASE = "なーんか脳焼かれた気がする曲を投稿・シェアしよう！";
+export const APP_CATCHPHRASE = "なーんか脳を焼かれた気がするなら、腹いせに布教しよう";
 
 export const FOOTER_NAV = [
   { id: "home", label: "ホーム", href: "/", needsLogin: false },
