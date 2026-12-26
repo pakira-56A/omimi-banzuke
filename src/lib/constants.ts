@@ -70,7 +70,7 @@ export const CATEGORY_FONTS: Record<CategoryId, { ogpFile: string; className: st
   laugh: { ogpFile: "MochiyPopOne-Thin.ttf", className: "font-category-laugh font-normal [font-synthesis-weight:none]" },
 };
 
-export const APP_CATCHPHRASE = "なーんか脳を焼かれた気がするなら、腹いせに布教しよう";
+export const APP_CATCHPHRASE = "なーんか脳を焼かれた気がする曲を、布教しよう！";
 
 export const FOOTER_NAV = [
   { id: "home", label: "ホーム", href: "/", needsLogin: false },
@@ -390,7 +390,7 @@ export const RANKING_TEXT = {
 // 曲のページ・投稿者ページのシェア画像（OGP）の文言
 export const SHARE_IMAGE = {
   songAlt: `投稿者のひとことと、${APP_NAME}のロゴ`,
-  userAlt: `投稿者の名前と「中毒中の曲はこれ！？」の文字、${APP_NAME}のロゴ`,
-  userNameSuffix: "が",
-  userCatch: "中毒中の曲はこれ！？",
+  userAlt: `投稿者の名前と「この曲が中毒！？」の文字、${APP_NAME}のロゴ`,
+  userNameSuffix: "は",
+  userCatch: "この曲が中毒！？",
 } as const;
