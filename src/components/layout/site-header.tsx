@@ -25,7 +25,7 @@ async function getSuggestions(): Promise<Suggestion[] | null> {
   // ビルド中はここで止まる。下の catch に入れると、ビルドの中断まで「取れなかった」と数えてしまう
   await connection();
   try {
-    return (await getSongs()).map(({ id, title, postedBy }) => ({ id, title, postedBy }));
+    return (await getSongs()).map(({ id, title, postedBy, channel }) => ({ id, title, postedBy, channel }));
   } catch (error) {
     console.error("検索の候補を取れなかった", error);
     return null;
