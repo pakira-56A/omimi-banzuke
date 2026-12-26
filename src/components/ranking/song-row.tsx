@@ -41,32 +41,27 @@ export function SongRow({
           )}
           <SongThumbnailButton queue={queue} index={rank - 1} />
           <div className={UI_STYLES.songBody}>
-            <h2 className={cn(UI_STYLES.songTitle, CATEGORY_FONTS[song.category].className, UI_STYLES.songTitleBold)}>
-              <Link
-                href={`/songs/${song.id}`}
-                className={UI_STYLES.songTitleLink}
-              >
-                {song.title}
+            <div className={UI_STYLES.songMainRow}>
+              <Link href={`/songs/${song.id}`} data-song-link data-tip={RANKING_TEXT.detailTip} className={UI_STYLES.songMainLink}>
+                <h2 className={cn(UI_STYLES.songTitle, CATEGORY_FONTS[song.category].className, UI_STYLES.songTitleBold)}>{song.title}</h2>
+                <ul className={UI_STYLES.oshiList} aria-label={RANKING_TEXT.oshiListLabel}>
+                  {OSHI_POINTS.filter((point) =>
+                    song.oshiPoints.includes(point.id),
+                  ).map((point) => (
+                    <li key={point.id}>
+                      <span className={cn(UI_STYLES.oshiTag, CATEGORY_FONTS[song.category].className, UI_STYLES.oshiTagThin, UI_STYLES.oshiTagGray)}>#{point.label}</span>
+                    </li>
+                  ))}
+                </ul>
+                {song.comment && <p className={UI_STYLES.cardComment}>{headOfComment(song.comment)}</p>}
               </Link>
-            </h2>
-            {song.comment && <p className={UI_STYLES.cardComment}>{headOfComment(song.comment)}</p>}
-            <div className={hideByline ? UI_STYLES.bylineRowWithActions : UI_STYLES.bylineRow}>
-              <ul className={UI_STYLES.oshiList} aria-label={RANKING_TEXT.oshiListLabel}>
-                {OSHI_POINTS.filter((point) =>
-                  song.oshiPoints.includes(point.id),
-                ).map((point) => (
-                  <li key={point.id}>
-                    <span className={cn(UI_STYLES.oshiTag, CATEGORY_FONTS[song.category].className, UI_STYLES.oshiTagThin)}>#{point.label}</span>
-                  </li>
-                ))}
-              </ul>
-              {hideByline && actions}
             </div>
-            {!hideByline && (
-              <div className={UI_STYLES.songFooter}>
-                <p className={UI_STYLES.byline}>
+            {/* 下の段。投稿者ページとマイページでは投稿者名を出さず、ボタン群だけを右に置く */}
+            <div className={UI_STYLES.songFooter}>
+              {!hideByline && (
+                <p className={cn(UI_STYLES.byline, UI_STYLES.cardBylineWide)}>
                   by{" "}
-                  <PosterLink userId={song.postedById}>
+                  <PosterLink userId={song.postedById} tip={RANKING_TEXT.posterTip}>
                     <UserAvatar
                       name={song.postedBy}
                       iconUrl={song.postedByIconUrl}
@@ -74,9 +69,9 @@ export function SongRow({
                     {song.postedBy}
                   </PosterLink>
                 </p>
-                {actions}
-              </div>
-            )}
+              )}
+              {actions}
+            </div>
           </div>
         </CardContent>
       </SongCard>

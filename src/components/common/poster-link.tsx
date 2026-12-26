@@ -7,10 +7,11 @@ import { UI_STYLES } from "@/lib/ui-styles";
 import { userPath } from "@/lib/user-path";
 
 // 投稿者名のリンク。ログイン中の本人なら /mypage、他人なら /users/<ユーザーID>
-export function PosterLink({ userId, children }: { userId: string; children: ReactNode }) {
+// tip を渡すと、乗せたときにその文の吹き出しが出る
+export function PosterLink({ userId, tip, children }: { userId: string; tip?: string; children: ReactNode }) {
   const isOwner = useIsOwner(userId);
   return (
-    <Link href={isOwner ? "/mypage" : userPath(userId)} className={`${UI_STYLES.userLink} wrap-anywhere`}>
+    <Link href={isOwner ? "/mypage" : userPath(userId)} data-tip={tip} className={`${UI_STYLES.userLink} wrap-anywhere`}>
       {children}
     </Link>
   );

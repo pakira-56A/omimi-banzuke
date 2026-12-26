@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { EmptyAction } from "@/components/ranking/empty-action";
 import { SongRow } from "@/components/ranking/song-row";
 import { RANKING_TEXT } from "@/lib/constants";
@@ -9,7 +10,14 @@ export function RankingList({ songs, variant = "ranking", showRank = true }: { s
     return (
       <div className="py-8 text-center">
         <p className={UI_STYLES.emptyMessage}>{RANKING_TEXT.empty}</p>
-        <EmptyAction />
+        {/* お気に入りが空のときは、投稿やなく曲探しへ誘う（ホームへのボタン） */}
+        {variant === "favorites" ? (
+          <Link href="/" className={UI_STYLES.newPostButton}>
+            {RANKING_TEXT.findSongs}
+          </Link>
+        ) : (
+          <EmptyAction />
+        )}
       </div>
     );
   }

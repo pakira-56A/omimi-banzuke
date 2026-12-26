@@ -68,7 +68,7 @@ export function PostFields({ category, onCategoryChange, oshiPoints, onOshiPoint
       <RequiredField label={POST_FORM.categoryLabel} missing={!category}>
         <CategoryPicker value={category} onChange={onCategoryChange} />
       </RequiredField>
-      <RequiredField label={POST_FORM.oshiLabel} missing={oshiPoints.length === 0}>
+      <RequiredField label={POST_FORM.oshiLabel} missing={oshiPoints.length === 0} labelClassName={categoryFont}>
         <div className={categoryFont}>
           <OshiCheckboxes value={oshiPoints} onChange={onOshiPointsChange} />
         </div>
@@ -78,7 +78,6 @@ export function PostFields({ category, onCategoryChange, oshiPoints, onOshiPoint
           <Textarea
             id="comment"
             value={comment}
-            placeholder={POST_FORM.commentPlaceholder}
             onKeyDown={blockBreakAndSpace}
             onChange={(event) => {
               // 変換中に書き換えると変換が壊れるので、確定（onCompositionEnd）してからそろえる
@@ -86,7 +85,7 @@ export function PostFields({ category, onCategoryChange, oshiPoints, onOshiPoint
               onCommentChange(composing ? event.target.value : tidyField(event.target));
             }}
             onCompositionEnd={(event) => onCommentChange(tidyField(event.currentTarget))}
-            className={cn(UI_STYLES.textInput, categoryFont && [categoryFont, UI_STYLES.placeholderPlainFont])}
+            className={cn(UI_STYLES.textInput, categoryFont)}
           />
         </CharCounter>
       </RequiredField>

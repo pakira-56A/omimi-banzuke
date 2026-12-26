@@ -64,8 +64,6 @@ export const UI_STYLES = {
   // 入力フォームの入力欄（オレンジの太枠・深緑の太字・影なし。選択中の輪は globals.css の共通の輪）
   textInput:
     "rounded-md border-2 bg-white border-orange-600 focus-visible:border-orange-600 focus-visible:ring-0 text-sm font-bold text-green-900 shadow-none placeholder:font-normal placeholder:text-gray-500",
-  // 入力した文字に部門の書体を当てた入力欄で、プレースホルダーだけ元の書体に戻す（書体と、セロトニンの縁取り）
-  placeholderPlainFont: "placeholder:font-sans placeholder:[-webkit-text-stroke:0]",
   // 入力欄の右端の×（44px角のタップ領域。文字と重ならんよう入力欄に右余白 inputWithClear を付ける）
   clearButton:
     "absolute right-0 top-0 flex size-11 items-center justify-center rounded-md text-gray-500 hover:text-orange-700",
@@ -173,7 +171,8 @@ export const UI_STYLES = {
   recordBoxHot:
     "-mt-4 rounded-b-xl border-2 border-t-[10px] border-green-900 bg-pink-200 p-3 shadow-none",
   // ランキングの1曲の枠（白地・外枠なし）
-  songCard: "relative bg-white ring-0",
+  songCard:
+    "relative bg-white ring-0 has-[[data-song-link]:hover]:bg-white/80 has-[[data-song-link]:hover]:ring-2 has-[[data-song-link]:hover]:ring-green-900",
   // 再生中の投稿カードの縁（濃いオレンジ）と、色以外でも分かる「再生中」の小さいバッジ（カードの右上。左上の順位に重ねない）。曲のページの灰色の枠線は、再生中は消してオレンジの縁だけにする
   songCardPlaying: "border-transparent ring-2 ring-orange-700",
   playingBadge:
@@ -188,7 +187,7 @@ export const UI_STYLES = {
   tabCount:
     "ml-1 max-sm:ml-0 inline-flex min-w-5 items-center justify-center rounded-full bg-green-900 px-1.5 text-xs font-bold text-white group-data-active/count:bg-white group-data-active/count:text-green-900",
   // 曲名（深緑の太字。部門の書体のクラスを後ろに重ねるので、太さが400しか無い部門の書体では太くならない）
-  songTitle: "line-clamp-2 font-display font-bold break-words text-green-900",
+  songTitle: "line-clamp-2 font-display text-base font-bold break-words text-green-900",
   // 投稿者名のリンク（アイコン＋名前。ふだんは少し太い字で影つき、ホバーで影を消して太字・クリーム色の背景）
   userLink:
     "inline-flex cursor-pointer items-center gap-1 rounded-full px-2 py-0.5 font-medium drop-shadow-md hover:bg-amber-100 hover:font-bold hover:no-underline hover:drop-shadow-none",
@@ -197,12 +196,14 @@ export const UI_STYLES = {
   // カード最下段（左に投稿者、右にボタン群。全画面共通・重ならない。曲名が1行でも下端に寄せる）
   songFooter: "mt-auto flex items-center justify-between gap-2",
   songActions: "ml-auto flex shrink-0 items-center gap-2",
-  // 中毒ポイントと投稿者の行（同じ行の左右。中毒ポイントが左端、投稿者名が右端）
-  bylineRow: "flex flex-wrap items-center gap-2",
-  // 投稿者名を出さない一覧（マイページ・投稿者の投稿一覧）の最下段。中毒ポイントは曲名のすぐ下の左、ボタン群は下端の右（入りきらなければ次の行の右）
-  bylineRowWithActions: "flex flex-1 flex-wrap items-end gap-2 [&>ul]:self-start",
+  // 曲名・中毒ポイント・ひとことをまとめた、曲のページへのリンク（ここに乗っている間、カードの地が少し透けて、深緑の縁が出る）
+  songMainLink: "flex min-w-0 flex-1 flex-col gap-1.5",
+  // 上のリンクと、投稿者名を出さない一覧（マイページ・投稿者の投稿一覧）のボタン群（下端の右）を並べる行
+  songMainRow: "flex flex-1 items-end gap-2",
   oshiList: "flex flex-wrap justify-start gap-1",
   byline: "flex items-center gap-1 text-xs font-normal text-green-900",
+  // 投稿カードの投稿者名に重ねる（リンクの押せる範囲を広げる）
+  cardBylineWide: "[&_a]:px-3 [&_a]:py-1.5",
   // 投稿者のアイコン（丸・画像が無いときは頭文字）
   avatar:
     "flex size-5 shrink-0 items-center justify-center overflow-hidden rounded-full bg-orange-700 text-[10px] font-bold text-white",
@@ -242,7 +243,9 @@ export const UI_STYLES = {
   oshiTagThin: "[-webkit-text-stroke:0]",
   // 部門の書体のクラスの後ろに重ねて、カードの曲名を太く見せる（部門の書体は太さが1つしか無いので、縁取りで太らせる）
   // 投稿カードに出す、ひとことの頭の部分
-  cardComment: "text-xs break-words text-gray-500",
+  cardComment: "text-sm font-medium break-words text-gray-600",
+  // 投稿カードの中毒ポイントは灰色にして、ひとことを目立たせる（曲のページは緑のまま）
+  oshiTagGray: "text-[#757575]",
   songTitleBold: "[-webkit-text-stroke:0.5px_currentColor]",
   // 副ボタン（白地・オレンジ枠）
   secondaryButton:
@@ -330,8 +333,6 @@ export const UI_STYLES = {
   // 部門バッジ（深緑地・白文字）
   detailCategoryBadge:
     "rounded-full bg-green-900 px-3 py-0.5 text-xs font-bold text-white",
-  // 曲名のリンク（詳細画面へ）。ホバーで下線
-  songTitleLink: "hover:underline",
   detailTitle: "font-display text-xl text-green-900",
   // サムネイルを横いっぱい・16:9にする（thumbButton の上書き）
   thumbDetail: "order-none sm:w-full",

@@ -44,7 +44,7 @@ export const LIMITS = {
   maxViewCount: 3_000_000,
   oshiCommentMaxLength: 50,
   // 投稿カードに出す、ひとことの頭の文字数。超えた分は「...」にする
-  cardCommentLength: 15,
+  cardCommentLength: 20,
   // 通報がこの件数たまったら、投稿を自動で隠す
   reportsToHide: 3,
   // 1人（1アカウント）が1分に通報を送れる回数（投稿をまたいだ合計）。仮の値
@@ -263,7 +263,6 @@ export const POST_FORM = {
   categoryLabel: "聴くと何が出るとおもう？",
   oshiLabel: "中毒ポイントは？",
   commentLabel: "なんで中毒なんだろう？",
-  commentPlaceholder: "なーんか脳焼かれた気がする理由は？",
   searchHeading: "YouTubeで探して投稿するなら",
   searchPlaceholder: "曲名・歌手名",
   searchMusicOnly: "音楽カテゴリーでアップされた動画がヒットするよ",
@@ -377,9 +376,14 @@ export const POST_EDIT = {
 export const RANKING_TEXT = {
   rankSuffix: "位",
   oshiListLabel: "中毒ポイント",
+  // 投稿カードの曲名・中毒ポイント・ひとことに乗せたときの吹き出し
+  detailTip: "詳細を見る",
+  // 投稿カードの投稿者名に乗せたときの吹き出し
+  posterTip: "他の投稿を見る",
   oshiFilterLabel: "中毒ポイントで絞り込む",
   empty: "当てはまる曲はまだないで",
   postFirst: "投稿する",
+  findSongs: "探そう！",
 } as const;
 
 // 曲のページ・投稿者ページのシェア画像（OGP）の文言
