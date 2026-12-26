@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""部門の書体（ドーパミン＝Omimi Gothic、笑い＝Mochiy Pop One）を少し細くして、画面用に字の範囲ごとの woff2 へ分ける。
+"""部門の書体（ドーパミン＝Omimi Gothic、微笑み＝Mochiy Pop One）を少し細くして、画面用に字の範囲ごとの woff2 へ分ける。
 
 どちらも太さは1種類しか無く、画面の小さい字は太い。
 輪郭を THIN だけ内側へ削って細くし、unicode-range つきの小分けにして、出ている字の分だけ取りに行かせる。
@@ -27,13 +27,13 @@ FONTS = ROOT / "src/assets/fonts"
 # (slug, 元の書体, 細くした丸ごと版, 画面に出す名前)
 TARGETS = [
     ("omimi", "OmimiGothic-Regular.ttf", "OmimiGothic-Thin.ttf", "Omimi Gothic（ドーパミン部門の書体）"),
-    ("mochiy", "MochiyPopOne-Regular.ttf", "MochiyPopOne-Thin.ttf", "Mochiy Pop One（笑い部門の書体）"),
+    ("mochiy", "MochiyPopOne-Regular.ttf", "MochiyPopOne-Thin.ttf", "Mochiy Pop One（微笑み部門の書体）"),
 ]
 
 KANJI = (0x4E00, 0x9FFF)
 # 漢字は、番号の順に約320字ずつに分ける（1ファイル 50KB 前後）
 KANJI_PER_FILE = 320
-# かな・英数字・よく使う記号。部門名「笑い」のかなはここに入る
+# かな・英数字・よく使う記号。部門名「微笑み」のかなはここに入る
 BASE_RANGES = [(0x0000, 0x00FF), (0x2000, 0x206F), (0x3000, 0x30FF), (0xFF00, 0xFFEF)]
 # 輪郭の片側を削る幅（書体の単位。1000 で1字分）
 THIN = 12

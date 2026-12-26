@@ -21,8 +21,8 @@ export const UI_STYLES = {
   // Google ログインのボタン（白い丸ボタン・影つき・ホバーでオレンジ枠）
   googleLoginButton:
     "h-8 gap-1 rounded-full border border-input bg-white px-3 font-semibold text-gray-500 drop-shadow-md hover:border-orange-700 hover:bg-white hover:drop-shadow-none",
-  // ヘッダーの帯（上に固定。あるある神経衰弱と同じく、下は境界線でなく影）
-  headerBar: "sticky top-0 z-40 bg-background shadow-md",
+  // ヘッダーの帯（上に固定。あるある神経衰弱と同じく、下は境界線でなく影。影は紫）
+  headerBar: "sticky top-0 z-40 bg-background shadow-md shadow-fuchsia-700/40",
   // 検索フォーム全体（入力欄＋ボタン。スマホは 11rem、PC は 18rem に広げる。ヘッダー内では中央寄せ）
   searchRoot: "relative flex w-44 min-w-0 gap-0.5 sm:w-72",
   // 検索フォームの入力欄（紫の枠・深緑の太字。選択中の輪は globals.css の共通の輪）
@@ -40,7 +40,7 @@ export const UI_STYLES = {
   footerItem:
     "group flex h-14 w-full cursor-pointer flex-col items-center justify-center gap-0.5 rounded-lg text-xs font-bold drop-shadow-md hover:text-white hover:drop-shadow-none aria-[current=page]:text-white aria-[current=page]:drop-shadow-none",
   footerIcon: "size-6 fill-current",
-  footerToneHome: "text-green-700 hover:bg-green-700 aria-[current=page]:bg-green-700",
+  footerToneHome: "text-green-900 hover:bg-green-900 aria-[current=page]:bg-green-900",
   footerTonePost: "text-orange-700 hover:bg-orange-700 aria-[current=page]:bg-orange-700",
   footerToneFavorites: "text-fuchsia-700 hover:bg-fuchsia-700 aria-[current=page]:bg-fuchsia-700",
   // あるある神経衰弱のマイページ（#00cee8）に近い水色（白地で読める濃さ）
@@ -94,10 +94,10 @@ export const UI_STYLES = {
   missing: "rounded bg-yellow-200 px-1",
   // 必須マーク（赤）
   requiredMark: "ml-1 text-xs font-bold text-destructive",
-  // 部門ボタン（選択式のボタン。選択済みは深緑背景・太字白文字）
-  selectButton: `${SELECT_BASE} px-2 py-1 sm:px-4 aria-pressed:bg-green-900 aria-pressed:font-bold aria-pressed:text-white aria-pressed:hover:bg-green-700 aria-pressed:hover:text-white`,
-  // 絞り込み用の中毒ポイントボタン（上下の余白を縮める）
-  selectButtonCompact: `${SELECT_BASE} bg-white font-bold shadow-md px-2 py-1 sm:px-4 aria-pressed:bg-green-900 aria-pressed:font-bold aria-pressed:text-white aria-pressed:hover:bg-green-700 aria-pressed:hover:text-white`,
+  // 部門ボタン（選択式のボタン。選択済みは深緑背景・太字白文字。選んでいない物はホバー中は枠を文字と同じ深緑にする）
+  selectButton: `${SELECT_BASE} not-aria-pressed:hover:border-green-900 px-2 py-1 sm:px-4 aria-pressed:bg-green-900 aria-pressed:font-bold aria-pressed:text-white aria-pressed:hover:bg-green-700 aria-pressed:hover:text-white`,
+  // 絞り込み用の中毒ポイントボタン（上下の余白を縮める。薄い緑のホバーの地では元の薄い灰色の枠が見えなくなるので、ホバー中は枠を文字と同じ深緑にする）
+  selectButtonCompact: `${SELECT_BASE} not-aria-pressed:hover:border-green-900 bg-white font-bold shadow-md px-2 py-1 sm:px-4 aria-pressed:bg-green-900 aria-pressed:font-bold aria-pressed:text-white aria-pressed:hover:bg-green-700 aria-pressed:hover:text-white`,
   // 「絞り込んで再生する」ボタンの行（中央寄せ）とボタン（スマホもPCも大きめ）
   listenTriggerRow: "flex flex-wrap items-center justify-center gap-2",
   listenTrigger: ORANGE_BUTTON_SIZE,
@@ -105,6 +105,8 @@ export const UI_STYLES = {
   listenPlay: ORANGE_BUTTON_SIZE,
   // マイページの歯車ボタン（絞り込んで再生するボタンの右隣）
   gearButton: "size-10 shrink-0 cursor-pointer rounded-full border-0 bg-transparent text-green-900 hover:bg-cyan-700 hover:text-white sm:size-12",
+  // 歯車が無い画面で、歯車と同じ大きさを空ける場所
+  gearButtonSpace: "size-10 shrink-0 sm:size-12",
   // プロフィール編集のアイコンのプレビュー（丸）
   profileIconPreview: "flex size-20 items-center justify-center overflow-hidden rounded-full border-2 border-green-900 bg-green-100 text-green-900",
   listenHeader: "text-center",
@@ -115,7 +117,7 @@ export const UI_STYLES = {
   deleteWarning: "text-sm font-normal text-red-700",
   dangerButton: `${BUTTON_BASE} bg-red-600 hover:bg-red-700`,
   // 中毒ポイントのチェックボックス（選択済みは部門ボタンと同じ見た目）
-  selectCheckbox: `flex cursor-pointer items-center gap-1 rounded-lg border px-2 py-1 sm:gap-2 sm:px-3 ${SELECT_BASE} has-[:not(:checked)]:hover:bg-green-100 has-[:checked]:bg-green-900 has-[:checked]:hover:bg-green-700 has-[:checked]:font-bold has-[:checked]:text-white`,
+  selectCheckbox: `flex cursor-pointer items-center gap-1 rounded-lg border px-2 py-1 sm:gap-2 sm:px-3 ${SELECT_BASE} has-[:not(:checked)]:hover:border-green-900 has-[:not(:checked)]:hover:bg-green-100 has-[:checked]:bg-green-900 has-[:checked]:hover:bg-green-700 has-[:checked]:font-bold has-[:checked]:text-white`,
   // チェックボックス本体
   checkbox: "size-4 accent-green-900",
   // 入力欄の横の補足文（オレンジの小さい文字）
@@ -124,11 +126,17 @@ export const UI_STYLES = {
   // 一覧系の画面（ホーム・お気に入り・マイページ・投稿者）の本文の幅と余白
   pageMain: "mx-auto w-full max-w-3xl flex-1 space-y-6 px-4 py-6",
   // 本文の代わりに中央へ出すお知らせ（読み込み中・読み込めなかった・ログインが必要）
+  // 一覧が空のときの文（少し濃い灰色。白地で 4.5:1 以上）と、その下の Google ログインボタンの中央寄せ
+  emptyMessage: "text-gray-600",
+  emptyLogin: "my-3 flex justify-center",
   statusMessage: "space-y-2 py-8 text-center text-green-900",
   // ページの見出し（深緑の太字）
   pageTitle: PAGE_TITLE,
-  // 中央寄せの見出し（お気に入り・マイページ・投稿者の画面）
+  // 中央寄せの見出し（お気に入り・規約などの画面）
   pageTitleCenter: `${PAGE_TITLE} text-center`,
+  // マイページ・投稿者の画面の見出し（アイコン＋名前）と、その中のアイコン（白い枠線つき。見出しの書体は太字が無いので、頭文字は本文の書体）
+  userPageTitle: `${PAGE_TITLE} flex min-w-0 items-center justify-center gap-1.5 text-center`,
+  titleAvatar: "size-7 font-sans text-sm ring-2 ring-white",
   // ホームの見出し（合体ロゴの画像を入れる。スマホは画面幅の半分くらい、PC は少し大きめ）
   homeLogoTitle: "flex justify-center",
   homeLogoImage: "h-auto w-1/2 max-w-[280px] sm:max-w-[320px]",
@@ -174,9 +182,9 @@ export const UI_STYLES = {
     "ml-1 max-sm:ml-0 inline-flex min-w-5 items-center justify-center rounded-full bg-green-900 px-1.5 text-xs font-bold text-white group-data-active/count:bg-white group-data-active/count:text-green-900",
   // 曲名（深緑の太字）
   songTitle: "line-clamp-2 font-display break-words text-green-900",
-  // 投稿者名のリンク（アイコン＋名前。ふだんは影つき、ホバーで影を消して太字・クリーム色の背景）
+  // 投稿者名のリンク（アイコン＋名前。ふだんは少し太い字で影つき、ホバーで影を消して太字・クリーム色の背景）
   userLink:
-    "inline-flex cursor-pointer items-center gap-1 rounded-full px-2 py-0.5 drop-shadow-md hover:bg-amber-100 hover:font-bold hover:no-underline hover:drop-shadow-none",
+    "inline-flex cursor-pointer items-center gap-1 rounded-full px-2 py-0.5 font-medium drop-shadow-md hover:bg-amber-100 hover:font-bold hover:no-underline hover:drop-shadow-none",
   // カード最下段（左に投稿者、右にボタン群。全画面共通・重ならない）
   songFooter: "flex items-center justify-between gap-2",
   songActions: "ml-auto flex shrink-0 items-center gap-2",

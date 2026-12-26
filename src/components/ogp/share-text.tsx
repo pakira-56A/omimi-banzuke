@@ -6,7 +6,7 @@ import { hitokotoLines, userNameLine } from "@/lib/share-image-text";
 const SONG_DESIGN = { base: "song-base.png", color: "#fef0a8" };
 // ひとことの書体は、部門ごとに変える（対応は constants.ts の CATEGORY_FONTS。画面と同じ書体）
 const songFont = (category: CategoryId) => CATEGORY_FONTS[category].ogpFile;
-// 部門の書体に無い字（笑いの「★」、「﨑」「𠮷」など）は、この順に描く。渡さないと四角に化ける。
+// 部門の書体に無い字（微笑みの「★」、「﨑」「𠮷」など）は、この順に描く。渡さないと四角に化ける。
 // ドーパミンの Omimi Gothic（Dela Gothic One を細くした書体）は字の数が多いので、控えの先頭に置く
 const SONG_FALLBACK_FONTS = [songFont("dopamine"), songFont("serotonin")];
 // 投稿者名も、RocknRoll One に無い字（「﨑」「𠮷」など）は、部門の書体で描く

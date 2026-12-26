@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { LoadingMessage } from "@/components/common/status-message";
-import { OwnPageLink } from "@/components/ranking/own-page-link";
+import { UserPageHeading } from "@/components/common/user-page-heading";
 import { RankingBoard } from "@/components/ranking/ranking-board";
 import { noticePath } from "@/lib/notice";
 import { getSongs, getUserProfile, getViewerId } from "@/lib/page-data";
@@ -29,12 +29,14 @@ export default function UserPostsPage({ params }: Props) {
 async function UserPosts({ params }: Pick<Props, "params">) {
   const user = await getUserProfile((await params).id);
   if (!user) redirect(noticePath("user"));
-  const [songs, viewerId] = await Promise.all([getSongs(), getViewerId()]);
+  const viewerId = await getViewerId();
+  // 本人が自分の投稿者ページを開いたら、編集できるマイページへ移す
+  if (user.id === viewerId) redirect("/mypage");
+  const songs = await getSongs();
   return (
     <>
-      <h1 className={`wrap-anywhere ${UI_STYLES.pageTitleCenter}`}>{user.name}の投稿</h1>
-      <OwnPageLink userId={user.id} />
-      <RankingBoard songs={songsPostedBy(songs, user.id)} listenSongs={songs} poster={{ id: user.id, name: user.name }} isOwnUserPage={user.id === viewerId} variant="user" />
+      <UserPageHeading user={user} suffix="の投稿" />
+      <RankingBoard songs={songsPostedBy(songs, user.id)} listenSongs={songs} poster={{ id: user.id, name: user.name }} variant="user" />
     </>
   );
 }
