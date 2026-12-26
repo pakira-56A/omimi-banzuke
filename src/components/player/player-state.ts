@@ -80,8 +80,10 @@ export function playerReducer(state: PlayerState, action: PlayerAction): PlayerS
   switch (action.type) {
     case "start":
       return begin(state, action.queue);
-    // 一覧の表示順のまま、index の曲から再生する（並びは回さない。前の曲へは「前へ」で戻れる）
+    // 一覧の表示順のまま、index の曲から再生する（並びは回さない。前の曲へは「前へ」で戻れる）。
+    // 小窓に出ている曲をもう一度押したら、頭から流し直さず、再生／一時停止を切り替える（小窓のボタンと同じ動き）
     case "playFrom":
+      if (state.queue[state.index]?.id === action.queue[action.index]?.id && state.queue.length > 0) return { ...state, playing: !state.playing, heldByModal: false };
       return { ...begin(state, action.queue), index: action.index };
     case "toggle":
       return { ...state, playing: !state.playing, heldByModal: false };
