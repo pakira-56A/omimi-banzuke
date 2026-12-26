@@ -21,14 +21,14 @@ type Props = {
   triggerContent: ReactNode;
   title: string;
   description: ReactNode;
-  align?: "left" | "center"; // 題と説明の寄せ方（既定は左揃え）
+  align?: "left" | "center"; // 説明の寄せ方（既定は左揃え）。題はいつも中央
   cancel: string;
   confirm: string;
   pending: string; // 送っている間の、赤いボタンの文字
   onConfirm: () => Promise<boolean>; // うまくいったら true（モーダルを閉じる）。false なら開いたまま
 };
 
-// 取り消せない操作の前に出す、確認のモーダル（題と説明は左揃えか中央寄せ。ボタンは横並びで、左が赤いボタン・右が「やめる」）。
+// 取り消せない操作の前に出す、確認のモーダル（題は中央、説明は左揃えか中央寄せ。ボタンは横並びで、左が赤いボタン・右が「やめる」）。
 // 送っている間は「やめる」を押せず、モーダルも閉じない（送った操作は取り消せないため）
 export function ConfirmDialog({ trigger, triggerContent, title, description, align = "left", cancel, confirm, pending, onConfirm }: Props) {
   const [open, setOpen] = useState(false);
@@ -48,8 +48,8 @@ export function ConfirmDialog({ trigger, triggerContent, title, description, ali
     <Dialog open={open} onOpenChange={(requested) => setOpen(dialogOpenWhile(sending, requested))} closeOnOutsideTap>
       <DialogTrigger render={trigger}>{triggerContent}</DialogTrigger>
       <DialogContent>
-        <DialogHeader className={align === "center" ? "text-center" : "text-left"}>
-          <DialogTitle className={UI_STYLES.listenTitle}>{title}</DialogTitle>
+        <DialogHeader>
+          <DialogTitle className={cn(UI_STYLES.listenTitle, "text-center")}>{title}</DialogTitle>
           <DialogDescription className={cn("whitespace-pre-line", align === "center" ? "text-center" : "text-left")}>{description}</DialogDescription>
         </DialogHeader>
         <DialogFooter className="flex-row-reverse items-center justify-center bg-transparent sm:flex-row-reverse sm:justify-center">
