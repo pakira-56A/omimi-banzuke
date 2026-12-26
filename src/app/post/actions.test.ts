@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import * as schema from "@/db/schema";
 import { selectSearchesLeft, takeSearch } from "@/db/searches";
 import { createTestDb, type TestDb } from "@/db/test-db";
-import { AUTH_ERRORS, LIMITS, POST_ERRORS, POST_FORM, VIDEO_REFUSALS } from "@/lib/constants";
+import { AUTH_ERRORS, LIMITS, OSHI_POINTS, POST_ERRORS, POST_FORM, VIDEO_REFUSALS } from "@/lib/constants";
 import type { CreatePostInput } from "@/lib/post-input";
 
 import { checkVideoAction, createPostAction, deletePostAction, searchVideosAction, updatePostAction } from "./actions";
@@ -149,6 +149,7 @@ describe("投稿する", () => {
     ["部門が無い値", { category: "none" }],
     ["中毒ポイントが0個", { oshiPoints: [] }],
     ["中毒ポイントが無い値", { oshiPoints: ["none"] }],
+    ["中毒ポイントが選択肢の数より多い", { oshiPoints: Array<string>(OSHI_POINTS.length + 1).fill("voice") }],
     ["動画IDの形が違う", { videoId: "short" }],
     ["ひとことが文字でない", { comment: 1 }],
   ])("届いた値がおかしければ、YouTube を呼ばずに断る（%s）", async (_, patch) => {
@@ -290,6 +291,13 @@ describe("編集・削除する", () => {
     expect(await deletePostAction(songId)).toEqual(refused);
     expect(await allSongs()).toEqual(before);
     expect(await allPoints()).toEqual(["voice"]);
+  });
+
+  it("長すぎる曲IDは、編集でも削除でも DB を見ずに断る", async () => {
+    const longId = "a".repeat(LIMITS.idMaxLength + 1);
+
+    expect(await updatePostAction({ songId: longId, ...edit, oshiPoints: ["voice"], comment: "" })).toEqual({ status: "error", message: POST_ERRORS.invalid });
+    expect(await deletePostAction(longId)).toEqual({ status: "error", message: POST_ERRORS.invalid });
   });
 
   it("AC-6: 編集でも、50字を超えるひとことは保存しない", async () => {

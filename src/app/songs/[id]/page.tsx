@@ -2,10 +2,9 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { LoadingMessage } from "@/components/common/status-message";
-import { ReportSection } from "@/components/song-detail/report-section";
 import { SongDetailCard } from "@/components/song-detail/song-detail-card";
 import { noticePath } from "@/lib/notice";
-import { getSong } from "@/lib/page-data";
+import { getHasReported, getSong } from "@/lib/page-data";
 import { UI_STYLES } from "@/lib/ui-styles";
 
 type Props = PageProps<"/songs/[id]">;
@@ -28,12 +27,10 @@ export default function SongDetailPage({ params }: Props) {
 }
 
 async function SongDetail({ params }: Pick<Props, "params">) {
-  const song = await getSong((await params).id);
+  const { id } = await params;
+  const song = await getSong(id);
   if (!song) redirect(noticePath("song"));
-  return (
-    <>
-      <SongDetailCard song={song} />
-      <ReportSection />
-    </>
-  );
+  // 通報済みかは、曲があったときだけ調べる
+  const reported = await getHasReported(id);
+  return <SongDetailCard song={song} reported={reported} />;
 }

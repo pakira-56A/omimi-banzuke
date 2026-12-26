@@ -6,14 +6,16 @@ import { FavoriteProvider } from "@/components/ranking/favorite-provider";
 import { SongThumbnailButton } from "@/components/ranking/song-thumbnail-button";
 import { DetailCardFrame } from "@/components/song-detail/detail-card-frame";
 import { ActionButtons } from "@/components/song-detail/action-buttons";
+import { ReportButton } from "@/components/song-detail/report-button";
 import { CATEGORIES, CATEGORY_FONTS, OSHI_POINTS, SONG_DETAIL } from "@/lib/constants";
 import type { Song } from "@/lib/songs";
 import { UI_STYLES } from "@/lib/ui-styles";
 import { cn } from "@/lib/utils";
 import { PosterLink } from "@/components/common/poster-link";
 
-// 投稿詳細の白い枠（部門・中毒ポイント・お気に入り数・曲名・サムネイル・投稿者・操作ボタン・ひとこと）
-export function SongDetailCard({ song }: { song: Song }) {
+// 投稿詳細の白い枠（部門・中毒ポイント・お気に入り数・曲名・サムネイル・投稿者・操作ボタン・ひとこと・通報ボタン）。
+// reported は、ログイン中の本人がこの投稿をもう通報しているか
+export function SongDetailCard({ song, reported }: { song: Song; reported: boolean }) {
   const category = CATEGORIES.find((c) => c.id === song.category);
   return (
     <FavoriteProvider song={{ id: song.id, isFavorite: song.isFavorite, favoriteCount: song.favoriteCount }}>
@@ -47,6 +49,7 @@ export function SongDetailCard({ song }: { song: Song }) {
           <ActionButtons song={song} />
         </div>
         {song.comment && <p className={`${UI_STYLES.detailComment} break-words ${CATEGORY_FONTS[song.category].className}`}>{song.comment}</p>}
+        <ReportButton songId={song.id} postedById={song.postedById} reported={reported} />
       </DetailCardFrame>
     </FavoriteProvider>
   );

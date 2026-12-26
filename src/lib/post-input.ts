@@ -19,13 +19,14 @@ const postFieldsSchema = z.object({
   oshiPoints: z
     .array(z.enum(OSHI_POINTS.map((point) => point.id)))
     .min(1)
+    .max(OSHI_POINTS.length)
     .transform((points) => [...new Set(points)]),
   comment,
 });
 export type PostFields = z.output<typeof postFieldsSchema>;
 
 export const videoIdSchema = z.string().regex(YOUTUBE_VIDEO_ID);
-export const songIdSchema = z.string().min(1);
+export const songIdSchema = z.string().min(1).max(LIMITS.idMaxLength);
 export const keywordSchema = z
   .string()
   .trim()

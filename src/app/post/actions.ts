@@ -3,9 +3,9 @@
 import { revalidatePath } from "next/cache";
 
 import { getDb } from "@/db/client";
-import { deleteSong, findPostedSongIds, insertSong, updateSong } from "@/db/posts";
+import { deleteSong, findPostedSongIds, insertSong, isSongHidden, updateSong } from "@/db/posts";
 import { AuthError, requireSongOwner, requireUser } from "@/lib/auth/guards";
-import { POST_ERRORS } from "@/lib/constants";
+import { POST_ERRORS, VIDEO_REFUSALS } from "@/lib/constants";
 import {
   createPostSchema,
   keywordSchema,
@@ -39,6 +39,12 @@ async function guarded<T>(work: () => Promise<T>) {
   }
 }
 
+// 投稿済みの動画だったときの返事。通報で隠した投稿なら、開けない曲のページへ案内せず、理由も書かずに断る
+async function duplicateOf(db: ReturnType<typeof getDb>, songId: string) {
+  if (await isSongHidden(db, songId)) return { status: "error", message: VIDEO_REFUSALS.unavailable } as const;
+  return { status: "duplicate", songId } as const;
+}
+
 // 一覧・曲のページ・ヘッダーの検索の候補を、全部取り直させる
 const refreshAll = () => revalidatePath("/", "layout");
 
@@ -59,7 +65,7 @@ export async function checkVideoAction(videoId: string): Promise<VideoCheckResul
     const input = videoIdSchema.safeParse(videoId);
     if (!input.success) return INVALID;
     const songId = (await findPostedSongIds(db, [input.data])).get(input.data);
-    if (songId) return { status: "duplicate", songId };
+    if (songId) return duplicateOf(db, songId);
     const found = await lookUpVideo(db, user.id, input.data, "check");
     return found.status === "ok" ? { status: "ok", title: found.video.title } : found;
   });
@@ -75,12 +81,12 @@ export async function createPostAction(input: CreatePostInput): Promise<CreateRe
     const { videoId } = post.data;
 
     const postedId = (await findPostedSongIds(db, [videoId])).get(videoId);
-    if (postedId) return { status: "duplicate", songId: postedId };
+    if (postedId) return duplicateOf(db, postedId);
     const found = await lookUpVideo(db, user.id, videoId, "post");
     if (found.status === "error") return found;
 
     const { duplicateId } = await insertSong(db, { ...post.data, title: found.video.title, userId: user.id });
-    if (duplicateId) return { status: "duplicate", songId: duplicateId };
+    if (duplicateId) return duplicateOf(db, duplicateId);
     refreshAll();
     return { status: "done" };
   });

@@ -113,9 +113,14 @@ export const UI_STYLES = {
   listenTitle: "font-bold",
   // 削除確認モーダルの、消す曲の名前（深緑の太字）
   deleteTarget: "font-bold text-green-900",
+  // 削除確認モーダルの曲名だけ左揃えにする（題と「元に戻せないよ」は中央のまま）
+  deleteTitle: "block text-left",
   // 削除確認モーダルの「元に戻せないよ」（赤・白地で 4.5:1 以上）と、削除ボタン（赤地に白文字。red-600 で 4.76、ホバーの red-700 で 6.42）
   deleteWarning: "text-sm font-normal text-red-700",
-  dangerButton: `${BUTTON_BASE} bg-red-600 hover:bg-red-700`,
+  // 赤いボタン（ホバー中は地を薄い赤にして、文字と細い枠を赤に反転する）
+  dangerButton: `${BUTTON_BASE} border border-red-600 bg-red-600 hover:border-red-700 hover:bg-red-50 hover:text-red-700`,
+  // 確認モーダルの「やめる」（ホバー中は地を薄い緑、細い枠を緑にする）
+  cancelButton: "cursor-pointer hover:border-green-900 hover:bg-green-100 hover:text-green-900",
   // 中毒ポイントのチェックボックス（選択済みは部門ボタンと同じ見た目）
   selectCheckbox: `flex cursor-pointer items-center gap-1 rounded-lg border px-2 py-1 sm:gap-2 sm:px-3 ${SELECT_BASE} has-[:not(:checked)]:hover:border-green-900 has-[:not(:checked)]:hover:bg-green-100 has-[:checked]:bg-green-900 has-[:checked]:hover:bg-green-700 has-[:checked]:font-bold has-[:checked]:text-white`,
   // チェックボックス本体
@@ -323,13 +328,10 @@ export const UI_STYLES = {
   detailComment: "text-sm text-green-900",
   // 自分の投稿一覧から、マイページへ戻るリンク
   ownPageLink: "text-sm text-green-900 underline hover:no-underline",
-  detailActionIcon: "size-4",
-  // 通報セクション（薄いクリーム地・枠線）
-  reportBox:
-    "flex flex-col gap-2 rounded-lg border border-orange-200 bg-orange-50 p-3",
-  reportText: "text-xs text-gray-600",
-  reportButton:
-    "w-full cursor-pointer gap-1 border-gray-300 bg-white text-gray-600 hover:bg-gray-100 hover:text-gray-700",
+  // 曲のページの通報ボタン（ひとことの左下の、赤い旗のアイコンだけ）
+  reportButton: `${SONG_ICON_RED} self-start opacity-70 hover:opacity-100`,
+  // 通報したあと、通報ボタンの代わりに同じ位置へ出す小さい文字
+  reportedNote: "self-start text-xs text-gray-500",
   // 送信ボタン
   submitButton: "rounded-lg font-semibold",
 } as const;

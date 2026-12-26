@@ -1,4 +1,4 @@
-import { and, eq, lt, sql } from "drizzle-orm";
+import { and, eq, isNull, lt, sql } from "drizzle-orm";
 
 import type { AppDb } from "@/lib/auth/users";
 import { LIMITS } from "@/lib/constants";
@@ -28,9 +28,9 @@ export async function takeFavoriteChange(db: AppDb, userId: string, now: Date): 
   return true;
 }
 
-// お気に入りに付ける。無い曲と自分の投稿には付けない。もう付いていれば何も変わらない（1人1曲1件）
+// お気に入りに付ける。無い曲・通報で隠した曲・自分の投稿には付けない。もう付いていれば何も変わらない（1人1曲1件）
 export async function addFavorite(db: AppDb, userId: string, songId: string): Promise<"done" | "songNotFound" | "ownSong"> {
-  const [song] = await db.select({ userId: songs.userId }).from(songs).where(eq(songs.id, songId));
+  const [song] = await db.select({ userId: songs.userId }).from(songs).where(and(eq(songs.id, songId), isNull(songs.hiddenAt)));
   if (!song) return "songNotFound";
   if (song.userId === userId) return "ownSong";
   await db.insert(favorites).values({ userId, songId }).onConflictDoNothing();
