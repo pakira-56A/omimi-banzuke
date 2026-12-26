@@ -306,7 +306,6 @@ export const MOCK_SONG_SECONDS = 200;
 // 投稿詳細画面の文言
 export const SONG_DETAIL = {
   oshiPointsLabel: "中毒ポイント",
-  by: "by",
 } as const;
 
 // 通報ボタンと、押したときの確認モーダル

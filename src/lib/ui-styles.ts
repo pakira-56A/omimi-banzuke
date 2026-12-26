@@ -245,11 +245,19 @@ export const UI_STYLES = {
   oshiTag: "text-xs font-normal text-green-900",
   // 部門の書体のクラスの後ろに重ねて、中毒ポイントを細く見せる（セロトニンの縁取りを外す。ほかの部門は元から細い書体）
   oshiTagThin: "[-webkit-text-stroke:0]",
-  // 部門の書体のクラスの後ろに重ねて、カードの曲名を太く見せる（部門の書体は太さが1つしか無いので、縁取りで太らせる）
+  // 投稿カードで、動画の投稿者名と再生回数を横1行に並べる（曲名のすぐ下、ひとことの上）
+  cardVideoMeta: "flex min-w-0 items-start gap-x-2",
   // 投稿カードに出す、ひとことの頭の部分
-  cardComment: "text-sm font-medium break-words text-gray-600",
+  // 色は画面の色（深緑。お気に入りとマイページでは、その画面の濃い色に差し替わる）
+  cardComment: "text-sm font-medium text-green-900",
+  // ひとことの1行目の頭に、吹き出しのアイコンを置く（全画面で同じ形）
+  commentRow: "flex min-w-0 items-start gap-1 [&>svg]:mt-0.5 [&>svg]:size-4 [&>svg]:shrink-0",
+  // 投稿画面のひとこと欄。1行目だけ字を下げ、空いた所に吹き出しのアイコンを置く
+  commentInputIndent: "indent-5",
+  commentInputIcon: "pointer-events-none absolute top-3 left-3 size-4 text-green-900",
   // 投稿カードの中毒ポイントは灰色にして、ひとことを目立たせる（曲のページは緑のまま）
   oshiTagGray: "text-[#757575]",
+  // 部門の書体のクラスの後ろに重ねて、カードの曲名を太く見せる（部門の書体は太さが1つしか無いので、縁取りで太らせる）
   songTitleBold: "[-webkit-text-stroke:0.5px_currentColor]",
   // 副ボタン（白地・オレンジ枠）
   secondaryButton:
@@ -341,11 +349,13 @@ export const UI_STYLES = {
   // サムネイルを横いっぱい・16:9にする（thumbButton の上書き）
   thumbDetail: "order-none sm:w-full",
   // 投稿者（左）と、一覧のカードと同じアイコンのボタン群（右）
+  // 投稿詳細で、曲名の下に動画の投稿者名と再生回数を1行で並べる（投稿カードと同じ形。縦に並べるのは投稿画面のモーダルだけ）
+  detailVideoMeta: "flex min-w-0 items-start gap-x-2",
   detailByRow: "flex items-center justify-between gap-2",
   detailComment: "text-sm text-green-900",
   // 自分の投稿一覧から、マイページへ戻るリンク
   ownPageLink: "text-sm text-green-900 underline hover:no-underline",
-  // 曲のページの通報ボタン（ひとことの左下の、赤い旗のアイコンと「曲じゃないかも？」の文字）
+  // 曲のページの通報ボタン（投稿者名の行の左下の、赤い旗のアイコンと「曲じゃないかも？」の文字）
   reportButton:
     "inline-flex cursor-pointer items-center gap-1 self-start rounded-lg px-2 py-1 text-xs text-red-700 opacity-70 hover:bg-red-700 hover:text-white hover:opacity-100",
   // 通報したあと、通報ボタンの代わりに同じ位置へ出す小さい文字
