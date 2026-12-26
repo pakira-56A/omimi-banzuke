@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import { updateSong } from "@/db/posts";
 import * as schema from "@/db/schema";
 import { selectSearchesLeft, takeSearch } from "@/db/searches";
 import { createTestDb, type TestDb } from "@/db/test-db";
@@ -292,6 +293,49 @@ describe("編集・削除する", () => {
 
     expect(await updatePostAction({ songId, ...edit, oshiPoints: [...edit.oshiPoints] })).toEqual(refused);
     expect(await deletePostAction(songId)).toEqual(refused);
+    expect(await allSongs()).toEqual(before);
+    expect(await allPoints()).toEqual(["voice"]);
+  });
+
+  it("持ち主の確認の直後に隠れた・消えた投稿は、中毒ポイントも含めて書き換えずに断る", async () => {
+    const songId = await addSong(me, VIDEO_ID);
+    const batch = db.batch as (queries: unknown) => Promise<unknown>;
+    // 確認が済んで、書き込む直前に割り込ませる
+    const interruptWith = (work: () => PromiseLike<unknown>) => {
+      db.batch = (async (queries: unknown) => {
+        await work();
+        return batch(queries);
+      }) as unknown as TestDb["batch"];
+    };
+    const refused = { status: "error", message: AUTH_ERRORS.songNotFound };
+
+    interruptWith(() => db.update(schema.songs).set({ hiddenAt: new Date() }));
+    expect(await updatePostAction({ songId, ...edit, oshiPoints: [...edit.oshiPoints] })).toEqual(refused);
+    expect(await allSongs()).toMatchObject([{ category: "laugh", comment: null }]);
+    expect(await allPoints()).toEqual(["voice"]);
+
+    await db.update(schema.songs).set({ hiddenAt: null });
+    interruptWith(() => db.delete(schema.songs));
+    expect(await updatePostAction({ songId, ...edit, oshiPoints: [...edit.oshiPoints] })).toEqual(refused);
+    expect(await allPoints()).toEqual([]);
+    expect(mocks.revalidatePath).not.toHaveBeenCalled();
+  });
+
+  it("DB に書く所だけでも、他人の投稿は書き換えない", async () => {
+    const songId = await addSong(other, VIDEO_ID);
+    const before = await allSongs();
+
+    expect(await updateSong(db, songId, me, { ...edit, oshiPoints: [...edit.oshiPoints] })).toBe(false);
+    expect(await allSongs()).toEqual(before);
+    expect(await allPoints()).toEqual(["voice"]);
+  });
+
+  it("編集の途中で失敗したら、部門・ひとこと・中毒ポイントのどれも元のまま", async () => {
+    const songId = await addSong(me, VIDEO_ID);
+    const before = await allSongs();
+    await db.execute("alter table song_oshi_points add constraint only_voice check (oshi_point = 'voice')");
+
+    expect(await updatePostAction({ songId, ...edit, oshiPoints: [...edit.oshiPoints] })).toEqual({ status: "error", message: POST_ERRORS.failed });
     expect(await allSongs()).toEqual(before);
     expect(await allPoints()).toEqual(["voice"]);
   });

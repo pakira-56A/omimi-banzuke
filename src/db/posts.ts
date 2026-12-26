@@ -1,6 +1,7 @@
-import { and, eq, inArray, isNotNull, isNull } from "drizzle-orm";
+import { and, eq, inArray, isNotNull, isNull, sql } from "drizzle-orm";
 
 import type { AppDb } from "@/lib/auth/users";
+import type { OshiPointId } from "@/lib/constants";
 import type { PostFields } from "@/lib/post-input";
 
 import type { BatchDb } from "./client";
@@ -50,16 +51,31 @@ export async function insertSong(db: BatchDb, song: NewSong): Promise<{ duplicat
   }
 }
 
-// 部門・中毒ポイント・ひとことを入れ替える。持ち主の確認は、呼ぶ側が guards.ts の requireSongOwner で先に済ませる
-export async function updateSong(db: BatchDb, songId: string, { category, comment, oshiPoints }: PostFields) {
-  await db.batch([
-    db.update(songs).set({ category, comment }).where(eq(songs.id, songId)),
-    db.delete(songOshiPoints).where(eq(songOshiPoints.songId, songId)),
-    db.insert(songOshiPoints).values(pointRows(songId, oshiPoints)),
+// 投稿者が編集・削除できる投稿か（本人の物で、通報で隠れていない）
+const editableBy = (songId: string, userId: string) => and(eq(songs.id, songId), eq(songs.userId, userId), isNull(songs.hiddenAt));
+
+// 部門・中毒ポイント・ひとことを入れ替える。断る理由の出し分けは、呼ぶ側が guards.ts の requireSongOwner で先に済ませる。
+// その確認のあとに隠れた・消えた投稿は、中毒ポイントも含めて何も変えずに false
+export async function updateSong(db: BatchDb, songId: string, userId: string, { category, comment, oshiPoints }: PostFields): Promise<boolean> {
+  const editable = editableBy(songId, userId);
+  const editableId = db.select({ id: songs.id }).from(songs).where(editable);
+  // batch は途中の結果を見て止められないので、中毒ポイントの削除と追加も、編集できる投稿のときだけ当たる SQL にする
+  const points = sql.join(oshiPoints.map((point) => sql`${point}`), sql`, `);
+  const newPoints = db
+    .select({ songId: songs.id, oshiPoint: sql<OshiPointId>`unnest(array[${points}]::oshi_point[])`.as("oshi_point") })
+    .from(songs)
+    .where(editable);
+  const [, updated] = await db.batch([
+    // 曲の行を先に押さえて、下の3つの途中で「隠す」「戻す」が割り込まないようにする
+    db.select({ id: songs.id }).from(songs).where(eq(songs.id, songId)).for("update"),
+    db.update(songs).set({ category, comment }).where(editable).returning({ id: songs.id }),
+    db.delete(songOshiPoints).where(inArray(songOshiPoints.songId, editableId)),
+    db.insert(songOshiPoints).select(newPoints),
   ]);
+  return updated.length > 0;
 }
 
 // お気に入り・中毒ポイント・通報の記録は、DB のきまり（cascade）で一緒に消える。通報で隠した投稿は、投稿者には消せない
 export async function deleteSong(db: AppDb, songId: string, userId: string) {
-  await db.delete(songs).where(and(eq(songs.id, songId), eq(songs.userId, userId), isNull(songs.hiddenAt)));
+  await db.delete(songs).where(editableBy(songId, userId));
 }
