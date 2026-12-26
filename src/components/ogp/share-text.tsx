@@ -33,7 +33,7 @@ export function songShareImage(song: { comment?: string; category: CategoryId } 
   );
 }
 
-// 投稿者ページの画像。「<ユーザー名>が／中毒中の曲はこれ！？」の2行を、真ん中に中央寄せで置く
+// 投稿者ページの画像。「<ユーザー名>は／この曲が中毒！？」の2行を、真ん中に中央寄せで置く
 export function userShareImage(name: string | undefined): Promise<Response> {
   if (!name) return commonShareImage();
   const { text, fontSize } = userNameLine(name, SHARE_IMAGE.userNameSuffix);
