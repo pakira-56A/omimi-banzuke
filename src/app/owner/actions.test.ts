@@ -145,7 +145,8 @@ describe("通報", () => {
 
   it("1人の通報は、1分の上限を超えたら断り、次の1分でまた送れる", async () => {
     const [reporter, other] = reporters;
-    for (let i = 0; i < LIMITS.reportsPerUserPerMinute; i++) await reportAs(reporter);
+    // 上限ちょうどの回までは通る
+    for (let i = 0; i < LIMITS.reportsPerUserPerMinute; i++) expect(await reportAs(reporter)).toEqual(DONE);
     expect(await reportAs(reporter, another)).toEqual(refused(REPORT.tooMany));
     expect(await reportAs(other, another)).toEqual(DONE);
 
@@ -171,7 +172,8 @@ describe("隠れた投稿への操作", () => {
     expect(await updatePostAction(edit)).toEqual(refused(AUTH_ERRORS.songNotFound));
     expect(await deletePostAction(song)).toEqual(refused(AUTH_ERRORS.songNotFound));
     loginAs(owner);
-    expect((await setFavoriteAction(song, true)).status).toBe("error");
+    expect(await setFavoriteAction(song, true)).toEqual(refused(AUTH_ERRORS.songNotFound));
+    expect(await db.select().from(schema.favorites)).toEqual([]);
     expect(await hiddenIds()).toEqual([song]);
   });
 
@@ -214,6 +216,14 @@ describe("オーナーの操作（AC-4）", () => {
     expect(revalidatePath).not.toHaveBeenCalled();
     expect(await visibleIds()).toContain(song);
     expect(await allReports()).toHaveLength(1);
+  });
+
+  it("設定値の前後に空白があっても、オーナーと認める", async () => {
+    await hide();
+    loginAs(owner);
+    vi.stubEnv("OWNER_USER_ID", ` ${owner}\n`);
+    expect(await restoreSongAction(song)).toEqual(DONE);
+    expect(await visibleIds()).toContain(song);
   });
 
   const denied: [string, () => void, string][] = [
