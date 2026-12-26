@@ -40,8 +40,8 @@ export function SongRow({
             </div>
           )}
           <SongThumbnailButton queue={queue} index={rank - 1} />
-          <div className="order-4 min-w-0 basis-full space-y-1.5 sm:order-none sm:basis-0 sm:flex-1">
-            <h2 className={cn(UI_STYLES.songTitle, CATEGORY_FONTS[song.category].className)}>
+          <div className={UI_STYLES.songBody}>
+            <h2 className={cn(UI_STYLES.songTitle, CATEGORY_FONTS[song.category].className, UI_STYLES.songTitleBold)}>
               <Link
                 href={`/songs/${song.id}`}
                 className={UI_STYLES.songTitleLink}
@@ -49,13 +49,13 @@ export function SongRow({
                 {song.title}
               </Link>
             </h2>
-            <div className={UI_STYLES.bylineRow}>
+            <div className={hideByline ? UI_STYLES.bylineRowWithActions : UI_STYLES.bylineRow}>
               <ul className={UI_STYLES.oshiList} aria-label={RANKING_TEXT.oshiListLabel}>
                 {OSHI_POINTS.filter((point) =>
                   song.oshiPoints.includes(point.id),
                 ).map((point) => (
                   <li key={point.id}>
-                    <span className={cn(UI_STYLES.oshiTag, CATEGORY_FONTS[song.category].className)}>#{point.label}</span>
+                    <span className={cn(UI_STYLES.oshiTag, CATEGORY_FONTS[song.category].className, UI_STYLES.oshiTagThin)}>#{point.label}</span>
                   </li>
                 ))}
               </ul>

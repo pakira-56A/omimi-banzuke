@@ -1,18 +1,17 @@
 import { z } from "zod";
 
-import { CATEGORIES, LIMITS, OSHI_POINTS } from "@/lib/constants";
+import { CATEGORIES, LIMITS, OSHI_POINTS, POST_ERRORS } from "@/lib/constants";
 import { removeSpaces } from "@/lib/hitokoto";
 import { normalizeForSearch } from "@/lib/search-text";
 import { YOUTUBE_VIDEO_ID } from "@/lib/youtube-url";
 
 // ブラウザから届いた値の検査。画面側の制限は通さずに送れるので、サーバーで必ずこれを通す
 
-// ひとことは、改行と空白を取り除いてから数える。上限を超えたら、切って通さずに断る。空なら「無し」にする
+// ひとことは必須。改行と空白を取り除いてから数える。空（空白だけも）と、上限を超えた文は、切って通さずに断る
 const comment = z
   .string()
   .transform(removeSpaces)
-  .pipe(z.string().max(LIMITS.oshiCommentMaxLength))
-  .transform((text) => text || null);
+  .pipe(z.string().min(1, POST_ERRORS.commentRequired).max(LIMITS.oshiCommentMaxLength));
 
 const postFieldsSchema = z.object({
   category: z.enum(CATEGORIES.map((category) => category.id)),
@@ -37,3 +36,7 @@ export const createPostSchema = postFieldsSchema.extend({ videoId: videoIdSchema
 export const updatePostSchema = postFieldsSchema.extend({ songId: songIdSchema });
 export type CreatePostInput = z.input<typeof createPostSchema>;
 export type UpdatePostInput = z.input<typeof updatePostSchema>;
+
+// 断るときに画面へ出す文。ひとことが空のときだけ、その文にする
+export const refusalMessage = (error: z.ZodError) =>
+  error.issues.some((issue) => issue.message === POST_ERRORS.commentRequired) ? POST_ERRORS.commentRequired : POST_ERRORS.invalid;

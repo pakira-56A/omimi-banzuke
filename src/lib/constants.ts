@@ -104,6 +104,7 @@ export const AUTH_ERRORS = {
 // 投稿・編集・削除・動画を探す処理が断るとき・失敗したときの文言
 export const POST_ERRORS = {
   invalid: "入力した内容を確かめて、もう一度ためしてね",
+  commentRequired: "ひとことを書いてね",
   failed: "うまくいかなかったよ〜！時間をおいて、もう一度ためしてね",
   youtubeFailed: "YouTube に確かめられなかったよ〜！時間をおいて、もう一度ためしてね",
   videoLookupsUsedUp: "今日確かめられる動画の数を使い切ったよ。日付が変わったら、またためしてね",
@@ -259,7 +260,7 @@ export const POSTED_MESSAGE = "投稿できたよ！";
 export const POST_FORM = {
   categoryLabel: "聴くと何が出るとおもう？",
   oshiLabel: "中毒ポイントは？",
-  commentLabel: "ひとこと",
+  commentLabel: "なんで中毒なんだろう？",
   commentPlaceholder: "なーんか脳焼かれた気がする理由は？",
   searchHeading: "YouTubeで探して投稿するなら",
   searchPlaceholder: "曲名・歌手名",

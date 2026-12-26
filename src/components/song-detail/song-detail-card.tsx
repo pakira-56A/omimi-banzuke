@@ -30,7 +30,7 @@ export function SongDetailCard({ song, reported }: { song: Song; reported: boole
           <ul className={UI_STYLES.oshiList} aria-label={SONG_DETAIL.oshiPointsLabel}>
             {OSHI_POINTS.filter((p) => song.oshiPoints.includes(p.id)).map((p) => (
               <li key={p.id}>
-                <span className={cn(UI_STYLES.oshiTag, CATEGORY_FONTS[song.category].className)}>#{p.label}</span>
+                <span className={cn(UI_STYLES.oshiTag, CATEGORY_FONTS[song.category].className, UI_STYLES.oshiTagThin)}>#{p.label}</span>
               </li>
             ))}
           </ul>

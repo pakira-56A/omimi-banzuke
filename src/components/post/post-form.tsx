@@ -33,7 +33,7 @@ export function PostForm({ userId, searchesLeft }: { userId: string; searchesLef
 
   const { videoId, searchLocked, urlLocked } = videoSource(selectedId, urlCheck);
   const hasVideo = videoId !== null;
-  const canPost = videoId !== null && category !== null && oshiPoints.length > 0;
+  const canPost = videoId !== null && category !== null && oshiPoints.length > 0 && comment !== "";
 
   // 画面を移っても Next.js が入力を残すので、投稿し終えたら空に戻す（次に開いたとき、前の曲が残らないように）
   const clear = () => {
