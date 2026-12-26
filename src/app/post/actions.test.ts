@@ -158,7 +158,6 @@ describe("投稿する", () => {
 
   it.each<[string, FakeVideo | undefined, keyof typeof VIDEO_REFUSALS]>([
     ["300万回を超える", { viewCount: String(LIMITS.maxViewCount + 1) }, "over"],
-    ["音楽でない", { categoryId: "20" }, "notMusic"],
     ["非公開", { privacyStatus: "private" }, "unavailable"],
     ["埋め込み不可", { embeddable: false }, "unavailable"],
     ["再生回数が分からない", { viewCount: null }, "unavailable"],
@@ -170,6 +169,20 @@ describe("投稿する", () => {
     expect(await checkVideoAction(VIDEO_ID)).toEqual(refused);
     expect(await createPostAction(input())).toEqual(refused);
     expect(await allSongs()).toHaveLength(0);
+  });
+
+  it("URL で投稿するときは、音楽の分類でない動画も投稿できる", async () => {
+    youtube = { [VIDEO_ID]: { title: "分類が映画の曲", categoryId: "1" } };
+
+    expect(await checkVideoAction(VIDEO_ID)).toEqual({ status: "ok", title: "分類が映画の曲" });
+    expect(await createPostAction(input())).toEqual({ status: "done" });
+  });
+
+  it("言葉で探すときは、音楽の分類だけに絞って YouTube に聞く", async () => {
+    await searchVideosAction("言葉");
+
+    const searchUrl = mocks.fetch.mock.calls.map(([url]) => new URL(url)).find((url) => url.pathname.endsWith("/search"));
+    expect(searchUrl?.searchParams.get("videoCategoryId")).toBe("10");
   });
 
   it("再生回数がちょうど300万回なら投稿できる", async () => {
