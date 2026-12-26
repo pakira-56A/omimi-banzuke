@@ -1,5 +1,6 @@
 import { CategoryIcon } from "@/components/common/category-icon";
 import { CategoryName } from "@/components/common/category-name";
+import { SongComment } from "@/components/common/song-comment";
 import { VideoChannel, VideoViews } from "@/components/common/video-meta";
 import { UserAvatar } from "@/components/common/user-avatar";
 import { FavoriteCount } from "@/components/ranking/favorite-count";
@@ -45,7 +46,7 @@ export function SongDetailCard({ song, reported }: { song: Song; reported: boole
             {song.viewCount !== undefined && <VideoViews viewCount={song.viewCount} />}
           </div>
         )}
-        {song.comment && <p className={`${UI_STYLES.detailComment} break-words`}>{song.comment}</p>}
+        {song.comment && <SongComment text={song.comment} className={UI_STYLES.detailComment} />}
         <div className={UI_STYLES.detailByRow}>
           <p className={cn(UI_STYLES.byline, UI_STYLES.cardBylineWide)}>
             <PosterLink userId={song.postedById}>

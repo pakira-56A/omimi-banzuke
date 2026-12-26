@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { PosterLink } from "@/components/common/poster-link";
+import { SongComment } from "@/components/common/song-comment";
 import { UserAvatar } from "@/components/common/user-avatar";
 import { VideoChannel, VideoViews } from "@/components/common/video-meta";
 import { FavoriteCount } from "@/components/ranking/favorite-count";
@@ -56,7 +57,7 @@ export function SongRow({
                     {song.viewCount !== undefined && <VideoViews viewCount={song.viewCount} />}
                   </div>
                 )}
-                {song.comment && <p className={UI_STYLES.cardComment}>{headOfComment(song.comment)}</p>}
+                {song.comment && <SongComment text={headOfComment(song.comment)} className={UI_STYLES.cardComment} />}
               </Link>
             </div>
             {/* 下の段。左端に #中毒ポイント、右に投稿者名とボタン群（動画の投稿者名と再生回数は曲名のすぐ下、その下にひとこと）。投稿者ページとマイページでは投稿者名を出さない */}

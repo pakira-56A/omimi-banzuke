@@ -248,7 +248,13 @@ export const UI_STYLES = {
   // 投稿カードで、動画の投稿者名と再生回数を横1行に並べる（曲名のすぐ下、ひとことの上）
   cardVideoMeta: "flex min-w-0 items-start gap-x-2",
   // 投稿カードに出す、ひとことの頭の部分
-  cardComment: "text-sm font-medium break-words text-gray-600",
+  // 色は画面の色（深緑。お気に入りとマイページでは、その画面の濃い色に差し替わる）
+  cardComment: "text-sm font-medium text-green-900",
+  // ひとことの1行目の頭に、吹き出しのアイコンを置く（全画面で同じ形）
+  commentRow: "flex min-w-0 items-start gap-1 [&>svg]:mt-0.5 [&>svg]:size-4 [&>svg]:shrink-0",
+  // 投稿画面のひとこと欄。1行目だけ字を下げ、空いた所に吹き出しのアイコンを置く
+  commentInputIndent: "indent-5",
+  commentInputIcon: "pointer-events-none absolute top-3 left-3 size-4 text-green-900",
   // 投稿カードの中毒ポイントは灰色にして、ひとことを目立たせる（曲のページは緑のまま）
   oshiTagGray: "text-[#757575]",
   // 部門の書体のクラスの後ろに重ねて、カードの曲名を太く見せる（部門の書体は太さが1つしか無いので、縁取りで太らせる）

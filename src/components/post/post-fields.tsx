@@ -1,3 +1,4 @@
+import { ChatCircleDotsIcon } from "@phosphor-icons/react/ssr";
 import type { KeyboardEvent, ReactNode } from "react";
 import { CharCounter } from "@/components/common/char-counter";
 import { CategoryPicker } from "@/components/post/category-picker";
@@ -74,7 +75,12 @@ export function PostFields({ category, onCategoryChange, oshiPoints, onOshiPoint
         </div>
       </RequiredField>
       <RequiredField label={POST_FORM.commentLabel} missing={comment === ""} htmlFor="comment" labelClassName={categoryFont}>
-        <CharCounter count={comment.length} max={LIMITS.oshiCommentMaxLength} multilineText={comment}>
+        <CharCounter
+          count={comment.length}
+          max={LIMITS.oshiCommentMaxLength}
+          multilineText={comment}
+          leadingIcon={<ChatCircleDotsIcon aria-hidden className={UI_STYLES.commentInputIcon} />}
+        >
           <Textarea
             id="comment"
             value={comment}
@@ -85,7 +91,7 @@ export function PostFields({ category, onCategoryChange, oshiPoints, onOshiPoint
               onCommentChange(composing ? event.target.value : tidyField(event.target));
             }}
             onCompositionEnd={(event) => onCommentChange(tidyField(event.currentTarget))}
-            className={UI_STYLES.textInput}
+            className={cn(UI_STYLES.textInput, UI_STYLES.commentInputIndent)}
           />
         </CharCounter>
       </RequiredField>
