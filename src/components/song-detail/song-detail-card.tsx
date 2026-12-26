@@ -1,5 +1,6 @@
 import { CategoryIcon } from "@/components/common/category-icon";
 import { CategoryName } from "@/components/common/category-name";
+import { VideoChannel, VideoViews } from "@/components/common/video-meta";
 import { UserAvatar } from "@/components/common/user-avatar";
 import { FavoriteCount } from "@/components/ranking/favorite-count";
 import { FavoriteProvider } from "@/components/ranking/favorite-provider";
@@ -13,7 +14,7 @@ import { UI_STYLES } from "@/lib/ui-styles";
 import { cn } from "@/lib/utils";
 import { PosterLink } from "@/components/common/poster-link";
 
-// 投稿詳細の白い枠（部門・中毒ポイント・お気に入り数・曲名・サムネイル・投稿者・操作ボタン・ひとこと・通報ボタン）。
+// 投稿詳細の白い枠（部門・中毒ポイント・お気に入り数・サムネイル・曲名・動画の投稿者名と再生回数・投稿者・操作ボタン・ひとこと・通報ボタン）。
 // reported は、ログイン中の本人がこの投稿をもう通報しているか
 export function SongDetailCard({ song, reported }: { song: Song; reported: boolean }) {
   const category = CATEGORIES.find((c) => c.id === song.category);
@@ -36,11 +37,16 @@ export function SongDetailCard({ song, reported }: { song: Song; reported: boole
           </ul>
           <FavoriteCount inline />
         </div>
-        <h1 className={cn(UI_STYLES.detailTitle, CATEGORY_FONTS[song.category].className)}>{song.title}</h1>
         <SongThumbnailButton queue={[song]} index={0} className={UI_STYLES.thumbDetail} />
+        <h1 className={cn(UI_STYLES.detailTitle, CATEGORY_FONTS[song.category].className)}>{song.title}</h1>
+        {(song.channel || song.viewCount !== undefined) && (
+          <div className={UI_STYLES.detailVideoMeta}>
+            {song.channel && <VideoChannel channel={song.channel} />}
+            {song.viewCount !== undefined && <VideoViews viewCount={song.viewCount} />}
+          </div>
+        )}
         <div className={UI_STYLES.detailByRow}>
           <p className={UI_STYLES.byline}>
-            {SONG_DETAIL.by}{" "}
             <PosterLink userId={song.postedById}>
               <UserAvatar name={song.postedBy} iconUrl={song.postedByIconUrl} />
               {song.postedBy}
