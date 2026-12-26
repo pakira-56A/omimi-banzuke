@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { LoadingMessage } from "@/components/common/status-message";
 import { UserPageHeading } from "@/components/common/user-page-heading";
 import { RankingBoard } from "@/components/ranking/ranking-board";
+import { APP_NAME } from "@/lib/constants";
 import { noticePath } from "@/lib/notice";
 import { getSongs, getUserProfile, getViewerId } from "@/lib/page-data";
 import { songsPostedBy } from "@/lib/ranking";
@@ -13,7 +14,7 @@ type Props = PageProps<"/users/[id]">;
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const user = await getUserProfile((await params).id);
-  return { title: user ? `${user.name}の投稿` : undefined };
+  return { title: user ? `${APP_NAME}-${user.name}の投稿` : undefined };
 }
 
 export default function UserPostsPage({ params }: Props) {
