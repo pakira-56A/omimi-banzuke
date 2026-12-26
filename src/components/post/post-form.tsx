@@ -14,10 +14,10 @@ import { videoSource } from "@/components/post/video-source";
 import { cn } from "@/lib/utils";
 import { POST_FORM, POSTED_MESSAGE, type CategoryId, type OshiPointId } from "@/lib/constants";
 import { orFailure, type SearchesLeft } from "@/lib/post-result";
-import { userPath } from "@/lib/user-path";
+import { myPagePath } from "@/lib/user-path";
 
 // 曲の投稿。動画は「探す」か「URL を貼る」のどちらか一方で選び、もう一方は操作できなくする
-export function PostForm({ userId, searchesLeft }: { userId: string; searchesLeft: SearchesLeft }) {
+export function PostForm({ searchesLeft }: { searchesLeft: SearchesLeft }) {
   const [remaining, setRemaining] = useSearchesLeft(searchesLeft);
   // 変えると、検索の結果が消える
   const [searchKey, setSearchKey] = useState(0);
@@ -60,7 +60,7 @@ export function PostForm({ userId, searchesLeft }: { userId: string; searchesLef
         router.push(`/songs/${result.songId}`);
       } else {
         toast.success(POSTED_MESSAGE);
-        router.push(userPath(userId));
+        router.push(myPagePath(category));
       }
     });
   };

@@ -37,5 +37,5 @@ export default function PostPage() {
 async function NewPost() {
   const viewer = await getViewer();
   if (!viewer) return <LoginRequired />;
-  return <PostForm userId={viewer.id} searchesLeft={await getSearchesLeft(viewer.id)} />;
+  return <PostForm searchesLeft={await getSearchesLeft(viewer.id)} />;
 }

@@ -19,10 +19,11 @@ const LISTEN_TARGET_BY_VARIANT: Partial<Record<RowVariant, ListenTargetId>> = { 
 
 // listenSongs は、絞り込みモーダルが絞り込む元の曲（全投稿）。渡さなければ、この画面の一覧（songs）を元にする
 // poster は、投稿者のページの投稿者。渡すと、モーダルの対象に「<名前>の投稿」が出て、開いたときに選ばれる
-export function RankingBoard({ songs, listenSongs = songs, poster, variant = "ranking", actions }: { songs: Song[]; listenSongs?: Song[]; poster?: ListenPoster; variant?: RowVariant; actions?: ReactNode }) {
+// initialTab は、最初に開く部門のタブ（投稿した直後のマイページで、投稿した部門を開く）
+export function RankingBoard({ songs, listenSongs = songs, poster, variant = "ranking", actions, initialTab }: { songs: Song[]; listenSongs?: Song[]; poster?: ListenPoster; variant?: RowVariant; actions?: ReactNode; initialTab?: CategoryId }) {
   const [oshiPoints, setOshiPoints] = useState<OshiPointId[]>([]);
   const [view, setView] = useState<HomeViewId>("posted");
-  const [tab, setTab] = useState<CategoryId>(CATEGORIES[0].id);
+  const [tab, setTab] = useState<CategoryId>(initialTab ?? CATEGORIES[0].id);
   // 部門のタブを1回でも切り替えたか（切り替えるまでは、絞り込みモーダルの部門を未選択＝すべてにする）
   const [tabChanged, setTabChanged] = useState(false);
   const hasToggle = variant === "ranking" || variant === "mine" || variant === "user";
