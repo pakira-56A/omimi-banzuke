@@ -85,6 +85,8 @@ erDiagram
     text title
     category category "部門"
     text comment "ひとこと。空でもよい"
+    text channel_title "動画の投稿者名（投稿した時点）"
+    integer view_count "再生回数（投稿した時点）"
     text user_id FK
     timestamptz created_at
     timestamptz fetched_at
