@@ -6,18 +6,18 @@
 
 ## 概要
 
-**マイナーだけど脳に残る中毒性のある曲を、投稿・お気に入りして再生・シェアするアプリです。**  
+**マイナーだけど脳に残る中毒性のある曲を、投稿・お気に入りして再生・シェアするアプリ。**  
 
-動画の面白さやなく、**耳で中毒になるか**でお気に入りします。  
-お気に入りの数がそのまま順位になります（投票ボタンはありません）。
+動画の面白さやなく、**耳で中毒になるか**でお気に入りする。  
+お気に入りの数がそのまま順位になる（投票ボタンは無い）。
 
-曲は YouTube から投稿し、聴くと出るもの（`ドーパミン`・`セロトニン`・`微笑み`）と、中毒ポイント（声・歌い方・歌詞・音・リズム）を添えます。  
-未ログインでも閲覧・視聴・シェアができ、ログインすると投稿・お気に入りができます。
+曲は YouTube から投稿し、聴くと出るもの（`ドーパミン`・`セロトニン`・`微笑み`）と、中毒ポイント（声・歌い方・歌詞・音・リズム）を添える。  
+未ログインでも閲覧・視聴・シェアができ、ログインすると投稿・お気に入りができる。
 
 ## 作った理由
 
 脳を焼かれた腹いせに、誰かに聴かせたい気持ちをぶつけたかったから。  
-もう一人で抱えきれなくなったからです。
+もう一人で抱えきれなくなったから。
 
 ## 画面と画面遷移
 
@@ -25,30 +25,30 @@
 
 ## 工夫した点
 
-面白がりながら投稿や視聴をしたくなるよう、UI/UX にこだわりました。
+面白がりながら投稿や視聴をしたくなるよう、UI/UX にこだわった。
 
 **言葉と書体で演出**
 
-- 投稿するときは「聴くと何が出るとおもう？」、再生するときは「何を出したい？」という言葉で、`ドーパミン`・`セロトニン`・`微笑み` を選びます
-- 選んだものによって書体が変わり、ワクワクを演出します
+- 投稿するときは「聴くと何が出るとおもう？」、再生するときは「何を出したい？」という言葉で、`ドーパミン`・`セロトニン`・`微笑み` を選ぶ
+- 選んだものによって書体が変わり、ワクワクを演出する
 
 **行き止まりを作らない**
 
-- 投稿方法は、YouTube の検索フォームから探すか、URL を指定するかの2つです。URL を指定する場合は YouTube を別タブで開くボタンがあるので、そのままコピペできます
-- 検索して投稿が無いときや、一覧に曲が無いときは、投稿画面へのボタンかログインボタンを出して、次の操作を促します
+- 投稿方法は、YouTube の検索フォームから探すか、URL を指定するかの2つ。URL を指定する場合は YouTube を別タブで開くボタンがあるので、そのままコピペできる
+- 検索して投稿が無いときや、一覧に曲が無いときは、投稿画面へのボタンかログインボタンを出して、次の操作を促す
 
 **視聴を邪魔しない**
 
-- 画面を移っても再生が途切れないので、聴きながら次の投稿を探せます
-- 再生中の投稿の詳細を見たり、X でシェアしたりできます
+- 画面を移っても再生が途切れないので、聴きながら次の投稿を探せる
+- 再生中の投稿の詳細を見たり、X でシェアしたりできる
 
 **未知と出会える・布教しがいがある**
 
-- 投稿できるのは、再生回数が300万回以下の動画だけです
-- X でシェアすると、投稿者のひとことが OGP 画像に反映されます
+- 投稿できるのは、再生回数が300万回以下の動画だけ
+- X でシェアすると、投稿者のひとことが OGP 画像に反映される
 
 **断念したこと**😭
-- 再生中の映像を隠して音だけで聴けるようにしたかったのですが、YouTube の規定で非表示にできないため、断念しました
+- 再生中の映像を隠して音だけで聴けるようにしたかったが、YouTube の規定で非表示にできないため、断念した
 
 
 
@@ -59,19 +59,19 @@
 <table>
   <tr><th align="center" nowrap>番付（全投稿一覧／中毒者順）</th><th align="center" nowrap>絞り込んで再生</th></tr>
   <tr><td align="center"><img src="docs/readme-images/01_ranking.gif" alt="番付" width="250"></td><td align="center"><img src="docs/readme-images/02_filter.gif" alt="絞り込んで再生" width="250"></td></tr>
-  <tr><td align="center" nowrap>中毒者順は、お気に入りの多い順に並びます</td><td align="center" nowrap>部門と中毒ポイントで絞り、続けて再生できます</td></tr>
+  <tr><td align="center" nowrap>中毒者順は、お気に入りの多い順に並ぶ</td><td align="center" nowrap>部門と中毒ポイントで絞り、続けて再生できる</td></tr>
 </table>
 
 <table>
   <tr><th align="center" nowrap>投稿カードと曲のページ</th><th align="center" nowrap>曲の検索</th></tr>
   <tr><td align="center"><img src="docs/readme-images/03_detail.png" alt="曲のページ" width="250"></td><td align="center"><img src="docs/readme-images/04_search.gif" alt="曲の検索" width="250"></td></tr>
-  <tr><td align="center" nowrap>曲名や再生回数、投稿者のひとことを見られます</td><td align="center" nowrap>曲名・投稿者名・チャンネル名から探せます</td></tr>
+  <tr><td align="center" nowrap>曲名や再生回数、投稿者のひとことを見られる</td><td align="center" nowrap>曲名・投稿者名・チャンネル名から探せる</td></tr>
 </table>
 
 <table>
   <tr><th align="center" nowrap>途切れない再生の小窓</th><th align="center" nowrap>投稿者ごとの一覧</th></tr>
   <tr><td align="center"><img src="docs/readme-images/06_player.gif" alt="再生の小窓" width="250"></td><td align="center"><img src="docs/readme-images/11_user.png" alt="投稿者ごとの一覧" width="250"></td></tr>
-  <tr><td align="center" nowrap>画面を移っても、同じ位置から再生が続きます</td><td align="center" nowrap>気になる投稿者の投稿を、まとめて見られます</td></tr>
+  <tr><td align="center" nowrap>画面を移っても、同じ位置から再生が続く</td><td align="center" nowrap>気になる投稿者の投稿を、まとめて見られる</td></tr>
 </table>
 
 ### ログインすると使える機能
@@ -79,25 +79,25 @@
 <table>
   <tr><th align="center" nowrap>YouTube を探して投稿</th><th align="center" nowrap>URL を貼って投稿</th></tr>
   <tr><td align="center"><img src="docs/readme-images/07_post.gif" alt="YouTube を探して投稿" width="250"></td><td align="center"><img src="docs/readme-images/07_post_url.png" alt="URL を貼って投稿" width="250"></td></tr>
-  <tr><td align="center" nowrap>曲名や歌手名で探し、ひとことを添えて投稿します</td><td align="center" nowrap>秒数つきの URL なら、その秒から再生します</td></tr>
+  <tr><td align="center" nowrap>曲名や歌手名で探し、ひとことを添えて投稿する</td><td align="center" nowrap>秒数つきの URL なら、その秒から再生する</td></tr>
 </table>
 
 <table>
   <tr><th align="center" nowrap>投稿の編集</th><th align="center" nowrap>投稿の削除</th></tr>
   <tr><td align="center"><img src="docs/readme-images/08_edit.gif" alt="投稿の編集" width="250"></td><td align="center"><img src="docs/readme-images/08_delete.png" alt="投稿の削除" width="250"></td></tr>
-  <tr><td align="center" nowrap>自分の投稿を、あとから編集できます</td><td align="center" nowrap>確認をはさんで、自分の投稿を削除できます</td></tr>
+  <tr><td align="center" nowrap>自分の投稿を、あとから編集できる</td><td align="center" nowrap>確認をはさんで、自分の投稿を削除できる</td></tr>
 </table>
 
 <table>
   <tr><th align="center" nowrap>お気に入り登録・X シェア</th><th align="center" nowrap>お気に入り一覧</th></tr>
   <tr><td align="center"><img src="docs/readme-images/05_song.gif" alt="お気に入り登録・X シェア" width="250"></td><td align="center"><img src="docs/readme-images/10_favorites.png" alt="お気に入り一覧" width="250"></td></tr>
-  <tr><td align="center" nowrap>曲を登録できます（シェアはログイン不要）</td><td align="center" nowrap>お気に入りにした曲を、まとめて見られます</td></tr>
+  <tr><td align="center" nowrap>曲を登録できる（シェアはログイン不要）</td><td align="center" nowrap>お気に入りにした曲を、まとめて見られる</td></tr>
 </table>
 
 <table>
   <tr><th align="center" nowrap>マイページ</th><th align="center" nowrap>通報「🏴 曲じゃないかも？」</th></tr>
   <tr><td align="center"><img src="docs/readme-images/09_profile.gif" alt="マイページ" width="250"></td><td align="center"><img src="docs/readme-images/12_report.gif" alt="通報" width="250"></td></tr>
-  <tr><td align="center" nowrap>自分の投稿の確認と、プロフィールの編集ができます</td><td align="center" nowrap>曲ではなさそうな、他人の投稿を通報できます</td></tr>
+  <tr><td align="center" nowrap>自分の投稿の確認と、プロフィールの編集ができる</td><td align="center" nowrap>曲ではなさそうな、他人の投稿を通報できる</td></tr>
 </table>
 
 
