@@ -146,17 +146,17 @@ export const UI_STYLES = {
   homeLogoTitle: "flex justify-center",
   homeLogoImage: "h-auto w-1/2 max-w-[280px] sm:max-w-[320px]",
   // ページの説明文（深緑の細字）
-  // 人気順／投稿一覧の切替UI（丸い枠・深緑）
+  // 中毒者順／投稿一覧の切替UI（丸い枠・深緑）
   viewToggle: "-mb-2 inline-flex self-end overflow-hidden rounded-full border-2 border-green-900 bg-white shadow-md transition-shadow hover:shadow-none",
   viewToggleButton:
     "px-4 py-1.5 text-sm font-bold text-green-900 transition-colors aria-pressed:bg-green-900 aria-pressed:text-white",
-  // 人気順を選んでいるときの切替UI（お気に入りと同じ紫）
+  // 中毒者順を選んでいるときの切替UI（お気に入りと同じ紫）
   viewToggleHot: "-mb-2 inline-flex self-end overflow-hidden rounded-full border-2 border-fuchsia-700 bg-white shadow-md transition-shadow hover:shadow-none",
   viewToggleButtonHot:
     "px-4 py-1.5 text-sm font-bold text-fuchsia-700 transition-colors aria-pressed:bg-fuchsia-700 aria-pressed:text-white",
   // 投稿一覧のボタンに、選ばれてへん状態でホバーしたとき：そのボタンの地だけ投稿一覧の箱と同じクリーム色（amber-100）。文字色と全体の紫はそのまま
   viewTogglePostedHover: "hover:not-aria-pressed:bg-amber-100",
-  // 人気順のボタンに、選ばれてへん状態でホバーしたとき：そのボタンの地だけ箱と同じピンク（pink-200。全体は紫にしない）
+  // 中毒者順のボタンに、選ばれてへん状態でホバーしたとき：そのボタンの地だけ箱と同じピンク（pink-200。全体は紫にしない）
   viewTogglePopularHover: "hover:not-aria-pressed:bg-pink-200",
   // 部門タブの並び（箱の上の帯。横スクロールだけ。縦スクロールは出さない）
   tabList:
@@ -167,7 +167,7 @@ export const UI_STYLES = {
   // 仕切り板の下の箱（上の深緑の帯が選択中タブと一続き。枠も影も深緑系。フォーカスの輪は globals.css の共通の輪）
   recordBox:
     "-mt-4 rounded-b-xl border-2 border-t-[10px] border-green-900 bg-amber-100 p-3 shadow-none",
-  // 人気順にホバー／選択中のときの箱（背景だけピンク pink-200。新着順の amber-100 と同じ濃さ）
+  // 中毒者順にホバー／選択中のときの箱（背景だけピンク pink-200。新着順の amber-100 と同じ濃さ）
   recordBoxHot:
     "-mt-4 rounded-b-xl border-2 border-t-[10px] border-green-900 bg-pink-200 p-3 shadow-none",
   // ランキングの1曲の枠（白地・外枠なし）

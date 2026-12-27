@@ -68,7 +68,7 @@ describe("お気に入りの保存", () => {
     expect(await allFavorites()).toEqual([]);
   });
 
-  it("AC-2: 人気順の順位と人気数に反映される", async () => {
+  it("AC-2: 中毒者順の順位と人気数に反映される", async () => {
     const ranking = async () => rankSongs(await selectSongs(db, null), "laugh", []).map((song) => [song.id, song.favoriteCount]);
     expect(await ranking()).toEqual([[newer, 0], [older, 0], [mine, 0]]);
     await setFavoriteAction(older, true);
