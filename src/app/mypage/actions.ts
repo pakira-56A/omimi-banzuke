@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 
 import { getDb } from "@/db/client";
+import { takeEdit } from "@/db/edits";
 import { updateUserProfile } from "@/db/users";
 import { AuthError, requireUser } from "@/lib/auth/guards";
 import { PROFILE_ERRORS } from "@/lib/constants";
@@ -19,6 +20,8 @@ export async function saveProfileAction(input: { name: string; icon?: string }):
     const user = await requireUser(db);
     const checked = checkProfile(input);
     if (!checked.ok) return { status: "error", message: checked.message };
+    // 断る入力では、1分の枠を使わない
+    if (!(await takeEdit(db, user.id, "profile", new Date()))) return { status: "error", message: PROFILE_ERRORS.tooMany };
 
     await updateUserProfile(db, user.id, checked.profile);
   } catch (error) {

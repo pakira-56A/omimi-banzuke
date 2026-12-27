@@ -57,6 +57,13 @@
       "when": 1798308079872,
       "tag": "0007_familiar_starbolt",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1798369988193,
+      "tag": "0008_edit_usages",
+      "breakpoints": true
     }
   ]
 }

@@ -54,6 +54,10 @@ export const LIMITS = {
   reportsToHide: 3,
   // 1人（1アカウント）が1分に通報を送れる回数（投稿をまたいだ合計）。仮の値
   reportsPerUserPerMinute: 10,
+  // 1人が1分に、投稿を編集・削除できる回数（両方の合計）。仮の値
+  postChangesPerUserPerMinute: 10,
+  // 1人が1分に、プロフィールを保存できる回数。仮の値
+  profileSavesPerUserPerMinute: 5,
   userNameMaxLength: 15, // 最初の名前は Google の登録名なので、「Taro Yamada」（11文字）などが切れない長さ
   iconSizePx: 128, // アイコンの縦横。ブラウザで縮めてから送る
   iconMaxBytes: 24 * 1024, // 縮めたアイコン（JPEG）の重さの上限。サーバーで確かめる
@@ -116,6 +120,7 @@ export const POST_ERRORS = {
   youtubeFailed: "YouTube に確かめられなかったよ〜！時間をおいて、もう一度ためしてね",
   videoLookupsUsedUp: "今日確かめられる動画の数を使い切ったよ。日付が変わったら、またためしてね",
   youtubeQuota: "今日の検索枠は終わり。URL を貼れば投稿できるで",
+  tooMany: "編集や削除が続いているよ。1分くらい待ってから、もう一度ためしてね",
 } as const;
 
 // 投稿できない動画の理由
@@ -157,13 +162,14 @@ export const PROFILE_ERRORS = {
   nameTooLong: `ユーザー名は${LIMITS.userNameMaxLength}文字までだよ`,
   iconInvalid: "この画像は使えないよ。別の画像を選んでね",
   failed: "保存できなかったよ〜！時間をおいて、もう一度ためしてね",
+  tooMany: "保存が続いているよ。1分くらい待ってから、もう一度ためしてね",
 } as const;
 
 export const LOGOUT_LABEL = "ログアウト";
 export const LEGAL = {
   terms: { label: "利用規約", href: "/terms" },
   privacy: { label: "プライバシーポリシー", href: "/privacy" },
-  updatedAt: "2026年12月26日",
+  updatedAt: "2026年12月27日",
   // 問い合わせ先は Google フォーム（本名・住所・個人のメールアドレスは書かない）
   contact: { label: "お問い合わせフォーム", href: "https://forms.gle/FcjhxVNLfZFjMdUGA" },
 } as const;

@@ -16,6 +16,12 @@ export const oshiPointEnum = pgEnum("oshi_point", idsOf<OshiPointId>(OSHI_POINTS
 
 const createdAt = () => timestamp("created_at", { withTimezone: true }).notNull().defaultNow();
 
+// 1分の区切りごとに回数を数える表の、共通の列。windowStart は区切りの始まり
+const perMinute = () => ({
+  windowStart: timestamp("window_start", { withTimezone: true }).notNull(),
+  count: integer("count").notNull(),
+});
+
 export const users = pgTable("users", {
   id: text("id").primaryKey().$defaultFn(createId),
   // Google アカウントの変わらない番号（ID トークンの sub）。同じ人を2行にしない
@@ -108,10 +114,22 @@ export const favoriteUsages = pgTable(
     userId: text("user_id")
       .notNull()
       .references(() => users.id, { onDelete: "cascade" }),
-    windowStart: timestamp("window_start", { withTimezone: true }).notNull(),
-    count: integer("count").notNull(),
+    ...perMinute(),
   },
   (table) => [primaryKey({ columns: [table.userId, table.windowStart] })],
+);
+
+// 投稿の編集・削除（kind が "post"。両方の合計）と、プロフィールの保存（"profile"）の回数。1人・種類・1分の区切りで1行。短い時間の大量の操作を断るために数える
+export const editUsages = pgTable(
+  "edit_usages",
+  {
+    userId: text("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    kind: text("kind").$type<"post" | "profile">().notNull(),
+    ...perMinute(),
+  },
+  (table) => [primaryKey({ columns: [table.userId, table.kind, table.windowStart] })],
 );
 
 // 投稿への通報。同じ人（アカウント）・同じ投稿で1件。lineKey は users.id と曲の ID を混ぜて鍵つきで変換した値（src/lib/report-key.ts）。
@@ -133,8 +151,7 @@ export const reportUsages = pgTable(
   "report_usages",
   {
     lineKey: text("line_key").notNull(),
-    windowStart: timestamp("window_start", { withTimezone: true }).notNull(),
-    count: integer("count").notNull(),
+    ...perMinute(),
   },
   (table) => [primaryKey({ columns: [table.lineKey, table.windowStart] })],
 );

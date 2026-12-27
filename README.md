@@ -135,6 +135,7 @@ erDiagram
   songs ||--o{ song_reports : "通報される"
   users ||--o{ search_usages : "検索の回数"
   users ||--o{ favorite_usages : "お気に入りの回数"
+  users ||--o{ edit_usages : "編集・削除・保存の回数"
 
   users {
     text id PK
@@ -178,6 +179,12 @@ erDiagram
   }
   favorite_usages {
     text user_id PK, FK
+    timestamptz window_start PK
+    integer count
+  }
+  edit_usages {
+    text user_id PK, FK
+    text kind PK "post か profile"
     timestamptz window_start PK
     integer count
   }
