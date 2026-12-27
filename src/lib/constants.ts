@@ -227,7 +227,7 @@ export type ListenTargetId = (typeof LISTEN.targets)[number]["id"] | typeof LIST
 // 自分の投稿一覧（/users/<自分のID>）を X でシェアするボタン・自分で開いたときのリンクの文言
 export const USER_PAGE = {
   shareLabel: "投稿一覧をシェア",
-  shareText: "の投稿一覧",
+  shareText: "が中毒になった曲一覧",
 } as const;
 
 // 曲カードのサムネイルボタンの文言
