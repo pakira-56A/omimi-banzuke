@@ -73,8 +73,8 @@ export async function checkVideoAction(videoId: string): Promise<VideoCheckResul
   });
 }
 
-// 動画の長さ以上の開始秒は、指定なしにする（流した直後に終わって、次の曲へ飛ぶため）。長さが分からない動画は、そのまま使う
-const startWithin = (startSeconds: number | undefined, durationSeconds = Infinity) =>
+// 動画の長さ以上の開始秒は、指定なしにする（流した直後に終わって、次の曲へ飛ぶため）。配信中など長さが分からない動画も、比べられないので指定なしにする
+const startWithin = (startSeconds: number | undefined, durationSeconds = 0) =>
   startSeconds !== undefined && startSeconds < durationSeconds ? startSeconds : undefined;
 
 // 曲名・動画の投稿者名・再生回数はブラウザから受け取らず、ここで YouTube から取った物を保存する

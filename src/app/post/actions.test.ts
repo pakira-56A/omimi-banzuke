@@ -197,8 +197,8 @@ describe("投稿する", () => {
     ["動画の長さと同じなら捨てる", "PT3M20S", 200, null],
     ["1日を超える動画でも、長さと比べる", "P1DT1S", LIMITS.maxStartSeconds, LIMITS.maxStartSeconds],
     ["1時間を超える動画の長さを超えたら捨てる", "PT1H2M3S", 3724, null],
-    ["配信中で長さが0と返る動画なら、そのまま保存する", "P0D", 90, 90],
-    ["長さが返ってこない動画なら、そのまま保存する", undefined, 90, 90],
+    ["配信中で長さが0と返る動画なら捨てる", "P0D", 90, null],
+    ["長さが返ってこない動画なら捨てる", undefined, 90, null],
   ])("開始秒：%s", async (_, duration, startSeconds, stored) => {
     youtube = { [VIDEO_ID]: { duration } };
 
