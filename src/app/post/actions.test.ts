@@ -400,6 +400,58 @@ describe("編集・削除する", () => {
   });
 });
 
+describe("短い時間の大量の編集・削除", () => {
+  const MAX = LIMITS.postChangesPerUserPerMinute;
+  const DONE = { status: "done" };
+  const TOO_MANY = { status: "error", message: POST_ERRORS.tooMany };
+  const change = (songId: string, comment = "直した") => updatePostAction({ songId, category: "dopamine", oshiPoints: ["voice"], comment });
+  const usages = () => db.select().from(schema.editUsages);
+
+  // 途中で1分の区切りをまたいで結果が変わらないように、時計だけ止める
+  beforeEach(() => {
+    vi.useFakeTimers({ toFake: ["Date"], now: new Date("2026-12-27T03:00:10Z") });
+  });
+
+  it("編集と削除を合わせて数える。上限ちょうどの回は通り、次の回は編集も削除も断る", async () => {
+    const [songId, spare] = [await addSong(me, VIDEO_ID), await addSong(me, OTHER_VIDEO_ID)];
+    for (let i = 0; i < MAX - 2; i++) expect(await change(songId)).toEqual(DONE);
+    expect(await deletePostAction(songId)).toEqual(DONE);
+    expect(await change(spare, "上限ちょうど")).toEqual(DONE);
+
+    expect(await change(spare, "超えた分")).toEqual(TOO_MANY);
+    expect(await deletePostAction(spare)).toEqual(TOO_MANY);
+    expect(await allSongs()).toMatchObject([{ id: spare, comment: "上限ちょうど" }]);
+    expect(await usages()).toMatchObject([{ kind: "post", userId: me, count: MAX }]);
+  });
+
+  it("断る操作（他人の投稿・無い投稿・入力の不正）では、枠を使わない", async () => {
+    const [mine, theirs] = [await addSong(me, VIDEO_ID), await addSong(other, OTHER_VIDEO_ID)];
+
+    expect(await change(theirs)).toMatchObject({ status: "error" });
+    expect(await deletePostAction(theirs)).toMatchObject({ status: "error" });
+    expect(await deletePostAction("nai-kyoku")).toMatchObject({ status: "error" });
+    expect(await change(mine, "")).toMatchObject({ status: "error" });
+    expect(await usages()).toEqual([]);
+  });
+
+  it("上限に達しても別の人は使える。次の1分になれば本人もまた使え、古い行は消える", async () => {
+    const [mine, theirs] = [await addSong(me, VIDEO_ID), await addSong(other, OTHER_VIDEO_ID)];
+    for (let i = 0; i < MAX; i++) await change(mine);
+    expect(await change(mine)).toEqual(TOO_MANY);
+    loginAs(other);
+    expect(await change(theirs)).toEqual(DONE);
+
+    vi.setSystemTime(new Date("2026-12-27T03:01:00Z"));
+    loginAs(me);
+    expect(await deletePostAction(mine)).toEqual(DONE);
+    const rows = await usages();
+    expect(rows.filter((row) => row.userId === me)).toEqual([
+      { kind: "post", userId: me, windowStart: new Date("2026-12-27T03:01:00Z"), count: 1 },
+    ]);
+    expect(rows.filter((row) => row.userId === other)).toHaveLength(1);
+  });
+});
+
 it("未ログインなら、探す・確かめる・投稿・編集・削除のどれも断る", async () => {
   const songId = await addSong(me, OTHER_VIDEO_ID);
   loginAs(null);

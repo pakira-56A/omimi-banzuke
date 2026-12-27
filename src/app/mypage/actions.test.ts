@@ -1,5 +1,5 @@
 import { DrizzleQueryError, eq } from "drizzle-orm";
-import { beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 
 import * as schema from "@/db/schema";
 import { createTestDb, type TestDb } from "@/db/test-db";
@@ -86,6 +86,45 @@ describe("プロフィールの保存", () => {
 
     expect((await rowOf(other.id)).name).toBe("他人");
     expect((await rowOf(me.id)).name).toBe("新しい名前");
+  });
+
+  describe("短い時間の大量の保存", () => {
+    const MAX = LIMITS.profileSavesPerUserPerMinute;
+    const TOO_MANY = { status: "error", message: PROFILE_ERRORS.tooMany };
+    const usages = () => db.select().from(schema.editUsages);
+
+    const THIS_MINUTE = new Date("2026-12-27T03:00:00Z");
+    const NEXT_MINUTE = new Date("2026-12-27T03:01:00Z");
+    // 途中で1分の区切りをまたいで結果が変わらないように、時計だけ止める
+    const stopClock = () => vi.useFakeTimers({ toFake: ["Date"], now: THIS_MINUTE });
+
+    afterEach(() => vi.useRealTimers());
+
+    it("上限ちょうどの回は通り、次の回は断って何も変えない。次の1分になればまた保存でき、古い行は消える", async () => {
+      stopClock();
+      for (let i = 1; i <= MAX; i++) await expect(saveProfileAction({ name: `名前${i}` })).resolves.toEqual({ status: "done" });
+      mocks.revalidatePath.mockClear();
+
+      await expect(saveProfileAction({ name: "超えた分" })).resolves.toEqual(TOO_MANY);
+      expect((await rowOf(me.id)).name).toBe(`名前${MAX}`);
+      expect(mocks.revalidatePath).not.toHaveBeenCalled();
+
+      vi.setSystemTime(NEXT_MINUTE);
+      await expect(saveProfileAction({ name: "次の1分" })).resolves.toEqual({ status: "done" });
+      expect(await usages()).toEqual([{ kind: "profile", userId: me.id, windowStart: NEXT_MINUTE, count: 1 }]);
+    });
+
+    it("断る入力では枠を使わない。投稿の編集・削除の枠や、別の人の枠とも別に数える", async () => {
+      stopClock();
+      await db.insert(schema.editUsages).values([
+        { kind: "post", userId: me.id, windowStart: THIS_MINUTE, count: LIMITS.postChangesPerUserPerMinute },
+        { kind: "profile", userId: other.id, windowStart: THIS_MINUTE, count: MAX },
+      ]);
+
+      await saveProfileAction({ name: "　 " });
+      await expect(saveProfileAction({ name: "新しい名前" })).resolves.toEqual({ status: "done" });
+      expect((await usages()).filter((row) => row.userId === me.id && row.kind === "profile")).toMatchObject([{ count: 1 }]);
+    });
   });
 
   it("DB の失敗は、例外でなくメッセージで返す（AC-5）", async () => {
