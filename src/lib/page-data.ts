@@ -8,6 +8,7 @@ import { selectSearchesLeft } from "@/db/searches";
 import { selectSongById, selectSongs } from "@/db/songs";
 import { selectUserProfile } from "@/db/users";
 import { japanDay } from "@/lib/japan-day";
+import { logError } from "@/lib/log-error";
 import type { SearchesLeft } from "@/lib/post-result";
 import { reportKey } from "@/lib/report-key";
 
@@ -49,7 +50,7 @@ export const getHasReported = cache(async (songId: string) => {
   try {
     return await hasReported(getDb(), songId, reportKey(viewerId, songId));
   } catch (error) {
-    console.error(error);
+    logError(error);
     return false;
   }
 });

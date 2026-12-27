@@ -4,6 +4,7 @@ import { auth } from "@/auth";
 import { getDb } from "@/db/client";
 import * as schema from "@/db/schema";
 import { AUTH_ERRORS, POST_ERRORS } from "@/lib/constants";
+import { logError } from "@/lib/log-error";
 
 import type { AppDb } from "./users";
 
@@ -22,7 +23,7 @@ export class AuthError extends Error {
 // サーバー処理の catch 節で使う。本人確認の断りはその文を返し、想定外のエラーは中身を画面に出さずログにだけ残す
 export function toFailure(error: unknown) {
   if (error instanceof AuthError) return { status: "error", message: error.message } as const;
-  console.error(error);
+  logError(error);
   return { status: "error", message: POST_ERRORS.failed } as const;
 }
 

@@ -5,7 +5,8 @@ import { revalidatePath } from "next/cache";
 import { getDb } from "@/db/client";
 import { deleteSong, findPostedSongIds, insertSong, isSongHidden, updateSong } from "@/db/posts";
 import { AuthError, requireSongOwner, requireUser } from "@/lib/auth/guards";
-import { POST_ERRORS, VIDEO_REFUSALS } from "@/lib/constants";
+import { AUTH_ERRORS, POST_ERRORS, VIDEO_REFUSALS } from "@/lib/constants";
+import { logError } from "@/lib/log-error";
 import {
   createPostSchema,
   keywordSchema,
@@ -35,7 +36,7 @@ async function guarded<T>(work: () => Promise<T>) {
       console.error(error.message);
       return { status: "error", message: POST_ERRORS.youtubeFailed } as const;
     }
-    console.error(error);
+    logError(error);
     return { status: "error", message: POST_ERRORS.failed } as const;
   }
 }
@@ -100,7 +101,8 @@ export async function updatePostAction(input: UpdatePostInput): Promise<SaveResu
     const post = updatePostSchema.safeParse(input);
     if (!post.success) return { status: "error", message: refusalMessage(post.error) } as const;
     await requireSongOwner(db, post.data.songId, user.id);
-    await updateSong(db, post.data.songId, post.data);
+    // 上の確認のあとに隠れた・消えたら、無い投稿と同じ扱いで断る
+    if (!(await updateSong(db, post.data.songId, user.id, post.data))) throw new AuthError(AUTH_ERRORS.songNotFound, 404);
     refreshAll();
     return { status: "done" };
   });

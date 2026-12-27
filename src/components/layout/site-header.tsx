@@ -2,6 +2,7 @@ import { connection } from "next/server";
 import { HeaderMenu } from "@/components/layout/header-menu";
 import { HeaderLeft } from "@/components/layout/header-left";
 import { HeaderSearch, type Suggestion } from "@/components/layout/header-search";
+import { logError } from "@/lib/log-error";
 import { getSongs } from "@/lib/page-data";
 import { UI_STYLES } from "@/lib/ui-styles";
 
@@ -27,7 +28,7 @@ async function getSuggestions(): Promise<Suggestion[] | null> {
   try {
     return (await getSongs()).map(({ id, title, postedBy, channel }) => ({ id, title, postedBy, channel }));
   } catch (error) {
-    console.error("検索の候補を取れなかった", error);
+    logError(error, "検索の候補を取れなかった");
     return null;
   }
 }
