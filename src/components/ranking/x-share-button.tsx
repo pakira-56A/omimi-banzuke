@@ -3,7 +3,7 @@ import { X_SHARE_LABEL } from "@/lib/constants";
 import { UI_STYLES } from "@/lib/ui-styles";
 
 // Xのシェア画面（投稿画面）を新しいタブで開くボタン。
-// 文面は「1行目は空行／#アプリ名／動画名／投稿詳細画面URL」。OGP画像は投稿詳細画面（本実装で作る）のメタ情報から出る
+// 文面は「1行目は空行／#アプリ名 #RUNTEQ祭／動画名／投稿詳細画面URL」。OGP画像は投稿詳細画面（本実装で作る）のメタ情報から出る
 export function XShareButton({
   href,
   label = X_SHARE_LABEL,
