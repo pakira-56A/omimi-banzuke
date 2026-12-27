@@ -56,42 +56,49 @@
 
 ### ログインなしで使える機能
 
-| **番付（全投稿一覧／中毒者順）** | **絞り込んで再生** |
-| :--: | :--: |
-| <img src="docs/readme-images/01_ranking.gif" alt="番付" width="250"> | <img src="docs/readme-images/02_filter.gif" alt="絞り込んで再生" width="250"> |
-| 中毒者順は、お気に入りの多い順に並びます | 部門と中毒ポイントで絞り、続けて再生できます |
+<table>
+  <tr><th align="center" nowrap>番付（全投稿一覧／中毒者順）</th><th align="center" nowrap>絞り込んで再生</th></tr>
+  <tr><td align="center"><img src="docs/readme-images/01_ranking.gif" alt="番付" width="250"></td><td align="center"><img src="docs/readme-images/02_filter.gif" alt="絞り込んで再生" width="250"></td></tr>
+  <tr><td align="center" nowrap>中毒者順は、お気に入りの多い順に並びます</td><td align="center" nowrap>部門と中毒ポイントで絞り、続けて再生できます</td></tr>
+</table>
 
-| **投稿カードと曲のページ** | **曲の検索** |
-| :--: | :--: |
-| <img src="docs/readme-images/03_detail.png" alt="曲のページ" width="250"> | <img src="docs/readme-images/04_search.gif" alt="曲の検索" width="250"> |
-| 曲名や再生回数、投稿者のひとことを見られます | 曲名・投稿者名・チャンネル名から探せます |
+<table>
+  <tr><th align="center" nowrap>投稿カードと曲のページ</th><th align="center" nowrap>曲の検索</th></tr>
+  <tr><td align="center"><img src="docs/readme-images/03_detail.png" alt="曲のページ" width="250"></td><td align="center"><img src="docs/readme-images/04_search.gif" alt="曲の検索" width="250"></td></tr>
+  <tr><td align="center" nowrap>曲名や再生回数、投稿者のひとことを見られます</td><td align="center" nowrap>曲名・投稿者名・チャンネル名から探せます</td></tr>
+</table>
 
-| **途切れない再生の小窓** | **投稿者ごとの一覧** |
-| :--: | :--: |
-| <img src="docs/readme-images/06_player.gif" alt="再生の小窓" width="250"> | <img src="docs/readme-images/11_user.png" alt="投稿者ごとの一覧" width="250"> |
-| 画面を移っても、同じ位置から再生が続きます | 気になる投稿者の投稿を、まとめて見られます |
+<table>
+  <tr><th align="center" nowrap>途切れない再生の小窓</th><th align="center" nowrap>投稿者ごとの一覧</th></tr>
+  <tr><td align="center"><img src="docs/readme-images/06_player.gif" alt="再生の小窓" width="250"></td><td align="center"><img src="docs/readme-images/11_user.png" alt="投稿者ごとの一覧" width="250"></td></tr>
+  <tr><td align="center" nowrap>画面を移っても、同じ位置から再生が続きます</td><td align="center" nowrap>気になる投稿者の投稿を、まとめて見られます</td></tr>
+</table>
 
 ### ログインすると使える機能
 
-| **YouTube を探して投稿** | **URL を貼って投稿** |
-| :--: | :--: |
-| <img src="docs/readme-images/07_post.gif" alt="YouTube を探して投稿" width="250"> | <img src="docs/readme-images/07_post_url.png" alt="URL を貼って投稿" width="250"> |
-| 曲名や歌手名で探し、ひとことを添えて投稿します | 秒数つきの URL なら、その秒から再生します |
+<table>
+  <tr><th align="center" nowrap>YouTube を探して投稿</th><th align="center" nowrap>URL を貼って投稿</th></tr>
+  <tr><td align="center"><img src="docs/readme-images/07_post.gif" alt="YouTube を探して投稿" width="250"></td><td align="center"><img src="docs/readme-images/07_post_url.png" alt="URL を貼って投稿" width="250"></td></tr>
+  <tr><td align="center" nowrap>曲名や歌手名で探し、ひとことを添えて投稿します</td><td align="center" nowrap>秒数つきの URL なら、その秒から再生します</td></tr>
+</table>
 
-| **投稿の編集** | **投稿の削除** |
-| :--: | :--: |
-| <img src="docs/readme-images/08_edit.gif" alt="投稿の編集" width="250"> | <img src="docs/readme-images/08_delete.png" alt="投稿の削除" width="250"> |
-| 自分の投稿を、あとから編集できます | 確認をはさんで、自分の投稿を削除できます |
+<table>
+  <tr><th align="center" nowrap>投稿の編集</th><th align="center" nowrap>投稿の削除</th></tr>
+  <tr><td align="center"><img src="docs/readme-images/08_edit.gif" alt="投稿の編集" width="250"></td><td align="center"><img src="docs/readme-images/08_delete.png" alt="投稿の削除" width="250"></td></tr>
+  <tr><td align="center" nowrap>自分の投稿を、あとから編集できます</td><td align="center" nowrap>確認をはさんで、自分の投稿を削除できます</td></tr>
+</table>
 
-| **お気に入り登録・X シェア** | **お気に入り一覧** |
-| :--: | :--: |
-| <img src="docs/readme-images/05_song.gif" alt="お気に入り登録・X シェア" width="250"> | <img src="docs/readme-images/10_favorites.png" alt="お気に入り一覧" width="250"> |
-| 曲を登録できます（シェアはログイン不要） | お気に入りにした曲を、まとめて見られます |
+<table>
+  <tr><th align="center" nowrap>お気に入り登録・X シェア</th><th align="center" nowrap>お気に入り一覧</th></tr>
+  <tr><td align="center"><img src="docs/readme-images/05_song.gif" alt="お気に入り登録・X シェア" width="250"></td><td align="center"><img src="docs/readme-images/10_favorites.png" alt="お気に入り一覧" width="250"></td></tr>
+  <tr><td align="center" nowrap>曲を登録できます（シェアはログイン不要）</td><td align="center" nowrap>お気に入りにした曲を、まとめて見られます</td></tr>
+</table>
 
-| **マイページ** | **通報「🏴 曲じゃないかも？」** |
-| :--: | :--: |
-| <img src="docs/readme-images/09_profile.gif" alt="マイページ" width="250"> | <img src="docs/readme-images/12_report.gif" alt="通報" width="250"> |
-| 自分の投稿の確認と、プロフィールの編集ができます | 曲ではなさそうな、他人の投稿を通報できます |
+<table>
+  <tr><th align="center" nowrap>マイページ</th><th align="center" nowrap>通報「🏴 曲じゃないかも？」</th></tr>
+  <tr><td align="center"><img src="docs/readme-images/09_profile.gif" alt="マイページ" width="250"></td><td align="center"><img src="docs/readme-images/12_report.gif" alt="通報" width="250"></td></tr>
+  <tr><td align="center" nowrap>自分の投稿の確認と、プロフィールの編集ができます</td><td align="center" nowrap>曲ではなさそうな、他人の投稿を通報できます</td></tr>
+</table>
 
 
 
