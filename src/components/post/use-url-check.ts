@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { checkVideoAction } from "@/app/post/actions";
 import { canRetryCheck, orFailure, type VideoCheckResult } from "@/lib/post-result";
-import { videoIdFromUrl } from "@/lib/youtube-url";
+import { startSecondsFromUrl, videoIdFromUrl } from "@/lib/youtube-url";
 
 // 貼られた URL の動画が投稿できるか（本当にある・再生回数が上限以下・まだ投稿されていない）を、サーバーに確かめる
 export function useUrlCheck(url: string) {
@@ -26,6 +26,8 @@ export function useUrlCheck(url: string) {
 
   return {
     videoId,
+    // URL に付いていた、再生を始める秒
+    startSeconds: startSecondsFromUrl(url),
     invalid: url.trim() !== "" && videoId === null,
     checking: videoId !== null && result === null,
     // 投稿できない理由（失敗も含む）

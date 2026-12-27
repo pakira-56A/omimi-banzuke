@@ -11,7 +11,7 @@ export type PlayerState = {
   playing: boolean;
   volume: number; // 0〜100
   muted: boolean; // 音量アイコンで切り替える。音量の値は覚えたまま、音だけ消す
-  // 曲を読み込み直すたびに1つ増える番号。同じ曲をもう一度頭から流すときも増える
+  // 曲を読み込み直すたびに1つ増える番号。同じ曲をもう一度最初から（開始秒があればそこから）流すときも増える
   loadId: number;
   // 続けて再生できなかった曲の数。1曲でも流れたら0に戻す
   failures: number;
@@ -120,6 +120,11 @@ export function resumeOf(state: Pick<PlayerState, "loadId" | "resume">): PlayerP
   return state.resume?.loadId === state.loadId ? state.resume : null;
 }
 
+// 今の曲を流し始める位置（秒）。読み直す前の続きがあればその位置、無ければ曲の開始秒、それも無ければ頭
+export function startPositionOf(state: Pick<PlayerState, "loadId" | "resume" | "queue" | "index">): number {
+  return resumeOf(state)?.position ?? state.queue[state.index]?.startSeconds ?? 0;
+}
+
 // sessionStorage へ置く文字列を作る。曲が無い（終了した）ときは null（保存を消す）。
 // reported は、プレーヤーから読んだ今の位置。今の曲の値でなければ使わない
 export function serializePlayer(state: PlayerState, reported: PlayerProgress | null): string | null {
@@ -133,7 +138,7 @@ export function serializePlayer(state: PlayerState, reported: PlayerProgress | n
     playing: state.playing || state.heldByModal,
     volume: state.volume,
     muted: state.muted,
-    position: progress?.position ?? 0,
+    position: progress?.position ?? startPositionOf(state),
     duration: progress?.duration ?? 0,
   };
   return JSON.stringify({ version: PLAYER_STORAGE.version, ...saved });
@@ -150,15 +155,18 @@ const isWithin = (value: unknown, max: number): value is number => typeof value 
 const isCategory = (value: unknown): value is Song["category"] => CATEGORIES.some((category) => category.id === value);
 const isOshiPoint = (value: unknown): value is Song["oshiPoints"][number] => OSHI_POINTS.some((point) => point.id === value);
 
+// 開始秒は、無いか、1以上の整数（この項目ができる前の保存には無い）
+const isOptionalStart = (value: unknown): value is number | undefined => value === undefined || (isWithin(value, PLAYER_STORAGE.maxSeconds) && Number.isInteger(value) && value > 0);
+
 // 保存されていた1曲を確かめる。形が合わなければ null。知らない項目は捨てる
 function parseSong(value: unknown): Song | null {
   if (!isRecord(value)) return null;
-  const { id, videoId, title, postedById, isFavorite, postedBy, postedByIconUrl, category, oshiPoints, favoriteCount, comment, postedAt } = value;
-  if (!isText(id) || !isText(videoId) || !PLAYER_STORAGE.videoIdPattern.test(videoId) || !isText(title)) return null;
+  const { id, videoId, title, startSeconds, postedById, isFavorite, postedBy, postedByIconUrl, category, oshiPoints, favoriteCount, comment, postedAt } = value;
+  if (!isText(id) || !isText(videoId) || !PLAYER_STORAGE.videoIdPattern.test(videoId) || !isText(title) || !isOptionalStart(startSeconds)) return null;
   if (!isText(postedById) || typeof postedBy !== "string" || typeof postedAt !== "string" || typeof isFavorite !== "boolean") return null;
   if (!isCategory(category) || !Array.isArray(oshiPoints) || !oshiPoints.every(isOshiPoint)) return null;
   if (!isWithin(favoriteCount, Number.MAX_SAFE_INTEGER) || !isOptionalText(postedByIconUrl) || !isOptionalText(comment)) return null;
-  return { id, videoId, title, postedById, isFavorite, postedBy, postedByIconUrl, category, oshiPoints, favoriteCount, comment, postedAt };
+  return { id, videoId, title, startSeconds, postedById, isFavorite, postedBy, postedByIconUrl, category, oshiPoints, favoriteCount, comment, postedAt };
 }
 
 // sessionStorage から読んだ文字列を確かめる。壊れた値・形の合わない値・範囲外の番号は捨てて null を返す（例外は出さない）
@@ -220,7 +228,7 @@ export function playerReducer(state: PlayerState, action: PlayerAction): PlayerS
       return state.playing && state.failures === 0 ? state : { ...state, playing: true, failures: 0 };
     case "paused":
       return state.playing ? { ...state, playing: false } : state;
-    // 曲が終わったら次の曲を流す。1曲だけの並びでも、同じ曲を頭から流し直す。前の曲の知らせが遅れて届いたら捨てる
+    // 曲が終わったら次の曲を流す。1曲だけの並びでも、同じ曲を流し直す。前の曲の知らせが遅れて届いたら捨てる
     case "ended":
       if (action.loadId !== state.loadId) return state;
       return { ...advance(state), playing: true };

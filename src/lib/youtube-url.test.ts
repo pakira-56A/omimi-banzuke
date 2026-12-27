@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 
-import { stripStartTime, videoIdFromUrl } from "./youtube-url";
+import { LIMITS } from "@/lib/constants";
+
+import { startSecondsFromUrl, videoIdFromUrl } from "./youtube-url";
 
 const ID = "abc-DEF_123";
 
@@ -35,14 +37,29 @@ describe("URL から動画の ID を取り出す", () => {
   });
 });
 
-describe("再生地点の指定を取り除く", () => {
-  it("頭の https:// が無い URL は、補ってから取り除く", () => {
-    expect(stripStartTime(`youtu.be/${ID}?t=30`)).toBe(
-      `https://youtu.be/${ID}`,
-    );
+describe("URL から開始秒を読む", () => {
+  it.each([
+    [`https://youtu.be/${ID}?si=xyz&t=90`, 90],
+    [`https://www.youtube.com/watch?v=${ID}&t=90s`, 90],
+    [`https://www.youtube.com/watch?t=1m30s&v=${ID}`, 90],
+    [`https://www.youtube.com/watch?v=${ID}&t=1h2m3s`, 3723],
+    [`https://www.youtube.com/watch?v=${ID}&t=2m`, 120],
+    [`https://www.youtube.com/watch?v=${ID}&start=45`, 45],
+    [`https://www.youtube.com/watch?v=${ID}&time_continue=12`, 12],
+    [`https://www.youtube.com/watch?v=${ID}#t=1m5s`, 65],
+    [` youtu.be/${ID}?t=30 `, 30],
+    [`https://youtu.be/${ID}?t=abc&start=20`, 20],
+    [`https://youtu.be/${ID}?t=${LIMITS.maxStartSeconds}`, LIMITS.maxStartSeconds],
+  ])("%s → %d秒", (url, seconds) => {
+    expect(startSecondsFromUrl(url)).toBe(seconds);
   });
 
-  it("動画の URL でなければそのまま返す", () => {
-    expect(stripStartTime("ねこ ふんじゃった")).toBe("ねこ ふんじゃった");
+  it.each([
+    `https://youtu.be/${ID}`,
+    ...["", "0", "0s", "abc", "-5", "1.5", "30s1m", "1e3", String(LIMITS.maxStartSeconds + 1), "9".repeat(400)].map((t) => `https://youtu.be/${ID}?t=${t}`),
+    "https://example.com/?t=30",
+    "ねこ ふんじゃった",
+  ])("無い・読めない・0・上限超えは、指定なし（%s）", (url) => {
+    expect(startSecondsFromUrl(url)).toBeUndefined();
   });
 });

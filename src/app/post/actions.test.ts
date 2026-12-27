@@ -21,7 +21,7 @@ const FAKE_KEY = "fake-youtube-key";
 const VIDEO_ID = "abcdefghi01";
 const OTHER_VIDEO_ID = "abcdefghi02";
 
-type FakeVideo = { title?: string; categoryId?: string; privacyStatus?: string; embeddable?: boolean; viewCount?: string | null };
+type FakeVideo = { title?: string; categoryId?: string; privacyStatus?: string; embeddable?: boolean; viewCount?: string | null; duration?: string };
 
 let db: TestDb;
 let me: string;
@@ -43,11 +43,12 @@ function fakeYouTube(input: string) {
     items: ids
       .filter((id) => id in youtube)
       .map((id) => {
-        const { title = `曲 ${id}`, categoryId = "10", privacyStatus = "public", embeddable = true, viewCount = "100" } = youtube[id];
+        const { title = `曲 ${id}`, categoryId = "10", privacyStatus = "public", embeddable = true, viewCount = "100", duration } = youtube[id];
         return {
           id,
           snippet: { title, channelTitle: "歌手", categoryId },
           status: { privacyStatus, embeddable },
+          contentDetails: { duration },
           statistics: viewCount === null ? {} : { viewCount },
         };
       }),
@@ -158,6 +159,11 @@ describe("投稿する", () => {
     ["中毒ポイントが選択肢の数より多い", { oshiPoints: Array<string>(OSHI_POINTS.length + 1).fill("voice") }],
     ["動画IDの形が違う", { videoId: "short" }],
     ["ひとことが文字でない", { comment: 1 }],
+    ["開始秒が0", { startSeconds: 0 }],
+    ["開始秒が負の数", { startSeconds: -1 }],
+    ["開始秒が整数でない", { startSeconds: 1.5 }],
+    ["開始秒が数でない", { startSeconds: "90" }],
+    ["開始秒が上限を超える", { startSeconds: LIMITS.maxStartSeconds + 1 }],
   ])("届いた値がおかしければ、YouTube を呼ばずに断る（%s）", async (_, patch) => {
     expect(await createPostAction(input(patch))).toEqual({ status: "error", message: POST_ERRORS.invalid });
     expect(mocks.fetch).not.toHaveBeenCalled();
@@ -183,6 +189,21 @@ describe("投稿する", () => {
 
     expect(await checkVideoAction(VIDEO_ID)).toEqual({ status: "ok", title: "分類が映画の曲" });
     expect(await createPostAction(input())).toEqual({ status: "done" });
+  });
+
+  it.each<[string, string | undefined, number | undefined, number | null]>([
+    ["送られた開始秒を保存する", "PT3M20S", 199, 199],
+    ["検索から選んだ動画のように、開始秒が無ければ空で保存する", "PT3M20S", undefined, null],
+    ["動画の長さと同じなら捨てる", "PT3M20S", 200, null],
+    ["1日を超える動画でも、長さと比べる", "P1DT1S", LIMITS.maxStartSeconds, LIMITS.maxStartSeconds],
+    ["1時間を超える動画の長さを超えたら捨てる", "PT1H2M3S", 3724, null],
+    ["配信中で長さが0と返る動画なら捨てる", "P0D", 90, null],
+    ["長さが返ってこない動画なら捨てる", undefined, 90, null],
+  ])("開始秒：%s", async (_, duration, startSeconds, stored) => {
+    youtube = { [VIDEO_ID]: { duration } };
+
+    expect(await createPostAction(input({ startSeconds }))).toEqual({ status: "done" });
+    expect((await allSongs())[0].startSeconds).toBe(stored);
   });
 
   it("言葉で探すときは、音楽の分類だけに絞って YouTube に聞く", async () => {

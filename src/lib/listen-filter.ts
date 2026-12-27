@@ -33,7 +33,7 @@ function shuffle<T>(items: T[]): T[] {
   return result;
 }
 
-// 絞り込んだ曲を、再生する順（シャッフル／人気順／新着順）に並べて返す。人気順は、お気に入りの多い順で、同じ数は新しい順。
+// 絞り込んだ曲を、再生する順（シャッフル／中毒者順／新着順）に並べて返す。中毒者順は、お気に入りの多い順で、同じ数は新しい順。
 // viewerId は、見ている本人の users.id（未ログインなら undefined。「自分の投稿」は0曲になる）。
 // posterId は、対象「<投稿者の名前>の投稿」で絞る投稿者の users.id（投稿者のページで開いたときだけ渡す）
 export function pickListenSongs(songs: Song[], filter: ListenFilter, { viewerId, posterId }: { viewerId?: string; posterId?: string }): Song[] {

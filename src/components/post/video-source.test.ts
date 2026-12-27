@@ -4,23 +4,23 @@ import type { SearchResult } from "@/lib/post-result";
 
 import { shownResult, videoSource } from "./video-source";
 
-const empty = { videoId: null, checking: false, done: false };
-const checking = { videoId: "url-video", checking: true, done: false };
-const done = { videoId: "url-video", checking: false, done: true };
-const refused = { videoId: "url-video", checking: false, done: false };
+const empty = { videoId: null, startSeconds: undefined, checking: false, done: false };
+const checking = { videoId: "url-video", startSeconds: 90, checking: true, done: false };
+const done = { videoId: "url-video", startSeconds: 90, checking: false, done: true };
+const refused = { videoId: "url-video", startSeconds: 90, checking: false, done: false };
 
 it("URL の確認中と確認後は「探す」を止め、確認が済むまで動画は決まらない", () => {
   expect(videoSource(null, checking)).toEqual({ videoId: null, searchLocked: true, urlLocked: false });
-  expect(videoSource(null, done)).toEqual({ videoId: "url-video", searchLocked: true, urlLocked: false });
+  expect(videoSource(null, done)).toEqual({ videoId: "url-video", startSeconds: 90, searchLocked: true, urlLocked: false });
 });
 
 it("何も入れていないときと、URL が断られたときは、どちらも操作できる", () => {
   for (const url of [empty, refused]) expect(videoSource(null, url)).toEqual({ videoId: null, searchLocked: false, urlLocked: false });
 });
 
-it("候補を選んだら、URL がどの状態でも、使う動画はその候補だけになる", () => {
+it("候補を選んだら、URL がどの状態でも、使う動画はその候補だけになる（URL の開始秒も使わない）", () => {
   for (const url of [empty, checking, done, refused]) {
-    expect(videoSource("picked", url)).toEqual({ videoId: "picked", searchLocked: false, urlLocked: true });
+    expect(videoSource("picked", url)).toStrictEqual({ videoId: "picked", searchLocked: false, urlLocked: true });
   }
 });
 

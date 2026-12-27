@@ -6,6 +6,7 @@ import {
   playerReducer,
   resumeOf,
   serializePlayer,
+  startPositionOf,
   type PlayerAction,
   type PlayerState,
 } from "@/components/player/player-state";
@@ -347,6 +348,7 @@ describe("ページを読み直しても続きから流す：読み込んだ値�
       { ...good, queue: [null] },
       { ...good, queue: [{ ...QUEUE[0], videoId: "a b<script>" }] },
       { ...good, queue: [{ ...QUEUE[0], id: 1 }] },
+      ...[0, -1, 1.5, "90", null, PLAYER_STORAGE.maxSeconds + 1].map((startSeconds) => ({ ...good, queue: [{ ...QUEUE[0], startSeconds }], index: 0 })),
       { ...good, queue: [{ ...QUEUE[0], category: "unknown" }] },
       { ...good, queue: [{ ...QUEUE[0], oshiPoints: ["unknown"] }] },
       { ...good, queue: [QUEUE[0], { id: "only-id" }] },
@@ -425,5 +427,51 @@ describe("ページを読み直しても続きから流す：復元", () => {
     const stopped = run([{ type: "restore", saved }, { type: "stop" }]);
     expect(stopped.queue).toEqual([]);
     expect(parseSavedPlayer(serializePlayer(stopped, null))).toBeNull();
+  });
+});
+
+describe("開始秒つきの曲", () => {
+  // a は90秒から、b は頭から、c は30秒から
+  const queue = [{ ...song("a"), startSeconds: 90 }, song("b"), { ...song("c"), startSeconds: 30 }];
+  const first = run([{ type: "start", queue }]);
+  const reload = (state: PlayerState, reported: Parameters<typeof serializePlayer>[1]) => {
+    const saved = parseSavedPlayer(serializePlayer(state, reported));
+    if (!saved) throw new Error("保存が読めない");
+    return run([{ type: "restore", saved }]);
+  };
+
+  it("流し始め・次へ・前へ・一覧から選んだときは、その曲の開始秒から始まる", () => {
+    expect(startPositionOf(first)).toBe(90);
+    const second = playerReducer(first, { type: "next" });
+    expect(startPositionOf(second)).toBe(0);
+    expect(startPositionOf(playerReducer(second, { type: "prev" }))).toBe(90);
+    expect(startPositionOf(run([{ type: "playFrom", queue, index: 2 }]))).toBe(30);
+  });
+
+  it("曲が終わったあとの自動送りと、1曲だけの繰り返しでも、開始秒から始まる", () => {
+    const last = run([{ type: "playFrom", queue, index: 2 }]);
+    expect(startPositionOf(playerReducer(last, { type: "ended", loadId: last.loadId }))).toBe(90);
+    const only = run([{ type: "start", queue: [queue[0]] }]);
+    const again = playerReducer(only, { type: "ended", loadId: only.loadId });
+    expect(again.loadId).not.toBe(only.loadId);
+    expect(startPositionOf(again)).toBe(90);
+  });
+
+  it("読み直したら、開始秒でなく聴いていた位置から続ける。頭へ戻していたなら頭から", () => {
+    for (const position of [120, 0]) {
+      expect(startPositionOf(reload(first, { loadId: first.loadId, position, duration: 200 }))).toBe(position);
+    }
+  });
+
+  it("位置が届く前に読み直しても、頭でなく開始秒に戻る", () => {
+    expect(startPositionOf(reload(first, null))).toBe(90);
+    // 前の曲の位置しか届いていないとき
+    const last = run([{ type: "next" }, { type: "next" }], first);
+    expect(startPositionOf(reload(last, { loadId: first.loadId, position: 120, duration: 200 }))).toBe(30);
+  });
+
+  it("読み直したあとに曲を替えたら、替えた曲の開始秒から始まる", () => {
+    const restored = reload(first, { loadId: first.loadId, position: 120, duration: 200 });
+    expect(startPositionOf(run([{ type: "next" }, { type: "next" }], restored))).toBe(30);
   });
 });

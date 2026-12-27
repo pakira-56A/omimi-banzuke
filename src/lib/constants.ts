@@ -2,6 +2,9 @@
 
 export const APP_NAME = "お耳が中毒番付";
 
+// X のシェアの文に付けるハッシュタグ（半角スペースでつなぐ）
+export const SHARE_HASHTAGS = `#${APP_NAME} #RUNTEQ祭`;
+
 // アプリの公開URL（Xシェアの投稿詳細URLに使う）。Vercel では本番のドメインが自動で入る（PRごとの試し用URLでも、シェアするのは本番のURL）。手元では localhost
 const PRODUCTION_HOST = process.env.NEXT_PUBLIC_VERCEL_PROJECT_PRODUCTION_URL;
 export const SITE_URL = PRODUCTION_HOST ? `https://${PRODUCTION_HOST}` : "http://localhost:3000";
@@ -42,6 +45,8 @@ export const LIMITS = {
   // お気に入りを保存したあと、押した状態を見せておく時間（ミリ秒）。取り直した一覧が届くまでに、元の表示へ戻らないようにする
   favoriteKeepMs: 10_000,
   maxViewCount: 3_000_000,
+  // 曲の再生を始める秒（URL の t= など）として受け付ける上限（24時間）
+  maxStartSeconds: 24 * 60 * 60,
   oshiCommentMaxLength: 50,
   // 投稿カードに出す、ひとことの頭の文字数。超えた分は「...」にする
   cardCommentLength: 20,
@@ -195,7 +200,7 @@ export const LISTEN = {
   submitLabel: "を再生",
   orders: [
     { id: "shuffle", label: "シャッフル" },
-    { id: "popular", label: "人気順" },
+    { id: "popular", label: "中毒者順" },
     { id: "newest", label: "新着順" },
   ],
   targets: [
@@ -207,10 +212,10 @@ export const LISTEN = {
   userTarget: { id: "user", label: (name: string) => `${name}の投稿` },
 } as const;
 
-// ホームの表示切り替え（人気順 / 投稿一覧）。投稿一覧のラベルは画面（ホーム=ranking・マイページ=mine・投稿者ページ=user）で変える
+// ホームの表示切り替え（中毒者順 / 投稿一覧）。投稿一覧のラベルは画面（ホーム=ranking・マイページ=mine・投稿者ページ=user）で変える
 export const HOME_VIEWS = [
   { id: "posted", label: { ranking: "全投稿一覧", mine: "自分の投稿一覧", user: "投稿一覧" } },
-  { id: "popular", label: { ranking: "人気順", mine: "人気順", user: "人気順" } },
+  { id: "popular", label: { ranking: "中毒者順", mine: "中毒者順", user: "中毒者順" } },
 ] as const;
 export type HomeViewVariant = keyof (typeof HOME_VIEWS)[number]["label"];
 export type HomeViewId = (typeof HOME_VIEWS)[number]["id"];
@@ -222,7 +227,7 @@ export type ListenTargetId = (typeof LISTEN.targets)[number]["id"] | typeof LIST
 // 自分の投稿一覧（/users/<自分のID>）を X でシェアするボタン・自分で開いたときのリンクの文言
 export const USER_PAGE = {
   shareLabel: "投稿一覧をシェア",
-  shareText: "の投稿一覧",
+  shareText: "が中毒になった曲一覧",
 } as const;
 
 // 曲カードのサムネイルボタンの文言
@@ -238,8 +243,8 @@ export const PLAYER_STORAGE = {
   version: 1,
   // 保存する並びの曲数の上限。超える分は、今の曲のまわりだけを残す
   maxQueue: 200,
-  // 再生位置・曲の長さとして受け付ける秒数の上限（24時間）
-  maxSeconds: 24 * 60 * 60,
+  // 再生位置・曲の長さとして受け付ける秒数の上限。開始秒もそのまま再生位置になるので、同じ値にそろえる
+  maxSeconds: LIMITS.maxStartSeconds,
   // YouTube の動画 ID として受け付ける文字
   videoIdPattern: /^[\w-]{1,64}$/,
 } as const;

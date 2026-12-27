@@ -1,3 +1,4 @@
+import { eq } from "drizzle-orm";
 import { beforeEach, describe, expect, it } from "vitest";
 
 import { jpegDataUrl } from "@/lib/profile/test-jpeg";
@@ -45,6 +46,16 @@ describe("一覧に出す曲", () => {
 
     expect(titles(songs)).toEqual(["新", "中", "古"]);
     expect(titles(sortByNewest(rankSongs(songs, "laugh", [])))).toEqual(["新", "中", "古"]);
+  });
+
+  it("開始秒つきの曲は、その秒を渡す。開始秒が無い曲には付けない", async () => {
+    const user = await addUser("sub-1");
+    await addSong(user.id, "頭から", 1);
+    const song = await addSong(user.id, "途中から", 2);
+    await db.update(schema.songs).set({ startSeconds: 90 }).where(eq(schema.songs.id, song.id));
+
+    expect((await selectSongs(db, null)).map((found) => found.startSeconds)).toEqual([90, undefined]);
+    expect((await selectSongById(db, song.id, null))?.startSeconds).toBe(90);
   });
 
   it("AC-2: お気に入りの数を favorites から数え、多い順（同じ数は新しい順）に並ぶ", async () => {
