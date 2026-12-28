@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { setFavoriteAction } from "@/app/favorites/actions";
 import { checkVideoAction, deletePostAction, updatePostAction } from "@/app/post/actions";
 import { reportSongAction } from "@/app/songs/[id]/actions";
-import { selectSongTitles } from "@/db/posts";
+import { selectSongsByTitle } from "@/db/posts";
 import { hasReported } from "@/db/reports";
 import * as schema from "@/db/schema";
 import { selectHiddenSongs, selectSongById, selectSongs } from "@/db/songs";
@@ -119,10 +119,14 @@ describe("通報", () => {
     await reportAs(reporters[1]);
     expect(await selectSongById(db, song, null)).toBeDefined();
 
+    // どちらの題にも当たる検索語で引く
+    const searchedIds = async () => (await selectSongsByTitle(db, "曲", 10)).map(({ id }) => id).sort();
+    expect(await searchedIds()).toEqual([song, another].sort());
+
     expect(await reportAs(reporters[2])).toEqual(DONE);
 
     expect(await visibleIds()).toEqual([another]);
-    expect((await selectSongTitles(db)).map(({ id }) => id)).toEqual([another]);
+    expect(await searchedIds()).toEqual([another]);
     expect(await selectSongById(db, song, null)).toBeUndefined();
     expect(await hiddenIds()).toEqual([song]);
     // 3件目の人にだけ隠れたと分からないよう、画面は取り直さない

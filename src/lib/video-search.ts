@@ -1,4 +1,4 @@
-import { findPostedSongIds, selectSongTitles } from "@/db/posts";
+import { findPostedSongIds, selectSongsByTitle } from "@/db/posts";
 import { returnSearch, saveCachedSearch, selectCachedSearch, selectSearchesLeft, takeSearch } from "@/db/searches";
 import type { AppDb } from "@/lib/auth/users";
 import { LIMITS, POST_ERRORS } from "@/lib/constants";
@@ -12,8 +12,8 @@ export async function searchVideos(db: AppDb, userId: string, keyword: string): 
   const now = new Date();
   const key = normalizeForSearch(keyword);
 
-  const posted = (await selectSongTitles(db)).filter((song) => normalizeForSearch(song.title).includes(key));
-  if (posted.length > 0) return { status: "posted", songs: posted.slice(0, LIMITS.postedMatchCount) };
+  const posted = await selectSongsByTitle(db, key, LIMITS.postedMatchCount);
+  if (posted.length > 0) return { status: "posted", songs: posted };
 
   const cached = await selectCachedSearch(db, key, now);
   if (cached) return found(db, cached, await selectSearchesLeft(db, userId, now));
