@@ -35,11 +35,22 @@ beforeAll(async () => {
   await db.update(schema.songs).set({ hiddenAt: new Date() }).where(eq(schema.songs.title, HIDDEN));
 });
 
-const found = async (key: string, limit = ALL) => (await selectSongsByTitle(db, key, limit)).map(({ title }) => title).sort();
+const found = async (key: string, limit = ALL) => (await selectSongsByTitle(db, key, limit, "nobody")).map(({ title }) => title).sort();
 // JS でそろえて絞ったとき（画面の検索と同じ比べ方）に当たる題
 const expected = (key: string) => TITLES.filter((title) => normalizeForSearch(title).includes(key)).sort();
 
 describe("曲名で投稿済みの曲を探す", () => {
+  it("動画の ID・YouTube の投稿者名と、その人がお気に入りにしているかも返す", async () => {
+    const [user] = await db.select().from(schema.users);
+    const [song] = await db.select().from(schema.songs).where(eq(schema.songs.title, TITLES[0]));
+    await db.update(schema.songs).set({ channelTitle: "投稿者ちゃんねる" }).where(eq(schema.songs.id, song.id));
+    await db.insert(schema.favorites).values({ userId: user.id, songId: song.id });
+    const key = normalizeForSearch(TITLES[0]);
+    const pick = async (userId: string) => (await selectSongsByTitle(db, key, ALL, userId)).find(({ id }) => id === song.id);
+    expect(await pick(user.id)).toEqual({ id: song.id, title: TITLES[0], videoId: song.youtubeVideoId, channel: "投稿者ちゃんねる", isFavorite: true });
+    expect(await pick("nobody")).toMatchObject({ isFavorite: false });
+  });
+
   it.each(TITLES)("題「%s」をそろえた検索語で、その題が当たる", async (title) => {
     expect(await found(normalizeForSearch(title))).toContain(title);
   });

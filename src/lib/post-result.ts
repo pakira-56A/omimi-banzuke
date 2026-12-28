@@ -7,7 +7,7 @@ type Failure = { status: "error"; message: string };
 
 // 探して見つかった動画（投稿済みの動画は入らない）
 export type Candidate = Video;
-export type PostedSong = { id: string; title: string };
+export type PostedSong = { id: string; title: string; videoId: string; channel: string | null; isFavorite: boolean };
 
 // 今日の残りの検索回数と、それがいつの分か（日本時間の日付）
 export type SearchesLeft = { left: number; day: string };
@@ -21,7 +21,7 @@ export type SearchResult = { posted?: PostedSong[] } & (
 );
 
 // title は、貼った URL の動画の曲名（入力欄の下に出して、動画が合っているか見てもらう）
-export type VideoCheckResult = { status: "ok"; title: string } | { status: "duplicate"; songId: string } | Failure;
+export type VideoCheckResult = { status: "ok"; title: string; channel: string; viewCount: number } | { status: "duplicate"; songId: string } | Failure;
 export type CreateResult = { status: "done" } | { status: "duplicate"; songId: string } | Failure;
 export type SaveResult = { status: "done" } | Failure;
 

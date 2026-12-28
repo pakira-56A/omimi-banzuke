@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { LIMITS, type VideoRefusal } from "@/lib/constants";
+import { LIMITS, SEARCH_REGION, type VideoRefusal } from "@/lib/constants";
 
 // YouTube Data API v3。サーバー側だけで使う（鍵は環境変数 YOUTUBE_API_KEY。NEXT_PUBLIC_ を付けない）。
 // 鍵は URL でなくヘッダーで送り、エラーにも相手の返事や URL を入れない（ログや画面に鍵が出ないように）
@@ -125,6 +125,9 @@ export async function searchYouTube(keyword: string): Promise<VideoSearchResult>
       part: "snippet",
       type: "video",
       videoEmbeddable: "true",
+      // 日本で見られている動画・日本語の動画を先に出す（絞り込みではなく、並びの寄せ方）
+      regionCode: SEARCH_REGION.regionCode,
+      relevanceLanguage: SEARCH_REGION.relevanceLanguage,
       maxResults: String(LIMITS.searchResultCount),
       q: keyword,
     },

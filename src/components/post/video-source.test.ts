@@ -32,7 +32,7 @@ it("探している間は、前の結果を出さない", () => {
 });
 
 it("投稿済みの曲は、候補が見つかったときも、回数が尽きた・失敗したときも出す", () => {
-  const posted = [{ id: "s1", title: "ねむり電波塔 - スープ" }];
+  const posted = [{ id: "s1", title: "ねむり電波塔 - スープ", videoId: "v1", channel: "ねむり電波塔", isFavorite: false }];
 
   expect(shownPosted({ status: "found", candidates: [], hiddenCount: 0, remaining: 4, posted })).toBe(posted);
   expect(shownPosted({ status: "usedUp", posted })).toBe(posted);

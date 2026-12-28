@@ -27,6 +27,9 @@ export const OSHI_POINTS = [
   { id: "rhythm", label: "リズム" },
 ] as const;
 
+// YouTube を言葉で探すときに寄せる国と言語（日本で見られている動画・日本語の動画を先に出す）
+export const SEARCH_REGION = { regionCode: "JP", relevanceLanguage: "ja" } as const;
+
 export const LIMITS = {
   searchesPerUserPerDay: 5,
   // YouTube に1回で頼む件数（再生回数の多い動画などを外す前の数）
@@ -302,17 +305,30 @@ export const POST_FORM = {
   searchUsedUp: ["今日の探せる回数を使い切ったよ。", "URL を貼れば投稿できるで"],
   searchNotFound: ["300万回以下では見つからなかった。", "URL を貼っても投稿できるよ"],
   candidatesLabel: "見つかった動画",
-  searchHidden: `再生回数${LIMITS.maxViewCount / 10_000}万回超えと投稿済みは非表示だよ`,
-  searchPosted: "もう投稿されてる曲があるよ！曲のページでお気に入りしてね",
+  searchHidden: `再生回数${LIMITS.maxViewCount / 10_000}万回再生は非表示中`,
+  postedBadge: "投稿済み",
+  postedFavoriteBubble: "お気に入りに登録する？",
+  // 投稿済みの曲のカードに乗せたときの吹き出し
+  postedCardTip: "投稿を見る",
   searchPostedOther: "ほかの曲を探すなら、言葉を足すか、URL を貼ってね",
   candidatesHeading: "どの動画を投稿する？",
+  // 候補のモーダルの閉じるボタンに乗せたときの吹き出し
+  candidatesClose: "閉じる",
   // 1万回以上は「N万回」（万未満は切り捨て）、それより少なければ「N,NNN回」
   candidateViews: (count: number) => (count >= 10_000 ? `${Math.floor(count / 10_000).toLocaleString("ja-JP")}万回` : `${count.toLocaleString("ja-JP")}回`),
   candidateChannelLabel: "投稿者",
   candidateViewsLabel: "再生回数",
   candidateSelect: "この動画を選ぶ",
+  // 候補のカードに乗せたときの吹き出し
+  candidateTip: "選ぶ",
   candidateDecide: "決定",
   candidatesOpen: "選び直す",
+  // 候補のモーダルを、動画を選ばずに閉じたあとに出す案内
+  candidatesNotChosen: "まだ動画を選んでないよ。",
+  candidatesNotChosenReopen: "投稿する動画を選ぶなら「選び直す」",
+  // URL の欄は、スマホ幅では下、PC 幅では右に並ぶので、指の向きを変える
+  candidatesNotChosenUrl: "動画URLを入力して選ぶなら",
+  candidatesNotChosenUrlTail: "から",
   or: "または",
   urlHeading: "YouTubeのURLで投稿するなら",
   youtubeLinkLabel: "探しに行く",

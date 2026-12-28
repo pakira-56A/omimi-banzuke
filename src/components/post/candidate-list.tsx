@@ -11,20 +11,22 @@ type Props = {
   onSelect: (id: string) => void;
 };
 
-// 候補1件の中身。左にサムネイル、右に投稿者名と再生回数の2行、右上に選ぶ丸、下に動画タイトル
+// 候補1件の中身。上からサムネイル（左右の中央）・動画タイトル・投稿者名と再生回数（1行）、右上に選ぶ丸
 function CandidateBody({ candidate, radio }: { candidate: Candidate; radio: React.ReactNode }) {
   return (
-    <>
-      <div className="flex items-center gap-3">
-        <VideoThumb videoId={candidate.id} />
-        <div className="min-w-0 flex-1 space-y-1">
+    <div className="relative">
+      <div className="min-w-0 space-y-2">
+        <div className={UI_STYLES.thumbCenterRow}>
+          <VideoThumb videoId={candidate.id} />
+        </div>
+        <p className="text-sm font-medium break-words">{candidate.title}</p>
+        <div className={UI_STYLES.videoMetaRow}>
           <VideoChannel channel={candidate.channel} />
           <VideoViews viewCount={candidate.viewCount} />
         </div>
-        {radio}
       </div>
-      <p className="text-sm font-medium break-words">{candidate.title}</p>
-    </>
+      <span className={UI_STYLES.candidateRadioSlot}>{radio}</span>
+    </div>
   );
 }
 
@@ -35,7 +37,16 @@ export function CandidateList({ candidates, selectedId, onSelect }: Props) {
     <ul className="space-y-3" aria-label={POST_FORM.candidatesLabel}>
       {candidates.map((candidate) => (
         <li key={candidate.id}>
-          <label className={cn(UI_STYLES.candidateCard, "cursor-pointer", candidate.id === selectedId && UI_STYLES.candidateCardSelected)}>
+          <label
+            data-tip={POST_FORM.candidateTip}
+            className={cn(
+              UI_STYLES.candidateCard,
+              "cursor-pointer",
+              candidate.id === selectedId
+                ? UI_STYLES.candidateCardSelected
+                : UI_STYLES.candidateCardHover,
+            )}
+          >
             <CandidateBody
               candidate={candidate}
               radio={

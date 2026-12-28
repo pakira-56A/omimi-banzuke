@@ -199,7 +199,7 @@ describe("投稿する", () => {
   it("URL で投稿するときは、音楽の分類でない動画も投稿できる", async () => {
     youtube = { [VIDEO_ID]: { title: "分類が映画の曲", categoryId: "1" } };
 
-    expect(await checkVideoAction(VIDEO_ID)).toEqual({ status: "ok", title: "分類が映画の曲" });
+    expect(await checkVideoAction(VIDEO_ID)).toMatchObject({ status: "ok", title: "分類が映画の曲" });
     expect(await createPostAction(input())).toEqual(DONE);
   });
 
@@ -229,7 +229,7 @@ describe("投稿する", () => {
   it("再生回数がちょうど300万回なら投稿できる", async () => {
     youtube = { [VIDEO_ID]: { title: "ちょうどの曲", viewCount: String(LIMITS.maxViewCount) } };
 
-    expect(await checkVideoAction(VIDEO_ID)).toEqual({ status: "ok", title: "ちょうどの曲" });
+    expect(await checkVideoAction(VIDEO_ID)).toMatchObject({ status: "ok", title: "ちょうどの曲" });
     expect(await createPostAction(input())).toEqual(DONE);
   });
 
@@ -572,7 +572,7 @@ describe("YouTube を探す", () => {
 
     mocks.fetch.mockImplementation(async (url: string) => fakeYouTube(url));
     for (let n = 2; n <= LIMITS.searchesPerUserPerDay; n++) await searchVideosAction(`言葉${n}`);
-    expect(await searchVideosAction("ネムリ電波塔")).toEqual({ status: "usedUp", posted });
+    expect(await searchVideosAction("ネムリ電波塔")).toMatchObject({ status: "usedUp", posted });
   });
 
   it("有名曲と投稿済みの動画は候補から外して、外した数だけ返す", async () => {

@@ -10,7 +10,7 @@ import { assertYouTubeReady, searchYouTube, YouTubeError, type VideoSearchResult
 // 動画を探す。投稿済みの曲と、YouTube の候補（使い回せる結果があればそれ）の両方を返す。回数が減るのは、YouTube に聞いたときだけ。
 // YouTube の回数が尽きた・失敗したときも、投稿済みの曲は返す
 export async function searchVideos(db: AppDb, userId: string, keyword: string): Promise<SearchResult> {
-  const posted = await selectSongsByTitle(db, normalizeForSearch(keyword), LIMITS.postedMatchCount);
+  const posted = await selectSongsByTitle(db, normalizeForSearch(keyword), LIMITS.postedMatchCount, userId);
   const result = await searchCandidates(db, userId, keyword);
   return posted.length > 0 ? { ...result, posted } : result;
 }

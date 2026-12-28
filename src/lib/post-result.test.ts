@@ -17,7 +17,7 @@ it.each([POST_ERRORS.videoLookupsUsedUp, POST_ERRORS.invalid, ...Object.values(V
 );
 
 it("確認できた・投稿済み・まだ結果が無いときは、確かめ直させない", () => {
-  expect(canRetryCheck({ status: "ok", title: "曲" })).toBe(false);
+  expect(canRetryCheck({ status: "ok", title: "曲", channel: "投稿者", viewCount: 1 })).toBe(false);
   expect(canRetryCheck({ status: "duplicate", songId: "s1" })).toBe(false);
   expect(canRetryCheck(null)).toBe(false);
 });
