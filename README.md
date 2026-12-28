@@ -18,7 +18,7 @@ https://github.com/user-attachments/assets/412d78b5-6664-4827-90fa-313111d04262
 - 脳を焼かれた腹いせに、誰かに聴かせたい気持ちをぶつけたかったから😭  
 - もう一人で抱えきれなくなったから😭
 - みんなが中毒になった曲をリピートして聴きたかったから
-
+____
 ## 画面と画面遷移
 
 ![画面遷移図](docs/readme-images/screen_flow.webp)
@@ -61,7 +61,7 @@ https://github.com/user-attachments/assets/412d78b5-6664-4827-90fa-313111d04262
 **断念したこと**😭
 - 再生中の映像を隠して音だけで聴けるようにしたかったが、YouTube の規定で非表示にできないため、断念した
 
-
+____
 
 ## 機能一覧
 
@@ -112,7 +112,7 @@ https://github.com/user-attachments/assets/412d78b5-6664-4827-90fa-313111d04262
 </table>
 
 
-
+____
 ## 制作時間
 
 作業した日の合計で、オーナーの申告。
