@@ -24,11 +24,15 @@
 **言葉と書体で演出**
 
 - 投稿するときは「聴くと何が出るとおもう？」、再生するときは「何を出したい？」という言葉で、`ドーパミン`・`セロトニン`・`微笑み` を選ぶ
-- 選んだものによって書体が変わり、ワクワクを演出する
+- 選んだものによって書体が変わり、ワクワクを演出する  
+  |<img src="docs/readme-images/16_font_change.gif" alt="部門を切り替えると、一覧の書体が変わる" width="300">|<img src="docs/readme-images/18_words_change.gif" alt="投稿画面で選んだものに合わせて、質問の書体が変わる" width="300">|
+  |--|--|
 
 **行き止まりを作らない**
 
-- 投稿方法は、YouTube の検索フォームから探すか、URL を指定するかの2つ。URL を指定する場合は YouTube を別タブで開くボタンがあるので、そのままコピペできる
+- 投稿方法は、YouTube の検索フォームから探すか、URL を指定するかの2つ。URL を指定する場合は YouTube を別タブで開くボタンがあるので、そのままコピペできる  
+  |<img src="docs/readme-images/17_post_methods.gif" alt="検索フォームから探すか、YouTube を開いて URL を貼るかを選べる" width="300">|
+  |--|
 - 検索して投稿が無いときや、一覧に曲が無いときは、投稿画面へのボタンかログインボタンを出して、次の操作を促す  
   |<img src="docs/readme-images/14_search_to_post.gif" alt="無い曲名を入力すると、投稿への案内が出る" width="300">|
   |--|
@@ -44,7 +48,9 @@
 **未知と出会える・布教しがいがある**
 
 - 投稿できるのは、再生回数が300万回以下の動画だけ
-- X でシェアすると、投稿者のひとことが OGP 画像に反映される
+- X でシェアすると、投稿者のひとことが OGP 画像に反映される  
+  |<img src="docs/readme-images/19_ogp_comment.png" alt="投稿者のひとことが入った OGP 画像" width="300">|
+  |--|
 - X のシェア文には、ハッシュタグ [`#お耳が中毒番付`](https://x.com/search?q=%23お耳が中毒番付&src=typed_query) [`#RUNTEQ祭`](https://x.com/search?q=%23RUNTEQ祭&src=typed_query) が自動で入る（曲のシェアも、投稿一覧のシェアも同じ）
 - シェアしたあとは、[X で `#お耳が中毒番付`](https://x.com/search?q=%23お耳が中毒番付&src=typed_query) を押すと、ほかの人がシェアした曲も探せる
 
