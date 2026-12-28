@@ -5,12 +5,11 @@ import { Suspense } from "react";
 
 import { LoadingMessage } from "@/components/common/status-message";
 import { HiddenSongCard } from "@/components/owner/hidden-song-card";
-import { getDb } from "@/db/client";
-import { selectHiddenSongs } from "@/db/songs";
-import { AuthError, requireOwner } from "@/lib/auth/guards";
 import { OWNER_PAGE } from "@/lib/constants";
 import { noticePath } from "@/lib/notice";
 import { UI_STYLES } from "@/lib/ui-styles";
+
+import { loadHiddenSongsForOwner } from "./hidden-songs";
 
 export const metadata: Metadata = { robots: { index: false } };
 
@@ -26,20 +25,10 @@ export default function OwnerPage() {
   );
 }
 
-async function isOwner(): Promise<boolean> {
-  try {
-    await requireOwner(getDb());
-    return true;
-  } catch (error) {
-    if (error instanceof AuthError) return false;
-    throw error;
-  }
-}
-
 async function HiddenSongs() {
   await connection();
-  if (!(await isOwner())) redirect(noticePath("page"));
-  const songs = await selectHiddenSongs(getDb());
+  const songs = await loadHiddenSongsForOwner();
+  if (!songs) redirect(noticePath("page"));
   return (
     <>
       <h1 className={UI_STYLES.pageTitleCenter}>{OWNER_PAGE.title}</h1>
