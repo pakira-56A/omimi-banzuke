@@ -206,11 +206,12 @@ describe("投稿する", () => {
     expect((await allSongs())[0].startSeconds).toBe(stored);
   });
 
-  it("言葉で探すときは、音楽の分類だけに絞って YouTube に聞く", async () => {
+  it("言葉で探すときは、分類を絞らずに YouTube に聞く", async () => {
     await searchVideosAction("言葉");
 
     const searchUrl = mocks.fetch.mock.calls.map(([url]) => new URL(url)).find((url) => url.pathname.endsWith("/search"));
-    expect(searchUrl?.searchParams.get("videoCategoryId")).toBe("10");
+    expect(searchUrl?.searchParams.get("type")).toBe("video");
+    expect(searchUrl?.searchParams.has("videoCategoryId")).toBe(false);
   });
 
   it("再生回数がちょうど300万回なら投稿できる", async () => {

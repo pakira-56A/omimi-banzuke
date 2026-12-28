@@ -6,7 +6,6 @@ import { LIMITS, type VideoRefusal } from "@/lib/constants";
 // 鍵は URL でなくヘッダーで送り、エラーにも相手の返事や URL を入れない（ログや画面に鍵が出ないように）
 
 const API_URL = "https://www.googleapis.com/youtube/v3";
-const MUSIC_CATEGORY_ID = "10";
 const TIMEOUT_MS = 8_000;
 // 枠を使い切った・短い間に呼びすぎたときに YouTube が返す理由（https://developers.google.com/youtube/v3/docs/core_errors ）。
 // 理由の一覧が無い返事もあるので、HTTP の 429 と status の RESOURCE_EXHAUSTED でも見分ける
@@ -118,14 +117,13 @@ export async function fetchVideo(id: string): Promise<VideoDetail | VideoRefusal
   return typeof video === "string" ? video : { ...video, durationSeconds: parseDuration(item?.contentDetails?.duration) };
 }
 
-// 言葉で探す（音楽の分類だけ。URL で投稿するときは、分類を問わない）。検索の返事には再生回数が無いので、動画の情報を取り直して確かめる
+// 言葉で探す（URL で投稿するときと同じく、分類を問わない。「音楽」だけに絞ると、投稿できる動画が見つかりにくかった）。検索の返事には再生回数が無いので、動画の情報を取り直して確かめる
 export async function searchYouTube(keyword: string): Promise<VideoSearchResult> {
   const found = await callApi(
     "search",
     {
       part: "snippet",
       type: "video",
-      videoCategoryId: MUSIC_CATEGORY_ID,
       videoEmbeddable: "true",
       maxResults: String(LIMITS.searchResultCount),
       q: keyword,
