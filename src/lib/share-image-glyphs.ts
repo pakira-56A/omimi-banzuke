@@ -43,18 +43,37 @@ export function emojiUrl(emoji: string): string {
   return `${EMOJI_BASE}${Array.from(chars, (char) => char.codePointAt(0)?.toString(16)).join("-")}.svg`;
 }
 
-// 絵文字の絵を、画像に埋め込める形（data URL）で取る。無ければ null
-async function loadEmoji(emoji: string, signal: AbortSignal): Promise<string | null> {
-  const response = await fetch(emojiUrl(emoji), { signal });
-  return response.ok ? `data:image/svg+xml;base64,${Buffer.from(await response.arrayBuffer()).toString("base64")}` : null;
+// 外から取れた物を覚えておき、同じ物は次から取りに行かない（画像を作るたびに外を待たない）。
+// 取れなかった物は覚えない（外が一時的に落ちていただけなら、次は取れる）。上限を超えたら、古く入れた物から捨てる
+const REMEMBER_MAX = 100;
+function remember<T>(load: (key: string, signal: AbortSignal) => Promise<T | null>) {
+  const found = new Map<string, T>();
+  return async (key: string, signal: AbortSignal): Promise<T | null> => {
+    const known = found.get(key);
+    if (known !== undefined) return known;
+    const value = await load(key, signal);
+    if (value === null) return null;
+    if (found.size >= REMEMBER_MAX) found.delete(found.keys().next().value as string);
+    found.set(key, value);
+    return value;
+  };
 }
 
-async function loadGoogleFont(family: string, text: string, signal: AbortSignal): Promise<Buffer | null> {
+// 絵文字の絵を、画像に埋め込める形（data URL）で取る。無ければ null
+const loadEmoji = remember(async (emoji, signal) => {
+  const response = await fetch(emojiUrl(emoji), { signal });
+  return response.ok ? `data:image/svg+xml;base64,${Buffer.from(await response.arrayBuffer()).toString("base64")}` : null;
+});
+
+// 書体のうち、text の字だけが入ったファイルを取る。覚える名前は「書体の名前 + 改行 + 字」
+const fontKey = (family: string, text: string) => `${family}\n${text}`;
+const loadGoogleFont = remember(async (key, signal) => {
+  const [family, text] = [key.slice(0, key.indexOf("\n")), key.slice(key.indexOf("\n") + 1)];
   const css = await fetch(`https://fonts.googleapis.com/css2?family=${encodeURIComponent(family)}&text=${encodeURIComponent(text)}`, { signal });
   const url = css.ok ? (await css.text()).match(/src: url\((https:\/\/fonts\.gstatic\.com\/[^)]+)\) format\('(?:opentype|truetype)'\)/)?.[1] : undefined;
   const font = url ? await fetch(url, { signal }) : undefined;
   return font?.ok ? Buffer.from(await font.arrayBuffer()) : null;
-}
+});
 
 // next/og は、U+FFFF より上の字（「𠮷」など）の書体を、前半の16ビットだけで覚える。
 // 前半が同じ別の字が後に来ると、前の字の書体で描いて四角に化けるので、その書体に無い字が混ざるかを調べる
@@ -109,7 +128,7 @@ export async function loadMissingGlyphs(text: string, fonts: Buffer[]): Promise<
     }
     const extra: Buffer[] = [];
     const wanted = chars.join("");
-    const candidates = wanted ? await Promise.all(GOOGLE_FONTS.map((family) => loadGoogleFont(family, wanted, signal))) : [];
+    const candidates = wanted ? await Promise.all(GOOGLE_FONTS.map((family) => loadGoogleFont(fontKey(family, wanted), signal))) : [];
     for (const font of candidates) {
       if (!font) continue;
       const has = glyphFinder(font);

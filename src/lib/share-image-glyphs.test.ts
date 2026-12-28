@@ -57,7 +57,46 @@ describe("loadMissingGlyphs", () => {
       throw new Error("offline");
     });
     expect(await loadMissingGlyphs("한", [rocknRoll])).toBeNull();
-    expect(await loadMissingGlyphs("🤯", [rocknRoll])).toBeNull();
+    expect(await loadMissingGlyphs("🥶", [rocknRoll])).toBeNull();
+  });
+
+  // 取れた物を覚えるので、ほかのテストと同じ絵文字・字を使わない
+  it("同じ絵文字の2回目は、外へ取りに行かない", async () => {
+    const fetch = stubFetch(() => new Response("<svg/>", { status: 200 }));
+    const first = await loadMissingGlyphs("🎺", [rocknRoll]);
+    expect(fetch).toHaveBeenCalledTimes(1);
+    // 外が落ちていても、覚えた絵で描ける
+    const offline = stubFetch(() => Response.error());
+    expect(await loadMissingGlyphs("また🎺", [rocknRoll])).toEqual(first);
+    expect(offline).not.toHaveBeenCalled();
+  });
+
+  it("取れなかった絵文字は覚えず、次はまた取りに行く", async () => {
+    stubFetch(() => new Response(null, { status: 404 }));
+    expect(await loadMissingGlyphs("🪗", [rocknRoll])).toBeNull();
+    const fetch = stubFetch(() => new Response("<svg/>", { status: 200 }));
+    expect((await loadMissingGlyphs("🪗", [rocknRoll]))?.emojis.has("🪗")).toBe(true);
+    expect(fetch).toHaveBeenCalledTimes(1);
+  });
+
+  it("書体も、同じ字なら2回目は外へ取りに行かない。取れなかった書体は覚えない", async () => {
+    // 1つ目の書体の CSS だけ返し、ほかの書体は無いことにする。書体のファイルには、「﨑」を持つ同梱の書体を返す
+    const reply = (url: string) => {
+      if (url.includes("fonts.gstatic.com")) return new Response(new Uint8Array(omimi));
+      if (!url.includes("Noto%20Sans%20JP")) return new Response(null, { status: 400 });
+      return new Response("src: url(https://fonts.gstatic.com/s/test.ttf) format('truetype');");
+    };
+    const fetch = vi.fn(async (url: string) => reply(url));
+    vi.stubGlobal("fetch", fetch);
+    const first = await loadMissingGlyphs("﨑", [rocknRoll]);
+    expect(first?.fonts).toHaveLength(1);
+    expect(fetch).toHaveBeenCalledTimes(5); // CSS 4つ + 取れた書体のファイル1つ
+
+    fetch.mockClear();
+    expect(await loadMissingGlyphs("﨑", [rocknRoll])).toEqual(first);
+    // 取れた書体は聞き直さず、取れなかった3つだけ聞き直す
+    expect(fetch).toHaveBeenCalledTimes(3);
+    expect(fetch.mock.calls.every(([url]) => !url.includes("Noto%20Sans%20JP"))).toBe(true);
   });
 
   it("外の返事が遅くても、全部合わせて約3秒で諦める", async () => {
