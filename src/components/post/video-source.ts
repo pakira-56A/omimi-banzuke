@@ -1,5 +1,5 @@
 import type { UrlCheck } from "@/components/post/use-url-check";
-import type { SearchResult } from "@/lib/post-result";
+import type { PostedSong, SearchResult } from "@/lib/post-result";
 
 // startSeconds は、再生を始める秒。URL から選んだときだけ入る
 type Source = { videoId: string | null; startSeconds?: number; searchLocked: boolean; urlLocked: boolean };
@@ -14,4 +14,9 @@ export function videoSource(selectedId: string | null, url: Pick<UrlCheck, "vide
 // 探している間は、前の結果を出さない（前の候補を選ぶと、画面から消えた動画が選ばれたままになるため）
 export function shownResult(result: SearchResult | null, searching: boolean): SearchResult | null {
   return searching ? null : result;
+}
+
+// 探した言葉に当てはまる投稿済みの曲。YouTube の候補が出たときも、回数が尽きた・失敗したときも出す
+export function shownPosted(result: SearchResult | null): PostedSong[] {
+  return result?.posted ?? [];
 }

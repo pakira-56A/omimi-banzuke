@@ -62,8 +62,29 @@ export function isLastFailure(state: PlayerState): boolean {
   return state.failures + 1 >= state.queue.length;
 }
 
+// 流したいときの、再生中かどうかの入れ方。モーダルが開いている間は幕の下で流さず、止めておいて、閉じたら流す
+function playOrHold(state: PlayerState, wanted: boolean): Pick<PlayerState, "playing" | "heldByModal"> {
+  const held = wanted && state.modals > 0;
+  return { playing: wanted && !held, heldByModal: held };
+}
+
+// 並びが同じか（曲の id の列で比べる）
+function isSameQueue(a: Song[], b: Song[]): boolean {
+  return a.length === b.length && a.every((song, at) => song.id === b[at].id);
+}
+
 function begin(state: PlayerState, queue: Song[]): PlayerState {
-  return { ...state, queue, index: 0, playing: queue.length > 0, loadId: state.loadId + 1, failures: 0, heldByModal: false };
+  return { ...state, queue, index: 0, ...playOrHold(state, queue.length > 0), loadId: state.loadId + 1, failures: 0 };
+}
+
+// 一覧の曲を押した。小窓に出ている曲でなければ、その曲を頭から流す。
+// 小窓に出ている曲を、同じ並びで押したら、頭から流し直さず、再生／一時停止を切り替える（小窓のボタンと同じ動き）。
+// 別の一覧から押したら、曲は読み込み直さず、並びだけその一覧に入れ替えて流す（次へ・前へが、押した一覧の順になる）
+function playedFrom(state: PlayerState, queue: Song[], index: number): PlayerState {
+  const isCurrent = state.queue.length > 0 && state.queue[state.index].id === queue[index]?.id;
+  if (!isCurrent) return { ...begin(state, queue), index };
+  if (isSameQueue(state.queue, queue)) return { ...state, playing: !state.playing, heldByModal: false };
+  return { ...state, queue, index, ...playOrHold(state, true) };
 }
 
 // 前へ・次へのボタン。端（先頭で前へ・末尾で次へ）では何もしない（回り込まない）
@@ -100,13 +121,11 @@ function without(state: PlayerState, songId: string): PlayerState {
 function restored(state: PlayerState, saved: SavedPlayer): PlayerState {
   if (state.queue.length > 0) return state;
   const loadId = state.loadId + 1;
-  const held = saved.playing && state.modals > 0;
   return {
     ...state,
     queue: saved.queue,
     index: saved.index,
-    playing: saved.playing && !held,
-    heldByModal: held,
+    ...playOrHold(state, saved.playing),
     volume: saved.volume,
     muted: saved.muted,
     loadId,
@@ -193,11 +212,9 @@ export function playerReducer(state: PlayerState, action: PlayerAction): PlayerS
   switch (action.type) {
     case "start":
       return begin(state, action.queue);
-    // 一覧の表示順のまま、index の曲から再生する（並びは回さない。前の曲へは「前へ」で戻れる）。
-    // 小窓に出ている曲をもう一度押したら、頭から流し直さず、再生／一時停止を切り替える（小窓のボタンと同じ動き）
+    // 一覧の表示順のまま、index の曲から再生する（並びは回さない。前の曲へは「前へ」で戻れる）
     case "playFrom":
-      if (state.queue[state.index]?.id === action.queue[action.index]?.id && state.queue.length > 0) return { ...state, playing: !state.playing, heldByModal: false };
-      return { ...begin(state, action.queue), index: action.index };
+      return playedFrom(state, action.queue, action.index);
     case "toggle":
       return { ...state, playing: !state.playing, heldByModal: false };
     case "next":
@@ -224,8 +241,12 @@ export function playerReducer(state: PlayerState, action: PlayerAction): PlayerS
       if (modals > 0 || !state.heldByModal) return { ...state, modals };
       return { ...state, modals, heldByModal: false, playing: state.queue.length > 0 };
     }
-    case "played":
-      return state.playing && state.failures === 0 ? state : { ...state, playing: true, failures: 0 };
+    // モーダルが開いている間に流れ出したら、再生中にはせず、閉じたら流す
+    case "played": {
+      const next = playOrHold(state, true);
+      if (next.playing === state.playing && next.heldByModal === state.heldByModal && state.failures === 0) return state;
+      return { ...state, ...next, failures: 0 };
+    }
     case "paused":
       return state.playing ? { ...state, playing: false } : state;
     // 曲が終わったら次の曲を流す。1曲だけの並びでも、同じ曲を流し直す。前の曲の知らせが遅れて届いたら捨てる

@@ -32,6 +32,16 @@ const POSITION_INTERVAL_MS = 500;
 // 当てた値がプレーヤーに届く前の古い値を読んで、小窓の音量を戻してしまうのを防ぐ
 const VOLUME_SETTLE_MS = 1000;
 
+type Waiting = { position: number; duration: number } | null;
+
+// 今の曲の再生位置と長さ（秒）を決める。曲を替えている途中は、プレーヤーがまだ前の曲の値を答えるので読まない
+// （途中から始める曲はその位置、ほかは頭）。read は、プレーヤーから位置と長さを読む
+export function readProgress(switching: boolean, waiting: Waiting, read: () => { position: number; duration: number }): { position: number; duration: number } {
+  if (switching) return { position: waiting?.position ?? 0, duration: waiting?.duration ?? 0 };
+  const now = read();
+  return { position: waiting ? waiting.position : Math.floor(now.position || 0), duration: Math.floor(now.duration || 0) || (waiting?.duration ?? 0) };
+}
+
 // 小窓の状態（曲・再生／停止・音量・ミュート）を、YouTube のプレーヤーにつなぐ。
 // プレーヤーは1回だけ作り、曲が替わっても作り直さず loadVideoById で中身だけ替える。
 export function useYouTubePlayer({ videoId, loadId, playing, volume, muted, startSeconds, startDuration, ...handlers }: Options) {
@@ -54,7 +64,7 @@ export function useYouTubePlayer({ videoId, loadId, playing, volume, muted, star
   const volumeAppliedAt = useRef(0);
   // 途中から始める曲が、まだ流れ出していない間の位置と長さ（自動再生を止められた・止めたまま戻った）。
   // その間プレーヤーは位置を 0 と答えるので、この値を出す。流れ出すか、ゲージを動かしたら null
-  const waitingAt = useRef(startSeconds > 0 ? { position: startSeconds, duration: startDuration } : null);
+  const waitingAt = useRef<Waiting>(startSeconds > 0 ? { position: startSeconds, duration: startDuration } : null);
 
   useEffect(() => {
     latest.current = { videoId, loadId, playing, volume, muted, startSeconds, startDuration, ...handlers };
@@ -199,9 +209,7 @@ export function useYouTubePlayer({ videoId, loadId, playing, volume, muted, star
     const timer = setInterval(() => {
       const player = playerRef.current;
       if (!player) return;
-      const waiting = waitingAt.current;
-      const seconds = waiting ? waiting.position : Math.floor(player.getCurrentTime() || 0);
-      const length = Math.floor(player.getDuration() || 0) || (waiting?.duration ?? 0);
+      const { position: seconds, duration: length } = readProgress(switching.current, waitingAt.current, () => ({ position: player.getCurrentTime(), duration: player.getDuration() }));
       setPosition(seconds);
       setDuration(length);
       latest.current.onProgress(loadedId.current, seconds, length);

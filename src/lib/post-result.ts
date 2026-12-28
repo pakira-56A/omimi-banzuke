@@ -12,12 +12,13 @@ export type PostedSong = { id: string; title: string };
 // 今日の残りの検索回数と、それがいつの分か（日本時間の日付）
 export type SearchesLeft = { left: number; day: string };
 
-export type SearchResult =
+// posted は、探した言葉に当てはまる投稿済みの曲。YouTube の回数が尽きた・失敗したときも入る（無ければ、項目ごと無い）
+export type SearchResult = { posted?: PostedSong[] } & (
   | { status: "found"; candidates: Candidate[]; hiddenCount: number; remaining: number }
-  | { status: "posted"; songs: PostedSong[] }
   | { status: "usedUp" }
   // remaining は、YouTube に聞いたあとで失敗したときの残りの回数
-  | (Failure & { remaining?: number });
+  | (Failure & { remaining?: number })
+);
 
 // title は、貼った URL の動画の曲名（入力欄の下に出して、動画が合っているか見てもらう）
 export type VideoCheckResult = { status: "ok"; title: string } | { status: "duplicate"; songId: string } | Failure;

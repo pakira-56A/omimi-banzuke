@@ -47,11 +47,20 @@ describe("playerReducer：再生の始め方", () => {
     expect(resumed.loadId).toBe(first.loadId);
   });
 
-  it("別の一覧から小窓に出ている曲を押しても、並びは替えずに切り替える", () => {
+  it("別の一覧から小窓に出ている曲を押すと、読み込み直さず、並びだけその一覧に替えて流し続ける", () => {
     const first = run([{ type: "playFrom", queue: QUEUE, index: 1 }]);
+    const other = playerReducer(first, { type: "playFrom", queue: [song("z"), song("b")], index: 1 });
+    expect(other.queue.map((s) => s.id)).toEqual(["z", "b"]);
+    expect(currentId(other)).toBe("b");
+    expect(other.playing).toBe(true);
+    expect(other.loadId).toBe(first.loadId);
+  });
+
+  it("止めている曲を別の一覧から押すと、読み込み直さず、並びを替えて流す", () => {
+    const first = run([{ type: "playFrom", queue: QUEUE, index: 1 }, { type: "paused" }]);
     const other = playerReducer(first, { type: "playFrom", queue: [song("b"), song("z")], index: 0 });
-    expect(other.queue.map((s) => s.id)).toEqual(["a", "b", "c"]);
-    expect(other.playing).toBe(false);
+    expect(other.queue.map((s) => s.id)).toEqual(["b", "z"]);
+    expect(other.playing).toBe(true);
     expect(other.loadId).toBe(first.loadId);
   });
 
@@ -271,6 +280,23 @@ describe("playerReducer：モーダルが開いている間は止める", () => 
     expect(state.queue).toEqual([]);
     expect(state.playing).toBe(false);
     expect(state.modals).toBe(0);
+  });
+
+  it("モーダルが開いている間に再生を始めたら、幕の下では流さず、閉じたら流す", () => {
+    for (const action of [{ type: "start", queue: QUEUE }, { type: "playFrom", queue: QUEUE, index: 1 }] satisfies PlayerAction[]) {
+      const held = run([{ type: "modalOpened" }, action]);
+      expect(held.playing).toBe(false);
+      expect(held.heldByModal).toBe(true);
+      expect(playerReducer(held, { type: "modalClosed" })).toMatchObject({ playing: true, heldByModal: false });
+    }
+  });
+
+  it("モーダルが開いている間にプレーヤーが流れ出しても、再生中にせず、閉じたら流す", () => {
+    const held = run([{ type: "modalOpened" }, { type: "played" }], started);
+    expect(held.playing).toBe(false);
+    expect(held.heldByModal).toBe(true);
+    expect(playerReducer(held, { type: "played" })).toBe(held);
+    expect(playerReducer(held, { type: "modalClosed" }).playing).toBe(true);
   });
 
   it("モーダルの中から再生を始めたら、閉じても止めない・二重に流さない", () => {

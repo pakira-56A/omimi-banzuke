@@ -8,7 +8,7 @@ import { searchVideosAction } from "@/app/post/actions";
 import { ModalHeader } from "@/components/common/modal-parts";
 import { CandidateList } from "@/components/post/candidate-list";
 import { SearchForm } from "@/components/post/search-form";
-import { shownResult } from "@/components/post/video-source";
+import { shownPosted, shownResult } from "@/components/post/video-source";
 import { VideoPreview } from "@/components/post/video-preview";
 import { VideoSourceSection } from "@/components/post/video-source-section";
 import { Button } from "@/components/ui/button";
@@ -30,8 +30,9 @@ type Props = {
   locked: boolean;
 };
 
-// 探した言葉に当てはまる投稿済みの曲へのリンク（YouTube は検索していない）
-function PostedSongs({ songs }: { songs: PostedSong[] }) {
+// 探した言葉に当てはまる投稿済みの曲へのリンク（YouTube の候補とは別に出す）。
+// withOtherHint は、YouTube の候補が無いときの「ほかの曲を探すなら」の案内を出すか
+function PostedSongs({ songs, withOtherHint }: { songs: PostedSong[]; withOtherHint: boolean }) {
   return (
     <div role="status" className="space-y-2">
       <p className="text-sm font-bold">{POST_FORM.searchPosted}</p>
@@ -44,7 +45,7 @@ function PostedSongs({ songs }: { songs: PostedSong[] }) {
           </li>
         ))}
       </ul>
-      <p className="text-sm text-foreground/75">{POST_FORM.searchPostedOther}</p>
+      {withOtherHint ? <p className="text-sm text-foreground/75">{POST_FORM.searchPostedOther}</p> : null}
     </div>
   );
 }
@@ -75,6 +76,7 @@ export function SearchSection({
   const runRef = useRef(0);
   const result = shownResult(latest, searching);
   const candidates = result?.status === "found" ? result.candidates : [];
+  const posted = shownPosted(result);
 
   const search = async () => {
     onSelectedIdChange(null);
@@ -127,7 +129,7 @@ export function SearchSection({
           ) : null
         }
       />
-      {result?.status === "posted" ? <PostedSongs songs={result.songs} /> : null}
+      {posted.length > 0 ? <PostedSongs songs={posted} withOtherHint={candidates.length === 0} /> : null}
       {candidates.length > 0 ? (
         <>
           {selected ? <VideoPreview videoId={selected.id} title={selected.title} /> : null}
