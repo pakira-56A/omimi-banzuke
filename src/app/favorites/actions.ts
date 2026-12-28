@@ -5,6 +5,7 @@ import { z } from "zod";
 
 import { getDb } from "@/db/client";
 import { addFavorite, removeFavorite, takeFavoriteChange } from "@/db/favorites";
+import { checkOthersSong } from "@/db/songs";
 import { requireUser, toFailure } from "@/lib/auth/guards";
 import { AUTH_ERRORS, FAVORITE_ERRORS, POST_ERRORS } from "@/lib/constants";
 import { songIdSchema } from "@/lib/post-input";
@@ -23,13 +24,12 @@ export async function setFavoriteAction(songId: string, favorite: boolean): Prom
     const user = await requireUser(db);
     const input = inputSchema.safeParse({ songId, favorite });
     if (!input.success) return refuse(POST_ERRORS.invalid);
+    const { songId: id, favorite: add } = input.data;
+    // 断る操作（無い曲・隠れた曲・自分の投稿）では、1分の回数を使わない。外すときは、今までどおり曲を確かめない
+    const target = add ? await checkOthersSong(db, id, user.id) : "ok";
+    if (target !== "ok") return refuse(REFUSALS[target]);
     if (!(await takeFavoriteChange(db, user.id, new Date()))) return refuse(FAVORITE_ERRORS.tooMany);
-    if (input.data.favorite) {
-      const result = await addFavorite(db, user.id, input.data.songId);
-      if (result !== "done") return refuse(REFUSALS[result]);
-    } else {
-      await removeFavorite(db, user.id, input.data.songId);
-    }
+    await (add ? addFavorite : removeFavorite)(db, user.id, id);
     // 一覧の順位・人気数・お気に入りの画面を、全部取り直させる
     revalidatePath("/", "layout");
     return { status: "done" };

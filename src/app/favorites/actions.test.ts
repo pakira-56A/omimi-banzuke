@@ -1,5 +1,7 @@
+import { eq } from "drizzle-orm";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import { addFavorite } from "@/db/favorites";
 import * as schema from "@/db/schema";
 import { selectSongs } from "@/db/songs";
 import { createTestDb, type TestDb } from "@/db/test-db";
@@ -130,6 +132,43 @@ describe("短い時間の大量の操作", () => {
     expect(results.filter((result) => result.status === "done")).toHaveLength(MAX);
     expect(await setFavoriteAction(newer, true)).toEqual(refused(FAVORITE_ERRORS.tooMany));
     expect((await allFavorites()).filter((row) => row.songId === newer)).toEqual([]);
+  });
+
+  it("断る操作（自分の投稿・無い曲・隠れた曲・入力の不正）では、回数を使わない", async () => {
+    await db.update(schema.songs).set({ hiddenAt: new Date() }).where(eq(schema.songs.id, newer));
+
+    expect(await setFavoriteAction(mine, true)).toEqual(refused(FAVORITE_ERRORS.ownSong));
+    expect(await setFavoriteAction("nai-kyoku", true)).toEqual(refused(AUTH_ERRORS.songNotFound));
+    expect(await setFavoriteAction(newer, true)).toEqual(refused(AUTH_ERRORS.songNotFound));
+    expect(await setFavoriteAction("", true)).toEqual(refused(POST_ERRORS.invalid));
+    expect(await setFavoriteAction("a".repeat(LIMITS.idMaxLength + 1), true)).toEqual(refused(POST_ERRORS.invalid));
+    expect(await setFavoriteAction(older, "true" as unknown as boolean)).toEqual(refused(POST_ERRORS.invalid));
+
+    expect(await allUsages()).toEqual([]);
+    expect(await allFavorites()).toEqual([]);
+  });
+
+  it("断る操作を上限より多く送ったあとでも、通る操作は使える", async () => {
+    for (let i = 0; i < MAX + 1; i++) await setFavoriteAction(mine, true);
+
+    expect(await setFavoriteAction(older, true)).toEqual(DONE);
+    expect(await allUsages()).toMatchObject([{ userId: me, count: 1 }]);
+  });
+
+  it("通った操作は、付ける・外す（付いていない曲を外すのも含む）を1回ずつ数える", async () => {
+    expect(await setFavoriteAction(older, true)).toEqual(DONE);
+    expect(await setFavoriteAction(older, false)).toEqual(DONE);
+    expect(await setFavoriteAction(newer, false)).toEqual(DONE);
+
+    expect(await allUsages()).toMatchObject([{ userId: me, count: 3 }]);
+  });
+
+  it("確かめた直後に隠れた曲には、お気に入りを入れない", async () => {
+    await db.update(schema.songs).set({ hiddenAt: new Date() }).where(eq(schema.songs.id, older));
+
+    await addFavorite(db, me, older);
+    await addFavorite(db, me, mine);
+    expect(await allFavorites()).toEqual([]);
   });
 
   it("上限に達しても別の人は使える。次の1分になれば本人もまた使え、古い行は消える", async () => {

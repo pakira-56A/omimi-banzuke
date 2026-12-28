@@ -34,14 +34,6 @@ export async function hasReported(db: AppDb, songId: string, key: string): Promi
   return report !== undefined;
 }
 
-// 通報できる投稿かを確かめる。無い・隠れている投稿は "songNotFound"、自分の投稿は "ownSong"。
-// 通報の枠（takeReport）を使う前に呼ぶので、断る通報では枠が減らない
-export async function checkReportTarget(db: AppDb, songId: string, reporterId: string): Promise<"ok" | "songNotFound" | "ownSong"> {
-  const [song] = await db.select({ userId: songs.userId }).from(songs).where(and(eq(songs.id, songId), isNull(songs.hiddenAt)));
-  if (!song) return "songNotFound";
-  return song.userId === reporterId ? "ownSong" : "ok";
-}
-
 // 通報を1件入れ、たまっていたら隠す。同じ人・同じ投稿の2回目からは増えない。
 // 入れるのは、その投稿がまだ隠れていないときだけ（オーナーの「戻す」と重なっても、通報の行だけ残らない）。
 // 入れる・隠すを batch で1つにまとめないこと。まとめると、同時に来た通報がお互いの1件を見られず、3件あるのに隠れない。

@@ -1,7 +1,8 @@
 "use server";
 
 import { getDb } from "@/db/client";
-import { addReport, checkReportTarget, takeReport } from "@/db/reports";
+import { addReport, takeReport } from "@/db/reports";
+import { checkOthersSong } from "@/db/songs";
 import { usageWindow } from "@/db/usage-window";
 import { requireUser, toFailure } from "@/lib/auth/guards";
 import { AUTH_ERRORS, POST_ERRORS, REPORT } from "@/lib/constants";
@@ -22,7 +23,7 @@ export async function reportSongAction(songId: string): Promise<SaveResult> {
     const input = songIdSchema.safeParse(songId);
     if (!input.success) return refuse(POST_ERRORS.invalid);
     // 断る通報（無い曲・自分の投稿）では、1分の枠を使わない
-    const target = await checkReportTarget(db, input.data, user.id);
+    const target = await checkOthersSong(db, input.data, user.id);
     if (target !== "ok") return refuse(REFUSALS[target]);
     const windowStart = usageWindow(new Date());
     if (!(await takeReport(db, reportUsageKey(user.id, windowStart), windowStart))) return refuse(REPORT.tooMany);
