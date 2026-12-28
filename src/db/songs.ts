@@ -68,6 +68,14 @@ export async function selectSongById(db: AppDb, id: string, viewerId: string | n
   return row && toSong(row);
 }
 
+// 他人の、見えている投稿かを確かめる（お気に入りと通報の相手）。無い・隠れている投稿は "songNotFound"、自分の投稿は "ownSong"。
+// 1分の回数を使う前に呼ぶので、断る操作では回数が減らない
+export async function checkOthersSong(db: AppDb, songId: string, userId: string): Promise<"ok" | "songNotFound" | "ownSong"> {
+  const [song] = await db.select({ userId: songs.userId }).from(songs).where(and(eq(songs.id, songId), visible));
+  if (!song) return "songNotFound";
+  return song.userId === userId ? "ownSong" : "ok";
+}
+
 // 通報で隠した投稿（隠したのが新しい順）。オーナーの画面だけで使う
 export async function selectHiddenSongs(db: AppDb): Promise<Song[]> {
   const rows = await songQuery(db, null, isNotNull(songs.hiddenAt)).orderBy(desc(songs.hiddenAt), desc(songs.id));

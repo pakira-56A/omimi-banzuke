@@ -1,4 +1,4 @@
-import { and, eq, isNull, lt, sql } from "drizzle-orm";
+import { and, eq, isNull, lt, ne, sql } from "drizzle-orm";
 
 import type { AppDb } from "@/lib/auth/users";
 import { LIMITS } from "@/lib/constants";
@@ -28,13 +28,15 @@ export async function takeFavoriteChange(db: AppDb, userId: string, now: Date): 
   return true;
 }
 
-// お気に入りに付ける。無い曲・通報で隠した曲・自分の投稿には付けない。もう付いていれば何も変わらない（1人1曲1件）
-export async function addFavorite(db: AppDb, userId: string, songId: string): Promise<"done" | "songNotFound" | "ownSong"> {
-  const [song] = await db.select({ userId: songs.userId }).from(songs).where(and(eq(songs.id, songId), isNull(songs.hiddenAt)));
-  if (!song) return "songNotFound";
-  if (song.userId === userId) return "ownSong";
-  await db.insert(favorites).values({ userId, songId }).onConflictDoNothing();
-  return "done";
+// お気に入りに付ける。もう付いていれば何も変わらない（1人1曲1件）。
+// 断る文を決めるのは、回数を使う前の checkOthersSong。ここでも、他人の見えている投稿のときだけ入れる
+// （確かめた直後に隠れた・消えた曲には、行を入れない）
+export async function addFavorite(db: AppDb, userId: string, songId: string): Promise<void> {
+  const othersVisibleSong = db
+    .select({ userId: sql<string>`${userId}::text`.as("user_id"), songId: songs.id, createdAt: sql<Date>`now()`.as("created_at") })
+    .from(songs)
+    .where(and(eq(songs.id, songId), isNull(songs.hiddenAt), ne(songs.userId, userId)));
+  await db.insert(favorites).select(othersVisibleSong).onConflictDoNothing();
 }
 
 // お気に入りを外す。付いていなければ何も変わらない
