@@ -7,7 +7,7 @@ import { selectSongsByTitle } from "@/db/posts";
 import { hasReported } from "@/db/reports";
 import * as schema from "@/db/schema";
 import { selectHiddenSongs, selectSongById, selectSongs } from "@/db/songs";
-import { createTestDb, type TestDb } from "@/db/test-db";
+import { BAD_IDS, createTestDb, type TestDb } from "@/db/test-db";
 import { AUTH_ERRORS, LIMITS, POST_ERRORS, REPORT, VIDEO_REFUSALS } from "@/lib/constants";
 import { reportKey } from "@/lib/report-key";
 
@@ -160,6 +160,23 @@ describe("通報", () => {
     expect(await allUsages()).toHaveLength(1);
   });
 
+  it.each<[string, string | undefined]>([
+    ["空", ""],
+    ["無い", undefined],
+  ])("AUTH_SECRET が%sなら、通報を受けずに失敗を返し、何も残さない。ログに利用者の ID は出さない", async (_, secret) => {
+    vi.stubEnv("AUTH_SECRET", secret);
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    const [reporter] = reporters;
+
+    expect(await reportAs(reporter)).toEqual(refused(POST_ERRORS.failed));
+    expect(await allReports()).toEqual([]);
+    expect(await allUsages()).toEqual([]);
+    expect(await visibleIds()).toContain(song);
+    const logged = JSON.stringify(vi.mocked(console.error).mock.calls);
+    expect(logged).toContain("AUTH_SECRET");
+    expect(logged).not.toContain(reporter);
+  });
+
   it("無い曲・おかしな値は断り、何も残さない", async () => {
     expect(await reportAs(reporters[0], crypto.randomUUID())).toEqual(refused(AUTH_ERRORS.songNotFound));
     expect(await reportAs(reporters[0], {} as string)).toEqual(refused(POST_ERRORS.invalid));
@@ -208,6 +225,30 @@ describe("オーナーの操作（AC-4）", () => {
     expect(await deleteHiddenSongAction(song)).toEqual(DONE);
     expect((await db.select().from(schema.songs)).map(({ id }) => id)).toEqual([another]);
     expect(await allReports()).toEqual([]);
+  });
+
+  it("完全に消すと、その曲のお気に入りと中毒ポイントも消える。ほかの曲の分は残る", async () => {
+    const [fan] = reporters;
+    await db.insert(schema.favorites).values([{ userId: fan, songId: song }, { userId: fan, songId: another }]);
+    await db.insert(schema.songOshiPoints).values([{ songId: song, oshiPoint: "voice" }, { songId: another, oshiPoint: "voice" }]);
+    await hide();
+    loginAs(owner);
+
+    expect(await deleteHiddenSongAction(song)).toEqual(DONE);
+    expect(await db.select().from(schema.favorites)).toMatchObject([{ userId: fan, songId: another }]);
+    expect(await db.select().from(schema.songOshiPoints)).toEqual([{ songId: another, oshiPoint: "voice" }]);
+  });
+
+  it.each<[string, unknown]>([...BAD_IDS, ["長すぎる ID", "a".repeat(LIMITS.idMaxLength + 1)]])("おかしな値は、戻すのも消すのも断り、隠れたまま何も変わらない（%s）", async (_, badId) => {
+    await hide();
+    loginAs(owner);
+    const before = [await db.select().from(schema.songs), await allReports()];
+
+    expect(await restoreSongAction(badId as string)).toEqual(refused(POST_ERRORS.invalid));
+    expect(await deleteHiddenSongAction(badId as string)).toEqual(refused(POST_ERRORS.invalid));
+    expect([await db.select().from(schema.songs), await allReports()]).toEqual(before);
+    expect(await hiddenIds()).toEqual([song]);
+    expect(revalidatePath).not.toHaveBeenCalled();
   });
 
   it("見えている投稿・無い投稿は断り、画面も取り直さない（消えず、通報の数も減らない）", async () => {

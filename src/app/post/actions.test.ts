@@ -5,7 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { updateSong } from "@/db/posts";
 import * as schema from "@/db/schema";
 import { selectSearchesLeft, takeSearch } from "@/db/searches";
-import { createTestDb, type TestDb } from "@/db/test-db";
+import { BAD_IDS, createTestDb, type TestDb } from "@/db/test-db";
 import { AUTH_ERRORS, LIMITS, OSHI_POINTS, POST_ERRORS, POST_FORM, VIDEO_REFUSALS } from "@/lib/constants";
 import type { CreatePostInput, PostFields } from "@/lib/post-input";
 
@@ -389,6 +389,35 @@ describe("編集・削除する", () => {
 
     expect(await update(longId, { oshiPoints: ["voice"] })).toEqual(failure(POST_ERRORS.invalid));
     expect(await deletePostAction(longId)).toEqual(failure(POST_ERRORS.invalid));
+  });
+
+  // 編集も削除も同じ文で断り、投稿も中毒ポイントも変わらないことを確かめる
+  async function expectBothRefused(songId: string, message: string) {
+    await addSong(me, VIDEO_ID);
+    const before = await allSongs();
+
+    expect(await update(songId)).toEqual(failure(message));
+    expect(await deletePostAction(songId)).toEqual(failure(message));
+    expect(await allSongs()).toEqual(before);
+    expect(await allPoints()).toEqual(["voice"]);
+    expect(mocks.revalidatePath).not.toHaveBeenCalled();
+  }
+
+  it.each(BAD_IDS)("曲IDが文字列でない・空なら、編集も削除も断り、何も変わらない（%s）", async (_, badId) => {
+    await expectBothRefused(badId as string, POST_ERRORS.invalid);
+  });
+
+  it("無い投稿の ID なら、編集も削除も「見つからない」の文で断り、何も変わらない", async () => {
+    await expectBothRefused("nai-kyoku", AUTH_ERRORS.songNotFound);
+  });
+
+  it("本人が削除すると、その曲のお気に入りと中毒ポイントも消える。ほかの曲の分は残る", async () => {
+    const [songId, untouched] = [await addSong(me, VIDEO_ID), await addSong(me, OTHER_VIDEO_ID)];
+    await db.insert(schema.favorites).values([{ userId: other, songId }, { userId: other, songId: untouched }]);
+
+    expect(await deletePostAction(songId)).toEqual(DONE);
+    expect(await db.select().from(schema.favorites)).toMatchObject([{ userId: other, songId: untouched }]);
+    expect(await db.select().from(schema.songOshiPoints)).toEqual([{ songId: untouched, oshiPoint: "voice" }]);
   });
 
   it("AC-6: 編集でも、50字を超えるひとことは保存しない", async () => {

@@ -28,3 +28,12 @@ export async function createTestDb() {
 }
 
 export type TestDb = Awaited<ReturnType<typeof createTestDb>>;
+
+// ID の欄に送られうる、文字列でない値と空の文字（操作が断ることを確かめる）
+export const BAD_IDS: [string, unknown][] = [
+  ["数", 1],
+  ["オブジェクト", {}],
+  ["配列", ["a"]],
+  ["null", null],
+  ["空の文字", ""],
+];
