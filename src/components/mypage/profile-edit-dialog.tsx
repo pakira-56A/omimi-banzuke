@@ -24,6 +24,8 @@ export function ProfileEditDialog({ profile }: { profile: Profile }) {
   const busy = saving || shrinking;
   // 欄には上限より多く入らないが、Google から来た長い名前は、入った状態で開く。短くするまで保存させない
   const nameTooLong = draft.name.length > LIMITS.userNameMaxLength;
+  // 名前もアイコンも開いたときのままなら、保存させない（何も変わらない保存で、1分の回数を使わせない）
+  const unchanged = draft.name === profile.name && draft.iconUrl === profile.iconUrl;
 
   function handleOpenChange(next: boolean) {
     if (busy) return;
@@ -75,7 +77,7 @@ export function ProfileEditDialog({ profile }: { profile: Profile }) {
           onNameChange={(name) => setDraft((prev) => ({ ...prev, name }))}
           onIconChange={handleIconChange}
         />
-        <ModalActionFooter disabled={nameTooLong || busy} onClick={handleSave}>
+        <ModalActionFooter disabled={unchanged || nameTooLong || busy} onClick={handleSave}>
           <span className="font-bold sm:text-base">{PROFILE_EDIT.save}</span>
         </ModalActionFooter>
       </DialogContent>
