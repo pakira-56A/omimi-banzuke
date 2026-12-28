@@ -2,14 +2,14 @@
 
 import { revalidatePath } from "next/cache";
 
-import { getDb } from "@/db/client";
+import { getDb, type BatchDb } from "@/db/client";
 import { deleteHiddenSong, restoreSong } from "@/db/reports";
 import { requireOwner, toFailure } from "@/lib/auth/guards";
 import { AUTH_ERRORS, POST_ERRORS } from "@/lib/constants";
 import { songIdSchema } from "@/lib/post-input";
 import type { SaveResult } from "@/lib/post-result";
 
-type Work = (db: ReturnType<typeof getDb>, songId: string) => Promise<boolean>; // 対象（隠れた投稿）が無ければ false
+type Work = (db: BatchDb, songId: string) => Promise<boolean>; // 対象（隠れた投稿）が無ければ false
 
 // 画面を通さずに直接呼べるので、最初にオーナーかを確かめ、届いた値を検査する
 async function asOwner(songId: string, work: Work): Promise<SaveResult> {

@@ -6,6 +6,7 @@ import { getDb } from "@/db/client";
 import { takeEdit } from "@/db/edits";
 import { deleteSong, findPostedSongIds, insertSong, isSongHidden, updateSong } from "@/db/posts";
 import { AuthError, requireSongOwner, requireUser, toFailure } from "@/lib/auth/guards";
+import type { AppDb } from "@/lib/auth/users";
 import { AUTH_ERRORS, POST_ERRORS, VIDEO_REFUSALS } from "@/lib/constants";
 import { logError } from "@/lib/log-error";
 import {
@@ -43,13 +44,13 @@ async function guarded<T>(work: () => Promise<T>) {
 
 // 自分の投稿だと確かめてから、編集・削除の1回分を使う（合わせて1人1分 LIMITS.postChangesPerUserPerMinute 回）。
 // 断る操作（無い投稿・他人の投稿）では枠を使わない。使い切っていたら false
-async function takeOwnPostChange(db: ReturnType<typeof getDb>, songId: string, userId: string) {
+async function takeOwnPostChange(db: AppDb, songId: string, userId: string) {
   await requireSongOwner(db, songId, userId);
   return takeEdit(db, userId, "post", new Date());
 }
 
 // 投稿済みの動画だったときの返事。通報で隠した投稿なら、開けない曲のページへ案内せず、理由も書かずに断る
-async function duplicateOf(db: ReturnType<typeof getDb>, songId: string) {
+async function duplicateOf(db: AppDb, songId: string) {
   if (await isSongHidden(db, songId)) return { status: "error", message: VIDEO_REFUSALS.unavailable } as const;
   return { status: "duplicate", songId } as const;
 }
