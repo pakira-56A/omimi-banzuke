@@ -147,6 +147,6 @@ describe("プロフィールの保存", () => {
     await saveProfileAction({ name: "新しい名前", icon });
     update.mockRestore();
 
-    expect(log.mock.calls).toEqual([[cause]]);
+    expect(log.mock.calls).toEqual([[{ name: "Error", message: "接続できない" }]]);
   });
 });

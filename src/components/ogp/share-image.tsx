@@ -2,6 +2,7 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import type { ReactNode } from "react";
+import { logError } from "@/lib/log-error";
 import { type EmojiImages, loadMissingGlyphs, splitByEmoji } from "@/lib/share-image-glyphs";
 import { SHARE_LINE_HEIGHT } from "@/lib/share-image-text";
 
@@ -55,7 +56,7 @@ export async function renderShareImage(design: ShareDesign, text: string, draw: 
     // 描くのに失敗したら、画像なしにせず共通の画像を出す
     return pngResponse(await withTimeout(image.arrayBuffer(), RENDER_TIMEOUT_MS));
   } catch (error) {
-    console.error("シェア画像を描けなかった", error);
+    logError(error, "シェア画像を描けなかった");
     return commonShareImage();
   }
 }

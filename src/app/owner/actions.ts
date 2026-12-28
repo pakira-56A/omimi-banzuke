@@ -4,9 +4,8 @@ import { revalidatePath } from "next/cache";
 
 import { getDb } from "@/db/client";
 import { deleteHiddenSong, restoreSong } from "@/db/reports";
-import { AuthError, requireOwner } from "@/lib/auth/guards";
+import { requireOwner, toFailure } from "@/lib/auth/guards";
 import { AUTH_ERRORS, POST_ERRORS } from "@/lib/constants";
-import { logError } from "@/lib/log-error";
 import { songIdSchema } from "@/lib/post-input";
 import type { SaveResult } from "@/lib/post-result";
 
@@ -23,10 +22,7 @@ async function asOwner(songId: string, work: Work): Promise<SaveResult> {
     revalidatePath("/", "layout");
     return { status: "done" };
   } catch (error) {
-    if (error instanceof AuthError) return { status: "error", message: error.message };
-    // 想定外のエラーの中身は、画面には出さずログにだけ残す
-    logError(error);
-    return { status: "error", message: POST_ERRORS.failed };
+    return toFailure(error);
   }
 }
 
