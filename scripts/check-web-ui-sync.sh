@@ -22,6 +22,17 @@ src/components/common/multi-toggle-group.tsx:components/multi-toggle-group.tsx
 src/components/common/notice-toast.tsx:components/notice-toast.tsx
 src/components/common/status-message.tsx:components/status-message.tsx
 src/components/common/user-avatar.tsx:components/user-avatar.tsx
+src/app/globals.css:theme/globals.css
+src/components/ui/button.tsx:components-ui/button.tsx
+src/components/ui/card.tsx:components-ui/card.tsx
+src/components/ui/input.tsx:components-ui/input.tsx
+src/components/ui/tabs.tsx:components-ui/tabs.tsx
+src/components/ui/textarea.tsx:components-ui/textarea.tsx
+src/components/ui/toggle.tsx:components-ui/toggle.tsx
+src/components/ui/toggle-group.tsx:components-ui/toggle-group.tsx
+src/lib/omimi-thin-faces.ts:fonts/omimi-thin-faces.ts
+src/lib/mochiy-thin-faces.ts:fonts/mochiy-thin-faces.ts
+scripts/build-thin-subsets.py:scripts/build-thin-subsets.py
 "
 
 [ -d "$TOOLBOX" ] || exit 0
