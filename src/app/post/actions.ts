@@ -5,7 +5,7 @@ import { revalidatePath } from "next/cache";
 import { getDb } from "@/db/client";
 import { takeEdit } from "@/db/edits";
 import { deleteSong, findPostedSongIds, insertSong, isSongHidden, updateSong } from "@/db/posts";
-import { AuthError, requireSongOwner, requireUser } from "@/lib/auth/guards";
+import { AuthError, requireSongOwner, requireUser, toFailure } from "@/lib/auth/guards";
 import { AUTH_ERRORS, POST_ERRORS, VIDEO_REFUSALS } from "@/lib/constants";
 import { logError } from "@/lib/log-error";
 import {
@@ -33,13 +33,11 @@ async function guarded<T>(work: () => Promise<T>) {
   try {
     return await work();
   } catch (error) {
-    if (error instanceof AuthError) return { status: "error", message: error.message } as const;
     if (error instanceof YouTubeError) {
-      console.error(error.message);
+      logError(error);
       return { status: "error", message: POST_ERRORS.youtubeFailed } as const;
     }
-    logError(error);
-    return { status: "error", message: POST_ERRORS.failed } as const;
+    return toFailure(error);
   }
 }
 

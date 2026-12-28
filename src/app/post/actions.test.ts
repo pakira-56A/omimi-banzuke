@@ -564,14 +564,16 @@ describe("YouTube の失敗", () => {
     expect(await selectSearchesLeft(db, me, new Date())).toBe(4);
   });
 
-  it("結果をためる所で失敗しても、見つけた動画は返す。ログには決まった文だけを残す", async () => {
+  it("結果をためる所で失敗しても、見つけた動画は返す。ログには決まった文と、エラーの種類・メッセージだけを残す", async () => {
     mocks.fetch.mockImplementation(async (url: string) => {
       await db.execute("drop table if exists search_caches");
       return fakeYouTube(url);
     });
 
     expect(await searchVideosAction("言葉")).toMatchObject({ status: "found", candidates: [{ id: VIDEO_ID }], remaining: 4 });
-    expect(vi.mocked(console.error).mock.calls).toEqual([["検索結果をためられなかった（結果は返した）"]]);
+    expect(vi.mocked(console.error).mock.calls).toEqual([
+      ["検索結果をためられなかった（結果は返した）", expect.objectContaining({ name: expect.any(String), message: expect.any(String) })],
+    ]);
   });
 
   it("鍵が無ければ、回数を減らさずに失敗を返す", async () => {
