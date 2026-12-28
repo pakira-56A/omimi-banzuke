@@ -12,10 +12,11 @@ export const SHARE_SUFFIX = "を布教します";
 const PRODUCTION_HOST = process.env.NEXT_PUBLIC_VERCEL_PROJECT_PRODUCTION_URL;
 export const SITE_URL = PRODUCTION_HOST ? `https://${PRODUCTION_HOST}` : "http://localhost:3000";
 
+// shareEmoji は、曲の X シェアの文の最後に付ける絵文字（画面の部門アイコンに近いもの）
 export const CATEGORIES = [
-  { id: "dopamine", label: "ドーパミン" },
-  { id: "serotonin", label: "セロトニン" },
-  { id: "laugh", label: "微笑み" },
+  { id: "dopamine", label: "ドーパミン", shareEmoji: "💥" },
+  { id: "serotonin", label: "セロトニン", shareEmoji: "🌿" },
+  { id: "laugh", label: "微笑み", shareEmoji: "😊" },
 ] as const;
 
 export const OSHI_POINTS = [
@@ -237,6 +238,7 @@ export type ListenTargetId = (typeof LISTEN.targets)[number]["id"] | typeof LIST
 export const USER_PAGE = {
   shareLabel: "投稿一覧をシェア",
   shareText: "が中毒になった曲一覧",
+  shareEmoji: "🎧🎶",
 } as const;
 
 // 曲カードのサムネイルボタンの文言

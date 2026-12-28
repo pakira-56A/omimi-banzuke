@@ -12,7 +12,7 @@ import { buildXShareUrl } from "@/lib/x-share";
 export function ActionButtons({ song }: { song: Song }) {
   return (
     <div className={UI_STYLES.songActions}>
-      <XShareButton href={buildXShareUrl(song.title, song.id)} />
+      <XShareButton href={buildXShareUrl(song)} />
       <FavoriteGate postedById={song.postedById}>
         <FavoriteButton className={UI_STYLES.songFavoriteButton} />
       </FavoriteGate>

@@ -11,7 +11,7 @@ export function SongActions({ song, variant }: { song: Song; variant: RowVariant
   const isRanking = variant === "ranking";
   return (
     <div className={UI_STYLES.songActions}>
-      <XShareButton href={buildXShareUrl(song.title, song.id)} />
+      <XShareButton href={buildXShareUrl(song)} />
       {(isRanking || variant === "user") && (
         <FavoriteGate postedById={song.postedById}>
           <FavoriteButton className={isRanking ? UI_STYLES.favoriteButton : UI_STYLES.songFavoriteButton} />

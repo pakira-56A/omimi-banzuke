@@ -45,7 +45,7 @@ export function PlayerLinks({ current, children }: { current: Song; children: Re
     <div className="flex min-h-10 items-center gap-2">
       {children}
       <a
-        href={buildXShareUrl(current.title, current.id)}
+        href={buildXShareUrl(current)}
         target="_blank"
         rel="noopener noreferrer"
         aria-label={X_SHARE_LABEL}
