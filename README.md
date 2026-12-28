@@ -39,6 +39,7 @@
 - 再生中の投稿の詳細を見たり、X でシェアしたりできる
 - 絞り込んで再生するときは、条件を選ぶたびに、ボタンの曲数が変わる
 
+<img src="docs/readme-images/15_page_continues.gif" alt="一覧で曲を流したまま曲のページへ移っても、再生が続く" width="300">
 <img src="docs/readme-images/13_filter_count.gif" alt="条件を選ぶと、再生ボタンの曲数が変わる" width="300">
 
 **未知と出会える・布教しがいがある**
