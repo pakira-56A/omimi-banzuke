@@ -7,7 +7,7 @@ import * as schema from "@/db/schema";
 import { selectSearchesLeft, takeSearch } from "@/db/searches";
 import { createTestDb, type TestDb } from "@/db/test-db";
 import { AUTH_ERRORS, LIMITS, OSHI_POINTS, POST_ERRORS, POST_FORM, VIDEO_REFUSALS } from "@/lib/constants";
-import type { CreatePostInput } from "@/lib/post-input";
+import type { CreatePostInput, PostFields } from "@/lib/post-input";
 
 import { checkVideoAction, createPostAction, deletePostAction, searchVideosAction, updatePostAction } from "./actions";
 
@@ -22,12 +22,14 @@ const VIDEO_ID = "abcdefghi01";
 const OTHER_VIDEO_ID = "abcdefghi02";
 
 type FakeVideo = { title?: string; categoryId?: string; privacyStatus?: string; embeddable?: boolean; viewCount?: string | null; duration?: string };
+type Batch = (queries: unknown) => Promise<unknown>;
 
 let db: TestDb;
 let me: string;
 let other: string;
 // 偽の YouTube にある動画
 let youtube: Record<string, FakeVideo>;
+let realBatch: Batch;
 
 const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status });
 const youtubeError = (status: number, reason: string) =>
@@ -67,6 +69,15 @@ const input = (patch: Partial<CreatePostInput> = {}): CreatePostInput => ({
 const allSongs = () => db.select().from(schema.songs);
 const allPoints = async () => (await db.select().from(schema.songOshiPoints)).map((row) => row.oshiPoint).sort();
 
+const DONE = { status: "done" };
+const failure = (message: string) => ({ status: "error", message });
+// 時計だけ止める（タイマーは本物のまま動かす）
+const stopClockAt = (iso: string) => vi.useFakeTimers({ toFake: ["Date"], now: new Date(iso) });
+// 書き込み（db.batch）を別の処理に替える。本物は realBatch に控えてあるので、替えた処理の中から呼べる
+const replaceBatch = (replacement: Batch) => {
+  db.batch = replacement as unknown as TestDb["batch"];
+};
+
 async function addUser(googleSub: string) {
   const [user] = await db.insert(schema.users).values({ googleSub, name: "テスト" }).returning();
   return user.id;
@@ -80,6 +91,7 @@ async function addSong(userId: string, videoId: string, title = "投稿済みの
 
 beforeEach(async () => {
   db = await createTestDb();
+  realBatch = db.batch as Batch;
   me = await addUser("sub-me");
   other = await addUser("sub-other");
   youtube = { [VIDEO_ID]: { title: "YouTube の曲名" } };
@@ -106,7 +118,7 @@ describe("投稿する", () => {
     expect(found).toMatchObject({ status: "found", candidates: [{ id: VIDEO_ID, title: "YouTube の曲名" }], hiddenCount: 0, remaining: 4 });
 
     // ブラウザから曲名を足して送っても使わない
-    expect(await createPostAction({ ...input(), title: "にせの曲名" } as CreatePostInput)).toEqual({ status: "done" });
+    expect(await createPostAction({ ...input(), title: "にせの曲名" } as CreatePostInput)).toEqual(DONE);
     expect(await allSongs()).toMatchObject([{ youtubeVideoId: VIDEO_ID, title: "YouTube の曲名", channelTitle: "歌手", viewCount: 100, userId: me, category: "laugh", comment: "最高" }]);
     expect(await allPoints()).toEqual(["sound", "voice"]);
     expect(mocks.revalidatePath).toHaveBeenCalledWith("/", "layout");
@@ -136,10 +148,10 @@ describe("投稿する", () => {
   it("AC-6: ひとことの改行と空白は取り除いて保存し、取り除いたあとで50字を超える文は保存しない", async () => {
     const max = "あ".repeat(LIMITS.oshiCommentMaxLength);
 
-    expect(await createPostAction(input({ comment: `${max}い` }))).toEqual({ status: "error", message: POST_ERRORS.invalid });
+    expect(await createPostAction(input({ comment: `${max}い` }))).toEqual(failure(POST_ERRORS.invalid));
     expect(await allSongs()).toHaveLength(0);
 
-    expect(await createPostAction(input({ comment: ` ${max.slice(0, 10)}\r\n\u3000${max.slice(10)} \n` }))).toEqual({ status: "done" });
+    expect(await createPostAction(input({ comment: ` ${max.slice(0, 10)}\r\n\u3000${max.slice(10)} \n` }))).toEqual(DONE);
     expect((await allSongs())[0].comment).toBe(max);
   });
 
@@ -147,7 +159,7 @@ describe("投稿する", () => {
     ["空", ""],
     ["空白と改行だけ", " \n\u3000"],
   ])("ひとことが無い投稿は、YouTube を呼ばずに断る（%s）", async (_, comment) => {
-    expect(await createPostAction(input({ comment }))).toEqual({ status: "error", message: POST_ERRORS.commentRequired });
+    expect(await createPostAction(input({ comment }))).toEqual(failure(POST_ERRORS.commentRequired));
     expect(await allSongs()).toHaveLength(0);
     expect(mocks.fetch).not.toHaveBeenCalled();
   });
@@ -165,7 +177,7 @@ describe("投稿する", () => {
     ["開始秒が数でない", { startSeconds: "90" }],
     ["開始秒が上限を超える", { startSeconds: LIMITS.maxStartSeconds + 1 }],
   ])("届いた値がおかしければ、YouTube を呼ばずに断る（%s）", async (_, patch) => {
-    expect(await createPostAction(input(patch))).toEqual({ status: "error", message: POST_ERRORS.invalid });
+    expect(await createPostAction(input(patch))).toEqual(failure(POST_ERRORS.invalid));
     expect(mocks.fetch).not.toHaveBeenCalled();
   });
 
@@ -177,7 +189,7 @@ describe("投稿する", () => {
     ["無い動画", undefined, "unavailable"],
   ])("投稿のきまりに合わない動画は、サーバーでも断る（%s）", async (_, video, reason) => {
     youtube = video ? { [VIDEO_ID]: video } : {};
-    const refused = { status: "error", message: VIDEO_REFUSALS[reason] };
+    const refused = failure(VIDEO_REFUSALS[reason]);
 
     expect(await checkVideoAction(VIDEO_ID)).toEqual(refused);
     expect(await createPostAction(input())).toEqual(refused);
@@ -188,7 +200,7 @@ describe("投稿する", () => {
     youtube = { [VIDEO_ID]: { title: "分類が映画の曲", categoryId: "1" } };
 
     expect(await checkVideoAction(VIDEO_ID)).toEqual({ status: "ok", title: "分類が映画の曲" });
-    expect(await createPostAction(input())).toEqual({ status: "done" });
+    expect(await createPostAction(input())).toEqual(DONE);
   });
 
   it.each<[string, string | undefined, number | undefined, number | null]>([
@@ -202,7 +214,7 @@ describe("投稿する", () => {
   ])("開始秒：%s", async (_, duration, startSeconds, stored) => {
     youtube = { [VIDEO_ID]: { duration } };
 
-    expect(await createPostAction(input({ startSeconds }))).toEqual({ status: "done" });
+    expect(await createPostAction(input({ startSeconds }))).toEqual(DONE);
     expect((await allSongs())[0].startSeconds).toBe(stored);
   });
 
@@ -218,17 +230,16 @@ describe("投稿する", () => {
     youtube = { [VIDEO_ID]: { title: "ちょうどの曲", viewCount: String(LIMITS.maxViewCount) } };
 
     expect(await checkVideoAction(VIDEO_ID)).toEqual({ status: "ok", title: "ちょうどの曲" });
-    expect(await createPostAction(input())).toEqual({ status: "done" });
+    expect(await createPostAction(input())).toEqual(DONE);
   });
 
   it("保存できたのに返事だけが届かなかったときは、重複でも失敗でもなく、投稿できたと返す", async () => {
-    const batch = db.batch as (queries: unknown) => Promise<unknown>;
-    db.batch = (async (queries: unknown) => {
-      await batch(queries);
+    replaceBatch(async (queries) => {
+      await realBatch(queries);
       throw new Error("fetch failed");
-    }) as unknown as TestDb["batch"];
+    });
 
-    expect(await createPostAction(input())).toEqual({ status: "done" });
+    expect(await createPostAction(input())).toEqual(DONE);
     expect(await allSongs()).toHaveLength(1);
     expect(await allPoints()).toEqual(["sound", "voice"]);
     expect(mocks.revalidatePath).toHaveBeenCalled();
@@ -237,7 +248,7 @@ describe("投稿する", () => {
   it("途中で失敗したら、曲だけが残ることは無い", async () => {
     await db.execute("drop table song_oshi_points");
 
-    expect(await createPostAction(input())).toEqual({ status: "error", message: POST_ERRORS.failed });
+    expect(await createPostAction(input())).toEqual(failure(POST_ERRORS.failed));
     expect(await allSongs()).toHaveLength(0);
     expect(mocks.revalidatePath).not.toHaveBeenCalled();
   });
@@ -246,7 +257,7 @@ describe("投稿する", () => {
 describe("動画の情報を聞く回数", () => {
   const total = LIMITS.videoLookupsPerUserPerDay;
   const checkable = total - LIMITS.videoLookupsKeptForPosting;
-  const usedUp = { status: "error", message: POST_ERRORS.videoLookupsUsedUp };
+  const usedUp = failure(POST_ERRORS.videoLookupsUsedUp);
   const times = <T>(count: number, work: () => Promise<T>) => Promise.all(Array.from({ length: count }, work));
 
   it("URL の確認は、同時に送っても上限で止まる。確認が止まっても投稿はできて、ほかの人と検索の回数には響かない", async () => {
@@ -257,13 +268,13 @@ describe("動画の情報を聞く回数", () => {
     expect(calls("/videos")).toBe(checkable);
     expect(await selectSearchesLeft(db, me, new Date())).toBe(LIMITS.searchesPerUserPerDay);
 
-    expect(await createPostAction(input())).toEqual({ status: "done" });
+    expect(await createPostAction(input())).toEqual(DONE);
     loginAs(other);
     expect(await checkVideoAction(OTHER_VIDEO_ID)).not.toEqual(usedUp);
   });
 
   it("投稿の処理を直接送り続けても、上限で止まる。日本時間の0時に戻る", async () => {
-    vi.useFakeTimers({ toFake: ["Date"], now: new Date("2026-12-25T14:59:59Z") });
+    stopClockAt("2026-12-25T14:59:59Z");
     youtube = {};
     const results = await times(total + 5, () => createPostAction(input()));
 
@@ -272,7 +283,7 @@ describe("動画の情報を聞く回数", () => {
 
     vi.setSystemTime(new Date("2026-12-25T15:00:00Z"));
     youtube = { [VIDEO_ID]: {} };
-    expect(await createPostAction(input())).toEqual({ status: "done" });
+    expect(await createPostAction(input())).toEqual(DONE);
   });
 
   it("投稿済みの動画の確認と、鍵が無いときの失敗では減らない", async () => {
@@ -286,17 +297,18 @@ describe("動画の情報を聞く回数", () => {
 });
 
 describe("編集・削除する", () => {
-  const edit = { category: "dopamine", oshiPoints: ["lyrics", "rhythm"], comment: "直した 文" } as const;
+  const edit: PostFields = { category: "dopamine", oshiPoints: ["lyrics", "rhythm"], comment: "直した 文" };
+  const update = (songId: string, patch: Partial<PostFields> = {}) => updatePostAction({ songId, ...edit, ...patch });
 
   it("AC-4: 自分の投稿は編集・削除できる", async () => {
     const songId = await addSong(me, VIDEO_ID);
     const untouched = await addSong(me, OTHER_VIDEO_ID);
 
-    expect(await updatePostAction({ songId, ...edit, oshiPoints: [...edit.oshiPoints] })).toEqual({ status: "done" });
+    expect(await update(songId)).toEqual(DONE);
     expect((await allSongs()).find((song) => song.id === songId)).toMatchObject({ category: "dopamine", comment: "直した文", title: "投稿済みの曲" });
     expect(await allPoints()).toEqual(["lyrics", "rhythm", "voice"]);
 
-    expect(await deletePostAction(songId)).toEqual({ status: "done" });
+    expect(await deletePostAction(songId)).toEqual(DONE);
     expect((await allSongs()).map((song) => song.id)).toEqual([untouched]);
     expect(mocks.revalidatePath).toHaveBeenCalledTimes(2);
   });
@@ -304,18 +316,18 @@ describe("編集・削除する", () => {
   it("消した投稿の動画は、だれでももう一度投稿できる", async () => {
     const songId = await addSong(me, VIDEO_ID);
 
-    expect(await deletePostAction(songId)).toEqual({ status: "done" });
+    expect(await deletePostAction(songId)).toEqual(DONE);
     expect(await checkVideoAction(VIDEO_ID)).toMatchObject({ status: "ok" });
-    expect(await createPostAction(input())).toEqual({ status: "done" });
+    expect(await createPostAction(input())).toEqual(DONE);
     expect(await allSongs()).toHaveLength(1);
   });
 
   it("AC-4: 他人の投稿は、編集も削除も断る", async () => {
     const songId = await addSong(other, VIDEO_ID);
     const before = await allSongs();
-    const refused = { status: "error", message: AUTH_ERRORS.notOwner };
+    const refused = failure(AUTH_ERRORS.notOwner);
 
-    expect(await updatePostAction({ songId, ...edit, oshiPoints: [...edit.oshiPoints] })).toEqual(refused);
+    expect(await update(songId)).toEqual(refused);
     expect(await deletePostAction(songId)).toEqual(refused);
     expect(await allSongs()).toEqual(before);
     expect(await allPoints()).toEqual(["voice"]);
@@ -323,24 +335,22 @@ describe("編集・削除する", () => {
 
   it("持ち主の確認の直後に隠れた・消えた投稿は、中毒ポイントも含めて書き換えずに断る", async () => {
     const songId = await addSong(me, VIDEO_ID);
-    const batch = db.batch as (queries: unknown) => Promise<unknown>;
     // 確認が済んで、書き込む直前に割り込ませる
-    const interruptWith = (work: () => PromiseLike<unknown>) => {
-      db.batch = (async (queries: unknown) => {
+    const interruptWith = (work: () => PromiseLike<unknown>) =>
+      replaceBatch(async (queries) => {
         await work();
-        return batch(queries);
-      }) as unknown as TestDb["batch"];
-    };
-    const refused = { status: "error", message: AUTH_ERRORS.songNotFound };
+        return realBatch(queries);
+      });
+    const refused = failure(AUTH_ERRORS.songNotFound);
 
     interruptWith(() => db.update(schema.songs).set({ hiddenAt: new Date() }));
-    expect(await updatePostAction({ songId, ...edit, oshiPoints: [...edit.oshiPoints] })).toEqual(refused);
+    expect(await update(songId)).toEqual(refused);
     expect(await allSongs()).toMatchObject([{ category: "laugh", comment: null }]);
     expect(await allPoints()).toEqual(["voice"]);
 
     await db.update(schema.songs).set({ hiddenAt: null });
     interruptWith(() => db.delete(schema.songs));
-    expect(await updatePostAction({ songId, ...edit, oshiPoints: [...edit.oshiPoints] })).toEqual(refused);
+    expect(await update(songId)).toEqual(refused);
     expect(await allPoints()).toEqual([]);
     expect(mocks.revalidatePath).not.toHaveBeenCalled();
   });
@@ -349,7 +359,7 @@ describe("編集・削除する", () => {
     const songId = await addSong(other, VIDEO_ID);
     const before = await allSongs();
 
-    expect(await updateSong(db, songId, me, { ...edit, oshiPoints: [...edit.oshiPoints] })).toBe(false);
+    expect(await updateSong(db, songId, me, edit)).toBe(false);
     expect(await allSongs()).toEqual(before);
     expect(await allPoints()).toEqual(["voice"]);
   });
@@ -359,7 +369,7 @@ describe("編集・削除する", () => {
     const before = await allSongs();
     await db.execute("alter table song_oshi_points add constraint only_voice check (oshi_point = 'voice')");
 
-    expect(await updatePostAction({ songId, ...edit, oshiPoints: [...edit.oshiPoints] })).toEqual({ status: "error", message: POST_ERRORS.failed });
+    expect(await update(songId)).toEqual(failure(POST_ERRORS.failed));
     expect(await allSongs()).toEqual(before);
     expect(await allPoints()).toEqual(["voice"]);
   });
@@ -367,7 +377,7 @@ describe("編集・削除する", () => {
   it("DB の失敗をログに残すとき、保存しようとしたひとことと利用者の ID は出さない", async () => {
     await db.execute("alter table songs drop column comment");
 
-    expect(await createPostAction(input({ comment: "ひみつのひとこと" }))).toEqual({ status: "error", message: POST_ERRORS.failed });
+    expect(await createPostAction(input({ comment: "ひみつのひとこと" }))).toEqual(failure(POST_ERRORS.failed));
     const logged = inspect(vi.mocked(console.error).mock.calls);
     expect(logged).toContain("comment");
     expect(logged).not.toContain("ひみつのひとこと");
@@ -377,15 +387,15 @@ describe("編集・削除する", () => {
   it("長すぎる曲IDは、編集でも削除でも DB を見ずに断る", async () => {
     const longId = "a".repeat(LIMITS.idMaxLength + 1);
 
-    expect(await updatePostAction({ songId: longId, ...edit, oshiPoints: ["voice"] })).toEqual({ status: "error", message: POST_ERRORS.invalid });
-    expect(await deletePostAction(longId)).toEqual({ status: "error", message: POST_ERRORS.invalid });
+    expect(await update(longId, { oshiPoints: ["voice"] })).toEqual(failure(POST_ERRORS.invalid));
+    expect(await deletePostAction(longId)).toEqual(failure(POST_ERRORS.invalid));
   });
 
   it("AC-6: 編集でも、50字を超えるひとことは保存しない", async () => {
     const songId = await addSong(me, VIDEO_ID);
     const comment = "あ".repeat(LIMITS.oshiCommentMaxLength + 1);
 
-    expect(await updatePostAction({ songId, ...edit, oshiPoints: ["voice"], comment })).toEqual({ status: "error", message: POST_ERRORS.invalid });
+    expect(await update(songId, { oshiPoints: ["voice"], comment })).toEqual(failure(POST_ERRORS.invalid));
     expect((await allSongs())[0].comment).toBeNull();
   });
 
@@ -396,21 +406,20 @@ describe("編集・削除する", () => {
     const songId = await addSong(me, VIDEO_ID);
     const before = await allSongs();
 
-    expect(await updatePostAction({ songId, ...edit, oshiPoints: ["voice"], comment })).toEqual({ status: "error", message: POST_ERRORS.commentRequired });
+    expect(await update(songId, { oshiPoints: ["voice"], comment })).toEqual(failure(POST_ERRORS.commentRequired));
     expect(await allSongs()).toEqual(before);
   });
 });
 
 describe("短い時間の大量の編集・削除", () => {
   const MAX = LIMITS.postChangesPerUserPerMinute;
-  const DONE = { status: "done" };
-  const TOO_MANY = { status: "error", message: POST_ERRORS.tooMany };
+  const TOO_MANY = failure(POST_ERRORS.tooMany);
   const change = (songId: string, comment = "直した") => updatePostAction({ songId, category: "dopamine", oshiPoints: ["voice"], comment });
   const usages = () => db.select().from(schema.editUsages);
 
   // 途中で1分の区切りをまたいで結果が変わらないように、時計だけ止める
   beforeEach(() => {
-    vi.useFakeTimers({ toFake: ["Date"], now: new Date("2026-12-27T03:00:10Z") });
+    stopClockAt("2026-12-27T03:00:10Z");
   });
 
   it("編集と削除を合わせて数える。上限ちょうどの回は通り、次の回は編集も削除も断る", async () => {
@@ -456,7 +465,7 @@ describe("短い時間の大量の編集・削除", () => {
 it("未ログインなら、探す・確かめる・投稿・編集・削除のどれも断る", async () => {
   const songId = await addSong(me, OTHER_VIDEO_ID);
   loginAs(null);
-  const refused = { status: "error", message: AUTH_ERRORS.loginRequired };
+  const refused = failure(AUTH_ERRORS.loginRequired);
 
   expect(await searchVideosAction("言葉")).toEqual(refused);
   expect(await checkVideoAction(VIDEO_ID)).toEqual(refused);
@@ -477,7 +486,7 @@ describe("YouTube を探す", () => {
     expect(calls("/search")).toBe(LIMITS.searchesPerUserPerDay);
     expect(POST_FORM.searchUsedUp).toContain("URL を貼れば投稿できるで");
     // URL での投稿は続けられる
-    expect(await createPostAction(input())).toEqual({ status: "done" });
+    expect(await createPostAction(input())).toEqual(DONE);
   });
 
   it("AC-2: 同時に押しても5回を超えず、ほかの人の回数は減らない", async () => {
@@ -498,7 +507,7 @@ describe("YouTube を探す", () => {
   });
 
   it("同じ言葉（表記の違いを含む）は結果を使い回し、回数も減らない。期限が過ぎたら探し直す", async () => {
-    vi.useFakeTimers({ toFake: ["Date"], now: new Date("2026-12-25T03:00:00Z") });
+    stopClockAt("2026-12-25T03:00:00Z");
     await searchVideosAction("ABC うた");
 
     expect(await searchVideosAction("ａｂｃウタ")).toMatchObject({ status: "found", remaining: 4 });
@@ -531,7 +540,7 @@ describe("YouTube を探す", () => {
   });
 
   it.each(["", " \u3000", "あ".repeat(LIMITS.searchKeywordMaxLength + 1)])("空・長すぎる言葉は、YouTube を呼ばずに断る", async (keyword) => {
-    expect(await searchVideosAction(keyword)).toEqual({ status: "error", message: POST_ERRORS.invalid });
+    expect(await searchVideosAction(keyword)).toEqual(failure(POST_ERRORS.invalid));
     expect(mocks.fetch).not.toHaveBeenCalled();
   });
 });
@@ -579,7 +588,7 @@ describe("YouTube の失敗", () => {
   it("鍵が無ければ、回数を減らさずに失敗を返す", async () => {
     vi.stubEnv("YOUTUBE_API_KEY", "");
 
-    expect(await searchVideosAction("言葉")).toEqual({ status: "error", message: POST_ERRORS.youtubeFailed });
+    expect(await searchVideosAction("言葉")).toEqual(failure(POST_ERRORS.youtubeFailed));
     expect(await selectSearchesLeft(db, me, new Date())).toBe(5);
   });
 
@@ -590,7 +599,7 @@ describe("YouTube の失敗", () => {
     ["形の違う返事", async () => json({})],
   ])("失敗を成功と見せず、鍵を返事にもログにも出さない（%s）", async (_, respond) => {
     mocks.fetch.mockImplementation(respond);
-    const failed = { status: "error", message: POST_ERRORS.youtubeFailed };
+    const failed = failure(POST_ERRORS.youtubeFailed);
 
     const results = [await checkVideoAction(VIDEO_ID), await createPostAction(input()), await searchVideosAction("言葉")];
 
