@@ -36,8 +36,8 @@ export function useUrlCheck(url: string) {
     duplicateId: result?.status === "duplicate" ? result.songId : null,
     // 投稿に使える URL が入った
     done: result?.status === "ok",
-    // 投稿できる動画の曲名（入力欄の下に、サムネイルと一緒に出す）
-    title: result?.status === "ok" ? result.title : null,
+    // 投稿できる動画の曲名・投稿者名・再生回数（入力欄の下に、サムネイルと一緒に出す）
+    video: result?.status === "ok" ? { title: result.title, channel: result.channel, viewCount: result.viewCount } : null,
     // 一時的な失敗のときだけ、同じ URL のまま確かめ直せる（URL を消して貼り直さなくてよい）
     retry: canRetryCheck(result)
       ? () => {

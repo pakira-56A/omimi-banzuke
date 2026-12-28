@@ -199,7 +199,7 @@ describe("投稿する", () => {
   it("URL で投稿するときは、音楽の分類でない動画も投稿できる", async () => {
     youtube = { [VIDEO_ID]: { title: "分類が映画の曲", categoryId: "1" } };
 
-    expect(await checkVideoAction(VIDEO_ID)).toEqual({ status: "ok", title: "分類が映画の曲" });
+    expect(await checkVideoAction(VIDEO_ID)).toMatchObject({ status: "ok", title: "分類が映画の曲" });
     expect(await createPostAction(input())).toEqual(DONE);
   });
 
@@ -229,7 +229,7 @@ describe("投稿する", () => {
   it("再生回数がちょうど300万回なら投稿できる", async () => {
     youtube = { [VIDEO_ID]: { title: "ちょうどの曲", viewCount: String(LIMITS.maxViewCount) } };
 
-    expect(await checkVideoAction(VIDEO_ID)).toEqual({ status: "ok", title: "ちょうどの曲" });
+    expect(await checkVideoAction(VIDEO_ID)).toMatchObject({ status: "ok", title: "ちょうどの曲" });
     expect(await createPostAction(input())).toEqual(DONE);
   });
 
@@ -549,12 +549,30 @@ describe("YouTube を探す", () => {
     expect(calls("/search")).toBe(3);
   });
 
-  it("投稿済みの曲名に当てはまれば、YouTube を呼ばず回数も減らさず、その曲へ案内する", async () => {
+  it("投稿済みの曲名に当てはまっても、YouTube も探して、投稿済みの曲と候補の両方を返す（回数は YouTube に聞いた1回分だけ減る）", async () => {
     const songId = await addSong(other, VIDEO_ID, "ねむり電波塔 - スープ");
+    const posted = [{ id: songId, title: "ねむり電波塔 - スープ" }];
 
-    expect(await searchVideosAction("ネムリ電波塔")).toEqual({ status: "posted", songs: [{ id: songId, title: "ねむり電波塔 - スープ" }] });
-    expect(mocks.fetch).not.toHaveBeenCalled();
-    expect(await selectSearchesLeft(db, me, new Date())).toBe(LIMITS.searchesPerUserPerDay);
+    const result = await searchVideosAction("ネムリ電波塔");
+    expect(result).toMatchObject({ status: "found", posted, remaining: LIMITS.searchesPerUserPerDay - 1 });
+    expect(calls("/search")).toBe(1);
+
+    // 同じ言葉の2回目は、ためた結果を使うので YouTube に聞かず、回数も減らない
+    expect(await searchVideosAction("ネムリ電波塔")).toMatchObject({ status: "found", posted, remaining: LIMITS.searchesPerUserPerDay - 1 });
+    expect(calls("/search")).toBe(1);
+    expect(await selectSearchesLeft(db, me, new Date())).toBe(LIMITS.searchesPerUserPerDay - 1);
+  });
+
+  it("YouTube の回数が尽きた・失敗したときも、投稿済みの曲は返す", async () => {
+    const songId = await addSong(other, VIDEO_ID, "ねむり電波塔 - スープ");
+    const posted = [{ id: songId, title: "ねむり電波塔 - スープ" }];
+
+    mocks.fetch.mockImplementation(async () => new Response("", { status: 500 }));
+    expect(await searchVideosAction("ネムリ電波塔")).toMatchObject({ status: "error", message: POST_ERRORS.youtubeFailed, posted });
+
+    mocks.fetch.mockImplementation(async (url: string) => fakeYouTube(url));
+    for (let n = 2; n <= LIMITS.searchesPerUserPerDay; n++) await searchVideosAction(`言葉${n}`);
+    expect(await searchVideosAction("ネムリ電波塔")).toMatchObject({ status: "usedUp", posted });
   });
 
   it("有名曲と投稿済みの動画は候補から外して、外した数だけ返す", async () => {

@@ -58,9 +58,15 @@ function DialogContent({
   className,
   children,
   showCloseButton = true,
+  closeClassName,
+  closeTip,
   ...props
 }: DialogPrimitive.Popup.Props & {
   showCloseButton?: boolean
+  // 閉じるボタンの見た目を、このモーダルだけ変えるとき
+  closeClassName?: string
+  // 閉じるボタンに乗せたときに出す吹き出しの文（無ければ出さない）
+  closeTip?: string
 }) {
   return (
     <DialogPortal>
@@ -82,7 +88,8 @@ function DialogContent({
             render={
               <Button
                 variant="ghost"
-                className="absolute top-2 right-2"
+                className={cn("absolute top-2 right-2", closeClassName)}
+                data-tip={closeTip}
                 size="icon-sm"
               />
             }

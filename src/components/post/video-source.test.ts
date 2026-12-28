@@ -2,7 +2,7 @@ import { expect, it } from "vitest";
 
 import type { SearchResult } from "@/lib/post-result";
 
-import { shownResult, videoSource } from "./video-source";
+import { shownPosted, shownResult, videoSource } from "./video-source";
 
 const empty = { videoId: null, startSeconds: undefined, checking: false, done: false };
 const checking = { videoId: "url-video", startSeconds: 90, checking: true, done: false };
@@ -29,4 +29,14 @@ it("探している間は、前の結果を出さない", () => {
 
   expect(shownResult(result, true)).toBeNull();
   expect(shownResult(result, false)).toBe(result);
+});
+
+it("投稿済みの曲は、候補が見つかったときも、回数が尽きた・失敗したときも出す", () => {
+  const posted = [{ id: "s1", title: "ねむり電波塔 - スープ", videoId: "v1", channel: "ねむり電波塔", isFavorite: false }];
+
+  expect(shownPosted({ status: "found", candidates: [], hiddenCount: 0, remaining: 4, posted })).toBe(posted);
+  expect(shownPosted({ status: "usedUp", posted })).toBe(posted);
+  expect(shownPosted({ status: "error", message: "失敗", posted })).toBe(posted);
+  expect(shownPosted({ status: "usedUp" })).toEqual([]);
+  expect(shownPosted(null)).toEqual([]);
 });

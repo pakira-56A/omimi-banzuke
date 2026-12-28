@@ -6,7 +6,7 @@ import type { PostFields } from "@/lib/post-input";
 
 import type { BatchDb } from "./client";
 import { createId } from "./id";
-import { songOshiPoints, songs } from "./schema";
+import { favorites, songOshiPoints, songs } from "./schema";
 
 const pointRows = (songId: string, points: PostFields["oshiPoints"]) => points.map((oshiPoint) => ({ songId, oshiPoint }));
 
@@ -34,10 +34,16 @@ const SPACES = "\t\n\v\f\r \u00a0\u1680\u2000\u2001\u2002\u2003\u2004\u2005\u200
 const searchTitle = sql`translate(lower(normalize(${songs.title}, NFKC)), ${KATAKANA + SPACES}, ${HIRAGANA})`;
 
 // 曲名に key（normalizeForSearch でそろえ済みの検索語）を含む曲を、limit 件まで返す。通報で隠した投稿は出さない。
-// LIKE でなく strpos で比べるので、検索語の % や _ もただの字として扱う
-export function selectSongsByTitle(db: AppDb, key: string, limit: number) {
+// LIKE でなく strpos で比べるので、検索語の % や _ もただの字として扱う。isFavorite は、userId の人がお気に入りにしているか
+export function selectSongsByTitle(db: AppDb, key: string, limit: number, userId: string) {
   return db
-    .select({ id: songs.id, title: songs.title })
+    .select({
+      id: songs.id,
+      title: songs.title,
+      videoId: songs.youtubeVideoId,
+      channel: songs.channelTitle,
+      isFavorite: sql<boolean>`exists (select 1 from ${favorites} where ${favorites.songId} = ${songs.id} and ${favorites.userId} = ${userId})`,
+    })
     .from(songs)
     .where(and(isNull(songs.hiddenAt), sql`strpos(${searchTitle}, ${key}) > 0`))
     .limit(limit);

@@ -6,15 +6,25 @@ import { useRef, useState } from "react";
 import { toast } from "sonner";
 import { searchVideosAction } from "@/app/post/actions";
 import { ModalHeader } from "@/components/common/modal-parts";
+import { VideoChannel } from "@/components/common/video-meta";
 import { CandidateList } from "@/components/post/candidate-list";
 import { SearchForm } from "@/components/post/search-form";
-import { shownResult } from "@/components/post/video-source";
-import { VideoPreview } from "@/components/post/video-preview";
+import { shownPosted, shownResult } from "@/components/post/video-source";
+import { VideoPreview, VideoThumb } from "@/components/post/video-preview";
+import { FavoriteButton } from "@/components/ranking/favorite-button";
+import {
+  FavoriteProvider,
+  useFavorite,
+} from "@/components/ranking/favorite-provider";
 import { VideoSourceSection } from "@/components/post/video-source-section";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
 import { POST_FORM } from "@/lib/constants";
-import { orFailure, type PostedSong, type SearchResult } from "@/lib/post-result";
+import {
+  orFailure,
+  type PostedSong,
+  type SearchResult,
+} from "@/lib/post-result";
 import { UI_STYLES } from "@/lib/ui-styles";
 import { cn } from "@/lib/utils";
 
@@ -30,26 +40,96 @@ type Props = {
   locked: boolean;
 };
 
-// 探した言葉に当てはまる投稿済みの曲へのリンク（YouTube は検索していない）
-function PostedSongs({ songs }: { songs: PostedSong[] }) {
+// 探した言葉に当てはまる投稿済みの曲（YouTube の候補とは別に出す）。枠のどこを押しても曲のページへ移る。
+// リンクの中にボタンは入れられないので、曲名のリンクを枠いっぱいに広げて、ハートだけ手前に重ねる。
+// withOtherHint は、YouTube の候補が無いときの「ほかの曲を探すなら」の案内を出すか
+// ハートの上に、押す前から出しておく吹き出し。お気に入りに入れたら消す
+function FavoriteBubble() {
+  const { isFavorite } = useFavorite();
+  if (isFavorite) return null;
   return (
-    <div role="status" className="space-y-2">
-      <p className="text-sm font-bold">{POST_FORM.searchPosted}</p>
-      <ul className="space-y-1">
+    <span className={cn(UI_STYLES.bubble, UI_STYLES.postedFavoriteBubble)}>
+      {POST_FORM.postedFavoriteBubble}
+    </span>
+  );
+}
+
+function PostedSongs({
+  songs,
+  withOtherHint,
+}: {
+  songs: PostedSong[];
+  withOtherHint: boolean;
+}) {
+  return (
+    <div role="status" className="space-y-3 pt-4">
+      <ul className="space-y-3">
         {songs.map((song) => (
-          <li key={song.id} className="break-words">
-            <Link href={`/songs/${song.id}`} className={UI_STYLES.ownPageLink}>
-              {song.title}
-            </Link>
+          <li
+            key={song.id}
+            data-tip={POST_FORM.postedCardTip}
+            className={UI_STYLES.postedCard}
+          >
+            <div className={UI_STYLES.thumbCenterRow}>
+              <VideoThumb videoId={song.videoId} />
+              <div className={UI_STYLES.postedSide}>
+                {/* 枠いっぱいに広げた曲名のリンクより手前に出して、ハートを押せるようにする */}
+                <div className="relative z-10" data-no-tip>
+                  <FavoriteProvider
+                    song={{
+                      id: song.id,
+                      isFavorite: song.isFavorite,
+                      favoriteCount: 0,
+                    }}
+                  >
+                    <FavoriteBubble />
+                    <FavoriteButton className={UI_STYLES.favoriteButton} />
+                  </FavoriteProvider>
+                </div>
+                <span className={UI_STYLES.postedBadge}>
+                  {POST_FORM.postedBadge}
+                </span>
+              </div>
+            </div>
+            <p className="break-words">
+              <Link
+                href={`/songs/${song.id}`}
+                className={UI_STYLES.postedCardLink}
+              >
+                {song.title}
+              </Link>
+            </p>
+            {song.channel ? <VideoChannel channel={song.channel} /> : null}
           </li>
         ))}
       </ul>
-      <p className="text-sm text-foreground/75">{POST_FORM.searchPostedOther}</p>
+      {withOtherHint ? (
+        <p className="text-sm text-foreground/75">
+          {POST_FORM.searchPostedOther}
+        </p>
+      ) : null}
     </div>
   );
 }
 
-// 「YouTubeで探して投稿するなら」の枠（キーワード検索と、候補の一覧のモーダル、選んだ動画）
+// 候補のモーダルを選ばずに閉じたあとの案内（1行目だけ中央。URL の欄はスマホ幅で下・PC 幅で右にあるので、指の向きを変える）
+function NotChosenGuide() {
+  return (
+    <div className="space-y-1 text-sm text-foreground/75">
+      <p className="text-center">{POST_FORM.candidatesNotChosen}</p>
+      <ul className="list-disc space-y-1 pl-5">
+        <li>{POST_FORM.candidatesNotChosenReopen}</li>
+        <li>
+          {POST_FORM.candidatesNotChosenUrl}
+          <span className="md:hidden">👇</span>
+          <span className="hidden md:inline">👉</span>
+          {POST_FORM.candidatesNotChosenUrlTail}
+        </li>
+      </ul>
+    </div>
+  );
+}
+
 export function SearchSection({
   remaining,
   onRemainingChange,
@@ -75,6 +155,7 @@ export function SearchSection({
   const runRef = useRef(0);
   const result = shownResult(latest, searching);
   const candidates = result?.status === "found" ? result.candidates : [];
+  const posted = shownPosted(result);
 
   const search = async () => {
     onSelectedIdChange(null);
@@ -83,7 +164,8 @@ export function SearchSection({
     const next: SearchResult = await orFailure(searchVideosAction(keyword));
     // 残りの回数は、探している間に × で消されていても合わせる（回数は使っているため）
     if (next.status === "usedUp") onRemainingChange(0);
-    if ("remaining" in next && next.remaining !== undefined) onRemainingChange(next.remaining);
+    if ("remaining" in next && next.remaining !== undefined)
+      onRemainingChange(next.remaining);
     // 探している間に × で消されたら、結果は出さない
     if (run !== runRef.current) return;
     setSearching(false);
@@ -106,10 +188,16 @@ export function SearchSection({
 
   const selected = candidates.find((candidate) => candidate.id === selectedId);
   const hiddenNote =
-    result?.status === "found" && result.hiddenCount > 0 ? <p className="text-center text-sm text-foreground/75">{POST_FORM.searchHidden}</p> : null;
+    result?.status === "found" && result.hiddenCount > 0 ? (
+      <p className={UI_STYLES.searchHiddenNote}>{POST_FORM.searchHidden}</p>
+    ) : null;
 
   return (
-    <VideoSourceSection heading={POST_FORM.searchHeading} hasVideo={hasVideo} locked={locked}>
+    <VideoSourceSection
+      heading={POST_FORM.searchHeading}
+      hasVideo={hasVideo}
+      locked={locked}
+    >
       <SearchForm
         keyword={keyword}
         remaining={remaining}
@@ -120,22 +208,47 @@ export function SearchSection({
         onClear={clear}
         beforeSearch={
           candidates.length > 0 ? (
-            <Button variant="outline" className={cn(UI_STYLES.secondaryButton, UI_STYLES.primaryButtonSize)} onClick={openList}>
+            <Button
+              variant="outline"
+              className={cn(
+                UI_STYLES.secondaryButton,
+                UI_STYLES.primaryButtonSize,
+              )}
+              onClick={openList}
+            >
               <ListMagnifyingGlassIcon aria-hidden />
               {POST_FORM.candidatesOpen}
             </Button>
           ) : null
         }
       />
-      {result?.status === "posted" ? <PostedSongs songs={result.songs} /> : null}
+      {/* 候補があるときは、投稿済みカードはモーダルの中だけに出す。フォームの下に出すのは、候補が1件も無いときだけ */}
+      {posted.length > 0 && candidates.length === 0 ? <PostedSongs songs={posted} withOtherHint /> : null}
+      {/* 候補のモーダルを選ばずに閉じたあとは、次の操作を文で案内する */}
+      {candidates.length > 0 && !selected && !listOpen ? <NotChosenGuide /> : null}
       {candidates.length > 0 ? (
         <>
-          {selected ? <VideoPreview videoId={selected.id} title={selected.title} /> : null}
+          {selected ? (
+            <VideoPreview
+              videoId={selected.id}
+              title={selected.title}
+              channel={selected.channel}
+              viewCount={selected.viewCount}
+            />
+          ) : null}
           {/* 選ぶ用のモーダルなので、外側のタップでは閉じない。一覧が長いときはモーダルの中で縦にスクロールする */}
           <Dialog open={listOpen} onOpenChange={setListOpen}>
-            <DialogContent className={UI_STYLES.candidateDialog}>
-              <ModalHeader title={POST_FORM.candidatesHeading} />
+            <DialogContent
+              className={UI_STYLES.candidateDialog}
+              closeClassName={UI_STYLES.dialogCloseInvert}
+              closeTip={POST_FORM.candidatesClose}
+            >
               <div className={UI_STYLES.candidateScroll}>
+                {/* 選ぶ前に「もう投稿されてる」と気づけるよう、投稿済みの曲はモーダルの題より上に出す（題も一緒にスクロールする） */}
+                {posted.length > 0 ? (
+                  <PostedSongs songs={posted} withOtherHint={false} />
+                ) : null}
+                <ModalHeader title={POST_FORM.candidatesHeading} />
                 {hiddenNote}
                 <CandidateList
                   candidates={candidates}
@@ -146,7 +259,11 @@ export function SearchSection({
               {/* 1つでも選んでいる間だけ、下に「決定」を出す。押すと、その動画に決めてモーダルを閉じる */}
               {pendingId ? (
                 <Button
-                  className={cn(UI_STYLES.primaryButton, UI_STYLES.primaryButtonSize, "w-full")}
+                  className={cn(
+                    UI_STYLES.primaryButton,
+                    UI_STYLES.primaryButtonSize,
+                    "w-full",
+                  )}
                   onClick={() => {
                     onSelectedIdChange(pendingId);
                     setListOpen(false);

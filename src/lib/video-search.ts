@@ -7,13 +7,17 @@ import type { SearchResult } from "@/lib/post-result";
 import { normalizeForSearch } from "@/lib/search-text";
 import { assertYouTubeReady, searchYouTube, YouTubeError, type VideoSearchResult } from "@/lib/youtube-api";
 
-// 動画を探す。順番は 投稿済みの曲 → 使い回せる結果 → YouTube。回数が減るのは、YouTube に聞いたときだけ
+// 動画を探す。投稿済みの曲と、YouTube の候補（使い回せる結果があればそれ）の両方を返す。回数が減るのは、YouTube に聞いたときだけ。
+// YouTube の回数が尽きた・失敗したときも、投稿済みの曲は返す
 export async function searchVideos(db: AppDb, userId: string, keyword: string): Promise<SearchResult> {
+  const posted = await selectSongsByTitle(db, normalizeForSearch(keyword), LIMITS.postedMatchCount, userId);
+  const result = await searchCandidates(db, userId, keyword);
+  return posted.length > 0 ? { ...result, posted } : result;
+}
+
+async function searchCandidates(db: AppDb, userId: string, keyword: string): Promise<SearchResult> {
   const now = new Date();
   const key = normalizeForSearch(keyword);
-
-  const posted = await selectSongsByTitle(db, key, LIMITS.postedMatchCount);
-  if (posted.length > 0) return { status: "posted", songs: posted };
 
   const cached = await selectCachedSearch(db, key, now);
   if (cached) return found(db, cached, await selectSearchesLeft(db, userId, now));

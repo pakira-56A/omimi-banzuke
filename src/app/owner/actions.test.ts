@@ -120,7 +120,7 @@ describe("通報", () => {
     expect(await selectSongById(db, song, null)).toBeDefined();
 
     // どちらの題にも当たる検索語で引く
-    const searchedIds = async () => (await selectSongsByTitle(db, "曲", 10)).map(({ id }) => id).sort();
+    const searchedIds = async () => (await selectSongsByTitle(db, "曲", 10, "nobody")).map(({ id }) => id).sort();
     expect(await searchedIds()).toEqual([song, another].sort());
 
     expect(await reportAs(reporters[2])).toEqual(DONE);

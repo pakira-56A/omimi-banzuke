@@ -81,15 +81,39 @@ export const UI_STYLES = {
   bubble: `${BUBBLE_BASE} border-2 border-white bg-green-700 font-bold text-white shadow-lg after:bg-green-700`,
   // 入力エラーの吹き出し（bubble と同じ形。お知らせと同じ、濃い黄色の地に黒い太字）
   bubbleError: `${BUBBLE_BASE} border-2 border-white bg-yellow-300 font-bold text-gray-900 shadow-lg after:bg-yellow-300`,
+  // 動画を探したときに出す、投稿済みの曲の枠（どこを押しても曲のページへ。曲名のリンクを枠いっぱいに広げる）
+  postedCard: "relative space-y-2 rounded-lg border-2 border-green-900 bg-white p-3 hover:bg-green-50",
+  postedCardLink: "text-sm font-bold text-green-900 after:absolute after:inset-0 after:content-['']",
+  // 候補のモーダルの上に出す「出していない動画がある」の注意書き（太字にしないオレンジの字。細字は使わない決まり）
+  searchHiddenNote: "text-center text-sm font-normal text-orange-700",
+  // 投稿済みの曲の枠の右下、ハートの左に出す「投稿済み」の字
+  postedBadge: "rounded bg-gray-100 px-2 py-0.5 text-xs font-bold text-orange-800",
+  // ハートの上に、押す前から出しておく吹き出し（しっぽをハートの真上に寄せる）
+  // サムネイルの右の、ハートと「投稿済み」の縦並び。どの幅でもカードの右端（サムネイルの行の右下）に置く
+  postedSide: "absolute right-0 bottom-0 flex flex-col items-center gap-1",
+  // カードの左右の中央にサムネイルを置く行（投稿済みの曲のカードと、候補のカードで使う）
+  thumbCenterRow: "relative flex justify-center",
+  // 候補のカードの選ぶ丸の置き場（カードの右上）
+  candidateRadioSlot: "absolute top-0 right-0 flex",
+  postedFavoriteBubble: "-right-2 after:right-4",
   // 見つかった動画を選ぶモーダル（地は画面と同じ薄紫。一覧が長いときは中で縦にスクロール）と、候補1件の白い枠・選んでいる候補の縁
-  candidateDialog: "max-h-[calc(100dvh-2rem)] grid-rows-[auto_minmax(0,1fr)_auto] bg-background",
+  candidateDialog: "max-h-[calc(100dvh-6rem)] grid-rows-[minmax(0,1fr)_auto] bg-background pt-12",
   candidateScroll: "min-w-0 space-y-3 overflow-y-auto p-1",
   candidateCard: "block space-y-2 rounded-lg border-2 border-transparent bg-white p-3",
   // アイコンは、名前が折り返しても1行目の高さに置く
+  // 投稿者名と再生回数を、動画タイトルの下に1行で並べる
+  videoMetaRow: "flex min-w-0 items-start gap-3",
   candidateMeta: "flex min-w-0 items-start gap-1 text-xs text-foreground/75 [&>svg]:size-4 [&>svg]:shrink-0",
   // 候補を選ぶ丸（カードの右上）
-  candidateRadio: "size-6 shrink-0 self-start accent-red-600",
+  // 縁を太くするため、ブラウザの丸をやめて自前で描く（選ぶと赤い丸に白い輪）
+  candidateRadio:
+    "size-6 shrink-0 cursor-pointer appearance-none rounded-full border-[3px] border-gray-600 bg-white checked:border-red-600 checked:bg-red-600 checked:shadow-[inset_0_0_0_3px_white] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600",
   candidateCardSelected: "border-red-600 bg-amber-50",
+  // まだ選んでいない候補に乗せたとき（選んだ色より薄い縁とクリーム色の地）
+  candidateCardHover: "hover:bg-amber-50 hover:outline hover:outline-1 hover:-outline-offset-1 hover:outline-red-400",
+  // 候補のモーダルの閉じるボタン（再生の小窓の閉じるボタンと同じ大きさの丸。乗せると地と字の色が入れ替わる）
+  dialogCloseInvert:
+    "size-7 rounded-full text-foreground hover:bg-foreground hover:text-background focus-visible:bg-foreground focus-visible:text-background",
   // 未入力の必須項目のラベルのハイライト（黄色の背景）
   missing: "rounded bg-yellow-200 px-1",
   // 必須マーク（赤）

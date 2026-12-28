@@ -4,6 +4,8 @@ import { ICON_DATA_PREFIX } from "@/lib/user-icon";
 type CheckedProfile = { name: string; iconUrl?: string };
 type CheckResult = { ok: true; profile: CheckedProfile } | { ok: false; message: string };
 
+// 名前から除く、見えない文字（制御文字と、文字の向きを変える・幅が無いなどの書式文字）。絵文字をつなぐ U+200D だけは残す
+const INVISIBLE_CHARACTERS = /(?!\u200D)[\p{Cc}\p{Cf}]/gu;
 const VISIBLE_CHARACTER = /[\p{L}\p{N}\p{P}\p{S}]/u;
 
 // 保存する前に、サーバー側で入力を確かめる。ブラウザを通さず直接送られることもあるので、型も信じない。
@@ -11,9 +13,10 @@ const VISIBLE_CHARACTER = /[\p{L}\p{N}\p{P}\p{S}]/u;
 export function checkProfile(input: unknown): CheckResult {
   const { name: rawName, icon } = (input ?? {}) as { name?: unknown; icon?: unknown };
 
-  const name = typeof rawName === "string" ? rawName.replace(/\p{Cc}/gu, "").trim() : "";
+  const name = typeof rawName === "string" ? rawName.replace(INVISIBLE_CHARACTERS, "").trim() : "";
   if (!VISIBLE_CHARACTER.test(name)) return { ok: false, message: PROFILE_ERRORS.nameEmpty };
-  if (name.length > LIMITS.userNameMaxLength) return { ok: false, message: PROFILE_ERRORS.nameTooLong };
+  // 長さは文字（符号位置）で数える。絵文字を2文字に数えない
+  if (Array.from(name).length > LIMITS.userNameMaxLength) return { ok: false, message: PROFILE_ERRORS.nameTooLong };
 
   if (icon === undefined) return { ok: true, profile: { name } };
   if (!isIconDataUrl(icon)) return { ok: false, message: PROFILE_ERRORS.iconInvalid };

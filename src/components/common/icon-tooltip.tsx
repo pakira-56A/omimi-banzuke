@@ -11,6 +11,8 @@ type Tip = { text: string; x: number; y: number; below: boolean };
 // 吹き出しは画面に固定して描くので、overflow-hidden の親に切られない
 function findIconOnlyTarget(node: EventTarget | null): HTMLElement | null {
   if (!(node instanceof Element)) return null;
+  // 押す前から吹き出しを出している所（data-no-tip）では、重ねて出さない
+  if (node.closest("[data-no-tip]")) return null;
   const tipped = node.closest<HTMLElement>("[data-tip]");
   if (tipped) return tipped;
   const el = node.closest<HTMLElement>("button[aria-label], a[aria-label]");

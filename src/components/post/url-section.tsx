@@ -92,8 +92,8 @@ export function UrlSection({ url, onUrlChange, check, keyword, hasVideo, locked 
           }}
         />
       </div>
-      {check.videoId !== null && check.title !== null ? (
-        <VideoPreview videoId={check.videoId} title={check.title} />
+      {check.videoId !== null && check.video !== null ? (
+        <VideoPreview videoId={check.videoId} {...check.video} />
       ) : null}
     </VideoSourceSection>
   );

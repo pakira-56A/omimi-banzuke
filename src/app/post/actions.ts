@@ -77,7 +77,7 @@ export async function checkVideoAction(videoId: string): Promise<VideoCheckResul
     const songId = (await findPostedSongIds(db, [input.data])).get(input.data);
     if (songId) return duplicateOf(db, songId);
     const found = await lookUpVideo(db, user.id, input.data, "check");
-    return found.status === "ok" ? { status: "ok", title: found.video.title } : found;
+    return found.status === "ok" ? { status: "ok", title: found.video.title, channel: found.video.channel, viewCount: found.video.viewCount } : found;
   });
 }
 
