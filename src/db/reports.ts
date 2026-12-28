@@ -5,9 +5,7 @@ import { LIMITS } from "@/lib/constants";
 
 import type { BatchDb } from "./client";
 import { reportUsages, songReports, songs } from "./schema";
-
-const WINDOW_MS = 60 * 1000;
-export const reportWindow = (now: Date) => new Date(Math.floor(now.getTime() / WINDOW_MS) * WINDOW_MS);
+import { dropOlderUsages } from "./usage-window";
 
 // 通報1回分を使う。今の1分の区切りでもう上限まで使っていたら、使わずに false。
 // 数えるのと上限の判定を1つの SQL でするので、同時に押しても上限を超えない
@@ -23,7 +21,7 @@ export async function takeReport(db: AppDb, lineKey: string, windowStart: Date):
     .returning({ count: reportUsages.count });
   if (!usage) return false;
   // だれの分でも、前の区切りの行はもう使わないので消す（行をためない）
-  if (usage.count === 1) await db.delete(reportUsages).where(lt(reportUsages.windowStart, windowStart));
+  if (usage.count === 1) await dropOlderUsages("report_usages", () => db.delete(reportUsages).where(lt(reportUsages.windowStart, windowStart)));
   return true;
 }
 
