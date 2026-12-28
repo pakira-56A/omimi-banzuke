@@ -29,18 +29,17 @@
 **行き止まりを作らない**
 
 - 投稿方法は、YouTube の検索フォームから探すか、URL を指定するかの2つ。URL を指定する場合は YouTube を別タブで開くボタンがあるので、そのままコピペできる
-- 検索して投稿が無いときや、一覧に曲が無いときは、投稿画面へのボタンかログインボタンを出して、次の操作を促す
-
-<img src="docs/readme-images/14_search_to_post.gif" alt="無い曲名を入力すると、投稿への案内が出る" width="300">
+- 検索して投稿が無いときや、一覧に曲が無いときは、投稿画面へのボタンかログインボタンを出して、次の操作を促す  
+  |<img src="docs/readme-images/14_search_to_post.gif" alt="無い曲名を入力すると、投稿への案内が出る" width="300">|
+  |--|
 
 **視聴を邪魔しない**
 
 - 画面を移っても再生が途切れないので、聴きながら次の投稿を探せる
 - 再生中の投稿の詳細を見たり、X でシェアしたりできる
-- 絞り込んで再生するときは、条件を選ぶたびに、ボタンの曲数が変わる
-
-<img src="docs/readme-images/15_page_continues.gif" alt="一覧で曲を流したまま曲のページへ移っても、再生が続く" width="300">
-<img src="docs/readme-images/13_filter_count.gif" alt="条件を選ぶと、再生ボタンの曲数が変わる" width="300">
+- 絞り込んで再生するときは、条件を選ぶたびに、ボタンの曲数が変わる  
+  |<img src="docs/readme-images/15_page_continues.gif" alt="一覧で曲を流したまま曲のページへ移っても、再生が続く" width="300">|<img src="docs/readme-images/13_filter_count.gif" alt="条件を選ぶと、再生ボタンの曲数が変わる" width="300">|
+  |--|--|
 
 **未知と出会える・布教しがいがある**
 
