@@ -26,8 +26,21 @@ export async function isSongHidden(db: AppDb, songId: string): Promise<boolean> 
   return row !== undefined;
 }
 
-export function selectSongTitles(db: AppDb) {
-  return db.select({ id: songs.id, title: songs.title }).from(songs).where(isNull(songs.hiddenAt));
+// normalizeForSearch（search-text.ts）と同じ形に、DB の中で曲名をそろえる。translate は、from の字を to の同じ位置の字に替え、
+// to に相手が無い字（ここでは空白）は消す。空白は JS の \s と同じ字を並べる（Postgres の \s は、設定しだいで全角空白などを拾わない）
+const KATAKANA = Array.from({ length: 0x30f6 - 0x30a1 + 1 }, (_, i) => String.fromCharCode(0x30a1 + i)).join("");
+const HIRAGANA = Array.from(KATAKANA, (char) => String.fromCharCode(char.charCodeAt(0) - 0x60)).join("");
+const SPACES = "\t\n\v\f\r \u00a0\u1680\u2000\u2001\u2002\u2003\u2004\u2005\u2006\u2007\u2008\u2009\u200a\u2028\u2029\u202f\u205f\u3000\ufeff";
+const searchTitle = sql`translate(lower(normalize(${songs.title}, NFKC)), ${KATAKANA + SPACES}, ${HIRAGANA})`;
+
+// 曲名に key（normalizeForSearch でそろえ済みの検索語）を含む曲を、limit 件まで返す。通報で隠した投稿は出さない。
+// LIKE でなく strpos で比べるので、検索語の % や _ もただの字として扱う
+export function selectSongsByTitle(db: AppDb, key: string, limit: number) {
+  return db
+    .select({ id: songs.id, title: songs.title })
+    .from(songs)
+    .where(and(isNull(songs.hiddenAt), sql`strpos(${searchTitle}, ${key}) > 0`))
+    .limit(limit);
 }
 
 type NewSong = PostFields & { videoId: string; title: string; channel: string; viewCount: number; startSeconds?: number; userId: string };
