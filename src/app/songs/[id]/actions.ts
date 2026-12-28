@@ -1,7 +1,8 @@
 "use server";
 
 import { getDb } from "@/db/client";
-import { addReport, checkReportTarget, reportWindow, takeReport } from "@/db/reports";
+import { addReport, checkReportTarget, takeReport } from "@/db/reports";
+import { usageWindow } from "@/db/usage-window";
 import { requireUser, toFailure } from "@/lib/auth/guards";
 import { AUTH_ERRORS, POST_ERRORS, REPORT } from "@/lib/constants";
 import { songIdSchema } from "@/lib/post-input";
@@ -23,7 +24,7 @@ export async function reportSongAction(songId: string): Promise<SaveResult> {
     // 断る通報（無い曲・自分の投稿）では、1分の枠を使わない
     const target = await checkReportTarget(db, input.data, user.id);
     if (target !== "ok") return refuse(REFUSALS[target]);
-    const windowStart = reportWindow(new Date());
+    const windowStart = usageWindow(new Date());
     if (!(await takeReport(db, reportUsageKey(user.id, windowStart), windowStart))) return refuse(REPORT.tooMany);
     // 隠れても画面は取り直さない（取り直すと、3件目の人だけすぐ「見られなくなった」へ飛び、自分の通報で隠れたと分かる）
     await addReport(db, input.data, reportKey(user.id, input.data));
