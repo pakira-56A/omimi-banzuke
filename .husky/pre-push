@@ -1,8 +1,9 @@
+# 共通部品・ui-styles.ts・ESLint ルールを rails-toolbox へコピーし忘れていないか
+# （数秒で終わるので先に回す。あとに回すと、止まるたびに数分かかる下の確認をやり直すことになる）
+scripts/check-web-ui-sync.sh
+
 # push の前に、CI と同じ確認を手元で回す
 npm run check
-
-# 共通部品・ui-styles.ts・ESLint ルールを rails-toolbox へコピーし忘れていないか
-scripts/check-web-ui-sync.sh
 
 # src/ を変えたのに design.md が未変更なら警告（止めへん・記録だけ）
 scripts/check-design-drift.sh
