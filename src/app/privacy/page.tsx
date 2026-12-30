@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 
-import { AnalyticsSetting } from "@/components/legal/analytics-setting";
 import { ContactSection, ExternalLink, LegalList, LegalPage, LegalSection } from "@/components/legal/legal-parts";
 import { APP_NAME, INITIAL_USER_NAME_MAX_LENGTH, LEGAL } from "@/lib/constants";
 
@@ -43,9 +42,7 @@ export default function PrivacyPage() {
           ]}
         />
         <p>アクセス解析では、クッキーを使いません。閲覧した人を見分けるための値は、24時間で破棄されます。URL に入る利用者の ID や、「?」以降の検索した言葉などは、消してから送ります。</p>
-        <p>ログインしていない人の閲覧は数えます。ログイン中の人の閲覧は、お知らせに「OK」と答えた人の分だけ数えます。「数えないで」と答えた人も、ログアウトしている間は、ログインしていない人として数えます。</p>
-        <p>お知らせへの答え（「OK」か「数えないで」か）は、アカウントの情報と一緒に保存します。答えは、あとからここで変えられます。</p>
-        <AnalyticsSetting />
+        <p>ログインしているかどうかに関係なく、すべての人の閲覧を数えます。名前やアカウントの ID は送らないので、どのアカウントの人が見たかは記録しません。</p>
       </LegalSection>
 
       <LegalSection title="2. 使い道">
@@ -59,7 +56,6 @@ export default function PrivacyPage() {
             "通報の記録：同じアカウントからの通報を1件と数えるためと、通報がたまった投稿を隠すため",
             "お問い合わせの内容・返信先：返事をするためと、本人からの依頼だと確かめるため",
             "アクセス解析の情報：どのページがよく見られているかを知り、アプリを直すため",
-            "お知らせへの答え：ログイン中の閲覧を数えてよいかを確かめるため",
             "日時：新着順に並べるためと、不具合や不正な利用を調べるため",
           ]}
         />
@@ -84,7 +80,7 @@ export default function PrivacyPage() {
         <LegalList
           items={[
             "Vercel：アプリの公開（IP アドレスなどの接続の記録を扱います）と、アクセス解析",
-            "Neon：ログイン・投稿・お気に入り・通報の情報と、アクセス解析のお知らせへの答えの保存",
+            "Neon：ログイン・投稿・お気に入り・通報の情報の保存",
             "Google：お問い合わせの受け付けと保存（Google フォーム）",
           ]}
         />
@@ -106,7 +102,7 @@ export default function PrivacyPage() {
       <LegalSection title="7. この文面の変更">
         <p>この文面を変えたときは、このページに載せて、最終更新日を書き換えます。</p>
         <p>アカウントに結びつく情報の使い道を増やすときは、使い始める前にお知らせして、あらためて同意をもらいます。</p>
-        <p>ログインしていない人に関わる変更は、始める前にこのページでお知らせします。</p>
+        <p>アカウントに結びつかない情報の集め方や使い道を変えるときは、始める前にこのページでお知らせします。</p>
       </LegalSection>
 
       <ContactSection title="8. 問い合わせ先">

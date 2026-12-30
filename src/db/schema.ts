@@ -1,4 +1,4 @@
-import { boolean, date, index, integer, jsonb, pgEnum, pgTable, primaryKey, text, timestamp } from "drizzle-orm/pg-core";
+import { date, index, integer, jsonb, pgEnum, pgTable, primaryKey, text, timestamp } from "drizzle-orm/pg-core";
 
 import { OSHI_POINTS, type CategoryId, type OshiPointId } from "@/lib/constants";
 import type { VideoSearchResult } from "@/lib/youtube-api";
@@ -28,8 +28,6 @@ export const users = pgTable("users", {
   googleSub: text("google_sub").notNull().unique(),
   name: text("name").notNull(),
   iconUrl: text("icon_url"),
-  // ログイン中の閲覧をアクセス解析で数えてよいか。true＝OK／false＝断った／空＝まだ答えていない（数えない）
-  analyticsAllowed: boolean("analytics_allowed"),
   createdAt: createdAt(),
 });
 

@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import type { CSSProperties } from "react";
 import { IconTooltip } from "@/components/common/icon-tooltip";
-import { AnalyticsChoiceProvider } from "@/components/layout/analytics-choice-provider";
-import { AnalyticsNotice } from "@/components/layout/analytics-notice";
 import { LoginStateProvider } from "@/components/layout/login-state";
 import { MiniPlayer } from "@/components/player/mini-player";
 import { PlayerProvider } from "@/components/player/player-provider";
@@ -58,10 +56,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <LoginStateProvider>
           <PlayerProvider>
             <SiteHeader />
-            <AnalyticsChoiceProvider>
-              <AnalyticsNotice />
-              {children}
-            </AnalyticsChoiceProvider>
+            {children}
             <SiteFooter />
             <MiniPlayer />
             <IconTooltip />
