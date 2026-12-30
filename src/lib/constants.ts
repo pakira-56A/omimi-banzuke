@@ -348,6 +348,8 @@ export const POST_FORM = {
   urlInvalid: "YouTube の動画の URL を貼ってね",
   urlPosted: "投稿済みだから投稿できないよ！",
   urlChecking: "動画を確認中…",
+  // 未ログインで URL を貼ったとき、入力欄の下に出す
+  urlWaitingLogin: "URLは入ったよ！投稿できる曲かは、ログインしたあとに確かめるね",
   urlRetry: "もう一度確かめる",
   urlClear: "URLを消す",
   urlVideoLabel: "投稿する動画",

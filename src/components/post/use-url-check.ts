@@ -31,6 +31,8 @@ export function useUrlCheck(url: string, loggedIn: boolean) {
     startSeconds: startSecondsFromUrl(url),
     invalid: url.trim() !== "" && videoId === null,
     checking: loggedIn && videoId !== null && result === null,
+    // 未ログインで動画の URL が入った（曲を確かめるのはログインしたあとだと、欄の下で伝える）
+    waitingLogin: !loggedIn && videoId !== null,
     // 投稿できない理由（失敗も含む）
     error: result?.status === "error" ? result.message : null,
     // 投稿済みなら、その曲の ID
