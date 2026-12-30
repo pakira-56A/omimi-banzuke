@@ -35,6 +35,22 @@ describe("hitokotoLines", () => {
     const { lines } = hitokotoLines("サビの前の溜めで毎回、鳥肌が立つ。通勤で聴くと一駅ぶん早い。");
     expect(lines.filter((line) => /^[、。]/.test(line))).toEqual([]);
   });
+
+  it("単語の途中で改行しない", () => {
+    const words = ["課長", "スキップ", "想像", "笑って", "疲れた", "元気", "百回"];
+    const joined = hitokotoLines(LONG.ふつうの文).lines.join("\n");
+    expect(words.filter((word) => !joined.includes(word))).toEqual([]);
+  });
+
+  it("大きい字では単語が割れる文は、字を小さくして文節で分ける", () => {
+    expect(hitokotoLines("サビが耳から離れなくて仕事にならない").lines).toEqual(["サビが耳から離れなくて", "仕事にならない"]);
+  });
+
+  it("英語は、空白の後ろで改行する", () => {
+    const { lines } = hitokotoLines("Never gonna give you up never gonna let you down");
+    expect(lines.length).toBeGreaterThan(1);
+    expect(lines.slice(0, -1).filter((line) => !line.endsWith(" "))).toEqual([]);
+  });
 });
 
 it("「☺︎」のような、文字として出す指定（U+FE0E）は、絵文字からも外す", () => {

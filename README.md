@@ -221,7 +221,7 @@ erDiagram
 
 | カテゴリ | 技術 |
 | ---- | ---- |
-| フロントエンド | Next.js 16（App Router）, React 19, TypeScript, Tailwind CSS 4, shadcn/ui |
+| フロントエンド | Next.js 16（App Router）, React 19, TypeScript, Tailwind CSS 4, shadcn/ui, [BudouX](https://github.com/google/budoux)（シェア画像の改行） |
 | バックエンド | Next.js の Server Actions（Node 22）, zod |
 | データベース | PostgreSQL（[Neon](https://neon.com/)）, Drizzle ORM |
 | インフラ | [Vercel](https://vercel.com/) |
