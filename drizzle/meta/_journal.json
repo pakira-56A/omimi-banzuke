@@ -64,6 +64,13 @@
       "when": 1798369988193,
       "tag": "0008_edit_usages",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1798611998422,
+      "tag": "0009_analytics_allowed",
+      "breakpoints": true
     }
   ]
 }

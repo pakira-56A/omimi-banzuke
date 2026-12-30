@@ -181,6 +181,31 @@ export const LEGAL = {
   contact: { label: "お問い合わせフォーム", href: "https://forms.gle/FcjhxVNLfZFjMdUGA" },
 } as const;
 
+// アクセス解析のお知らせ（ログイン中の人に1回だけ出す帯）。note とその続きの間に、プライバシーポリシーへのリンクが入る
+export const ANALYTICS_NOTICE = {
+  accountChanged: "ログイン中のアカウントが変わったみたい。ページを開き直してね",
+  label: "アクセス解析のお知らせ",
+  question: "アプリをよくするために、どのページがよく見られているかを数えたいです。ログイン中のあなたの分も数えていい？",
+  note: "名前やアカウントのIDは送りません。答えはあとから",
+  noteAfterLink: "のページで変えられます。",
+  choices: [
+    { allowed: true, label: "OK" },
+    { allowed: false, label: "数えないで" },
+  ],
+  savedAllowed: "ありがとう！答えを保存したよ",
+  savedRefused: "わかった！ログイン中は数えないよ",
+} as const;
+
+// プライバシーポリシーの中の、上の答えをあとから変える欄
+export const ANALYTICS_SETTING = {
+  label: "アクセス解析のお知らせへの答え",
+  current: "今の答え：",
+  unanswered: "まだ答えていません：",
+  loading: "今の答えを確かめています。",
+  loggedOut: "お知らせへの答えは、ログインするとここで変えられます。",
+  failed: "今の答えを読み込めませんでした。時間をおいて、ページを開き直してください。",
+} as const;
+
 // 「その他」メニューから移る画面。ログアウトは画面でなく操作なので、header-menu.tsx で別に出す
 export const MENU_LINKS = [LEGAL.terms, LEGAL.privacy] as const;
 

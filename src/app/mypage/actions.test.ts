@@ -1,8 +1,9 @@
-import { DrizzleQueryError, eq } from "drizzle-orm";
-import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
+import { DrizzleQueryError } from "drizzle-orm";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import * as schema from "@/db/schema";
-import { createTestDb, type TestDb } from "@/db/test-db";
+import type { TestDb } from "@/db/test-db";
+import { loginAsMe, userRowOf } from "@/db/test-users";
 import { findOrCreateUser } from "@/lib/auth/users";
 import { LIMITS, PROFILE_ERRORS } from "@/lib/constants";
 import { jpegDataUrl } from "@/lib/profile/test-jpeg";
@@ -23,21 +24,13 @@ describe("プロフィールの保存", () => {
   let other: { id: string };
 
   const rowOf = async (id: string) => {
-    const [row] = await db.select().from(schema.users).where(eq(schema.users.id, id));
+    const row = await userRowOf(db, id);
     return { name: row.name, iconUrl: row.iconUrl };
   };
 
-  beforeAll(async () => {
-    db = await createTestDb();
-  });
-
   beforeEach(async () => {
     vi.resetAllMocks();
-    await db.delete(schema.users);
-    me = await findOrCreateUser(db, { googleSub: "sub-1", name: "元の名前", iconUrl: GOOGLE_ICON });
-    other = await findOrCreateUser(db, { googleSub: "sub-2", name: "他人", iconUrl: null });
-    mocks.getDb.mockReturnValue(db);
-    mocks.auth.mockResolvedValue({ user: { id: me.id }, expires: "" });
+    ({ db, me, other } = await loginAsMe(mocks, { name: "元の名前", iconUrl: GOOGLE_ICON }));
   });
 
   it("名前だけ変えると、名前が保存され、アイコンは元のまま（AC-1）", async () => {
