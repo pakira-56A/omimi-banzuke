@@ -21,6 +21,7 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
 import { POST_FORM } from "@/lib/constants";
 import {
+  isOutdated,
   orFailure,
   type PostedSong,
   type SearchResult,
@@ -34,6 +35,8 @@ type Props = {
   onRemainingChange: (value: number) => void;
   // 未ログインで「探す」を押したとき（探さずに、ログインへ進む）
   onLogin: () => void;
+  // 画面が古い版のままで、探せなかったとき
+  onOutdated: () => void;
   keyword: string;
   onKeywordChange: (value: string) => void;
   selectedId: string | null;
@@ -136,6 +139,7 @@ export function SearchSection({
   remaining,
   onRemainingChange,
   onLogin,
+  onOutdated,
   keyword,
   onKeywordChange,
   selectedId,
@@ -169,6 +173,7 @@ export function SearchSection({
     if (next.status === "usedUp") onRemainingChange(0);
     if ("remaining" in next && next.remaining !== undefined)
       onRemainingChange(next.remaining);
+    if (isOutdated(next)) onOutdated();
     // 探している間に × で消されたら、結果は出さない
     if (run !== runRef.current) return;
     setSearching(false);

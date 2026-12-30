@@ -10,6 +10,7 @@ import { shrinkIcon } from "@/components/mypage/shrink-icon";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
 import { LIMITS, PROFILE_EDIT, PROFILE_ERRORS } from "@/lib/constants";
+import { orFailure } from "@/lib/post-result";
 import { UI_STYLES } from "@/lib/ui-styles";
 
 type Profile = { name: string; iconUrl: string | null };
@@ -50,9 +51,7 @@ export function ProfileEditDialog({ profile }: { profile: Profile }) {
     const icon = draft.iconUrl !== profile.iconUrl ? (draft.iconUrl ?? undefined) : undefined;
     startSaving(async () => {
       // 通信が切れてサーバーまで届かなかったときも、失敗として受け取る
-      const result = await saveProfileAction({ name: draft.name, icon }).catch(
-        () => ({ status: "error", message: PROFILE_ERRORS.failed }) as const,
-      );
+      const result = await orFailure(saveProfileAction({ name: draft.name, icon }), PROFILE_ERRORS.failed);
       if (result.status === "error") {
         toast.error(result.message);
         return;

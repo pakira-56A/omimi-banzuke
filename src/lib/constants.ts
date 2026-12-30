@@ -124,6 +124,8 @@ export const POST_ERRORS = {
   invalid: "入力した内容を確かめて、もう一度ためしてね",
   commentRequired: "ひとことを書いてね",
   failed: "うまくいかなかったよ〜！時間をおいて、もう一度ためしてね",
+  // 新しい版に替わる前から開いていた画面で操作したとき（待っても直らず、再読み込みすると直る）
+  outdated: "お耳番付が新しくなったよ！画面を再読み込みしてね",
   youtubeFailed: "YouTube に確かめられなかったよ〜！時間をおいて、もう一度ためしてね",
   videoLookupsUsedUp: "今日確かめられる動画の数を使い切ったよ。日付が変わったら、またためしてね",
   youtubeQuota: "今日の検索枠は終わり。URL を貼れば投稿できるで",
@@ -263,7 +265,7 @@ export const PLAYER_STORAGE = {
   videoIdPattern: /^[\w-]{1,64}$/,
 } as const;
 
-// 未ログインで投稿画面に入力した内容を、ログインして戻るまで取っておく置き場（sessionStorage。タブを閉じると消える）
+// 投稿画面に入力した内容を、ログインして戻るまで（画面が古い版のままなら、再読み込みするまで）取っておく置き場（sessionStorage。タブを閉じると消える）
 export const POST_DRAFT_STORAGE = {
   key: "omimi-banzuke:post-draft",
   // 保存する形を変えたら増やす（古い形の値は捨てる）

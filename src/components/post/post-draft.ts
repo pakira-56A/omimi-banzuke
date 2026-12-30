@@ -1,7 +1,7 @@
 import { LIMITS, POST_DRAFT_STORAGE, type CategoryId, type OshiPointId } from "@/lib/constants";
 import { isCategory, isOshiPoint, parseSavedRecord } from "@/lib/saved-value";
 
-// 未ログインで投稿画面に入力した内容。ログインして戻るまで取っておく。
+// 投稿画面に入力した内容。未ログインならログインして戻るまで、画面が古い版のままなら再読み込みするまで取っておく。
 // 書きかけでも戻せるように、部門の未選択（null）・ポイント0個・空の文字も通す（投稿できる形かは、投稿するときに確かめる）
 export type PostDraft = {
   keyword: string;
@@ -15,6 +15,12 @@ const isTextWithin = (value: unknown, max: number): value is string => typeof va
 
 export function serializePostDraft(draft: PostDraft): string {
   return JSON.stringify({ version: POST_DRAFT_STORAGE.version, ...draft });
+}
+
+// 探して選んだ動画を、URL の欄に入れた形にする（候補の一覧は再読み込みで消えるので、選んだ動画だけでも戻せるように）。
+// 候補を選べるのは、URL の欄に使える URL が無いときだけなので、上書きしてよい
+export function withSelectedVideo(draft: PostDraft, selectedId: string | null): PostDraft {
+  return selectedId === null ? draft : { ...draft, url: `https://youtu.be/${selectedId}` };
 }
 
 // 保存されていた文字列を確かめる。壊れた値・知らない部門や中毒ポイント・長すぎる文字は捨てて null を返す（例外は出さない）。

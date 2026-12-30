@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { parsePostDraft, serializePostDraft, type PostDraft } from "@/components/post/post-draft";
+import { parsePostDraft, serializePostDraft, withSelectedVideo, type PostDraft } from "@/components/post/post-draft";
 import { CATEGORIES, LIMITS, OSHI_POINTS, POST_DRAFT_STORAGE } from "@/lib/constants";
+import { videoIdFromUrl } from "@/lib/youtube-url";
 
 const FULL: PostDraft = {
   keyword: "テスト曲",
@@ -71,5 +72,17 @@ describe("投稿の下書き", () => {
 
   it("知らない項目は持ち込まない", () => {
     expect(parsePostDraft(saved({ extra: "x" }))).toEqual(FULL);
+  });
+});
+
+describe("withSelectedVideo", () => {
+  it.each(["", "URL ではない文字"])("探して選んだ動画を、読み戻せる URL にする（URL の欄が「%s」のとき）", (url) => {
+    const saved = parsePostDraft(serializePostDraft(withSelectedVideo({ ...FULL, url }, "a-b_c123456")));
+    expect(saved && videoIdFromUrl(saved.url)).toBe("a-b_c123456");
+    expect(saved).toEqual({ ...FULL, url: saved?.url });
+  });
+
+  it("選んでいないときは、貼った URL を変えない", () => {
+    expect(withSelectedVideo(FULL, null)).toEqual(FULL);
   });
 });

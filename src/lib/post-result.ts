@@ -1,3 +1,4 @@
+import { unstable_isUnrecognizedActionError } from "next/navigation";
 import { POST_ERRORS } from "@/lib/constants";
 import type { Video } from "@/lib/youtube-api";
 
@@ -33,7 +34,16 @@ export function canRetryCheck(result: VideoCheckResult | null): boolean {
   return result?.status === "error" && TEMPORARY_FAILURES.includes(result.message);
 }
 
-// 通信が切れてサーバーまで届かなかったときも、失敗として受け取る（成功の表示に進ませない）
-export function orFailure<T>(call: Promise<T>): Promise<T | Failure> {
-  return call.catch(() => ({ status: "error", message: POST_ERRORS.failed }));
+// 画面が古い版のままで、呼んだ処理がサーバーにもう無かったか
+export function isOutdated(result: { status: string; message?: string } | null): boolean {
+  return result?.status === "error" && result.message === POST_ERRORS.outdated;
+}
+
+// 通信が切れてサーバーまで届かなかったときも、失敗として受け取る（成功の表示に進ませない）。
+// 画面が古い版のままのときは、再読み込みを案内する。failed は、それ以外の失敗の文言
+export function orFailure<T>(call: Promise<T>, failed: string = POST_ERRORS.failed): Promise<T | Failure> {
+  return call.catch((error: unknown) => ({
+    status: "error",
+    message: unstable_isUnrecognizedActionError(error) ? POST_ERRORS.outdated : failed,
+  }));
 }
