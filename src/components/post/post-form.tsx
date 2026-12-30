@@ -5,7 +5,7 @@ import { toast } from "sonner";
 import { useEffect, useReducer, useRef, useState, useTransition } from "react";
 import { createPostAction } from "@/app/post/actions";
 import { useLoginState } from "@/components/layout/login-state";
-import { parsePostDraft, serializePostDraft, type PostDraft } from "@/components/post/post-draft";
+import { parsePostDraft, serializePostDraft, withSelectedVideo, type PostDraft } from "@/components/post/post-draft";
 import { PostFields } from "@/components/post/post-fields";
 import { SearchSection } from "@/components/post/search-section";
 import { SubmitButton } from "@/components/post/submit-button";
@@ -15,7 +15,7 @@ import { useUrlCheck } from "@/components/post/use-url-check";
 import { videoSource } from "@/components/post/video-source";
 import { cn } from "@/lib/utils";
 import { POST_DRAFT_STORAGE, POST_FORM, POSTED_MESSAGE } from "@/lib/constants";
-import { orFailure, type SearchesLeft } from "@/lib/post-result";
+import { isOutdated, orFailure, type SearchesLeft } from "@/lib/post-result";
 import { readSaved, writeSaved } from "@/lib/saved-value";
 import { myPagePath } from "@/lib/user-path";
 
@@ -36,6 +36,9 @@ export function PostForm({ searchesLeft }: { searchesLeft: SearchesLeft | null }
   const router = useRouter();
   const [posting, startPosting] = useTransition();
   const urlCheck = useUrlCheck(url, loggedIn);
+  // 画面が古い版のままで、操作が断られたか。一度なったら、再読み込みするまで直らない
+  const [outdated, setOutdated] = useState(false);
+  if (urlCheck.outdated && !outdated) setOutdated(true);
 
   // 取っておいた入力を戻す。サーバーが描いた画面とずれないよう、画面が出たあとに読む。
   // 別の画面から戻ったときにもう一度動いて、入力し直した内容を上書きしないよう、1回だけにする
@@ -51,6 +54,11 @@ export function PostForm({ searchesLeft }: { searchesLeft: SearchesLeft | null }
   useEffect(() => {
     if (loggedIn) writeSaved(POST_DRAFT_STORAGE.key, null);
   }, [loggedIn]);
+
+  // 画面が古い版のままなら、ログイン中でも、再読み込みしたあとに戻せるように取っておく。上の「消す」より後に動かす
+  useEffect(() => {
+    if (outdated) writeSaved(POST_DRAFT_STORAGE.key, serializePostDraft(withSelectedVideo(input, selectedId)));
+  }, [outdated, input, selectedId]);
 
   // 未ログインの間は、入力が変わるたびに取っておく（ヘッダーのボタンでログインしても残り、古い入力も戻らない）
   const change = (next: Partial<PostDraft>) => {
@@ -77,6 +85,7 @@ export function PostForm({ searchesLeft }: { searchesLeft: SearchesLeft | null }
     }
     startPosting(async () => {
       const result = await orFailure(createPostAction({ videoId, startSeconds, category, oshiPoints, comment }));
+      if (isOutdated(result)) setOutdated(true);
       if (result.status === "error") {
         toast.error(result.message);
         return;
@@ -100,6 +109,7 @@ export function PostForm({ searchesLeft }: { searchesLeft: SearchesLeft | null }
           remaining={remaining}
           onRemainingChange={setRemaining}
           onLogin={() => void login()}
+          onOutdated={() => setOutdated(true)}
           keyword={keyword}
           onKeywordChange={(keyword) => change({ keyword })}
           selectedId={selectedId}
