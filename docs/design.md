@@ -102,9 +102,7 @@
 8. **利用規約** `/terms`・**プライバシーポリシー** `/privacy`（YouTube の検索機能を使う条件）
    - 「その他」メニューから開く。ログインしていなくても読める。
    - 集める情報（`src/auth.ts` の scope、`src/db/schema.ts` の列）を変えたら、文面も直す。
-   - アクセス解析（Vercel Web Analytics）は、**まだ始めていない**（計測の部品は入れていない）。今あるのは、ポリシーの文面・お知らせ・答えの保存だけ。始めたあとは、ログインしていない人はそのまま数え、ログイン中の人は「OK」と答えた人だけ数える。
-   - ログイン中で、まだ答えていない人には、どの画面でもヘッダーの下に、お知らせの帯を出す（固定しない。重ねない）。ボタンは「OK」と「数えないで」で、大きさも見た目も同じ。答えたら閉じて、もう出さない。保存できなかったときは帯を残す。ログインを確かめている間・答えを読めなかったときは出さない。
-   - 答えは `users.analytics_allowed` に保存する（true＝OK、false＝数えないで、空＝まだ答えていない）。プライバシーポリシーの「1. 集める情報」の欄から、あとで変えられる（未ログインのときは、ログインすると変えられると書く）。
+   - アクセス解析（Vercel Web Analytics）は、**まだ始めていない**（計測の部品は入れていない。今あるのはポリシーの文面だけ）。始めたあとは、ログインしていない人の閲覧だけを数え、ログイン中の人は数えない。
    - 問い合わせ先は Google フォーム（`src/lib/constants.ts` の `LEGAL.contact`）。フォームの質問を変えたら、プライバシーポリシーも直す。
 
 画面は、AI担当が shadcn/ui でモックを先に作り、オーナーが触って見た目と色を決めた。
@@ -190,7 +188,7 @@
 
 | テーブル | 列 | DB で止めること |
 |---|---|---|
-| `users`（ユーザー） | ・`id`<br>・`google_sub`<br>・`name`<br>・`icon_url`<br>・`analytics_allowed`（ログイン中の閲覧をアクセス解析で数えてよいか。空なら、まだ答えていない）<br>・`created_at` | 同じ Google アカウントは1行だけ（`google_sub` が重複禁止） |
+| `users`（ユーザー） | ・`id`<br>・`google_sub`<br>・`name`<br>・`icon_url`<br>・`created_at` | 同じ Google アカウントは1行だけ（`google_sub` が重複禁止） |
 | `songs`（曲＝投稿） | ・`id`<br>・`youtube_video_id`<br>・`title`<br>・`category`<br>・`comment`<br>・`channel_title`（YouTube の動画の投稿者名。投稿した時点の値。列を足す前の投稿は空）<br>・`view_count`（YouTube の再生回数。投稿した時点の値。列を足す前の投稿は空）<br>・`start_seconds`（再生を始める秒。空なら頭から。列を足す前の投稿は空）<br>・`user_id`<br>・`created_at`<br>・`fetched_at`<br>・`hidden_at`（通報で隠した日時。空なら見えている） | ・同じ動画は1回だけ（`youtube_video_id` が重複禁止）<br>・`category` は部門の値だけ |
 | `song_oshi_points`（曲の中毒ポイント） | ・`song_id`<br>・`oshi_point` | ・同じ曲に同じ中毒ポイントは1回だけ（2列で主キー）<br>・`oshi_point` は中毒ポイントの値だけ |
 | `favorites`（お気に入り） | ・`user_id`<br>・`song_id`<br>・`created_at` | 同じ人が同じ曲をお気に入りできるのは1回だけ（2列で主キー） |
