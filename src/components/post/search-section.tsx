@@ -29,9 +29,11 @@ import { UI_STYLES } from "@/lib/ui-styles";
 import { cn } from "@/lib/utils";
 
 type Props = {
-  // 今日の残りの回数
-  remaining: number;
+  // 今日の残りの回数。未ログインなら null
+  remaining: number | null;
   onRemainingChange: (value: number) => void;
+  // 未ログインで「探す」を押したとき（探さずに、ログインへ進む）
+  onLogin: () => void;
   keyword: string;
   onKeywordChange: (value: string) => void;
   selectedId: string | null;
@@ -133,6 +135,7 @@ function NotChosenGuide() {
 export function SearchSection({
   remaining,
   onRemainingChange,
+  onLogin,
   keyword,
   onKeywordChange,
   selectedId,
@@ -204,7 +207,7 @@ export function SearchSection({
         searching={searching}
         notFound={result?.status === "found" && candidates.length === 0}
         onKeywordChange={onKeywordChange}
-        onSearch={search}
+        onSearch={remaining === null ? onLogin : search}
         onClear={clear}
         beforeSearch={
           candidates.length > 0 ? (

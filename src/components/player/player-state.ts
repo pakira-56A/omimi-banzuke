@@ -1,4 +1,5 @@
-import { CATEGORIES, OSHI_POINTS, PLAYER_STORAGE } from "@/lib/constants";
+import { PLAYER_STORAGE } from "@/lib/constants";
+import { isCategory, isOshiPoint, isRecord, parseSavedRecord } from "@/lib/saved-value";
 import type { Song } from "@/lib/songs";
 
 // 曲のどこまで流したか（秒）と、曲の長さ（秒）。loadId は、どの読み込みの値かの印
@@ -163,16 +164,10 @@ export function serializePlayer(state: PlayerState, reported: PlayerProgress | n
   return JSON.stringify({ version: PLAYER_STORAGE.version, ...saved });
 }
 
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === "object" && value !== null && !Array.isArray(value);
-}
-
 const isText = (value: unknown): value is string => typeof value === "string" && value.length > 0;
 const isOptionalText = (value: unknown): value is string | undefined => value === undefined || typeof value === "string";
 // 0 以上 max 以下の数か（NaN・無限大・文字列などは通さない）
 const isWithin = (value: unknown, max: number): value is number => typeof value === "number" && value >= 0 && value <= max;
-const isCategory = (value: unknown): value is Song["category"] => CATEGORIES.some((category) => category.id === value);
-const isOshiPoint = (value: unknown): value is Song["oshiPoints"][number] => OSHI_POINTS.some((point) => point.id === value);
 
 // 開始秒は、無いか、1以上の整数（この項目ができる前の保存には無い）
 const isOptionalStart = (value: unknown): value is number | undefined => value === undefined || (isWithin(value, PLAYER_STORAGE.maxSeconds) && Number.isInteger(value) && value > 0);
@@ -190,14 +185,8 @@ function parseSong(value: unknown): Song | null {
 
 // sessionStorage から読んだ文字列を確かめる。壊れた値・形の合わない値・範囲外の番号は捨てて null を返す（例外は出さない）
 export function parseSavedPlayer(raw: string | null): SavedPlayer | null {
-  if (!raw) return null;
-  let value: unknown;
-  try {
-    value = JSON.parse(raw);
-  } catch {
-    return null;
-  }
-  if (!isRecord(value) || value.version !== PLAYER_STORAGE.version) return null;
+  const value = parseSavedRecord(raw, PLAYER_STORAGE.version);
+  if (!value) return null;
   const { queue, index, playing, volume, muted, position, duration } = value;
   if (!Array.isArray(queue) || queue.length === 0 || queue.length > PLAYER_STORAGE.maxQueue) return null;
   const songs = queue.map(parseSong).filter((song) => song !== null);

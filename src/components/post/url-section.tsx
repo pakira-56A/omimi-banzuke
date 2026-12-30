@@ -92,6 +92,11 @@ export function UrlSection({ url, onUrlChange, check, keyword, hasVideo, locked 
           }}
         />
       </div>
+      {check.waitingLogin ? (
+        <p role="status" className={UI_STYLES.hintText}>
+          {POST_FORM.urlWaitingLogin}
+        </p>
+      ) : null}
       {check.videoId !== null && check.video !== null ? (
         <VideoPreview videoId={check.videoId} {...check.video} />
       ) : null}

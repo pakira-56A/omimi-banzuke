@@ -18,7 +18,7 @@ export function LoginStateProvider({ children }: { children: ReactNode }) {
   return <SessionProvider>{children}</SessionProvider>;
 }
 
-// ログインに失敗すると Auth.js が /?error=... に戻す（src/auth.ts の pages.error）。そこでメッセージを出し、URL から error を消す
+// ログインに失敗すると Auth.js が /?error=... に戻す（src/auth.ts の pages）。そこでメッセージを出し、URL から error を消す
 function useLoginErrorToast() {
   useEffect(() => {
     const url = new URL(window.location.href);

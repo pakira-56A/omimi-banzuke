@@ -2,8 +2,10 @@
 
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
-import { useState, useTransition } from "react";
+import { useEffect, useReducer, useRef, useState, useTransition } from "react";
 import { createPostAction } from "@/app/post/actions";
+import { useLoginState } from "@/components/layout/login-state";
+import { parsePostDraft, serializePostDraft, type PostDraft } from "@/components/post/post-draft";
 import { PostFields } from "@/components/post/post-fields";
 import { SearchSection } from "@/components/post/search-section";
 import { SubmitButton } from "@/components/post/submit-button";
@@ -12,24 +14,49 @@ import { useSearchesLeft } from "@/components/post/use-searches-left";
 import { useUrlCheck } from "@/components/post/use-url-check";
 import { videoSource } from "@/components/post/video-source";
 import { cn } from "@/lib/utils";
-import { POST_FORM, POSTED_MESSAGE, type CategoryId, type OshiPointId } from "@/lib/constants";
+import { POST_DRAFT_STORAGE, POST_FORM, POSTED_MESSAGE } from "@/lib/constants";
 import { orFailure, type SearchesLeft } from "@/lib/post-result";
+import { readSaved, writeSaved } from "@/lib/saved-value";
 import { myPagePath } from "@/lib/user-path";
 
-// 曲の投稿。動画は「探す」か「URL を貼る」のどちらか一方で選び、もう一方は操作できなくする
-export function PostForm({ searchesLeft }: { searchesLeft: SearchesLeft }) {
+const EMPTY_INPUT: PostDraft = { keyword: "", url: "", category: null, oshiPoints: [], comment: "" };
+
+// 曲の投稿。動画は「探す」か「URL を貼る」のどちらか一方で選び、もう一方は操作できなくする。
+// 未ログイン（searchesLeft が null）でも入力はできる。入力は変わるたびに取っておき、どのボタンからログインしても、戻ってきたら入力を戻す
+export function PostForm({ searchesLeft }: { searchesLeft: SearchesLeft | null }) {
+  const loggedIn = searchesLeft !== null;
+  const { login } = useLoginState();
   const [remaining, setRemaining] = useSearchesLeft(searchesLeft);
   // 変えると、検索の結果が消える
   const [searchKey, setSearchKey] = useState(0);
-  const [keyword, setKeyword] = useState("");
+  // 入力した内容。変えたい項目だけを渡す
+  const [input, setInput] = useReducer((now: PostDraft, next: Partial<PostDraft>) => ({ ...now, ...next }), EMPTY_INPUT);
+  const { keyword, url, category, oshiPoints, comment } = input;
   const [selectedId, setSelectedId] = useState<string | null>(null);
-  const [url, setUrl] = useState("");
-  const [comment, setComment] = useState("");
-  const [category, setCategory] = useState<CategoryId | null>(null);
-  const [oshiPoints, setOshiPoints] = useState<OshiPointId[]>([]);
   const router = useRouter();
   const [posting, startPosting] = useTransition();
-  const urlCheck = useUrlCheck(url);
+  const urlCheck = useUrlCheck(url, loggedIn);
+
+  // 取っておいた入力を戻す。サーバーが描いた画面とずれないよう、画面が出たあとに読む。
+  // 別の画面から戻ったときにもう一度動いて、入力し直した内容を上書きしないよう、1回だけにする
+  const restored = useRef(false);
+  useEffect(() => {
+    if (restored.current) return;
+    restored.current = true;
+    const draft = readSaved(POST_DRAFT_STORAGE.key, parsePostDraft);
+    if (draft) setInput(draft);
+  }, []);
+
+  // ログインできたら、取っておいた物は消す（未ログインのまま戻ったときは、次のログインまで残す）。上の「戻す」より後に動かす
+  useEffect(() => {
+    if (loggedIn) writeSaved(POST_DRAFT_STORAGE.key, null);
+  }, [loggedIn]);
+
+  // 未ログインの間は、入力が変わるたびに取っておく（ヘッダーのボタンでログインしても残り、古い入力も戻らない）
+  const change = (next: Partial<PostDraft>) => {
+    setInput(next);
+    if (!loggedIn) writeSaved(POST_DRAFT_STORAGE.key, serializePostDraft({ ...input, ...next }));
+  };
 
   const { videoId, startSeconds, searchLocked, urlLocked } = videoSource(selectedId, urlCheck);
   const hasVideo = videoId !== null;
@@ -38,16 +65,16 @@ export function PostForm({ searchesLeft }: { searchesLeft: SearchesLeft }) {
   // 画面を移っても Next.js が入力を残すので、投稿し終えたら空に戻す（次に開いたとき、前の曲が残らないように）
   const clear = () => {
     setSearchKey((key) => key + 1);
-    setKeyword("");
     setSelectedId(null);
-    setUrl("");
-    setComment("");
-    setCategory(null);
-    setOshiPoints([]);
+    change(EMPTY_INPUT);
   };
 
   const submit = () => {
     if (!canPost) return;
+    if (!loggedIn) {
+      void login();
+      return;
+    }
     startPosting(async () => {
       const result = await orFailure(createPostAction({ videoId, startSeconds, category, oshiPoints, comment }));
       if (result.status === "error") {
@@ -72,8 +99,9 @@ export function PostForm({ searchesLeft }: { searchesLeft: SearchesLeft }) {
           key={searchKey}
           remaining={remaining}
           onRemainingChange={setRemaining}
+          onLogin={() => void login()}
           keyword={keyword}
-          onKeywordChange={setKeyword}
+          onKeywordChange={(keyword) => change({ keyword })}
           selectedId={selectedId}
           onSelectedIdChange={setSelectedId}
           hasVideo={hasVideo}
@@ -91,7 +119,7 @@ export function PostForm({ searchesLeft }: { searchesLeft: SearchesLeft }) {
 
         <UrlSection
           url={url}
-          onUrlChange={setUrl}
+          onUrlChange={(url) => change({ url })}
           check={urlCheck}
           keyword={keyword}
           hasVideo={hasVideo}
@@ -101,11 +129,11 @@ export function PostForm({ searchesLeft }: { searchesLeft: SearchesLeft }) {
 
       <PostFields
         category={category}
-        onCategoryChange={setCategory}
+        onCategoryChange={(category) => change({ category })}
         oshiPoints={oshiPoints}
-        onOshiPointsChange={setOshiPoints}
+        onOshiPointsChange={(oshiPoints) => change({ oshiPoints })}
         comment={comment}
-        onCommentChange={setComment}
+        onCommentChange={(comment) => change({ comment })}
       />
 
       <div className="flex justify-end">
@@ -114,7 +142,7 @@ export function PostForm({ searchesLeft }: { searchesLeft: SearchesLeft }) {
           pendingLabel={posting ? POST_FORM.submitting : undefined}
           onClick={submit}
         >
-          {POST_FORM.submit}
+          {loggedIn ? POST_FORM.submit : POST_FORM.submitLogin}
         </SubmitButton>
       </div>
     </div>

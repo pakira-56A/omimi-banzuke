@@ -9,7 +9,8 @@ import { cn } from "@/lib/utils";
 
 type Props = {
   keyword: string;
-  remaining: number;
+  // 今日の残りの回数。未ログインなら null
+  remaining: number | null;
   notFound: boolean;
   searching: boolean;
   onKeywordChange: (value: string) => void;
@@ -21,12 +22,13 @@ type Props = {
 };
 
 export function SearchForm({ keyword, remaining, notFound, searching, onKeywordChange, onSearch, onClear, beforeSearch }: Props) {
-  const canSearch = keyword.trim() !== "" && remaining > 0 && !searching;
+  const usedUp = remaining !== null && remaining <= 0;
+  const canSearch = keyword.trim() !== "" && !usedUp && !searching;
   // 入力欄にフォーカスがある間だけ、案内の吹き出しを出す（エラー → 見つからなかった → 案内 の順に1つだけ）
   const [focused, setFocused] = useState(false);
   return (
     <div className="relative space-y-4">
-      {remaining <= 0 ? (
+      {usedUp ? (
         <p role="alert" className={cn(UI_STYLES.bubbleError, "-top-14")}>
           {POST_FORM.searchUsedUp[0]}
           <br />
@@ -58,7 +60,7 @@ export function SearchForm({ keyword, remaining, notFound, searching, onKeywordC
       <div className="flex items-center justify-end gap-2 [&>button]:whitespace-nowrap sm:[&>button]:px-3">
         {beforeSearch}
         <Button className={cn(UI_STYLES.primaryButton, UI_STYLES.primaryButtonSize)} disabled={!canSearch} onClick={onSearch}>
-          {searching ? POST_FORM.searching : POST_FORM.searchButton(remaining)}
+          {searching ? POST_FORM.searching : remaining === null ? POST_FORM.searchLogin : POST_FORM.searchButton(remaining)}
         </Button>
       </div>
     </div>
