@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { LoadingMessage } from "@/components/common/status-message";
-import { LoginRequired } from "@/components/layout/login-state";
 import { PostForm } from "@/components/post/post-form";
 import { LIMITS } from "@/lib/constants";
 import { getSearchesLeft, getViewer } from "@/lib/page-data";
@@ -34,8 +33,8 @@ export default function PostPage() {
   );
 }
 
+// 未ログインでも入力はできる。残りの回数は本人の物なので、未ログインでは null を渡す
 async function NewPost() {
   const viewer = await getViewer();
-  if (!viewer) return <LoginRequired />;
-  return <PostForm searchesLeft={await getSearchesLeft(viewer.id)} />;
+  return <PostForm searchesLeft={viewer ? await getSearchesLeft(viewer.id) : null} />;
 }

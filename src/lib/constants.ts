@@ -91,7 +91,7 @@ export const APP_CATCHPHRASE = "なーんか脳を焼かれた気がする曲を
 export const FOOTER_NAV = [
   { id: "home", label: "ホーム", href: "/", needsLogin: false },
   // 画面を作ったら href を足す
-  { id: "post", label: "投稿", href: "/post/create", needsLogin: true },
+  { id: "post", label: "投稿", href: "/post/create", needsLogin: false },
   { id: "favorites", label: "お気に入り", href: "/favorites", needsLogin: true },
   { id: "mypage", label: "マイページ", href: "/mypage", needsLogin: true },
 ] as const;
@@ -176,7 +176,7 @@ export const LOGOUT_LABEL = "ログアウト";
 export const LEGAL = {
   terms: { label: "利用規約", href: "/terms" },
   privacy: { label: "プライバシーポリシー", href: "/privacy" },
-  updatedAt: "2026年12月27日",
+  updatedAt: "2026年12月30日",
   // 問い合わせ先は Google フォーム（本名・住所・個人のメールアドレスは書かない）
   contact: { label: "お問い合わせフォーム", href: "https://forms.gle/FcjhxVNLfZFjMdUGA" },
 } as const;
@@ -263,6 +263,15 @@ export const PLAYER_STORAGE = {
   videoIdPattern: /^[\w-]{1,64}$/,
 } as const;
 
+// 未ログインで投稿画面に入力した内容を、ログインで画面を離れる間だけ取っておく置き場（sessionStorage。タブを閉じると消える）
+export const POST_DRAFT_STORAGE = {
+  key: "omimi-banzuke:post-draft",
+  // 保存する形を変えたら増やす（古い形の値は捨てる）
+  version: 1,
+  // 下書きとして受け付ける URL の長さの上限
+  maxUrlLength: 2000,
+} as const;
+
 // 再生中の小窓の文言
 export const PLAYER = {
   label: "再生中",
@@ -301,6 +310,8 @@ export const POST_FORM = {
   searchHint: "曲の動画を選んでね",
   searchClear: "入力と検索結果を消す",
   searchButton: (remaining: number) => `探す（残り${remaining}回）`,
+  // 未ログインのとき（残りの回数は分からないので出さない）
+  searchLogin: "ログインして探す",
   searching: "探している…",
   searchUsedUp: ["今日の探せる回数を使い切ったよ。", "URL を貼れば投稿できるで"],
   searchNotFound: ["300万回以下では見つからなかった。", "URL を貼っても投稿できるよ"],
@@ -341,6 +352,7 @@ export const POST_FORM = {
   urlClear: "URLを消す",
   urlVideoLabel: "投稿する動画",
   submit: "投稿する",
+  submitLogin: "ログインして投稿する",
   submitting: "投稿している…",
   duplicate: "もう投稿されてる曲やったよ！この曲をお気に入りしてね",
 } as const;

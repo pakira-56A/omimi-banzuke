@@ -51,9 +51,10 @@ export default function PrivacyPage() {
         <p>集めた情報を、広告に使ったり、売ったりしません。</p>
       </LegalSection>
 
-      <LegalSection title="3. クッキー">
+      <LegalSection title="3. クッキーとブラウザへの保存">
         <p>ログインの手続きと、ログインした状態を保つために、クッキーをブラウザに保存します。</p>
         <p>このアプリ自身は、広告やアクセス解析のためのクッキーを使いません。</p>
+        <p>ログインしないで投稿を書いているときに、ログインのために画面を離れる間は、書きかけの投稿をブラウザのそのタブの中に一時的に保存します。ログインして投稿の画面に戻るか、タブを閉じると消えます。</p>
       </LegalSection>
 
       <LegalSection title="4. YouTube と Google">
