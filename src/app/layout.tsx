@@ -7,6 +7,7 @@ import { PlayerProvider } from "@/components/player/player-provider";
 import { AppToaster } from "@/components/common/app-toaster";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
+import { WebAnalytics } from "@/components/layout/web-analytics";
 import { APP_CATCHPHRASE, APP_NAME, SITE_URL } from "@/lib/constants";
 import "./globals.css";
 import { Kaisei_Decol, M_PLUS_Rounded_1c, RocknRoll_One } from "next/font/google";
@@ -63,6 +64,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <AppToaster />
           </PlayerProvider>
         </LoginStateProvider>
+        <WebAnalytics />
       </body>
     </html>
   );

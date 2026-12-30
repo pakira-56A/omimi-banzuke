@@ -225,6 +225,7 @@ erDiagram
 | バックエンド | Next.js の Server Actions（Node 22）, zod |
 | データベース | PostgreSQL（[Neon](https://neon.com/)）, Drizzle ORM |
 | インフラ | [Vercel](https://vercel.com/) |
+| アクセス解析 | [Vercel Web Analytics](https://vercel.com/docs/analytics) |
 | 認証 | [Auth.js](https://authjs.dev/)（Google ログイン） |
 | API | YouTube Data API v3, YouTube IFrame Player API |
 | テスト | Vitest, PGlite（メモリ上の Postgres） |
