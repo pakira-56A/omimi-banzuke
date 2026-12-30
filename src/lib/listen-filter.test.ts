@@ -7,7 +7,7 @@ import { songIds, testSong } from "@/lib/test-song";
 const songs = [
   testSong("古い・2件", { favoriteCount: 2, postedAt: "2026-12-01T00:00:00.000Z", oshiPoints: ["voice"] }),
   testSong("新しい・2件", { favoriteCount: 2, postedAt: "2026-12-03T00:00:00.000Z", isFavorite: true }),
-  testSong("自分の曲", { favoriteCount: 5, postedAt: "2026-12-02T00:00:00.000Z", postedById: "me", category: "dopamine" }),
+  testSong("自分の曲", { favoriteCount: 5, postedAt: "2026-12-02T00:00:00.000Z", postedById: "me", category: "dopamine", isSensitive: true }),
 ];
 
 const pick = (patch: Partial<ListenFilter>, viewerId?: string) =>
@@ -41,5 +41,10 @@ describe("聞く曲の絞り込み", () => {
   it("自分の投稿を除く。未ログインなら「自分の投稿」は0曲", () => {
     expect(pick({ excludeMine: true }, "me")).toEqual(["新しい・2件", "古い・2件"]);
     expect(pick({ target: "mine" })).toEqual([]);
+  });
+
+  it("センシティブの印が付いた曲を除く。除かなければ混ざる", () => {
+    expect(pick({ excludeSensitive: true })).toEqual(["新しい・2件", "古い・2件"]);
+    expect(pick({})).toContain("自分の曲");
   });
 });

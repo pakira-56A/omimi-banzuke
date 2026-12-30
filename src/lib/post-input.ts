@@ -21,6 +21,8 @@ const postFieldsSchema = z.object({
     .max(OSHI_POINTS.length)
     .transform((points) => [...new Set(points)]),
   comment,
+  // 投稿者が付けるセンシティブの印
+  sensitive: z.boolean(),
 });
 export type PostFields = z.output<typeof postFieldsSchema>;
 

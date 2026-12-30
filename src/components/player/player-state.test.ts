@@ -14,7 +14,7 @@ import { PLAYER_STORAGE } from "@/lib/constants";
 import type { Song } from "@/lib/songs";
 
 function song(id: string): Song {
-  return { id, videoId: `v-${id}`, title: id, postedById: "u1", isFavorite: false, postedBy: "u", category: "laugh", oshiPoints: [], favoriteCount: 0, postedAt: "2026-12-25T00:00:00Z" };
+  return { id, videoId: `v-${id}`, title: id, postedById: "u1", isFavorite: false, postedBy: "u", category: "laugh", oshiPoints: [], favoriteCount: 0, isSensitive: false, postedAt: "2026-12-25T00:00:00Z" };
 }
 const QUEUE = [song("a"), song("b"), song("c")];
 
@@ -362,6 +362,13 @@ describe("ページを読み直しても続きから流す：読み込んだ値�
     expect(saved).toEqual({ queue: [QUEUE[0], QUEUE[1]], index: 1, playing: true, volume: 70, muted: false, position: 12, duration: 200 });
   });
 
+  it("センシティブの印が無い古い値は、印なし（false）で戻す。印つきはそのまま戻す", () => {
+    const old: Record<string, unknown> = { ...QUEUE[0] };
+    delete old.isSensitive;
+    expect(parse({ ...good, queue: [old], index: 0 })?.queue).toEqual([QUEUE[0]]);
+    expect(parse({ ...good, queue: [{ ...QUEUE[0], isSensitive: true }], index: 0 })?.queue[0].isSensitive).toBe(true);
+  });
+
   it("保存が無い・JSON でない・オブジェクトでない値は捨てる", () => {
     for (const raw of [null, "", "{", "null", "[]", "42", '"text"']) expect(parseSavedPlayer(raw)).toBeNull();
   });
@@ -375,6 +382,7 @@ describe("ページを読み直しても続きから流す：読み込んだ値�
       { ...good, queue: [{ ...QUEUE[0], videoId: "a b<script>" }] },
       { ...good, queue: [{ ...QUEUE[0], id: 1 }] },
       ...[0, -1, 1.5, "90", null, PLAYER_STORAGE.maxSeconds + 1].map((startSeconds) => ({ ...good, queue: [{ ...QUEUE[0], startSeconds }], index: 0 })),
+      { ...good, queue: [{ ...QUEUE[0], isSensitive: "yes" }], index: 0 },
       { ...good, queue: [{ ...QUEUE[0], category: "unknown" }] },
       { ...good, queue: [{ ...QUEUE[0], oshiPoints: ["unknown"] }] },
       { ...good, queue: [QUEUE[0], { id: "only-id" }] },

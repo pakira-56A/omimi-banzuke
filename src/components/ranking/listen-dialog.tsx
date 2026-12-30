@@ -26,20 +26,22 @@ export type ListenPoster = { id: string; name: string };
 // target は、開いた画面に合わせた対象の初期値（お気に入りの画面なら「お気に入り」、マイページなら「自分の投稿」）。
 // songs は絞り込む元の曲。モーダルの中身はどの画面でも同じなので、画面の一覧でなく全投稿を受け取る
 // poster は、投稿者のページで開いたときだけ渡す投稿者。渡すと、対象に「<名前>の投稿」を足す
-export function ListenDialog({ songs, categories, oshiPoints, order, target, poster }: {
+// excludeSensitive は、ホームの「センシティブを除く」の今の状態。ホーム以外では渡さない（除外「センシティブ」は前のまま）
+export function ListenDialog({ songs, categories, oshiPoints, order, target, poster, excludeSensitive }: {
   songs: Song[];
   categories: CategoryId[];
   oshiPoints: OshiPointId[];
   order?: ListenOrderId;
   target: ListenTargetId;
   poster?: ListenPoster;
+  excludeSensitive?: boolean;
 }) {
   const [open, setOpen] = useState(false);
   const [filter, setFilter] = useState<ListenFilter>(DEFAULT_LISTEN_FILTER);
   const { start } = usePlayer();
   const { userId } = useLoginState();
   const people = { viewerId: userId, posterId: poster?.id };
-  // 未ログインでは「お気に入り」「自分の投稿」が無いので、対象と除外のその選択肢は押せない（灰色）
+  // 未ログインでは「お気に入り」「自分の投稿」が無いので、対象と除外のその選択肢は押せない（灰色）。除外「センシティブ」は未ログインでも押せる
   const loggedOut = userId === undefined;
   const loginOnlyTargets: ListenTargetId[] = loggedOut ? ["favorites", "mine"] : [];
 
@@ -54,9 +56,10 @@ export function ListenDialog({ songs, categories, oshiPoints, order, target, pos
     return { target: next, ...(next === "favorites" ? { excludeFavorites: false } : {}), ...(next === "mine" ? { excludeMine: false } : {}) };
   }
 
-  // 開くたびに、部門・中毒ポイント・対象・再生順を画面の今の状態で入れ直す（除外は、対象とぶつからなければ前のまま。画面側は変えない）
+  // 開くたびに、部門・中毒ポイント・対象・再生順を画面の今の状態で入れ直す（除外は、対象とぶつからなければ前のまま。画面側は変えない）。
+  // 除外「センシティブ」は、ホームで除いているときだけ入れる（除いていない・ホーム以外では前のまま。未ログインでも消さない）
   function handleOpenChange(next: boolean) {
-    if (next) update({ categories, oshiPoints, ...(order ? { order } : {}), ...(loggedOut ? { target: "all", excludeFavorites: false, excludeMine: false } : targetPatch(target)) });
+    if (next) update({ categories, oshiPoints, ...(order ? { order } : {}), ...(loggedOut ? { target: "all", excludeFavorites: false, excludeMine: false } : targetPatch(target)), ...(excludeSensitive ? { excludeSensitive: true } : {}) });
     setOpen(next);
   }
 
@@ -115,6 +118,9 @@ export function ListenDialog({ songs, categories, oshiPoints, order, target, pos
               </ChoiceOption>
               <ChoiceOption type="checkbox" checked={filter.excludeMine} onChange={handleExcludeMineChange} disabled={loggedOut}>
                 {LISTEN.excludeMine}
+              </ChoiceOption>
+              <ChoiceOption type="checkbox" checked={filter.excludeSensitive} onChange={(excludeSensitive) => update({ excludeSensitive })}>
+                {LISTEN.excludeSensitive}
               </ChoiceOption>
             </div>
           </ListenGroup>

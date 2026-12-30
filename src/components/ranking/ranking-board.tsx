@@ -3,6 +3,7 @@
 import { useState, type ReactNode } from "react";
 import { CategoryIcon } from "@/components/common/category-icon";
 import { CategoryName } from "@/components/common/category-name";
+import { ChoiceOption } from "@/components/common/choice-option";
 import { ListenDialog, type ListenPoster } from "@/components/ranking/listen-dialog";
 import { OshiFilter } from "@/components/ranking/oshi-filter";
 import { RankingList } from "@/components/ranking/ranking-list";
@@ -11,7 +12,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { UI_STYLES } from "@/lib/ui-styles";
 import { cn } from "@/lib/utils";
 import { CATEGORIES, CATEGORY_FONTS, LISTEN, RANKING_TEXT, type CategoryId, type HomeViewId, type ListenTargetId, type OshiPointId } from "@/lib/constants";
-import { rankSongs, sortByNewest } from "@/lib/ranking";
+import { rankSongs, sortByNewest, withoutSensitive } from "@/lib/ranking";
 import type { RowVariant, Song } from "@/lib/songs";
 
 // 絞り込みモーダルを開いたときの「対象」の初期値（画面ごと。無い画面は全投稿。投稿者のページは「<名前>の投稿」）
@@ -26,10 +27,14 @@ export function RankingBoard({ songs, listenSongs = songs, poster, variant = "ra
   const [tab, setTab] = useState<CategoryId>(initialTab ?? CATEGORIES[0].id);
   // 部門のタブを1回でも切り替えたか（切り替えるまでは、絞り込みモーダルの部門を未選択＝すべてにする）
   const [tabChanged, setTabChanged] = useState(false);
+  // ホームだけの「センシティブを除く」。入れている間は、印の付いた曲を一覧から外す（保存しないので、開き直すと外れる）
+  const [excludeSensitive, setExcludeSensitive] = useState(false);
+  const isHome = variant === "ranking";
+  const listed = isHome && excludeSensitive ? withoutSensitive(songs) : songs;
   const hasToggle = variant === "ranking" || variant === "mine" || variant === "user";
   const listHot = hasToggle && view === "popular";
   const listFor = (categoryId: CategoryId) => {
-    const ranked = rankSongs(songs, categoryId, oshiPoints);
+    const ranked = rankSongs(listed, categoryId, oshiPoints);
     return hasToggle && view === "posted" ? sortByNewest(ranked) : ranked;
   };
 
@@ -50,6 +55,7 @@ export function RankingBoard({ songs, listenSongs = songs, poster, variant = "ra
           order={hasToggle ? (view === "popular" ? "popular" : "newest") : undefined}
           target={poster ? LISTEN.userTarget.id : (LISTEN_TARGET_BY_VARIANT[variant] ?? "all")}
           poster={poster}
+          excludeSensitive={isHome ? excludeSensitive : undefined}
         />
         {actions}
       </div>
@@ -61,7 +67,7 @@ export function RankingBoard({ songs, listenSongs = songs, poster, variant = "ra
           <TabsTrigger key={category.id} value={category.id} className={UI_STYLES.tabTrigger}>
             <span className="whitespace-nowrap"><CategoryIcon id={category.id} /><CategoryName category={category} className="ml-0.5" /></span>
             {variant !== "ranking" && (
-              <span className={UI_STYLES.tabCount}>{rankSongs(songs, category.id, oshiPoints).length}</span>
+              <span className={UI_STYLES.tabCount}>{rankSongs(listed, category.id, oshiPoints).length}</span>
             )}
           </TabsTrigger>
         ))}
@@ -72,6 +78,13 @@ export function RankingBoard({ songs, listenSongs = songs, poster, variant = "ra
           <div className={cn(UI_STYLES.oshiFilterBox, CATEGORY_FONTS[category.id].className)}>
             <p className={UI_STYLES.listenGroupTitle}>{RANKING_TEXT.oshiFilterLabel}</p>
             <OshiFilter value={oshiPoints} onChange={setOshiPoints} />
+            {isHome && (
+              <div className={UI_STYLES.sensitiveFilter}>
+                <ChoiceOption type="checkbox" checked={excludeSensitive} onChange={setExcludeSensitive}>
+                  {RANKING_TEXT.excludeSensitive}
+                </ChoiceOption>
+              </div>
+            )}
           </div>
           <RankingList songs={listFor(category.id)} variant={variant} showRank={listHot} />
         </TabsContent>

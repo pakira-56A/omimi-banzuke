@@ -165,6 +165,7 @@ erDiagram
     text title
     category category "部門"
     text comment "ひとこと。空でもよい"
+    boolean sensitive "投稿者が付けるセンシティブの印"
     text channel_title "動画の投稿者名（投稿した時点）"
     integer view_count "再生回数（投稿した時点）"
     integer start_seconds "再生を始める秒。空なら頭から"

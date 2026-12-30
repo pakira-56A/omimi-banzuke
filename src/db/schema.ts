@@ -1,4 +1,4 @@
-import { date, index, integer, jsonb, pgEnum, pgTable, primaryKey, text, timestamp } from "drizzle-orm/pg-core";
+import { boolean, date, index, integer, jsonb, pgEnum, pgTable, primaryKey, text, timestamp } from "drizzle-orm/pg-core";
 
 import { OSHI_POINTS, type CategoryId, type OshiPointId } from "@/lib/constants";
 import type { VideoSearchResult } from "@/lib/youtube-api";
@@ -45,6 +45,8 @@ export const songs = pgTable(
     viewCount: integer("view_count"),
     // 再生を始める秒（投稿した URL の t= など）。null なら頭から
     startSeconds: integer("start_seconds"),
+    // 投稿者が付ける印。下ネタなど。見たくない人は一覧と再生から外せる
+    sensitive: boolean("sensitive").notNull().default(false),
     userId: text("user_id")
       .notNull()
       .references(() => users.id),

@@ -151,6 +151,8 @@ export const UI_STYLES = {
   checkbox: "size-4 accent-green-900",
   // 入力欄の横の補足文（オレンジの小さい文字）
   hintText: "text-sm font-normal text-orange-700",
+  // 任意のチェック1つと、その下の補足の文のまとまり（チェックは横いっぱいに広げず、左に寄せる）
+  checkField: "flex flex-col items-start gap-1",
   // 投稿画面の「探す」ボタンの下の、1日の回数の添え書き
   // 一覧系の画面（ホーム・お気に入り・マイページ・投稿者）の本文の幅と余白
   pageMain: "mx-auto w-full max-w-3xl flex-1 space-y-6 px-4 py-6",
@@ -302,6 +304,8 @@ export const UI_STYLES = {
   listenGroupTitle: "mb-2 text-sm font-bold text-green-900",
   // 一覧の上の「中毒ポイントで絞り込む」。見出しと選択肢を中央にそろえる
   oshiFilterBox: "mb-3 flex flex-col items-center",
+  // 中毒ポイントの絞り込みの下に置く「センシティブを除く」のチェック
+  sensitiveFilter: "mt-2",
   // 再生中の小窓（スマホ・PC とも、フッターのすぐ上に横長で固定。薄いオレンジ地・上端に白枠。文字とアイコンは深緑）
   miniPlayer:
     "fixed inset-x-0 bottom-[calc(4rem+1px+env(safe-area-inset-bottom))] z-50 rounded-t-xl border-t-4 border-white bg-orange-300 p-3",

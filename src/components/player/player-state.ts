@@ -172,15 +172,18 @@ const isWithin = (value: unknown, max: number): value is number => typeof value 
 // 開始秒は、無いか、1以上の整数（この項目ができる前の保存には無い）
 const isOptionalStart = (value: unknown): value is number | undefined => value === undefined || (isWithin(value, PLAYER_STORAGE.maxSeconds) && Number.isInteger(value) && value > 0);
 
+// センシティブの印は、無いか、boolean（この項目ができる前の保存には無い。無ければ印なしとして通す）
+const isOptionalFlag = (value: unknown): value is boolean | undefined => value === undefined || typeof value === "boolean";
+
 // 保存されていた1曲を確かめる。形が合わなければ null。知らない項目は捨てる
 function parseSong(value: unknown): Song | null {
   if (!isRecord(value)) return null;
-  const { id, videoId, title, startSeconds, postedById, isFavorite, postedBy, postedByIconUrl, category, oshiPoints, favoriteCount, comment, postedAt } = value;
+  const { id, videoId, title, startSeconds, postedById, isFavorite, postedBy, postedByIconUrl, category, oshiPoints, favoriteCount, comment, isSensitive, postedAt } = value;
   if (!isText(id) || !isText(videoId) || !PLAYER_STORAGE.videoIdPattern.test(videoId) || !isText(title) || !isOptionalStart(startSeconds)) return null;
   if (!isText(postedById) || typeof postedBy !== "string" || typeof postedAt !== "string" || typeof isFavorite !== "boolean") return null;
   if (!isCategory(category) || !Array.isArray(oshiPoints) || !oshiPoints.every(isOshiPoint)) return null;
-  if (!isWithin(favoriteCount, Number.MAX_SAFE_INTEGER) || !isOptionalText(postedByIconUrl) || !isOptionalText(comment)) return null;
-  return { id, videoId, title, startSeconds, postedById, isFavorite, postedBy, postedByIconUrl, category, oshiPoints, favoriteCount, comment, postedAt };
+  if (!isWithin(favoriteCount, Number.MAX_SAFE_INTEGER) || !isOptionalText(postedByIconUrl) || !isOptionalText(comment) || !isOptionalFlag(isSensitive)) return null;
+  return { id, videoId, title, startSeconds, postedById, isFavorite, postedBy, postedByIconUrl, category, oshiPoints, favoriteCount, comment, isSensitive: isSensitive ?? false, postedAt };
 }
 
 // sessionStorage から読んだ文字列を確かめる。壊れた値・形の合わない値・範囲外の番号は捨てて null を返す（例外は出さない）

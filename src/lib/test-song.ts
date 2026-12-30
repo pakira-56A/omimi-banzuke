@@ -13,6 +13,7 @@ export function testSong(id: string, patch: Partial<Song> = {}): Song {
     oshiPoints: [],
     favoriteCount: 0,
     isFavorite: false,
+    isSensitive: false,
     postedAt: "2026-12-01T00:00:00.000Z",
     ...patch,
   };

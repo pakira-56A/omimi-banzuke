@@ -9,8 +9,9 @@ const FULL: PostDraft = {
   category: CATEGORIES[0].id,
   oshiPoints: [OSHI_POINTS[0].id, OSHI_POINTS[1].id],
   comment: "声がずっと残る",
+  sensitive: true,
 };
-const EMPTY: PostDraft = { keyword: "", url: "", category: null, oshiPoints: [], comment: "" };
+const EMPTY: PostDraft = { keyword: "", url: "", category: null, oshiPoints: [], comment: "", sensitive: false };
 
 // 正しい下書きの一部だけを差し替えた、保存の文字列
 const saved = (changes: Record<string, unknown>) => JSON.stringify({ ...JSON.parse(serializePostDraft(FULL)), ...changes });
@@ -68,6 +69,11 @@ describe("投稿の下書き", () => {
       expect(parsePostDraft(saved({ [key]: 1 }))).toBeNull();
       expect(parsePostDraft(saved({ [key]: undefined }))).toBeNull();
     }
+  });
+
+  it("センシティブの印が boolean でない・無い値は捨てる", () => {
+    expect(parsePostDraft(saved({ sensitive: "true" }))).toBeNull();
+    expect(parsePostDraft(saved({ sensitive: undefined }))).toBeNull();
   });
 
   it("知らない項目は持ち込まない", () => {

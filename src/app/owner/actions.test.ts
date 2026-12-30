@@ -189,7 +189,7 @@ describe("隠れた投稿への操作", () => {
   it("投稿者本人でも編集・削除できず、お気に入りにも付けられない", async () => {
     await hide();
     loginAs(poster);
-    const edit = { songId: song, category: "laugh" as const, oshiPoints: ["voice" as const], comment: "書き換え" };
+    const edit = { songId: song, category: "laugh" as const, oshiPoints: ["voice" as const], comment: "書き換え", sensitive: false };
     expect(await updatePostAction(edit)).toEqual(refused(AUTH_ERRORS.songNotFound));
     expect(await deletePostAction(song)).toEqual(refused(AUTH_ERRORS.songNotFound));
     loginAs(owner);

@@ -131,6 +131,17 @@ describe("一覧に出す曲", () => {
     expect(old.channel).toBeUndefined();
     expect(old.viewCount).toBeUndefined();
   });
+
+  it("センシティブの印が載る。印を付けていない投稿（列を足す前の投稿も）は false", async () => {
+    const user = await addUser("sub-1");
+    const plain = await addSong(user.id, "印なし", 1);
+    const marked = await addSong(user.id, "印あり", 2);
+    await db.update(schema.songs).set({ sensitive: true }).where(eq(schema.songs.id, marked.id));
+
+    expect((await selectSongs(db, null)).map((song) => song.isSensitive)).toEqual([true, false]);
+    expect((await selectSongById(db, marked.id, null))?.isSensitive).toBe(true);
+    expect((await selectSongById(db, plain.id, null))?.isSensitive).toBe(false);
+  });
 });
 
 describe("1曲・1人を ID で取る", () => {
@@ -156,6 +167,7 @@ describe("1曲・1人を ID で取る", () => {
       favoriteCount: 0,
       isFavorite: false,
       comment: undefined,
+      isSensitive: false,
       postedAt: "2026-12-01T00:00:00.000Z",
     });
     expect(await selectUserProfile(db, user.id)).toEqual({ id: user.id, name: "投稿者", iconUrl: "https://example.com/sub-1.png" });

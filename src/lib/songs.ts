@@ -15,6 +15,7 @@ export type Song = {
   oshiPoints: OshiPointId[];
   favoriteCount: number;
   comment?: string; // 投稿者のひとこと（詳細画面に出す。無い曲は出さない）
+  isSensitive: boolean; // 投稿者が付けたセンシティブの印（下ネタなど）
   postedAt: string; // ISO 8601
 };
 
