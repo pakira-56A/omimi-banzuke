@@ -49,11 +49,17 @@ describe("投稿の下書き", () => {
   });
 
   it("上限ちょうどの文字は通し、超えたら捨てる", () => {
-    const limits = { keyword: LIMITS.searchKeywordMaxLength, url: POST_DRAFT_STORAGE.maxUrlLength, comment: LIMITS.oshiCommentMaxLength };
+    const limits = { keyword: LIMITS.searchKeywordMaxLength, comment: LIMITS.oshiCommentMaxLength };
     for (const [key, max] of Object.entries(limits)) {
       expect(parsePostDraft(saved({ [key]: "a".repeat(max) }))).not.toBeNull();
       expect(parsePostDraft(saved({ [key]: "a".repeat(max + 1) }))).toBeNull();
     }
+  });
+
+  it("URL は上限ちょうどまで戻し、長すぎたら URL だけ空にして、ほかの入力は戻す", () => {
+    const max = "a".repeat(POST_DRAFT_STORAGE.maxUrlLength);
+    expect(parsePostDraft(saved({ url: max }))).toEqual({ ...FULL, url: max });
+    expect(parsePostDraft(saved({ url: `${max}a` }))).toEqual({ ...FULL, url: "" });
   });
 
   it("文字列でない入力は捨てる", () => {

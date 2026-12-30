@@ -263,7 +263,7 @@ export const PLAYER_STORAGE = {
   videoIdPattern: /^[\w-]{1,64}$/,
 } as const;
 
-// 未ログインで投稿画面に入力した内容を、ログインで画面を離れる間だけ取っておく置き場（sessionStorage。タブを閉じると消える）
+// 未ログインで投稿画面に入力した内容を、ログインして戻るまで取っておく置き場（sessionStorage。タブを閉じると消える）
 export const POST_DRAFT_STORAGE = {
   key: "omimi-banzuke:post-draft",
   // 保存する形を変えたら増やす（古い形の値は捨てる）

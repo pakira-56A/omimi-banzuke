@@ -22,7 +22,7 @@ import { myPagePath } from "@/lib/user-path";
 const EMPTY_INPUT: PostDraft = { keyword: "", url: "", category: null, oshiPoints: [], comment: "" };
 
 // 曲の投稿。動画は「探す」か「URL を貼る」のどちらか一方で選び、もう一方は操作できなくする。
-// 未ログイン（searchesLeft が null）でも入力はできる。「探す」「投稿する」を押したら、入力を取っておいてログインへ進み、戻ってきたら入力を戻す
+// 未ログイン（searchesLeft が null）でも入力はできる。入力は変わるたびに取っておき、どのボタンからログインしても、戻ってきたら入力を戻す
 export function PostForm({ searchesLeft }: { searchesLeft: SearchesLeft | null }) {
   const loggedIn = searchesLeft !== null;
   const { login } = useLoginState();
@@ -30,7 +30,7 @@ export function PostForm({ searchesLeft }: { searchesLeft: SearchesLeft | null }
   // 変えると、検索の結果が消える
   const [searchKey, setSearchKey] = useState(0);
   // 入力した内容。変えたい項目だけを渡す
-  const [input, change] = useReducer((now: PostDraft, next: Partial<PostDraft>) => ({ ...now, ...next }), EMPTY_INPUT);
+  const [input, setInput] = useReducer((now: PostDraft, next: Partial<PostDraft>) => ({ ...now, ...next }), EMPTY_INPUT);
   const { keyword, url, category, oshiPoints, comment } = input;
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const router = useRouter();
@@ -44,16 +44,18 @@ export function PostForm({ searchesLeft }: { searchesLeft: SearchesLeft | null }
     if (restored.current) return;
     restored.current = true;
     const draft = readSaved(POST_DRAFT_STORAGE.key, parsePostDraft);
-    if (!draft) return;
-    change(draft);
-    // 未ログインのまま戻ったとき（ログインを取り消したなど）は、次のログインまで残す
+    if (draft) setInput(draft);
+  }, []);
+
+  // ログインできたら、取っておいた物は消す（未ログインのまま戻ったときは、次のログインまで残す）。上の「戻す」より後に動かす
+  useEffect(() => {
     if (loggedIn) writeSaved(POST_DRAFT_STORAGE.key, null);
   }, [loggedIn]);
 
-  // ログインが済むと、押したこの画面へ戻ってくる
-  const saveAndLogin = () => {
-    writeSaved(POST_DRAFT_STORAGE.key, serializePostDraft(input));
-    void login();
+  // 未ログインの間は、入力が変わるたびに取っておく（ヘッダーのボタンでログインしても残り、古い入力も戻らない）
+  const change = (next: Partial<PostDraft>) => {
+    setInput(next);
+    if (!loggedIn) writeSaved(POST_DRAFT_STORAGE.key, serializePostDraft({ ...input, ...next }));
   };
 
   const { videoId, startSeconds, searchLocked, urlLocked } = videoSource(selectedId, urlCheck);
@@ -70,7 +72,7 @@ export function PostForm({ searchesLeft }: { searchesLeft: SearchesLeft | null }
   const submit = () => {
     if (!canPost) return;
     if (!loggedIn) {
-      saveAndLogin();
+      void login();
       return;
     }
     startPosting(async () => {
@@ -97,7 +99,7 @@ export function PostForm({ searchesLeft }: { searchesLeft: SearchesLeft | null }
           key={searchKey}
           remaining={remaining}
           onRemainingChange={setRemaining}
-          onLogin={saveAndLogin}
+          onLogin={() => void login()}
           keyword={keyword}
           onKeywordChange={(keyword) => change({ keyword })}
           selectedId={selectedId}
