@@ -157,6 +157,7 @@ erDiagram
     text google_sub UK
     text name
     text icon_url "空でもよい"
+    boolean analytics_allowed "アクセス解析のお知らせへの答え。空でもよい"
     timestamptz created_at
   }
   songs {
