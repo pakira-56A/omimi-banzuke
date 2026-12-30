@@ -377,12 +377,6 @@ export const UI_STYLES = {
   detailVideoMeta: "flex min-w-0 items-start gap-x-2",
   detailByRow: "flex items-center justify-between gap-2",
   detailComment: "text-sm text-green-900",
-  // アクセス解析のお知らせの帯（ヘッダーの下に、普通の流れの中で出す。スマホは文の下にボタン、PC は右に並べる）
-  analyticsNotice: "bg-white px-4 py-3 text-sm text-green-900",
-  analyticsNoticeInner: "mx-auto flex w-full max-w-3xl flex-col gap-3 sm:flex-row sm:items-center sm:gap-6",
-  // 「OK」と「数えないで」は同じ幅・同じ見た目
-  analyticsNoticeButtons: "grid shrink-0 grid-cols-2 gap-3",
-  analyticsNoticeButton: "h-11 cursor-pointer border-green-900 bg-white font-bold text-green-900 shadow-md hover:bg-green-100 hover:text-green-900 hover:shadow-none",
   // 自分の投稿一覧から、マイページへ戻るリンク
   ownPageLink: "text-sm text-green-900 underline hover:no-underline",
   // 曲のページの通報ボタン（投稿者名の行の左下の、赤い旗のアイコンと「曲じゃないかも？」の文字）

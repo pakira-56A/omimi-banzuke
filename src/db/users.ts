@@ -26,13 +26,3 @@ export async function selectUserIconValue(db: AppDb, id: string): Promise<string
 export async function updateUserProfile(db: AppDb, id: string, profile: { name: string; iconUrl?: string }) {
   await db.update(users).set({ name: profile.name, iconUrl: profile.iconUrl }).where(eq(users.id, id));
 }
-
-// アクセス解析のお知らせへの答え。まだ答えていなければ null
-export async function selectAnalyticsAllowed(db: AppDb, id: string): Promise<boolean | null> {
-  const [user] = await db.select({ allowed: users.analyticsAllowed }).from(users).where(eq(users.id, id));
-  return user?.allowed ?? null;
-}
-
-export async function updateAnalyticsAllowed(db: AppDb, id: string, allowed: boolean) {
-  await db.update(users).set({ analyticsAllowed: allowed }).where(eq(users.id, id));
-}
