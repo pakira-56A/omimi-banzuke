@@ -211,6 +211,18 @@ describe("投稿する", () => {
     expect(await createPostAction(input())).toEqual(DONE);
   });
 
+  it.each<[string, string | undefined, number | null]>([
+    ["YouTube が返した長さを秒で保存する", "PT3M20S", 200],
+    ["1時間を超える長さも秒で保存する", "PT1H2M3S", 3723],
+    ["配信中で長さが0と返る動画は空で保存する", "P0D", null],
+    ["長さが返ってこない動画は空で保存する", undefined, null],
+  ])("動画の長さ：%s", async (_, duration, stored) => {
+    youtube = { [VIDEO_ID]: { duration } };
+
+    expect(await createPostAction(input())).toEqual(DONE);
+    expect((await allSongs())[0].durationSeconds).toBe(stored);
+  });
+
   it.each<[string, string | undefined, number | undefined, number | null]>([
     ["送られた開始秒を保存する", "PT3M20S", 199, 199],
     ["検索から選んだ動画のように、開始秒が無ければ空で保存する", "PT3M20S", undefined, null],

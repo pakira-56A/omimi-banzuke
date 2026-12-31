@@ -48,6 +48,16 @@ describe("一覧に出す曲", () => {
     expect(titles(sortByNewest(rankSongs(songs, "laugh", [])))).toEqual(["新", "中", "古"]);
   });
 
+  it("動画の長さがある曲は、その秒を渡す。長さが無い曲には付けない", async () => {
+    const user = await addUser("sub-1");
+    await addSong(user.id, "長さなし", 1);
+    const song = await addSong(user.id, "長さあり", 2);
+    await db.update(schema.songs).set({ durationSeconds: 200 }).where(eq(schema.songs.id, song.id));
+
+    expect((await selectSongs(db, null)).map((found) => found.durationSeconds)).toEqual([200, undefined]);
+    expect((await selectSongById(db, song.id, null))?.durationSeconds).toBe(200);
+  });
+
   it("開始秒つきの曲は、その秒を渡す。開始秒が無い曲には付けない", async () => {
     const user = await addUser("sub-1");
     await addSong(user.id, "頭から", 1);

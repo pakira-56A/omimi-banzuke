@@ -6,7 +6,7 @@ import { usePlayer } from "@/components/player/player-provider";
 import { THUMBNAIL } from "@/lib/constants";
 import type { Song } from "@/lib/songs";
 import { UI_STYLES } from "@/lib/ui-styles";
-import { cn } from "@/lib/utils";
+import { cn, formatDuration } from "@/lib/utils";
 import { thumbnailUrl } from "@/lib/youtube-url";
 
 // 曲のサムネイル。押すと queue の index 番目の曲から再生を始める。
@@ -27,6 +27,7 @@ export function SongThumbnailButton({ queue, index, className }: { queue: Song[]
       <span className={UI_STYLES.thumbPlayCircle}>
         <Icon className="size-5 fill-white" aria-hidden />
       </span>
+      {song.durationSeconds !== undefined && <span className={UI_STYLES.thumbDuration}>{formatDuration(song.durationSeconds)}</span>}
     </button>
   );
 }

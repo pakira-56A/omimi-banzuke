@@ -397,8 +397,6 @@ export const POST_FORM = {
   duplicate: "もう投稿されてる曲やったよ！この曲をお気に入りしてね",
 } as const;
 
-// モック用の1曲の長さ（秒）。本実装では YouTube の動画情報に差し替える
-export const MOCK_SONG_SECONDS = 200;
 
 // 投稿詳細画面の文言
 export const SONG_DETAIL = {
