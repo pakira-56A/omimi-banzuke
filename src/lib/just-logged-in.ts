@@ -21,3 +21,24 @@ export function takeJustLoggedIn(): boolean {
   if (marked) clearJustLoggedIn();
   return marked;
 }
+
+// マイページを出している間の「目立たせるか」。印は読むと消えるので、最初に読んだ結果をここに持つ
+// （描画のやり直しで読み直しても、同じ答えを返すため）。null はまだ読んでいない
+let highlighting: boolean | null = null;
+let showing = 0;
+
+export function readLoginHighlight(): boolean {
+  return (highlighting ??= takeJustLoggedIn());
+}
+
+// マイページを出したときに呼ぶ。返す関数は、画面を離れたときに呼ぶ。
+// 離れたらもう目立たせない。開発中の「出し直し」では消さないように、ひと呼吸おいてから確かめる
+export function holdLoginHighlight(): () => void {
+  showing += 1;
+  return () => {
+    showing -= 1;
+    setTimeout(() => {
+      if (showing === 0) highlighting = false;
+    }, 0);
+  };
+}
