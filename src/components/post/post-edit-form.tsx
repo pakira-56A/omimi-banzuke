@@ -11,6 +11,7 @@ import { POST_EDIT, type CategoryId, type OshiPointId } from "@/lib/constants";
 import { orFailure } from "@/lib/post-result";
 import type { Song } from "@/lib/songs";
 import { UI_STYLES } from "@/lib/ui-styles";
+import { myPagePath } from "@/lib/user-path";
 import { thumbnailUrl } from "@/lib/youtube-url";
 
 // 投稿の編集。動画（曲名・サムネイル）は読み取り専用で、部門・中毒ポイント・ひとことだけ変えられる
@@ -29,8 +30,9 @@ export function PostEditForm({ song }: { song: Song }) {
         toast.error(result.message);
         return;
       }
-      toast.success(POST_EDIT.updatedMessage);
-      router.push("/mypage");
+      // 「更新したよ」は出さない。マイページの投稿カードで分かるし、メッセージがユーザー名に重なるため
+      // 変えたあとの部門のタブを開く（直した投稿カードがすぐ目に入るように）
+      router.push(myPagePath(category));
     });
   };
 
