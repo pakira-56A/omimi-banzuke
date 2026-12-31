@@ -335,6 +335,9 @@ export const PLAYER = {
 // Xシェアボタンの名前（吹き出しと読み上げ）
 export const X_SHARE_LABEL = "投稿をシェア";
 
+// 一覧の下に置く、X のハッシュタグ検索を開くボタンの文言
+export const X_REVIEWS_LABEL = "遊んだみんなの感想をXで見る";
+
 // 投稿画面（/post/create）と編集画面の入力欄の文言
 export const POST_FORM = {
   categoryLabel: "聴くと何が出るとおもう？",

@@ -55,6 +55,7 @@ ____
 - X でシェアすると、投稿者のひとことが OGP 画像に反映される  
 - X のシェア文には、ハッシュタグ [`#お耳が中毒番付`](https://x.com/search?q=%23お耳が中毒番付&src=typed_query) [`#RUNTEQ祭`](https://x.com/search?q=%23RUNTEQ祭&src=typed_query) が自動で入る（曲のシェアも、投稿一覧のシェアも同じ）
 - シェアしたあとは、[X で `#お耳が中毒番付`](https://x.com/search?q=%23お耳が中毒番付&src=typed_query) を押すと、ほかの人がシェアした曲も探せる
+- 一覧の下の「遊んだみんなの感想をXで見る」ボタンからも、X の `#お耳が中毒番付` の投稿（最新順）を見られる
   |<img src="docs/readme-images/19_ogp_comment.png" alt="投稿者のひとことが入った OGP 画像" width="300">|
   |--|
 

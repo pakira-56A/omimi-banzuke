@@ -10,8 +10,9 @@ import { ViewToggle } from "@/components/ranking/view-toggle";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { UI_STYLES } from "@/lib/ui-styles";
 import { cn } from "@/lib/utils";
-import { CATEGORIES, CATEGORY_FONTS, LISTEN, RANKING_TEXT, type CategoryId, type HomeViewId, type ListenTargetId, type OshiPointId } from "@/lib/constants";
+import { CATEGORIES, CATEGORY_FONTS, LISTEN, RANKING_TEXT, X_REVIEWS_LABEL, type CategoryId, type HomeViewId, type ListenTargetId, type OshiPointId } from "@/lib/constants";
 import { rankSongs, sortByNewest } from "@/lib/ranking";
+import { buildXReviewsUrl } from "@/lib/x-share";
 import type { ListenPoster } from "@/lib/listen-filter";
 import type { RowVariant, Song } from "@/lib/songs";
 
@@ -83,6 +84,13 @@ export function RankingBoard({ songs, listenSongs = songs, poster, variant = "ra
           <RankingList songs={listFor(category.id)} variant={variant} showRank={listHot} />
         </TabsContent>
       ))}
+
+      {/* X の「#アプリ名」の検索結果を新しいタブで開く（部門の枠の外。未ログインでも押せる） */}
+      <div className={UI_STYLES.xReviewsRow}>
+        <a href={buildXReviewsUrl()} target="_blank" rel="noopener noreferrer" className={UI_STYLES.xReviewsButton}>
+          {X_REVIEWS_LABEL}
+        </a>
+      </div>
     </Tabs>
   );
 }
