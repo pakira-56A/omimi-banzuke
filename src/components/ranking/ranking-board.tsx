@@ -25,6 +25,13 @@ export function RankingBoard({ songs, listenSongs = songs, poster, variant = "ra
   const [oshiPoints, setOshiPoints] = useState<OshiPointId[]>([]);
   const [view, setView] = useState<HomeViewId>("posted");
   const [tab, setTab] = useState<CategoryId>(initialTab ?? CATEGORIES[0].id);
+  // 前に開いたマイページは、タブの選択を覚えたまま裏に残っている（cacheComponents）。投稿した直後に戻ってきたときは、
+  // 覚えていたタブでなく投稿した部門を開く（initialTab が変わったときだけ合わせ直す。自分で切り替えたタブは上書きしない）
+  const [appliedInitialTab, setAppliedInitialTab] = useState(initialTab);
+  if (initialTab !== appliedInitialTab) {
+    setAppliedInitialTab(initialTab);
+    if (initialTab) setTab(initialTab);
+  }
   // 部門のタブを1回でも切り替えたか（切り替えるまでは、絞り込みモーダルの部門を未選択＝すべてにする）
   const [tabChanged, setTabChanged] = useState(false);
   // ホームだけの「センシティブを除く」。入れている間は、印の付いた曲を一覧から外す（保存しないので、開き直すと外れる）

@@ -310,9 +310,9 @@ export const POST_FORM = {
   categoryLabel: "聴くと何が出るとおもう？",
   oshiLabel: "中毒ポイントは？",
   commentLabel: "なんで中毒なんだろう？",
-  // 投稿者が付ける印（任意のチェック）と、その補足
-  sensitiveLabel: "センシティブ",
-  sensitiveHint: "下ネタなど、人を選ぶ曲に付ける。見たくない人の一覧と再生から外れる",
+  // 投稿者が付ける印（任意）。名前の右に「yes」のチェックを置く
+  sensitiveLabel: "センシティブな表現ある曲？",
+  sensitiveYes: "yes",
   searchHeading: "YouTubeで探して投稿するなら",
   searchPlaceholder: "曲名・歌手名",
   searchHint: "曲の動画を選んでね",
@@ -449,6 +449,8 @@ export const RANKING_TEXT = {
   oshiFilterLabel: "中毒ポイントで絞り込む",
   // ホームだけに出すチェック。入れると、センシティブの印が付いた曲を一覧から外す
   excludeSensitive: "センシティブを除く",
+  // 投稿カードで、センシティブの印が付いた投稿に出す
+  sensitiveTag: "#センシティブ",
   empty: "当てはまる曲はまだないで",
   postFirst: "投稿する",
   findSongs: "探そう！",

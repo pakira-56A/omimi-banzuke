@@ -151,8 +151,8 @@ export const UI_STYLES = {
   checkbox: "size-4 accent-green-900",
   // 入力欄の横の補足文（オレンジの小さい文字）
   hintText: "text-sm font-normal text-orange-700",
-  // 任意のチェック1つと、その下の補足の文のまとまり（チェックは横いっぱいに広げず、左に寄せる）
-  checkField: "flex flex-col items-start gap-1",
+  // 任意の項目の名前と、その右のチェック1つのまとまり（幅が足りなければチェックが下の行へ折り返す）
+  checkField: "flex flex-wrap items-center gap-2",
   // 投稿画面の「探す」ボタンの下の、1日の回数の添え書き
   // 一覧系の画面（ホーム・お気に入り・マイページ・投稿者）の本文の幅と余白
   pageMain: "mx-auto w-full max-w-3xl flex-1 space-y-6 px-4 py-6",
@@ -283,6 +283,9 @@ export const UI_STYLES = {
   commentInputIcon: "pointer-events-none absolute top-3 left-3 size-4 text-green-900",
   // 投稿カードの中毒ポイントは灰色にして、ひとことを目立たせる（曲のページは緑のまま）
   oshiTagGray: "text-[#757575]",
+  // 投稿カードの「#センシティブ」。中毒ポイントの列の末尾に、少し間を空けて赤で出す（灰色の中毒ポイントと見分ける）
+  sensitiveTagGap: "ml-2",
+  sensitiveTag: "text-red-700",
   // 部門の書体のクラスの後ろに重ねて、カードの曲名を太く見せる（部門の書体は太さが1つしか無いので、縁取りで太らせる）
   songTitleBold: "[-webkit-text-stroke:0.5px_currentColor]",
   // 副ボタン（白地・オレンジ枠）

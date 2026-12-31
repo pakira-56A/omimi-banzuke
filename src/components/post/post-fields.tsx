@@ -63,12 +63,19 @@ function tidyField(field: HTMLTextAreaElement): string {
   return text;
 }
 
-// 部門・中毒ポイント・ひとこと・センシティブの印の入力欄（投稿画面と編集画面で共通）
+// センシティブの印・部門・中毒ポイント・ひとことの入力欄（投稿画面と編集画面で共通）
 export function PostFields({ category, onCategoryChange, oshiPoints, onOshiPointsChange, comment, onCommentChange, sensitive, onSensitiveChange }: Props) {
   // 選んだ部門の書体。部門を選ぶ前は、元の書体のまま
   const categoryFont = category ? CATEGORY_FONTS[category].className : undefined;
   return (
     <section className={UI_STYLES.sectionBox}>
+      {/* 任意の印。必須マークは付けず、名前の右に「yes」のチェックを置く */}
+      <div role="group" aria-labelledby="sensitive-label" className={UI_STYLES.checkField}>
+        <p id="sensitive-label" className={UI_STYLES.formLabel}>{POST_FORM.sensitiveLabel}</p>
+        <ChoiceOption type="checkbox" checked={sensitive} onChange={onSensitiveChange}>
+          {POST_FORM.sensitiveYes}
+        </ChoiceOption>
+      </div>
       <RequiredField label={POST_FORM.categoryLabel} missing={!category}>
         <CategoryPicker value={category} onChange={onCategoryChange} />
       </RequiredField>
@@ -98,13 +105,6 @@ export function PostFields({ category, onCategoryChange, oshiPoints, onOshiPoint
           />
         </CharCounter>
       </RequiredField>
-      {/* 任意の印。必須マークは付けない */}
-      <div className={UI_STYLES.checkField}>
-        <ChoiceOption type="checkbox" checked={sensitive} onChange={onSensitiveChange}>
-          {POST_FORM.sensitiveLabel}
-        </ChoiceOption>
-        <p className={UI_STYLES.hintText}>{POST_FORM.sensitiveHint}</p>
-      </div>
     </section>
   );
 }
