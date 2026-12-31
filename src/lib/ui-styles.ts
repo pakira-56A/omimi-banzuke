@@ -383,6 +383,11 @@ export const UI_STYLES = {
   // サムネイルの上の再生アイコンの丸（中央・半透明の黒丸）
   thumbPlayCircle:
     "absolute inset-0 m-auto flex size-9 items-center justify-center rounded-full bg-black/50 text-white transition group-hover:scale-110 group-hover:bg-black/60",
+  // サムネイルの右下に重ねる動画の長さ（黒地に白字。YouTube の出し方に合わせる）
+  thumbDuration: "absolute right-1 bottom-1 rounded bg-black/80 font-normal text-white tabular-nums",
+  // 長さの文字の大きさ。一覧と曲の詳細は大きめ、再生リストの小さいサムネは小さめ
+  thumbDurationSize: "px-1.5 text-sm leading-5",
+  thumbDurationSizeSmall: "px-1 text-xs leading-4",
   // --- 投稿詳細画面 ---
   // 画面の背景は付けず、他の画面と同じ薄紫の地をそのまま見せる
   detailPage: "w-full flex-1",

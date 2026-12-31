@@ -12,9 +12,9 @@ import { usePlayer } from "@/components/player/player-provider";
 import { ListenGroup, RadioGroup, SegmentToggle } from "@/components/ranking/listen-options";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
-import { CATEGORIES, LISTEN, MOCK_SONG_SECONDS, OSHI_POINTS, PLAYLIST, type CategoryId, type ListenOrderId, type ListenRowId, type ListenTargetId, type OshiPointId } from "@/lib/constants";
+import { CATEGORIES, LISTEN, OSHI_POINTS, PLAYLIST, type CategoryId, type ListenOrderId, type ListenRowId, type ListenTargetId, type OshiPointId } from "@/lib/constants";
 import { countListenRow, DEFAULT_LISTEN_FILTER, listenMode, pickListenSongs, withListenMode, withoutLoginRows, type ListenFilter, type ListenPoster } from "@/lib/listen-filter";
-import type { Song } from "@/lib/songs";
+import { totalSeconds, type Song } from "@/lib/songs";
 import { UI_STYLES } from "@/lib/ui-styles";
 import { formatDuration } from "@/lib/utils";
 
@@ -47,7 +47,8 @@ export function ListenDialog({ songs, categories = [], oshiPoints = [], order, t
   const loginOnlyRows: ListenRowId[] = loggedOut ? ["favorites", "mine"] : [];
 
   // 画面描画中は乱数を使えんので、曲数は新着順で数える（順番で数は変わらん）
-  const count = pickListenSongs(songs, { ...filter, order: "newest" }, people).length;
+  const picked = pickListenSongs(songs, { ...filter, order: "newest" }, people);
+  const count = picked.length;
   // 「再生対象」の行。投稿者のページでは「<名前>の投稿」を足す（この行は「除く」が無く、「ふくむ｜だけ」の2つ）
   const rows: { id: ListenRowId; label: string }[] = poster ? [...LISTEN.targets, { id: LISTEN.userTarget.id, label: LISTEN.userTarget.label(poster.name) }] : [...LISTEN.targets];
   const update = (patch: Partial<ListenFilter>) => setFilter((prev) => ({ ...prev, ...patch }));
@@ -146,7 +147,7 @@ export function ListenDialog({ songs, categories = [], oshiPoints = [], order, t
             disabled={count === 0}
             onClick={handlePlay}
             label={LISTEN.submitAria(count)}
-            summary={LISTEN.summary(count, formatDuration(count * MOCK_SONG_SECONDS))}
+            summary={LISTEN.summary(count, formatDuration(totalSeconds(picked)))}
             secondary={
               <Button variant="outline" className={`${UI_STYLES.secondaryButton} ${UI_STYLES.listenPlay}`} disabled={count === 0} onClick={handleViewList} aria-label={LISTEN.viewListAria(count)}>
                 <ListMusic aria-hidden /> {LISTEN.viewListLabel}

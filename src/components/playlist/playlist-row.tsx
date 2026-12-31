@@ -22,7 +22,7 @@ export function PlaylistRow({ queue, index }: { queue: Song[]; index: number }) 
   return (
     <SongCard songId={song.id}>
       <CardContent className={UI_STYLES.playlistRow}>
-        <SongThumbnailButton queue={queue} index={index} className={UI_STYLES.playlistThumb} />
+        <SongThumbnailButton queue={queue} index={index} className={UI_STYLES.playlistThumb} smallDuration />
         <Link href={`/songs/${song.id}`} data-song-link data-tip={RANKING_TEXT.detailTip} className={cn(UI_STYLES.playlistBody, isCurrent && UI_STYLES.playlistBodyPlaying)}>
           <h2 className={cn(UI_STYLES.songTitle, font, UI_STYLES.songTitleBold)}>{song.title}</h2>
           {song.channel && <VideoChannel channel={song.channel} />}

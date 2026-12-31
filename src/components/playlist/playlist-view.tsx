@@ -3,9 +3,9 @@
 import { usePlayer } from "@/components/player/player-provider";
 import { PlaylistRow } from "@/components/playlist/playlist-row";
 import { ListenDialog } from "@/components/ranking/listen-dialog";
-import { MOCK_SONG_SECONDS, PLAYLIST } from "@/lib/constants";
+import { PLAYLIST } from "@/lib/constants";
 import { DEFAULT_LISTEN_FILTER } from "@/lib/listen-filter";
-import type { Song } from "@/lib/songs";
+import { totalSeconds, type Song } from "@/lib/songs";
 import { UI_STYLES } from "@/lib/ui-styles";
 import { formatDuration } from "@/lib/utils";
 
@@ -35,7 +35,7 @@ export function PlaylistView({ allSongs }: { allSongs?: Song[] }) {
 
   return (
     <>
-      <h1 className={UI_STYLES.pageTitleCenter}>{PLAYLIST.titleWithCount(queue.length, formatDuration(queue.length * MOCK_SONG_SECONDS))}</h1>
+      <h1 className={UI_STYLES.pageTitleCenter}>{PLAYLIST.titleWithCount(queue.length, formatDuration(totalSeconds(queue)))}</h1>
       {allSongs && (
         <div className={UI_STYLES.playlistCondition}>
           <ListenDialog songs={allSongs} poster={condition?.poster} current={condition?.filter ?? null} />

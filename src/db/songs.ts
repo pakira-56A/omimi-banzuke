@@ -20,6 +20,7 @@ function songQuery(db: AppDb, viewerId: string | null, where: SQL | undefined) {
       channelTitle: songs.channelTitle,
       viewCount: songs.viewCount,
       startSeconds: songs.startSeconds,
+      durationSeconds: songs.durationSeconds,
       postedById: users.id,
       postedBy: users.name,
       iconUrl: users.iconUrl,
@@ -40,13 +41,14 @@ function songQuery(db: AppDb, viewerId: string | null, where: SQL | undefined) {
 
 type SongRecord = Awaited<ReturnType<typeof songQuery>>[number];
 
-function toSong({ iconUrl, channelTitle, viewCount, startSeconds, comment, createdAt, favoriteCount, myFavoriteCount, oshiPoints, ...rest }: SongRecord): Song {
+function toSong({ iconUrl, channelTitle, viewCount, startSeconds, durationSeconds, comment, createdAt, favoriteCount, myFavoriteCount, oshiPoints, ...rest }: SongRecord): Song {
   return {
     ...rest,
     postedByIconUrl: iconSrc(rest.postedById, iconUrl) ?? undefined,
     channel: channelTitle ?? undefined,
     viewCount: viewCount ?? undefined,
     startSeconds: startSeconds ?? undefined,
+    durationSeconds: durationSeconds ?? undefined,
     comment: comment ?? undefined,
     postedAt: createdAt.toISOString(),
     favoriteCount: Number(favoriteCount),

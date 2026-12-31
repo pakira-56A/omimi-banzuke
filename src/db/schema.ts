@@ -45,6 +45,8 @@ export const songs = pgTable(
     viewCount: integer("view_count"),
     // 再生を始める秒（投稿した URL の t= など）。null なら頭から
     startSeconds: integer("start_seconds"),
+    // 動画の長さ（秒）。投稿した時点に YouTube から取る。この列を足す前の投稿と、長さが決まっていない動画（配信中など）は null で、カードに出さない
+    durationSeconds: integer("duration_seconds"),
     // 投稿者が付ける印。下ネタなど。見たくない人は一覧と再生から外せる
     sensitive: boolean("sensitive").notNull().default(false),
     userId: text("user_id")

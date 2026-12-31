@@ -101,7 +101,7 @@ export async function createPostAction(input: CreatePostInput): Promise<CreateRe
 
     const { title, channel, viewCount, durationSeconds } = found.video;
     const startSeconds = startWithin(post.data.startSeconds, durationSeconds);
-    const { duplicateId } = await insertSong(db, { ...post.data, title, channel, viewCount, startSeconds, userId: user.id });
+    const { duplicateId } = await insertSong(db, { ...post.data, title, channel, viewCount, startSeconds, durationSeconds, userId: user.id });
     if (duplicateId) return duplicateOf(db, duplicateId);
     refreshAll();
     return { status: "done" };
