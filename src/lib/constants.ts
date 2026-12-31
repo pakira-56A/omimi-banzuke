@@ -148,6 +148,17 @@ export const INITIAL_USER_NAME_MAX_LENGTH = LIMITS.userNameMaxLength;
 // お気に入り一覧の画面の見出し
 export const FAVORITES_TITLE = "お気に入り";
 
+// 再生リストの画面（/playlist）。プレイヤーの今の並びを、再生順のまま見せる
+export const PLAYLIST = {
+  path: "/playlist",
+  title: "再生リスト",
+  // 曲があるときの画面の見出し。duration は合計の再生時間（タブ名は、曲数をサーバーで知れないので title のまま）
+  titleWithCount: (count: number, duration: string) => `${count}件（${duration}）の再生リスト`,
+  empty: "再生リストはまだ空やで",
+  // 空のときのボタン。押すと、その場で絞り込みモーダルが開く
+  create: "絞り込んで作る",
+} as const;
+
 // お気に入りの保存を断るときの文言
 export const FAVORITE_ERRORS = {
   ownSong: "自分の投稿はお気に入りにできないよ",
@@ -207,38 +218,56 @@ export const LISTEN = {
   title: "再生する曲を絞り込む",
   categoryLabel: "何を出したい？",
   oshiLabel: "中毒ポイント",
-  targetLabel: "対象",
+  targetLabel: "再生対象",
   orderLabel: "再生順",
-  excludeLabel: "除外するなら",
-  excludeFavorites: "お気に入り",
-  excludeMine: "自分の投稿",
-  excludeSensitive: "センシティブ",
-  submitLabel: "を再生",
+  // モーダルの下部。1行目に「N件（合計の再生時間）を」、2行目に「一覧で見る」「再生する」のボタン2つ
+  summary: (count: number, duration: string) => `${count}件（${duration}）を`,
+  submitLabel: "再生する",
+  // ボタンの読み上げ用の名前（押す前に曲数が分かるように、件数を入れる）
+  submitAria: (count: number) => `${count}件を再生する`,
+  viewListAria: (count: number) => `${count}件を一覧で見る`,
+  // 絞り込んだ曲を、再生せずに再生リストの画面で見るボタン
+  viewListLabel: "一覧で見る",
   orders: [
     { id: "shuffle", label: "シャッフル" },
-    { id: "popular", label: "中毒者順" },
+    { id: "popular", label: "中毒者数順" },
     { id: "newest", label: "新着順" },
   ],
+  // 「再生対象」の行（行ごとに、下の modes から1つ選ぶ）
   targets: [
-    { id: "all", label: "全投稿" },
     { id: "favorites", label: "お気に入り" },
     { id: "mine", label: "自分の投稿" },
+    { id: "sensitive", label: "センシティブ" },
   ],
-  // 投稿者のページで開いたときだけ足す対象（「<投稿者の名前>の投稿」）
+  // 投稿者のページで開いたときだけ足す行（「<投稿者の名前>の投稿」。「除く」は選べない）
   userTarget: { id: "user", label: (name: string) => `${name}の投稿` },
+  // 行ごとの切り替え（ふくむ＝絞らない／だけ＝その曲だけにする／除く＝その曲を外す）
+  modes: [
+    { id: "include", label: "ふくむ" },
+    { id: "only", label: "だけ" },
+    { id: "exclude", label: "除く" },
+  ],
+  // 再生リストの画面で、絞り込みモーダルを開き直すボタン（今の条件が選ばれた状態で開くので、確認も変更もここでする）
+  changeLabel: "条件を見る・変える",
+  // 「再生対象」の行の名前の末尾に出す、その行に当たる曲の数
+  rowCount: (count: number) => `${count}件`,
 } as const;
 
-// ホームの表示切り替え（中毒者順 / 投稿一覧）。投稿一覧のラベルは画面（ホーム=ranking・マイページ=mine・投稿者ページ=user）で変える
+// ホームの表示切り替え（中毒者数順 / 投稿一覧）。投稿一覧のラベルは画面（ホーム=ranking・マイページ=mine・投稿者ページ=user）で変える
 export const HOME_VIEWS = [
   { id: "posted", label: { ranking: "全投稿一覧", mine: "自分の投稿一覧", user: "投稿一覧" } },
-  { id: "popular", label: { ranking: "中毒者順", mine: "中毒者順", user: "中毒者順" } },
+  { id: "popular", label: { ranking: "中毒者数順", mine: "中毒者数順", user: "中毒者数順" } },
 ] as const;
 export type HomeViewVariant = keyof (typeof HOME_VIEWS)[number]["label"];
 export type HomeViewId = (typeof HOME_VIEWS)[number]["id"];
 export const HOME_VIEW_LABEL = "表示の切り替え";
 
 export type ListenOrderId = (typeof LISTEN.orders)[number]["id"];
-export type ListenTargetId = (typeof LISTEN.targets)[number]["id"] | typeof LISTEN.userTarget.id;
+// 絞り込みモーダルの「再生対象」の行（お気に入り・自分の投稿・センシティブ・投稿者）と、行ごとの切り替え
+export type ListenRowId = (typeof LISTEN.targets)[number]["id"] | typeof LISTEN.userTarget.id;
+export type ListenModeId = (typeof LISTEN.modes)[number]["id"];
+// 「だけ」にしている行（all は、どの行も「だけ」にしていない＝全投稿）
+export type ListenTargetId = "all" | ListenRowId;
 
 // 自分の投稿一覧（/users/<自分のID>）を X でシェアするボタン・自分で開いたときのリンクの文言
 export const USER_PAGE = {
@@ -297,6 +326,7 @@ export const PLAYER = {
   collapse: "縮小",
   expand: "拡大",
   openPost: "投稿を見る",
+  openPlaylist: "再生リスト",
   video: "YouTube のプレーヤー",
   allFailed: "再生できる曲が無かったわｺﾞﾒﾝ",
   loadFailed: "YouTube のプレーヤーを読み込めへんかった。通信を確かめて、もう一度押してな",
@@ -447,8 +477,6 @@ export const RANKING_TEXT = {
   // 投稿カードの投稿者名に乗せたときの吹き出し
   posterTip: "他の投稿を見る",
   oshiFilterLabel: "中毒ポイントで絞り込む",
-  // ホームだけに出すチェック。入れると、センシティブの印が付いた曲を一覧から外す
-  excludeSensitive: "センシティブを除く",
   // 投稿カードで、センシティブの印が付いた投稿に出す
   sensitiveTag: "#センシティブ",
   empty: "当てはまる曲はまだないで",

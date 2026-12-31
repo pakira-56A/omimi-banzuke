@@ -1,9 +1,9 @@
-import { SkipBack, SkipForward } from "lucide-react";
+import { ListMusic, SkipBack, SkipForward } from "lucide-react";
 import { ChatCenteredIcon } from "@phosphor-icons/react/ssr";
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { PLAYER, X_SHARE_LABEL } from "@/lib/constants";
+import { PLAYER, PLAYLIST, X_SHARE_LABEL } from "@/lib/constants";
 import type { Song } from "@/lib/songs";
 import { UI_STYLES } from "@/lib/ui-styles";
 import { buildXShareUrl } from "@/lib/x-share";
@@ -38,12 +38,28 @@ export function SeekRow({
   );
 }
 
-// 拡大表示だけに出す行。左に children（音量）、その右に X シェアと「投稿を見る」を置く
-// （スマホは X シェア→投稿を見る、PC は投稿を見る→X シェアの順）
-export function PlayerLinks({ current, children }: { current: Song; children: ReactNode }) {
+// 再生リストの画面へ移るボタン（今の並びを一覧で見る）。拡大表示の音量の行と、スマホの縮小表示の曲名の行で、同じ見た目で出す
+// （「投稿を見る」と同じ、白地の丸に深緑のアイコン。ホバーで深緑の地・白いアイコン）
+// compact：スマホの縮小表示の曲名の行に置くとき。拡大表示の終了ボタンと同じ 28px に小さくする
+export function PlaylistLink({ compact = false }: { compact?: boolean }) {
+  return (
+    <Link
+      href={PLAYLIST.path}
+      aria-label={PLAYER.openPlaylist}
+      className={compact ? `${UI_STYLES.miniPlayerOpenPost} size-7!` : UI_STYLES.miniPlayerOpenPost}
+    >
+      <ListMusic className={compact ? "size-4" : "size-5"} aria-hidden />
+    </Link>
+  );
+}
+
+// 拡大表示だけに出す行。左に children（音量）、その右に「再生リスト」・X シェア・「投稿を見る」を置く。
+// 「再生リスト」は、再生リストの画面に居る間は出さない（showPlaylist）
+export function PlayerLinks({ current, showPlaylist, children }: { current: Song; showPlaylist: boolean; children: ReactNode }) {
   return (
     <div className="flex min-h-10 items-center gap-2">
       {children}
+      {showPlaylist && <PlaylistLink />}
       <a
         href={buildXShareUrl(current)}
         target="_blank"

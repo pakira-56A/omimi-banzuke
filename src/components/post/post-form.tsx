@@ -103,7 +103,7 @@ export function PostForm({ searchesLeft }: { searchesLeft: SearchesLeft | null }
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-col gap-4 md:flex-row md:items-stretch">
+      <div className="flex flex-col gap-4 min-[600px]:flex-row min-[600px]:items-stretch">
         <SearchSection
           key={searchKey}
           remaining={remaining}
@@ -120,7 +120,7 @@ export function PostForm({ searchesLeft }: { searchesLeft: SearchesLeft | null }
 
         <p
           className={cn(
-            "-my-2 text-center text-sm font-normal text-foreground/75 md:my-0 md:flex md:flex-none md:items-center",
+            "-my-2 text-center text-sm font-normal text-foreground/75 min-[600px]:my-0 min-[600px]:flex min-[600px]:flex-none min-[600px]:items-center",
             (searchLocked || urlLocked) && "opacity-40",
           )}
         >

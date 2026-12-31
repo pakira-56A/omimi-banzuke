@@ -3,8 +3,7 @@
 import { useState, type ReactNode } from "react";
 import { CategoryIcon } from "@/components/common/category-icon";
 import { CategoryName } from "@/components/common/category-name";
-import { ChoiceOption } from "@/components/common/choice-option";
-import { ListenDialog, type ListenPoster } from "@/components/ranking/listen-dialog";
+import { ListenDialog } from "@/components/ranking/listen-dialog";
 import { OshiFilter } from "@/components/ranking/oshi-filter";
 import { RankingList } from "@/components/ranking/ranking-list";
 import { ViewToggle } from "@/components/ranking/view-toggle";
@@ -12,14 +11,15 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { UI_STYLES } from "@/lib/ui-styles";
 import { cn } from "@/lib/utils";
 import { CATEGORIES, CATEGORY_FONTS, LISTEN, RANKING_TEXT, type CategoryId, type HomeViewId, type ListenTargetId, type OshiPointId } from "@/lib/constants";
-import { rankSongs, sortByNewest, withoutSensitive } from "@/lib/ranking";
+import { rankSongs, sortByNewest } from "@/lib/ranking";
+import type { ListenPoster } from "@/lib/listen-filter";
 import type { RowVariant, Song } from "@/lib/songs";
 
-// 絞り込みモーダルを開いたときの「対象」の初期値（画面ごと。無い画面は全投稿。投稿者のページは「<名前>の投稿」）
+// 絞り込みモーダルを開いたときに「だけ」にする行（画面ごと。無い画面は、どの行も「ふくむ」。投稿者のページは「<名前>の投稿」）
 const LISTEN_TARGET_BY_VARIANT: Partial<Record<RowVariant, ListenTargetId>> = { favorites: "favorites", mine: "mine" };
 
 // listenSongs は、絞り込みモーダルが絞り込む元の曲（全投稿）。渡さなければ、この画面の一覧（songs）を元にする
-// poster は、投稿者のページの投稿者。渡すと、モーダルの対象に「<名前>の投稿」が出て、開いたときに選ばれる
+// poster は、投稿者のページの投稿者。渡すと、モーダルの「再生対象」に「<名前>の投稿」の行が出て、開いたときに「だけ」になる
 // initialTab は、最初に開く部門のタブ（投稿した直後のマイページで、投稿した部門を開く）
 export function RankingBoard({ songs, listenSongs = songs, poster, variant = "ranking", actions, initialTab }: { songs: Song[]; listenSongs?: Song[]; poster?: ListenPoster; variant?: RowVariant; actions?: ReactNode; initialTab?: CategoryId }) {
   const [oshiPoints, setOshiPoints] = useState<OshiPointId[]>([]);
@@ -34,14 +34,10 @@ export function RankingBoard({ songs, listenSongs = songs, poster, variant = "ra
   }
   // 部門のタブを1回でも切り替えたか（切り替えるまでは、絞り込みモーダルの部門を未選択＝すべてにする）
   const [tabChanged, setTabChanged] = useState(false);
-  // ホームだけの「センシティブを除く」。入れている間は、印の付いた曲を一覧から外す（保存しないので、開き直すと外れる）
-  const [excludeSensitive, setExcludeSensitive] = useState(false);
-  const isHome = variant === "ranking";
-  const listed = isHome && excludeSensitive ? withoutSensitive(songs) : songs;
   const hasToggle = variant === "ranking" || variant === "mine" || variant === "user";
   const listHot = hasToggle && view === "popular";
   const listFor = (categoryId: CategoryId) => {
-    const ranked = rankSongs(listed, categoryId, oshiPoints);
+    const ranked = rankSongs(songs, categoryId, oshiPoints);
     return hasToggle && view === "posted" ? sortByNewest(ranked) : ranked;
   };
 
@@ -62,7 +58,6 @@ export function RankingBoard({ songs, listenSongs = songs, poster, variant = "ra
           order={hasToggle ? (view === "popular" ? "popular" : "newest") : undefined}
           target={poster ? LISTEN.userTarget.id : (LISTEN_TARGET_BY_VARIANT[variant] ?? "all")}
           poster={poster}
-          excludeSensitive={isHome ? excludeSensitive : undefined}
         />
         {actions}
       </div>
@@ -73,9 +68,8 @@ export function RankingBoard({ songs, listenSongs = songs, poster, variant = "ra
         {CATEGORIES.map((category) => (
           <TabsTrigger key={category.id} value={category.id} className={UI_STYLES.tabTrigger}>
             <span className="whitespace-nowrap"><CategoryIcon id={category.id} /><CategoryName category={category} className="ml-0.5" /></span>
-            {variant !== "ranking" && (
-              <span className={UI_STYLES.tabCount}>{rankSongs(listed, category.id, oshiPoints).length}</span>
-            )}
+            {/* 件数バッジ。中毒ポイントの絞り込みを反映した数（どの画面でも出す） */}
+            <span className={UI_STYLES.tabCount}>{rankSongs(songs, category.id, oshiPoints).length}</span>
           </TabsTrigger>
         ))}
       </TabsList>
@@ -85,13 +79,6 @@ export function RankingBoard({ songs, listenSongs = songs, poster, variant = "ra
           <div className={cn(UI_STYLES.oshiFilterBox, CATEGORY_FONTS[category.id].className)}>
             <p className={UI_STYLES.listenGroupTitle}>{RANKING_TEXT.oshiFilterLabel}</p>
             <OshiFilter value={oshiPoints} onChange={setOshiPoints} />
-            {isHome && (
-              <div className={UI_STYLES.sensitiveFilter}>
-                <ChoiceOption type="checkbox" checked={excludeSensitive} onChange={setExcludeSensitive}>
-                  {RANKING_TEXT.excludeSensitive}
-                </ChoiceOption>
-              </div>
-            )}
           </div>
           <RankingList songs={listFor(category.id)} variant={variant} showRank={listHot} />
         </TabsContent>

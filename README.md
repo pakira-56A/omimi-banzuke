@@ -5,7 +5,7 @@
 
 ### マイナーだけど脳に残る中毒性のある曲を、投稿・お気に入りして再生・シェアするアプリ
 
-- お気に入り登録された数がそのまま順位（中毒者順）になるよ
+- お気に入り登録された数がそのまま順位（中毒者数順）になるよ
 - 曲は YouTube から投稿し、聴くと出ると**思う**もの（`ドーパミン` `セロトニン` `微笑み`）と、中毒ポイント（声・歌い方・歌詞・音・リズム）を添える  
 - 未ログインでも閲覧・視聴・Xシェアと、投稿画面への入力ができ、ログインすると投稿・お気に入りが可能
 - 自分が投稿した一覧もXシェアできます
@@ -68,9 +68,9 @@ ____
 ### ログインなしで使える機能
 
 <table>
-  <tr><th align="center" nowrap>番付（全投稿一覧／中毒者順）</th><th align="center" nowrap>絞り込んで再生</th></tr>
+  <tr><th align="center" nowrap>番付（全投稿一覧／中毒者数順）</th><th align="center" nowrap>絞り込んで再生</th></tr>
   <tr><td align="center"><img src="docs/readme-images/01_ranking.gif" alt="番付" width="250"></td><td align="center"><img src="docs/readme-images/02_filter.gif" alt="絞り込んで再生" width="250"></td></tr>
-  <tr><td align="center" nowrap>中毒者順は、お気に入りの多い順に並ぶ</td><td align="center" nowrap>部門と中毒ポイントで絞り、続けて再生できる</td></tr>
+  <tr><td align="center" nowrap>中毒者数順は、お気に入りの多い順に並ぶ</td><td align="center" nowrap>部門と中毒ポイントで絞り、続けて再生できる</td></tr>
 </table>
 
 <table>

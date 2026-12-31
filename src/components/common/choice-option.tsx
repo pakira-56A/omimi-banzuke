@@ -8,6 +8,7 @@ export function ChoiceOption({
   checked,
   onChange,
   disabled,
+  hideBox,
   children,
 }: {
   type: "checkbox" | "radio";
@@ -16,17 +17,19 @@ export function ChoiceOption({
   onChange: (checked: boolean) => void;
   // 押せない選択肢（灰色で出す）
   disabled?: boolean;
+  // 四角（丸）の印を出さず、ボタンの色だけで選択を見せる。余白は一覧の中毒ポイントのボタンにそろえる（キーボードと読み上げには残す）
+  hideBox?: boolean;
   children: ReactNode;
 }) {
   return (
-    <label className={UI_STYLES.selectCheckbox}>
+    <label className={hideBox ? `${UI_STYLES.selectCheckbox} has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-green-900 sm:px-4` : UI_STYLES.selectCheckbox}>
       <input
         type={type}
         name={name}
         checked={checked}
         disabled={disabled}
         onChange={(event) => onChange(event.target.checked)}
-        className={UI_STYLES.checkbox}
+        className={hideBox ? "sr-only" : UI_STYLES.checkbox}
       />
       {children}
     </label>

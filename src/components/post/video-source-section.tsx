@@ -17,7 +17,7 @@ export function VideoSourceSection({
 }) {
   return (
     <section
-      className={cn(UI_STYLES.sectionBox, "md:min-w-0 md:flex-1", locked && UI_STYLES.sectionDisabled)}
+      className={cn(UI_STYLES.sectionBox, "min-[600px]:min-w-0 min-[600px]:flex-1", locked && UI_STYLES.sectionDisabled)}
       inert={locked}
     >
       <h2 className="text-lg font-bold">
