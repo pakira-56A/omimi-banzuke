@@ -1,0 +1,1 @@
+ALTER TABLE "songs" ADD COLUMN "sensitive" boolean DEFAULT false NOT NULL;

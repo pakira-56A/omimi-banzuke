@@ -54,10 +54,10 @@ type NewSong = PostFields & { videoId: string; title: string; channel: string; v
 // 曲と中毒ポイントを一緒に入れる。同じ動画がすでにあれば入れずに、その曲の ID を返す（ほぼ同時に2人が投稿しても、DB の重複禁止で1つになる）
 export async function insertSong(db: BatchDb, song: NewSong): Promise<{ duplicateId?: string }> {
   const id = createId();
-  const { videoId, title, channel, viewCount, startSeconds, category, comment, userId, oshiPoints } = song;
+  const { videoId, title, channel, viewCount, startSeconds, category, comment, sensitive, userId, oshiPoints } = song;
   try {
     await db.batch([
-      db.insert(songs).values({ id, youtubeVideoId: videoId, title, channelTitle: channel, viewCount, startSeconds, category, comment, userId }),
+      db.insert(songs).values({ id, youtubeVideoId: videoId, title, channelTitle: channel, viewCount, startSeconds, category, comment, sensitive, userId }),
       db.insert(songOshiPoints).values(pointRows(id, oshiPoints)),
     ]);
     return {};
@@ -73,9 +73,9 @@ export async function insertSong(db: BatchDb, song: NewSong): Promise<{ duplicat
 // 投稿者が編集・削除できる投稿か（本人の物で、通報で隠れていない）
 const editableBy = (songId: string, userId: string) => and(eq(songs.id, songId), eq(songs.userId, userId), isNull(songs.hiddenAt));
 
-// 部門・中毒ポイント・ひとことを入れ替える。断る理由の出し分けは、呼ぶ側が guards.ts の requireSongOwner で先に済ませる。
+// 部門・中毒ポイント・ひとこと・センシティブの印を入れ替える。断る理由の出し分けは、呼ぶ側が guards.ts の requireSongOwner で先に済ませる。
 // その確認のあとに隠れた・消えた投稿は、中毒ポイントも含めて何も変えずに false
-export async function updateSong(db: BatchDb, songId: string, userId: string, { category, comment, oshiPoints }: PostFields): Promise<boolean> {
+export async function updateSong(db: BatchDb, songId: string, userId: string, { category, comment, sensitive, oshiPoints }: PostFields): Promise<boolean> {
   const editable = editableBy(songId, userId);
   const editableId = db.select({ id: songs.id }).from(songs).where(editable);
   // batch は途中の結果を見て止められないので、中毒ポイントの削除と追加も、編集できる投稿のときだけ当たる SQL にする
@@ -87,7 +87,7 @@ export async function updateSong(db: BatchDb, songId: string, userId: string, { 
   const [, updated] = await db.batch([
     // 曲の行を先に押さえて、下の3つの途中で「隠す」「戻す」が割り込まないようにする
     db.select({ id: songs.id }).from(songs).where(eq(songs.id, songId)).for("update"),
-    db.update(songs).set({ category, comment }).where(editable).returning({ id: songs.id }),
+    db.update(songs).set({ category, comment, sensitive }).where(editable).returning({ id: songs.id }),
     db.delete(songOshiPoints).where(inArray(songOshiPoints.songId, editableId)),
     db.insert(songOshiPoints).select(newPoints),
   ]);

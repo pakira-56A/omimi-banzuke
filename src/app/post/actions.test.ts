@@ -64,6 +64,7 @@ const input = (patch: Partial<CreatePostInput> = {}): CreatePostInput => ({
   category: "laugh",
   oshiPoints: ["voice", "sound"],
   comment: "最高",
+  sensitive: false,
   ...patch,
 });
 const allSongs = () => db.select().from(schema.songs);
@@ -119,7 +120,7 @@ describe("投稿する", () => {
 
     // ブラウザから曲名を足して送っても使わない
     expect(await createPostAction({ ...input(), title: "にせの曲名" } as CreatePostInput)).toEqual(DONE);
-    expect(await allSongs()).toMatchObject([{ youtubeVideoId: VIDEO_ID, title: "YouTube の曲名", channelTitle: "歌手", viewCount: 100, userId: me, category: "laugh", comment: "最高" }]);
+    expect(await allSongs()).toMatchObject([{ youtubeVideoId: VIDEO_ID, title: "YouTube の曲名", channelTitle: "歌手", viewCount: 100, userId: me, category: "laugh", comment: "最高", sensitive: false }]);
     expect(await allPoints()).toEqual(["sound", "voice"]);
     expect(mocks.revalidatePath).toHaveBeenCalledWith("/", "layout");
   });
@@ -155,6 +156,11 @@ describe("投稿する", () => {
     expect((await allSongs())[0].comment).toBe(max);
   });
 
+  it("センシティブの印を付けて投稿すると、印が保存される", async () => {
+    expect(await createPostAction(input({ sensitive: true }))).toEqual(DONE);
+    expect(await allSongs()).toMatchObject([{ youtubeVideoId: VIDEO_ID, sensitive: true }]);
+  });
+
   it.each<[string, string]>([
     ["空", ""],
     ["空白と改行だけ", " \n\u3000"],
@@ -171,6 +177,8 @@ describe("投稿する", () => {
     ["中毒ポイントが選択肢の数より多い", { oshiPoints: Array<string>(OSHI_POINTS.length + 1).fill("voice") }],
     ["動画IDの形が違う", { videoId: "short" }],
     ["ひとことが文字でない", { comment: 1 }],
+    ["センシティブの印が boolean でない", { sensitive: "true" }],
+    ["センシティブの印が無い", { sensitive: undefined }],
     ["開始秒が0", { startSeconds: 0 }],
     ["開始秒が負の数", { startSeconds: -1 }],
     ["開始秒が整数でない", { startSeconds: 1.5 }],
@@ -297,7 +305,7 @@ describe("動画の情報を聞く回数", () => {
 });
 
 describe("編集・削除する", () => {
-  const edit: PostFields = { category: "dopamine", oshiPoints: ["lyrics", "rhythm"], comment: "直した 文" };
+  const edit: PostFields = { category: "dopamine", oshiPoints: ["lyrics", "rhythm"], comment: "直した 文", sensitive: true };
   const update = (songId: string, patch: Partial<PostFields> = {}) => updatePostAction({ songId, ...edit, ...patch });
 
   it("AC-4: 自分の投稿は編集・削除できる", async () => {
@@ -305,12 +313,24 @@ describe("編集・削除する", () => {
     const untouched = await addSong(me, OTHER_VIDEO_ID);
 
     expect(await update(songId)).toEqual(DONE);
-    expect((await allSongs()).find((song) => song.id === songId)).toMatchObject({ category: "dopamine", comment: "直した文", title: "投稿済みの曲" });
+    expect((await allSongs()).find((song) => song.id === songId)).toMatchObject({ category: "dopamine", comment: "直した文", sensitive: true, title: "投稿済みの曲" });
     expect(await allPoints()).toEqual(["lyrics", "rhythm", "voice"]);
 
     expect(await deletePostAction(songId)).toEqual(DONE);
     expect((await allSongs()).map((song) => song.id)).toEqual([untouched]);
     expect(mocks.revalidatePath).toHaveBeenCalledTimes(2);
+  });
+
+  it("編集で、センシティブの印を外せる。boolean でない値は断り、何も変えない", async () => {
+    const songId = await addSong(me, VIDEO_ID);
+    await update(songId);
+
+    expect(await update(songId, { sensitive: false })).toEqual(DONE);
+    expect((await allSongs())[0].sensitive).toBe(false);
+
+    const before = await allSongs();
+    expect(await update(songId, { sensitive: "true" as unknown as boolean })).toEqual(failure(POST_ERRORS.invalid));
+    expect(await allSongs()).toEqual(before);
   });
 
   it("消した投稿の動画は、だれでももう一度投稿できる", async () => {
@@ -443,7 +463,7 @@ describe("編集・削除する", () => {
 describe("短い時間の大量の編集・削除", () => {
   const MAX = LIMITS.postChangesPerUserPerMinute;
   const TOO_MANY = failure(POST_ERRORS.tooMany);
-  const change = (songId: string, comment = "直した") => updatePostAction({ songId, category: "dopamine", oshiPoints: ["voice"], comment });
+  const change = (songId: string, comment = "直した") => updatePostAction({ songId, category: "dopamine", oshiPoints: ["voice"], comment, sensitive: false });
   const usages = () => db.select().from(schema.editUsages);
 
   // 途中で1分の区切りをまたいで結果が変わらないように、時計だけ止める
@@ -499,7 +519,7 @@ it("未ログインなら、探す・確かめる・投稿・編集・削除の�
   expect(await searchVideosAction("言葉")).toEqual(refused);
   expect(await checkVideoAction(VIDEO_ID)).toEqual(refused);
   expect(await createPostAction(input())).toEqual(refused);
-  expect(await updatePostAction({ songId, category: "laugh", oshiPoints: ["voice"], comment: "" })).toEqual(refused);
+  expect(await updatePostAction({ songId, category: "laugh", oshiPoints: ["voice"], comment: "", sensitive: false })).toEqual(refused);
   expect(await deletePostAction(songId)).toEqual(refused);
   expect(await allSongs()).toHaveLength(1);
   expect(mocks.fetch).not.toHaveBeenCalled();

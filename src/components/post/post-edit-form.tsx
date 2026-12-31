@@ -14,18 +14,19 @@ import { UI_STYLES } from "@/lib/ui-styles";
 import { myPagePath } from "@/lib/user-path";
 import { thumbnailUrl } from "@/lib/youtube-url";
 
-// 投稿の編集。動画（曲名・サムネイル）は読み取り専用で、部門・中毒ポイント・ひとことだけ変えられる
+// 投稿の編集。動画（曲名・サムネイル）は読み取り専用で、部門・中毒ポイント・ひとこと・センシティブの印だけ変えられる
 export function PostEditForm({ song }: { song: Song }) {
   const router = useRouter();
   const [category, setCategory] = useState<CategoryId | null>(song.category);
   const [oshiPoints, setOshiPoints] = useState<OshiPointId[]>(song.oshiPoints);
   const [comment, setComment] = useState(song.comment ?? "");
+  const [sensitive, setSensitive] = useState(song.isSensitive);
   const [saving, startSaving] = useTransition();
 
   const save = () => {
     if (category === null) return;
     startSaving(async () => {
-      const result = await orFailure(updatePostAction({ songId: song.id, category, oshiPoints, comment }));
+      const result = await orFailure(updatePostAction({ songId: song.id, category, oshiPoints, comment, sensitive }));
       if (result.status === "error") {
         toast.error(result.message);
         return;
@@ -56,6 +57,8 @@ export function PostEditForm({ song }: { song: Song }) {
         onOshiPointsChange={setOshiPoints}
         comment={comment}
         onCommentChange={setComment}
+        sensitive={sensitive}
+        onSensitiveChange={setSensitive}
       />
       <div className={UI_STYLES.editSubmitRow}>
         <SubmitButton

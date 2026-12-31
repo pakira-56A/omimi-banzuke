@@ -9,6 +9,7 @@ export type PostDraft = {
   category: CategoryId | null;
   oshiPoints: OshiPointId[];
   comment: string;
+  sensitive: boolean;
 };
 
 const isTextWithin = (value: unknown, max: number): value is string => typeof value === "string" && value.length <= max;
@@ -28,10 +29,10 @@ export function withSelectedVideo(draft: PostDraft, selectedId: string | null): 
 export function parsePostDraft(raw: string | null): PostDraft | null {
   const value = parseSavedRecord(raw, POST_DRAFT_STORAGE.version);
   if (!value) return null;
-  const { keyword, url, category, oshiPoints, comment } = value;
+  const { keyword, url, category, oshiPoints, comment, sensitive } = value;
   if (!isTextWithin(keyword, LIMITS.searchKeywordMaxLength) || typeof url !== "string") return null;
-  if (!isTextWithin(comment, LIMITS.oshiCommentMaxLength)) return null;
+  if (!isTextWithin(comment, LIMITS.oshiCommentMaxLength) || typeof sensitive !== "boolean") return null;
   if (category !== null && !isCategory(category)) return null;
   if (!Array.isArray(oshiPoints) || !oshiPoints.every(isOshiPoint)) return null;
-  return { keyword, url: isTextWithin(url, POST_DRAFT_STORAGE.maxUrlLength) ? url : "", category, oshiPoints: [...new Set(oshiPoints)], comment };
+  return { keyword, url: isTextWithin(url, POST_DRAFT_STORAGE.maxUrlLength) ? url : "", category, oshiPoints: [...new Set(oshiPoints)], comment, sensitive };
 }

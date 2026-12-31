@@ -19,7 +19,7 @@ import { isOutdated, orFailure, type SearchesLeft } from "@/lib/post-result";
 import { readSaved, writeSaved } from "@/lib/saved-value";
 import { myPagePath } from "@/lib/user-path";
 
-const EMPTY_INPUT: PostDraft = { keyword: "", url: "", category: null, oshiPoints: [], comment: "" };
+const EMPTY_INPUT: PostDraft = { keyword: "", url: "", category: null, oshiPoints: [], comment: "", sensitive: false };
 
 // 曲の投稿。動画は「探す」か「URL を貼る」のどちらか一方で選び、もう一方は操作できなくする。
 // 未ログイン（searchesLeft が null）でも入力はできる。入力は変わるたびに取っておき、どのボタンからログインしても、戻ってきたら入力を戻す
@@ -31,7 +31,7 @@ export function PostForm({ searchesLeft }: { searchesLeft: SearchesLeft | null }
   const [searchKey, setSearchKey] = useState(0);
   // 入力した内容。変えたい項目だけを渡す
   const [input, setInput] = useReducer((now: PostDraft, next: Partial<PostDraft>) => ({ ...now, ...next }), EMPTY_INPUT);
-  const { keyword, url, category, oshiPoints, comment } = input;
+  const { keyword, url, category, oshiPoints, comment, sensitive } = input;
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const router = useRouter();
   const [posting, startPosting] = useTransition();
@@ -84,7 +84,7 @@ export function PostForm({ searchesLeft }: { searchesLeft: SearchesLeft | null }
       return;
     }
     startPosting(async () => {
-      const result = await orFailure(createPostAction({ videoId, startSeconds, category, oshiPoints, comment }));
+      const result = await orFailure(createPostAction({ videoId, startSeconds, category, oshiPoints, comment, sensitive }));
       if (isOutdated(result)) setOutdated(true);
       if (result.status === "error") {
         toast.error(result.message);
@@ -144,6 +144,8 @@ export function PostForm({ searchesLeft }: { searchesLeft: SearchesLeft | null }
         onOshiPointsChange={(oshiPoints) => change({ oshiPoints })}
         comment={comment}
         onCommentChange={(comment) => change({ comment })}
+        sensitive={sensitive}
+        onSensitiveChange={(sensitive) => change({ sensitive })}
       />
 
       <div className="flex justify-end">

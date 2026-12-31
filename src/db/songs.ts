@@ -25,6 +25,7 @@ function songQuery(db: AppDb, viewerId: string | null, where: SQL | undefined) {
       iconUrl: users.iconUrl,
       category: songs.category,
       comment: songs.comment,
+      isSensitive: songs.sensitive,
       createdAt: songs.createdAt,
       favoriteCount: db.$count(favorites, eq(favorites.songId, songs.id)),
       myFavoriteCount: db.$count(favorites, mine),

@@ -9,6 +9,7 @@ export type ListenFilter = {
   // 対象と同じものを除外すると0曲になるので、target が mine なら excludeMine、favorites なら excludeFavorites は false にしておく
   excludeMine: boolean;
   excludeFavorites: boolean;
+  excludeSensitive: boolean; // 投稿者がセンシティブの印を付けた曲を外す
 };
 
 export const DEFAULT_LISTEN_FILTER: ListenFilter = {
@@ -18,6 +19,7 @@ export const DEFAULT_LISTEN_FILTER: ListenFilter = {
   target: "all",
   excludeMine: false,
   excludeFavorites: false,
+  excludeSensitive: false,
 };
 
 function byFavoriteCount(a: Song, b: Song): number {
@@ -45,7 +47,8 @@ export function pickListenSongs(songs: Song[], filter: ListenFilter, { viewerId,
     .filter((song) => filter.target !== "mine" || isMine(song))
     .filter((song) => filter.target !== "user" || song.postedById === posterId)
     .filter((song) => !filter.excludeMine || !isMine(song))
-    .filter((song) => !filter.excludeFavorites || !song.isFavorite);
+    .filter((song) => !filter.excludeFavorites || !song.isFavorite)
+    .filter((song) => !filter.excludeSensitive || !song.isSensitive);
   if (filter.order === "shuffle") return shuffle(matched);
   if (filter.order === "popular") return [...matched].sort(byFavoriteCount);
   return [...matched].sort((a, b) => Date.parse(b.postedAt) - Date.parse(a.postedAt));

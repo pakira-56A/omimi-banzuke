@@ -212,6 +212,7 @@ export const LISTEN = {
   excludeLabel: "除外するなら",
   excludeFavorites: "お気に入り",
   excludeMine: "自分の投稿",
+  excludeSensitive: "センシティブ",
   submitLabel: "を再生",
   orders: [
     { id: "shuffle", label: "シャッフル" },
@@ -274,7 +275,7 @@ export const JUST_LOGGED_IN_STORAGE = {
 export const POST_DRAFT_STORAGE = {
   key: "omimi-banzuke:post-draft",
   // 保存する形を変えたら増やす（古い形の値は捨てる）
-  version: 1,
+  version: 2,
   // 下書きとして受け付ける URL の長さの上限
   maxUrlLength: 2000,
 } as const;
@@ -309,6 +310,9 @@ export const POST_FORM = {
   categoryLabel: "聴くと何が出るとおもう？",
   oshiLabel: "中毒ポイントは？",
   commentLabel: "なんで中毒なんだろう？",
+  // 投稿者が付ける印（任意）。名前の右に「yes」のチェックを置く
+  sensitiveLabel: "センシティブな表現ある曲？",
+  sensitiveYes: "yes",
   searchHeading: "YouTubeで探して投稿するなら",
   searchPlaceholder: "曲名・歌手名",
   searchHint: "曲の動画を選んでね",
@@ -443,6 +447,10 @@ export const RANKING_TEXT = {
   // 投稿カードの投稿者名に乗せたときの吹き出し
   posterTip: "他の投稿を見る",
   oshiFilterLabel: "中毒ポイントで絞り込む",
+  // ホームだけに出すチェック。入れると、センシティブの印が付いた曲を一覧から外す
+  excludeSensitive: "センシティブを除く",
+  // 投稿カードで、センシティブの印が付いた投稿に出す
+  sensitiveTag: "#センシティブ",
   empty: "当てはまる曲はまだないで",
   postFirst: "投稿する",
   findSongs: "探そう！",

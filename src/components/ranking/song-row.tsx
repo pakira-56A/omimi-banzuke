@@ -71,6 +71,11 @@ export function SongRow({
                       <span className={cn(UI_STYLES.oshiTag, CATEGORY_FONTS[song.category].className, UI_STYLES.oshiTagThin, UI_STYLES.oshiTagGray)}>#{point.label}</span>
                     </li>
                   ))}
+                  {song.isSensitive && (
+                    <li className={UI_STYLES.sensitiveTagGap}>
+                      <span className={cn(UI_STYLES.oshiTag, CATEGORY_FONTS[song.category].className, UI_STYLES.oshiTagThin, UI_STYLES.sensitiveTag)}>{RANKING_TEXT.sensitiveTag}</span>
+                    </li>
+                  )}
                 </ul>
               </Link>
               {!hideByline && (

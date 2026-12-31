@@ -1,6 +1,7 @@
 import { ChatCircleDotsIcon } from "@phosphor-icons/react/ssr";
 import type { KeyboardEvent, ReactNode } from "react";
 import { CharCounter } from "@/components/common/char-counter";
+import { ChoiceOption } from "@/components/common/choice-option";
 import { CategoryPicker } from "@/components/post/category-picker";
 import { MissingHighlight } from "@/components/post/missing-highlight";
 import { OshiCheckboxes } from "@/components/post/oshi-checkboxes";
@@ -18,6 +19,8 @@ type Props = {
   onOshiPointsChange: (value: OshiPointId[]) => void;
   comment: string;
   onCommentChange: (value: string) => void;
+  sensitive: boolean;
+  onSensitiveChange: (value: boolean) => void;
 };
 
 type RequiredFieldProps = {
@@ -60,12 +63,19 @@ function tidyField(field: HTMLTextAreaElement): string {
   return text;
 }
 
-// 部門・中毒ポイント・ひとことの入力欄（投稿画面と編集画面で共通）
-export function PostFields({ category, onCategoryChange, oshiPoints, onOshiPointsChange, comment, onCommentChange }: Props) {
+// センシティブの印・部門・中毒ポイント・ひとことの入力欄（投稿画面と編集画面で共通）
+export function PostFields({ category, onCategoryChange, oshiPoints, onOshiPointsChange, comment, onCommentChange, sensitive, onSensitiveChange }: Props) {
   // 選んだ部門の書体。部門を選ぶ前は、元の書体のまま
   const categoryFont = category ? CATEGORY_FONTS[category].className : undefined;
   return (
     <section className={UI_STYLES.sectionBox}>
+      {/* 任意の印。必須マークは付けず、名前の右に「yes」のチェックを置く */}
+      <div role="group" aria-labelledby="sensitive-label" className={UI_STYLES.checkField}>
+        <p id="sensitive-label" className={UI_STYLES.formLabel}>{POST_FORM.sensitiveLabel}</p>
+        <ChoiceOption type="checkbox" checked={sensitive} onChange={onSensitiveChange}>
+          {POST_FORM.sensitiveYes}
+        </ChoiceOption>
+      </div>
       <RequiredField label={POST_FORM.categoryLabel} missing={!category}>
         <CategoryPicker value={category} onChange={onCategoryChange} />
       </RequiredField>
