@@ -220,7 +220,7 @@ export const UI_STYLES = {
     "group-data-horizontal/tabs:h-auto w-full items-end justify-start gap-1 rounded-none bg-transparent p-0 pt-1",
   // 部門タブ1枚=仕切り板（深緑・等幅ラベル。選択中は深緑に白文字で、下の箱の上帯とつながる）
   tabTrigger:
-    "group/count flex-wrap gap-x-1 gap-y-0 h-auto min-w-0 flex-1 cursor-pointer rounded-t-xl rounded-b-none border-2 border-b-0 border-green-900 bg-white px-2 max-sm:px-1 py-1 font-mono text-sm font-extrabold tracking-wide text-green-900 transition-colors duration-200 hover:bg-green-100 hover:text-green-900 data-active:z-10 data-active:py-2.5 data-active:bg-green-900 data-active:text-white data-active:hover:bg-green-900 data-active:hover:text-green-100",
+    "group/count flex-wrap max-sm:flex-col max-sm:flex-nowrap gap-x-1 gap-y-0 max-sm:gap-y-0.5 h-auto min-w-0 flex-1 cursor-pointer rounded-t-xl rounded-b-none border-2 border-b-0 border-green-900 bg-white px-2 max-sm:px-1 py-1 font-mono text-sm font-extrabold tracking-wide text-green-900 transition-colors duration-200 hover:bg-green-100 hover:text-green-900 data-active:z-10 data-active:py-2.5 data-active:bg-green-900 data-active:text-white data-active:hover:bg-green-900 data-active:hover:text-green-100",
   // 仕切り板の下の箱（上の深緑の帯が選択中タブと一続き。枠も影も深緑系。フォーカスの輪は globals.css の共通の輪）
   recordBox:
     "-mt-4 rounded-b-xl border-2 border-t-[10px] border-green-900 bg-amber-100 p-3 shadow-none",
@@ -237,10 +237,14 @@ export const UI_STYLES = {
   // 順位の数字（オレンジ）
   rankNumber:
     "shrink-0 whitespace-nowrap text-center font-display text-lg tabular-nums text-orange-700",
-  // 順位とお気に入り数のまとまり（スマホは横並びでサムネの右、PC はサムネの左に 順位／ハート／票数 を縦並び）
+  // 投稿カードの左の列（順位とサムネイル）。スマホは小さいサムネイルの上に順位を重ねた縦の列、PC は枠を無くして、順位とサムネイルをカードの横並びにそのまま入れる
+  songLead: "flex shrink-0 flex-col gap-1 sm:contents",
+  // 投稿カードのサムネイル（スマホは幅 112px の小さい 16:9 で、文字を横に並べる。PC は今までどおり幅 144px。thumbButton の上書き）
+  cardThumb: "w-28 sm:w-36",
+  // 順位とお気に入り数のまとまり（スマホは横並びで小さいサムネイルの上、PC はサムネの左に 順位／ハート／票数 を縦並び）
   rankColumn:
     "order-1 flex shrink-0 items-center gap-2 max-sm:self-center sm:order-none sm:w-10 sm:flex-col sm:gap-0.5",
-  // タブ名の件数バッジ（タブの幅に収まればタブ名の末尾、収まらなければ折り返してタブ名の下）（選択中は白地・緑文字に反転）
+  // タブ名の件数バッジ（スマホはどの部門もタブ名の下。PC はタブの幅に収まればタブ名の末尾、収まらなければ折り返してタブ名の下）（選択中は白地・緑文字に反転）
   tabCount:
     "inline-flex min-w-5 items-center justify-center rounded-full bg-green-900 px-1.5 text-xs font-bold text-white group-data-active/count:bg-white group-data-active/count:text-green-900",
   // 曲名（深緑の太字。部門の書体のクラスを後ろに重ねるので、太さが400しか無い部門の書体では太くならない）
@@ -248,10 +252,10 @@ export const UI_STYLES = {
   // 投稿者名のリンク（アイコン＋名前。ふだんは少し太い字で影つき、ホバーで影を消して太字・クリーム色の背景）
   userLink:
     "inline-flex cursor-pointer items-center gap-1 rounded-full px-2 py-0.5 font-medium drop-shadow-md hover:bg-amber-100 hover:font-bold hover:no-underline hover:drop-shadow-none",
-  // カードの文字側（曲名・中毒ポイント・投稿者・ボタン群を縦に並べる。スマホはサムネイルの下に折り返す。PC はカードの高さいっぱいに伸ばし、ボタン群をカードの右下に置く）
-  songBody: "order-4 flex min-w-0 basis-full flex-col gap-1.5 sm:order-none sm:basis-0 sm:flex-1 sm:self-stretch",
-  // カード最下段（左に投稿者、右にボタン群。全画面共通・重ならない。曲名が1行でも下端に寄せる）
-  songFooter: "mt-auto flex flex-wrap items-center justify-between gap-x-2 gap-y-1",
+  // カードの文字側（曲名・中毒ポイント・投稿者・ボタン群を縦に並べる。スマホは枠を無くして、曲名の段を小さいサムネイルの横に、最下段をその下にカードの幅いっぱいで置く。PC はカードの高さいっぱいに伸ばし、ボタン群をカードの右下に置く）
+  songBody: "max-sm:contents sm:flex sm:min-w-0 sm:flex-1 sm:flex-col sm:gap-1.5 sm:self-stretch",
+  // カード最下段（左に投稿者、右にボタン群。全画面共通・重ならない。曲名が1行でも下端に寄せる。スマホはサムネイルと曲名の段の下に、カードの幅いっぱいで置く）
+  songFooter: "mt-auto flex flex-wrap items-center justify-between gap-x-2 gap-y-1 max-sm:basis-full",
   // 下の段の左端に置く #中毒ポイント（押すと曲のページへ）
   songFooterOshi: "min-w-0",
   // 投稿者名を出すカード用。スマホでは #中毒ポイントだけで1行を使い、次の行に投稿者名（左）とボタン群（右）を置く。PC では1行で、投稿者名がボタン群のすぐ左に来る
@@ -260,7 +264,8 @@ export const UI_STYLES = {
   // 曲名・中毒ポイント・ひとことをまとめた、曲のページへのリンク（ここに乗っている間、カードの地が少し透けて、深緑の縁が出る）
   songMainLink: "flex min-w-0 flex-1 flex-col gap-1.5",
   // 上のリンクと、投稿者名を出さない一覧（マイページ・投稿者の投稿一覧）のボタン群（下端の右）を並べる行
-  songMainRow: "flex flex-1 items-end gap-2",
+  // スマホでは、小窓に出ている曲のカードだけ上を空けて、右上の「再生中」のバッジに曲名が重ならないようにする
+  songMainRow: "flex min-w-0 flex-1 items-end gap-2 max-sm:[[aria-current=true]_&]:pt-3",
   oshiList: "flex flex-wrap justify-start gap-1",
   byline: "flex items-center gap-1 text-xs font-normal text-green-900",
   // 投稿カードの投稿者名に重ねる（リンクの押せる範囲を広げる）
