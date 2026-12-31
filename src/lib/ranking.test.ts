@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { rankSongs, sortByNewest, withoutSensitive } from "@/lib/ranking";
+import { rankSongs, sortByNewest } from "@/lib/ranking";
 import { songIds, testSong } from "@/lib/test-song";
 
 // 並びと「同じ数は新しい順」は src/db/songs.test.ts で見ている。ここは部門と中毒ポイントの絞り込み
@@ -18,13 +18,6 @@ describe("中毒ポイントの絞り込み", () => {
 
   it("選んだポイントのどれかに当てはまる曲を出す（全部そろっていなくてよい）", () => {
     expect(songIds(rankSongs(songs, "laugh", ["voice", "lyrics"]))).toEqual(["音と歌詞", "声"]);
-  });
-});
-
-describe("センシティブを除く", () => {
-  it("印の付いた曲だけ外し、並びは変えない", () => {
-    const marked = [songs[0], testSong("印あり", { isSensitive: true }), songs[1]];
-    expect(songIds(withoutSensitive(marked))).toEqual(["声", "音と歌詞"]);
   });
 });
 

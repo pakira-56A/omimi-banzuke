@@ -13,11 +13,10 @@ import { VolumeControl } from "@/components/player/volume-control";
 import { PLAYER, PLAYLIST } from "@/lib/constants";
 import type { Song } from "@/lib/songs";
 import { UI_STYLES } from "@/lib/ui-styles";
-import { cn } from "@/lib/utils";
 
 // 小窓が出ている間、本文が隠れんようにする下の余白。小窓の高さに合わせる
-// （縮小表示と PC はプレーヤー 200px＋余白と枠。スマホは上に曲名の行が付く。スマホの拡大表示はプレーヤーが横幅いっぱいの 16:9 で、その下に再生位置と音量の行が並ぶ）
-const SPACER_COLLAPSED = "h-[15.5rem] shrink-0 sm:h-[14.75rem]";
+// （縮小表示と PC はプレーヤー 200px＋余白と枠。スマホは上に曲名の行が付く。縮小表示の曲名の行は、拡大・「再生リスト」のボタンの高さ 28px に合わせる。スマホの拡大表示はプレーヤーが横幅いっぱいの 16:9 で、その下に再生位置と音量の行が並ぶ）
+const SPACER_COLLAPSED = "h-[15.375rem] shrink-0 sm:h-[14.75rem]";
 const SPACER_EXPANDED = "h-[calc((100vw_-_1.5rem)_*_0.5625_+_10.5rem)] shrink-0 sm:h-[14.75rem]";
 // YouTube のプレーヤーの枠。規約の下限（縦横とも 200px 以上）より小さくはできない。
 // 縮小・拡大のどちらも、動画と同じ 16:9 にして黒い帯を出さない。
@@ -85,9 +84,9 @@ function MiniPlayerBody({ current }: { current: Song }) {
       aria-label={PLAYER.expand}
       aria-expanded={false}
       onClick={() => setCollapsed(false)}
-      className={`${UI_STYLES.miniPlayerClose} size-7`}
+      className={`${UI_STYLES.miniPlayerClose} size-7!`}
     >
-      <ChevronUp className="size-5" aria-hidden />
+      <ChevronUp className="size-6" aria-hidden />
     </button>
   ) : (
     closeButton
@@ -113,12 +112,12 @@ function MiniPlayerBody({ current }: { current: Song }) {
             <ChevronDown className="size-6" aria-hidden />
           </button>
         )}
-        <div className={`${UI_STYLES.miniPlayerInner} ${collapsed ? "space-y-1" : ""}`}>
+        <div className={`${UI_STYLES.miniPlayerInner} ${collapsed ? "space-y-0.5" : ""}`}>
           {/* スマホ：いちばん上の行に、曲名と拡大／終了ボタン。プレーヤーはこの下に置く。
-              縮小表示は、音量の行（「再生リスト」のボタンがある）を出さないので、ここに「再生リスト」を置く */}
+              縮小表示は、音量の行（「再生リスト」のボタンがある）を出さないので、ここに「再生リスト」を置く（音量の行と同じ見た目） */}
           <div className="flex items-center gap-1 sm:hidden">
             {title}
-            {collapsed && showPlaylist && <PlaylistLink className={cn(UI_STYLES.miniPlayerClose, "size-7")} />}
+            {collapsed && showPlaylist && <PlaylistLink compact />}
             {mobileButton}
           </div>
           <div className={`flex flex-col sm:flex-row sm:gap-3 ${collapsed ? "gap-1" : "gap-2"}`}>

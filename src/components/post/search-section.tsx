@@ -117,7 +117,7 @@ function PostedSongs({
   );
 }
 
-// 候補のモーダルを選ばずに閉じたあとの案内（1行目だけ中央。URL の欄はスマホ幅で下・PC 幅で右にあるので、指の向きを変える）
+// 候補のモーダルを選ばずに閉じたあとの案内（1行目だけ中央。URL の欄はスマホ幅で下・タブレット幅から右にあるので、指の向きを変える）
 function NotChosenGuide() {
   return (
     <div className="space-y-1 text-sm text-foreground/75">
@@ -126,8 +126,8 @@ function NotChosenGuide() {
         <li>{POST_FORM.candidatesNotChosenReopen}</li>
         <li>
           {POST_FORM.candidatesNotChosenUrl}
-          <span className="md:hidden">👇</span>
-          <span className="hidden md:inline">👉</span>
+          <span className="min-[600px]:hidden">👇</span>
+          <span className="hidden min-[600px]:inline">👉</span>
           {POST_FORM.candidatesNotChosenUrlTail}
         </li>
       </ul>

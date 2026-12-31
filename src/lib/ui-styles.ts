@@ -119,14 +119,32 @@ export const UI_STYLES = {
   // 必須マーク（赤）
   requiredMark: "ml-1 text-xs font-bold text-destructive",
   // 部門ボタン（選択式のボタン。選択済みは深緑背景・太字白文字。選んでいない物はホバー中は枠を文字と同じ深緑にする）
-  selectButton: `${SELECT_BASE} not-aria-pressed:hover:border-green-900 px-2 py-1 sm:px-4 aria-pressed:bg-green-900 aria-pressed:font-bold aria-pressed:text-white aria-pressed:hover:bg-green-700 aria-pressed:hover:text-white`,
-  // 絞り込み用の中毒ポイントボタン（上下の余白を縮める。薄い緑のホバーの地では元の薄い灰色の枠が見えなくなるので、ホバー中は枠を文字と同じ深緑にする）
-  selectButtonCompact: `${SELECT_BASE} not-aria-pressed:hover:border-green-900 bg-white font-bold shadow-md hover:shadow-none px-2 py-1 sm:px-4 aria-pressed:bg-green-900 aria-pressed:font-bold aria-pressed:text-white aria-pressed:hover:bg-green-700 aria-pressed:hover:text-white`,
+  // 影つき。乗せたとき・選んだときは影を消す（投稿フォームの部門と、絞り込みモーダルの部門・中毒ポイントで使う）
+  selectButton: `${SELECT_BASE} not-aria-pressed:hover:border-green-900 px-2 py-1 sm:px-4 shadow-md hover:shadow-none aria-pressed:shadow-none aria-pressed:bg-green-900 aria-pressed:font-bold aria-pressed:text-white aria-pressed:hover:bg-green-700 aria-pressed:hover:text-white`,
+  // 絞り込みモーダルの再生順の並び（影は選択肢の側で付ける）
+  listenRadioRow: "flex flex-wrap gap-2",
+  // 絞り込み用の中毒ポイントボタン（上下の余白を縮める。薄い緑のホバーの地では元の薄い灰色の枠が見えなくなるので、ホバー中は枠を文字と同じ深緑にする。影つきで、乗せたとき・選んだときは影を消す）
+  selectButtonCompact: `${SELECT_BASE} not-aria-pressed:hover:border-green-900 bg-white font-bold shadow-md hover:shadow-none aria-pressed:shadow-none px-2 py-1 sm:px-4 aria-pressed:bg-green-900 aria-pressed:font-bold aria-pressed:text-white aria-pressed:hover:bg-green-700 aria-pressed:hover:text-white`,
   // 「絞り込んで再生する」ボタンの行（中央寄せ）とボタン（スマホもPCも大きめ）
   listenTriggerRow: "flex flex-wrap items-center justify-center gap-2",
   listenTrigger: ORANGE_BUTTON_SIZE,
-  // 絞り込みモーダルの「N曲を再生」ボタン
+  // 絞り込みモーダルの「再生対象」の1行（左に名前、右に「ふくむ｜だけ｜除く」の切り替え。スマホでも1行）
+  // 行と行のあいだに、横の薄い線を入れる
+  listenRows: "divide-y divide-green-900/20",
+  // 名前＋件数バッジと切り替えが1行に収まらない幅では、切り替えを下の行（右寄せ）へ折り返す
+  listenRow: "flex flex-wrap items-center justify-end gap-x-2 gap-y-1 py-1.5",
+  listenRowLabel: "mr-auto flex min-w-0 items-center gap-1.5 text-sm break-words text-green-900",
+  // 行の名前の末尾の件数バッジ（投稿者のページと同じ緑 green-700 の地に白文字。4.94）
+  listenRowCount: "inline-flex shrink-0 items-center rounded-full bg-green-700 px-1.5 py-0.5 text-xs font-bold whitespace-nowrap text-white",
+  // 3つ（か2つ）から1つ選ぶ切り替え（つながった枠。枠ごと影を付け、乗せたときは影を消す。選んだ物は部門ボタンと同じ深緑の地・太字の白文字。押せない行は灰色）
+  segment: "inline-flex shrink-0 shadow-md hover:shadow-none divide-x divide-green-900 overflow-hidden rounded-lg border border-green-900 bg-white has-[:disabled]:pointer-events-none has-[:disabled]:opacity-40",
+  segmentButton: `${SELECT_BASE} cursor-pointer px-3 py-1 whitespace-nowrap aria-pressed:bg-green-900 aria-pressed:font-bold aria-pressed:text-white aria-pressed:hover:bg-green-700 aria-pressed:hover:text-white`,
+  // 絞り込みモーダルの下部の「一覧で見る」「再生する」ボタン（2つとも同じ大きさ。色だけ違う）
   listenPlay: ORANGE_BUTTON_SIZE,
+  // モーダルの下部に副ボタンがあるとき：1行目に文言（太字・ひと回り大きい字・オレンジ）、2行目にボタン2つ（どの幅でも横並びで半分ずつ。スマホは左右の余白を詰める）
+  modalActionStack: "flex-col items-center gap-2 bg-transparent sm:flex-col sm:justify-center",
+  modalActionSummary: "text-base font-bold text-orange-700",
+  modalActionPair: "grid w-full grid-cols-2 gap-2 max-sm:[&>button]:px-2",
   // マイページの歯車ボタン（絞り込んで再生するボタンの右隣）
   gearButton: "size-10 shrink-0 cursor-pointer rounded-full border-0 bg-transparent text-green-900 hover:bg-cyan-700 hover:text-white sm:size-12",
   // 歯車が無い画面で、歯車と同じ大きさを空ける場所
@@ -146,7 +164,7 @@ export const UI_STYLES = {
   // 確認モーダルの「やめる」（ホバー中は地を薄い緑、細い枠を緑にする）
   cancelButton: "cursor-pointer hover:border-green-900 hover:bg-green-100 hover:text-green-900",
   // 中毒ポイントのチェックボックス（選択済みは部門ボタンと同じ見た目）
-  selectCheckbox: `flex cursor-pointer items-center gap-1 rounded-lg border px-2 py-1 sm:gap-2 sm:px-3 ${SELECT_BASE} has-[:not(:checked)]:hover:border-green-900 has-[:not(:checked)]:hover:bg-green-100 has-[:checked]:bg-green-900 has-[:checked]:hover:bg-green-700 has-[:checked]:font-bold has-[:checked]:text-white has-[:disabled]:pointer-events-none has-[:disabled]:opacity-40`,
+  selectCheckbox: `flex cursor-pointer items-center gap-1 rounded-lg border px-2 py-1 sm:gap-2 sm:px-3 ${SELECT_BASE} has-[:not(:checked)]:hover:border-green-900 has-[:not(:checked)]:hover:bg-green-100 has-[:checked]:bg-green-900 has-[:checked]:hover:bg-green-700 has-[:checked]:font-bold has-[:checked]:text-white shadow-md hover:shadow-none has-[:checked]:shadow-none has-[:disabled]:pointer-events-none has-[:disabled]:opacity-40`,
   // チェックボックス本体
   checkbox: "size-4 accent-green-900",
   // 入力欄の横の補足文（オレンジの小さい文字）
@@ -160,8 +178,19 @@ export const UI_STYLES = {
   // 一覧が空のときの文（少し濃い灰色。白地で 4.5:1 以上）と、その下の Google ログインボタンの中央寄せ
   emptyMessage: "text-gray-600",
   emptyLogin: "my-3 flex justify-center",
-  // 再生リストの画面の曲数（見出しのすぐ下の中央。その画面の濃い色の太字）
-  playlistCount: "-mt-4 text-center text-sm font-bold text-green-900",
+  // 再生リストの画面の、見出しのすぐ下の「条件を見る・変える」ボタンの置き場（中央）
+  playlistCondition: "-mt-3 flex justify-center",
+  // 再生リストが空のときの「絞り込んで作る」ボタンの置き場（文言の下の中央）
+  playlistCreate: "my-3 flex justify-center",
+  // 再生リストの画面の曲の並びと、1曲の小さいカード（左に小さいサムネイル、右に文字。どの幅でも横並びで折り返さない）
+  playlistList: "space-y-1.5",
+  playlistRow: "flex items-center gap-3",
+  // 小さいサムネイル（幅 96px・高さ 54px の 16:9。押す的の 44px を下回らない大きさ。thumbButton の上書き）
+  playlistThumb: "order-none w-24 sm:w-24",
+  // 小さいカードの文字の側（曲名・動画の投稿者名・#中毒ポイントを縦に並べる。押すと曲のページへ）
+  playlistBody: "flex min-w-0 flex-1 flex-col gap-1",
+  // 小窓に出ている曲は、右上の「再生中」のバッジに曲名が重ならないよう、文字の側を下げる
+  playlistBodyPlaying: "pt-3",
   statusMessage: "space-y-2 py-8 text-center text-green-900",
   // ページの見出し（深緑の太字）
   pageTitle: PAGE_TITLE,
@@ -174,28 +203,28 @@ export const UI_STYLES = {
   homeLogoTitle: "flex justify-center",
   homeLogoImage: "h-auto w-1/2 max-w-[280px] sm:max-w-[320px]",
   // ページの説明文（深緑の細字）
-  // 中毒者順／投稿一覧の切替UI（丸い枠・深緑）
+  // 中毒者数順／投稿一覧の切替UI（丸い枠・深緑）
   viewToggle: "-mb-2 inline-flex self-end overflow-hidden rounded-full border-2 border-green-900 bg-white shadow-md transition-shadow hover:shadow-none",
   viewToggleButton:
     "px-4 py-1.5 text-sm font-bold text-green-900 transition-colors aria-pressed:bg-green-900 aria-pressed:text-white",
-  // 中毒者順を選んでいるときの切替UI（お気に入りと同じ紫）
+  // 中毒者数順を選んでいるときの切替UI（お気に入りと同じ紫）
   viewToggleHot: "-mb-2 inline-flex self-end overflow-hidden rounded-full border-2 border-fuchsia-700 bg-white shadow-md transition-shadow hover:shadow-none",
   viewToggleButtonHot:
     "px-4 py-1.5 text-sm font-bold text-fuchsia-700 transition-colors aria-pressed:bg-fuchsia-700 aria-pressed:text-white",
   // 投稿一覧のボタンに、選ばれてへん状態でホバーしたとき：そのボタンの地だけ投稿一覧の箱と同じクリーム色（amber-100）。文字色と全体の紫はそのまま
   viewTogglePostedHover: "hover:not-aria-pressed:bg-amber-100",
-  // 中毒者順のボタンに、選ばれてへん状態でホバーしたとき：そのボタンの地だけ箱と同じピンク（pink-200。全体は紫にしない）
+  // 中毒者数順のボタンに、選ばれてへん状態でホバーしたとき：そのボタンの地だけ箱と同じピンク（pink-200。全体は紫にしない）
   viewTogglePopularHover: "hover:not-aria-pressed:bg-pink-200",
   // 部門タブの並び（箱の上の帯。横スクロールだけ。縦スクロールは出さない）
   tabList:
     "group-data-horizontal/tabs:h-auto w-full items-end justify-start gap-1 rounded-none bg-transparent p-0 pt-1",
   // 部門タブ1枚=仕切り板（深緑・等幅ラベル。選択中は深緑に白文字で、下の箱の上帯とつながる）
   tabTrigger:
-    "group/count max-sm:flex-col max-sm:gap-0 h-auto min-w-0 flex-1 cursor-pointer rounded-t-xl rounded-b-none border-2 border-b-0 border-green-900 bg-white px-2 max-sm:px-1 py-1 font-mono text-sm font-extrabold tracking-wide text-green-900 transition-colors duration-200 hover:bg-green-100 hover:text-green-900 data-active:z-10 data-active:py-2.5 data-active:bg-green-900 data-active:text-white data-active:hover:bg-green-900 data-active:hover:text-green-100",
+    "group/count flex-wrap gap-x-1 gap-y-0 h-auto min-w-0 flex-1 cursor-pointer rounded-t-xl rounded-b-none border-2 border-b-0 border-green-900 bg-white px-2 max-sm:px-1 py-1 font-mono text-sm font-extrabold tracking-wide text-green-900 transition-colors duration-200 hover:bg-green-100 hover:text-green-900 data-active:z-10 data-active:py-2.5 data-active:bg-green-900 data-active:text-white data-active:hover:bg-green-900 data-active:hover:text-green-100",
   // 仕切り板の下の箱（上の深緑の帯が選択中タブと一続き。枠も影も深緑系。フォーカスの輪は globals.css の共通の輪）
   recordBox:
     "-mt-4 rounded-b-xl border-2 border-t-[10px] border-green-900 bg-amber-100 p-3 shadow-none",
-  // 中毒者順にホバー／選択中のときの箱（背景だけピンク pink-200。新着順の amber-100 と同じ濃さ）
+  // 中毒者数順にホバー／選択中のときの箱（背景だけピンク pink-200。新着順の amber-100 と同じ濃さ）
   recordBoxHot:
     "-mt-4 rounded-b-xl border-2 border-t-[10px] border-green-900 bg-pink-200 p-3 shadow-none",
   // ランキングの1曲の枠（白地・外枠なし）
@@ -211,9 +240,9 @@ export const UI_STYLES = {
   // 順位とお気に入り数のまとまり（スマホは横並びでサムネの右、PC はサムネの左に 順位／ハート／票数 を縦並び）
   rankColumn:
     "order-1 flex shrink-0 items-center gap-2 max-sm:self-center sm:order-none sm:w-10 sm:flex-col sm:gap-0.5",
-  // タブ名の件数バッジ（スマホはタブ名の下、それ以外は右隣）（選択中は白地・緑文字に反転）
+  // タブ名の件数バッジ（タブの幅に収まればタブ名の末尾、収まらなければ折り返してタブ名の下）（選択中は白地・緑文字に反転）
   tabCount:
-    "ml-1 max-sm:ml-0 inline-flex min-w-5 items-center justify-center rounded-full bg-green-900 px-1.5 text-xs font-bold text-white group-data-active/count:bg-white group-data-active/count:text-green-900",
+    "inline-flex min-w-5 items-center justify-center rounded-full bg-green-900 px-1.5 text-xs font-bold text-white group-data-active/count:bg-white group-data-active/count:text-green-900",
   // 曲名（深緑の太字。部門の書体のクラスを後ろに重ねるので、太さが400しか無い部門の書体では太くならない）
   songTitle: "line-clamp-2 font-display text-base font-bold break-words text-green-900",
   // 投稿者名のリンク（アイコン＋名前。ふだんは少し太い字で影つき、ホバーで影を消して太字・クリーム色の背景）
@@ -309,8 +338,6 @@ export const UI_STYLES = {
   listenGroupTitle: "mb-2 text-sm font-bold text-green-900",
   // 一覧の上の「中毒ポイントで絞り込む」。見出しと選択肢を中央にそろえる
   oshiFilterBox: "mb-3 flex flex-col items-center",
-  // 中毒ポイントの絞り込みの下に置く「センシティブを除く」のチェック
-  sensitiveFilter: "mt-2",
   // 再生中の小窓（スマホ・PC とも、フッターのすぐ上に横長で固定。薄いオレンジ地・上端に白枠。文字とアイコンは深緑）
   miniPlayer:
     "fixed inset-x-0 bottom-[calc(4rem+1px+env(safe-area-inset-bottom))] z-50 rounded-t-xl border-t-4 border-white bg-orange-300 p-3",
@@ -334,7 +361,7 @@ export const UI_STYLES = {
   // 拡大表示の X シェアボタン（白地に黒アイコン。音量の行に並べる。ホバーは一覧の X シェアと同じ、グレーの地に白アイコン）
   miniPlayerShare:
     "group inline-flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full bg-white hover:bg-gray-600",
-  // 拡大表示の「投稿を見る」ボタン（音量の行に X シェアと並べる。白地に深緑のアイコン。ホバーで深緑の地・白い塗りつぶしのアイコン）
+  // 小窓の「再生リスト」と、拡大表示の「投稿を見る」のボタン（音量の行に X シェアと並べる。「再生リスト」は、スマホの縮小表示の曲名の行にも出し、そこでは終了ボタンと同じ 28px に小さくする。白地に深緑のアイコン。ホバーで深緑の地・白い塗りつぶしのアイコン）
   miniPlayerOpenPost:
     "group inline-flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full bg-white text-green-900 hover:bg-green-900 hover:text-white focus-visible:bg-green-900 focus-visible:text-white",
   miniPlayerClose:

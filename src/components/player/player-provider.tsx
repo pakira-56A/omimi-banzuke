@@ -3,6 +3,7 @@
 import { createContext, useContext, useEffect, useMemo, useReducer, useRef, type ReactNode } from "react";
 import { INITIAL_PLAYER_STATE, playerReducer, serializePlayer, type PlayerProgress, type PlayerState } from "@/components/player/player-state";
 import { readSavedPlayer, writeSavedPlayer } from "@/components/player/player-storage";
+import type { ListenCondition } from "@/lib/listen-filter";
 import type { Song } from "@/lib/songs";
 
 type PlayerContextValue = PlayerState & {
@@ -10,10 +11,11 @@ type PlayerContextValue = PlayerState & {
   // 前（次）の曲があるか。無ければ「前へ」「次へ」を押せなくする
   canPrev: boolean;
   canNext: boolean;
-  start: (queue: Song[]) => void;
+  // condition は、並びを作った絞り込みの条件（絞り込みモーダルが渡す。再生リストの画面で見せる）
+  start: (queue: Song[], condition?: ListenCondition) => void;
   playFrom: (queue: Song[], index: number) => void;
   // 並びだけ入れ替える（再生は始めない）
-  load: (queue: Song[]) => void;
+  load: (queue: Song[], condition?: ListenCondition) => void;
   toggle: () => void;
   next: () => void;
   prev: () => void;
@@ -60,9 +62,9 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
 
   const actions = useMemo(
     () => ({
-      start: (queue: Song[]) => dispatch({ type: "start", queue }),
+      start: (queue: Song[], condition?: ListenCondition) => dispatch({ type: "start", queue, condition }),
       playFrom: (queue: Song[], index: number) => dispatch({ type: "playFrom", queue, index }),
-      load: (queue: Song[]) => dispatch({ type: "load", queue }),
+      load: (queue: Song[], condition?: ListenCondition) => dispatch({ type: "load", queue, condition }),
       toggle: () => dispatch({ type: "toggle" }),
       next: () => dispatch({ type: "next" }),
       prev: () => dispatch({ type: "prev" }),
@@ -91,7 +93,8 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
   const value = useMemo<PlayerContextValue>(
     () => ({
       ...state,
-      current: state.queue[state.index] ?? null,
+      // 小窓を閉じている間は、今の曲なし（小窓も「再生中」のバッジも出さない。並びと条件は残る）
+      current: state.closed ? null : (state.queue[state.index] ?? null),
       canPrev: state.index > 0,
       canNext: state.index < state.queue.length - 1,
       ...actions,

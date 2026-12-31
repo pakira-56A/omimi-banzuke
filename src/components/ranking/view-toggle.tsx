@@ -3,7 +3,7 @@
 import { HOME_VIEWS, HOME_VIEW_LABEL, type HomeViewId, type HomeViewVariant } from "@/lib/constants";
 import { UI_STYLES } from "@/lib/ui-styles";
 
-// 中毒者順／投稿一覧の切り替えUI。中毒者順を選んでいる間だけ hot（紫）の見た目。ホバーでは押す先のボタンの地だけ変える
+// 中毒者数順／投稿一覧の切り替えUI。中毒者数順を選んでいる間だけ hot（紫）の見た目。ホバーでは押す先のボタンの地だけ変える
 export function ViewToggle({
   view,
   variant,

@@ -11,6 +11,7 @@ import {
   type PlayerState,
 } from "@/components/player/player-state";
 import { PLAYER_STORAGE } from "@/lib/constants";
+import { DEFAULT_LISTEN_FILTER, type ListenCondition } from "@/lib/listen-filter";
 import type { Song } from "@/lib/songs";
 
 function song(id: string): Song {
@@ -164,12 +165,12 @@ describe("playerReducer：再生できない曲", () => {
     expect(currentId(state)).toBe("b");
   });
 
-  it("並びの全曲が再生できなければ、回り続けずに終える（音量は残す）", () => {
+  it("並びの全曲が再生できなければ、回り続けずに小窓を閉じる（並びと音量は残す）", () => {
     let state = run([{ type: "start", queue: QUEUE }, { type: "setVolume", volume: 30 }]);
     for (let i = 0; i < 2; i++) state = playerReducer(state, { type: "failed", loadId: state.loadId });
     expect(isLastFailure(state)).toBe(true);
     state = playerReducer(state, { type: "failed", loadId: state.loadId });
-    expect(state.queue).toEqual([]);
+    expect(state).toMatchObject({ queue: QUEUE, closed: true });
     expect(state.playing).toBe(false);
     expect(state.volume).toBe(30);
   });
@@ -211,11 +212,18 @@ describe("playerReducer：プレーヤーからの知らせ", () => {
     expect(playerReducer(started, { type: "volumeObserved", volume: started.volume, muted: started.muted })).toBe(started);
   });
 
-  it("終了すると並びを空にし、遅れて届く知らせを捨てられるよう番号を進める", () => {
+  it("終了すると並びと条件は残して再生を止め、小窓を閉じた印を付けて、遅れて届く知らせを捨てられるよう番号を進める", () => {
     const started = run([{ type: "start", queue: QUEUE }]);
     const state = playerReducer(started, { type: "stop" });
-    expect(state.queue).toEqual([]);
+    expect(state).toMatchObject({ queue: QUEUE, condition: started.condition, playing: false, closed: true });
     expect(state.loadId).toBeGreaterThan(started.loadId);
+  });
+
+  it("終了したあと同じ並びの同じ曲を押すと、止めたり流したりの切り替えではなく頭から流す", () => {
+    const stopped = run([{ type: "start", queue: QUEUE }, { type: "stop" }]);
+    const state = playerReducer(stopped, { type: "playFrom", queue: QUEUE, index: 0 });
+    expect(state).toMatchObject({ queue: QUEUE, index: 0, playing: true, closed: false });
+    expect(state.loadId).toBeGreaterThan(stopped.loadId);
   });
 });
 
@@ -341,7 +349,7 @@ describe("ページを読み直しても続きから流す：保存", () => {
 
   it("並び・番号・流していたか・音量・ミュート・再生位置を保存して、同じ値で読み戻せる", () => {
     const saved = parseSavedPlayer(serializePlayer(playingB, at(playingB, 83)));
-    expect(saved).toEqual({ queue: QUEUE, index: 1, playing: true, volume: 40, muted: true, position: 83, duration: 200 });
+    expect(saved).toEqual({ queue: QUEUE, condition: null, index: 1, playing: true, volume: 40, muted: true, closed: false, position: 83, duration: 200 });
   });
 
   it("止めていたら、止めていたと保存する", () => {
@@ -359,9 +367,9 @@ describe("ページを読み直しても続きから流す：保存", () => {
     expect(parseSavedPlayer(serializePlayer(next, at(playingB, 83)))?.position).toBe(0);
   });
 
-  it("終了したあとは、保存を消す（null を返す）", () => {
+  it("終了したあとは、並びを残して「閉じた・止まっている」で保存する。並びが空なら保存を消す（null を返す）", () => {
     const stopped = playerReducer(playingB, { type: "stop" });
-    expect(serializePlayer(stopped, at(playingB, 83))).toBeNull();
+    expect(parseSavedPlayer(serializePlayer(stopped, at(playingB, 83)))).toMatchObject({ queue: QUEUE, closed: true, playing: false });
     expect(serializePlayer(INITIAL_PLAYER_STATE, null)).toBeNull();
   });
 
@@ -382,7 +390,7 @@ describe("ページを読み直しても続きから流す：読み込んだ値�
 
   it("正しい値は通す。知らない項目は捨てる", () => {
     const saved = parse({ ...good, extra: 1, queue: [{ ...QUEUE[0], extra: "x" }, QUEUE[1]] });
-    expect(saved).toEqual({ queue: [QUEUE[0], QUEUE[1]], index: 1, playing: true, volume: 70, muted: false, position: 12, duration: 200 });
+    expect(saved).toEqual({ queue: [QUEUE[0], QUEUE[1]], condition: null, index: 1, playing: true, volume: 70, muted: false, closed: false, position: 12, duration: 200 });
   });
 
   it("センシティブの印が無い古い値は、印なし（false）で戻す。印つきはそのまま戻す", () => {
@@ -429,7 +437,7 @@ describe("ページを読み直しても続きから流す：読み込んだ値�
 });
 
 describe("ページを読み直しても続きから流す：復元", () => {
-  const saved = { queue: QUEUE, index: 2, playing: true, volume: 30, muted: true, position: 45, duration: 180 };
+  const saved = { queue: QUEUE, condition: null, index: 2, playing: true, volume: 30, muted: true, closed: false, position: 45, duration: 180 };
 
   it("保存した曲・音量・ミュートに戻り、同じ位置から流す", () => {
     const state = run([{ type: "restore", saved }]);
@@ -480,10 +488,11 @@ describe("ページを読み直しても続きから流す：復元", () => {
     expect(parseSavedPlayer(serializePlayer(state, null))).toEqual(saved);
   });
 
-  it("終了したあとは、保存が消えるので復元されない", () => {
+  it("終了したあとに読み直すと、並びは戻るが小窓は閉じたまま流れない", () => {
     const stopped = run([{ type: "restore", saved }, { type: "stop" }]);
-    expect(stopped.queue).toEqual([]);
-    expect(parseSavedPlayer(serializePlayer(stopped, null))).toBeNull();
+    const again = parseSavedPlayer(serializePlayer(stopped, null));
+    expect(again).toMatchObject({ queue: QUEUE, closed: true, playing: false });
+    expect(run([{ type: "restore", saved: again! }])).toMatchObject({ queue: QUEUE, closed: true, playing: false });
   });
 });
 
@@ -530,5 +539,37 @@ describe("開始秒つきの曲", () => {
   it("読み直したあとに曲を替えたら、替えた曲の開始秒から始まる", () => {
     const restored = reload(first, { loadId: first.loadId, position: 120, duration: 200 });
     expect(startPositionOf(run([{ type: "next" }, { type: "next" }], restored))).toBe(30);
+  });
+});
+
+// 再生リストの画面で「いまの絞り込み」を見せるために、並びを作った条件を並びと一緒に持つ
+describe("並びを作った絞り込みの条件", () => {
+  const condition: ListenCondition = { filter: { ...DEFAULT_LISTEN_FILTER, target: "user", excludeSensitive: true }, poster: { id: "u1", name: "u" } };
+
+  it("絞り込みモーダルから入れた並び（start・load）は、条件を持つ。条件なしで入れた並びは不明（null）", () => {
+    expect(run([{ type: "start", queue: QUEUE, condition }]).condition).toEqual(condition);
+    expect(run([{ type: "load", queue: QUEUE, condition }]).condition).toEqual(condition);
+    expect(run([{ type: "start", queue: QUEUE, condition }, { type: "start", queue: QUEUE }]).condition).toBeNull();
+  });
+
+  it("同じ並びの中で曲を選んでも（再生リストの画面）、次へ・前へでも、条件は残る", () => {
+    const state = run([{ type: "load", queue: QUEUE, condition }, { type: "playFrom", queue: QUEUE, index: 2 }, { type: "prev" }, { type: "playFrom", queue: QUEUE, index: 1 }]);
+    expect(currentId(state)).toBe("b");
+    expect(state.condition).toEqual(condition);
+  });
+
+  it("別の一覧の曲を押して並びが替わったら、条件は不明になる（流している曲を押したときも）", () => {
+    const other = [song("c"), song("d")];
+    expect(run([{ type: "start", queue: QUEUE, condition }, { type: "playFrom", queue: other, index: 1 }]).condition).toBeNull();
+    expect(run([{ type: "start", queue: [song("c"), song("a")], condition }, { type: "playFrom", queue: other, index: 0 }]).condition).toBeNull();
+  });
+
+  it("保存して読み戻しても、復元しても、条件は残る。形の合わない条件は不明として、並びは通す", () => {
+    const state = run([{ type: "start", queue: QUEUE, condition }]);
+    const saved = parseSavedPlayer(serializePlayer(state, null));
+    expect(saved?.condition).toEqual(condition);
+    expect(run([{ type: "restore", saved: saved! }]).condition).toEqual(condition);
+    const broken = JSON.stringify({ ...JSON.parse(serializePlayer(state, null)!), condition: { filter: { order: "x" } } });
+    expect(parseSavedPlayer(broken)).toMatchObject({ queue: QUEUE, condition: null });
   });
 });

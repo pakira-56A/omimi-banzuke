@@ -38,11 +38,17 @@ export function SeekRow({
   );
 }
 
-// 再生リストの画面へ移るボタン（今の並びを一覧で見る）
-export function PlaylistLink({ className }: { className: string }) {
+// 再生リストの画面へ移るボタン（今の並びを一覧で見る）。拡大表示の音量の行と、スマホの縮小表示の曲名の行で、同じ見た目で出す
+// （「投稿を見る」と同じ、白地の丸に深緑のアイコン。ホバーで深緑の地・白いアイコン）
+// compact：スマホの縮小表示の曲名の行に置くとき。拡大表示の終了ボタンと同じ 28px に小さくする
+export function PlaylistLink({ compact = false }: { compact?: boolean }) {
   return (
-    <Link href={PLAYLIST.path} aria-label={PLAYER.openPlaylist} className={className}>
-      <ListMusic className="size-5" aria-hidden />
+    <Link
+      href={PLAYLIST.path}
+      aria-label={PLAYER.openPlaylist}
+      className={compact ? `${UI_STYLES.miniPlayerOpenPost} size-7!` : UI_STYLES.miniPlayerOpenPost}
+    >
+      <ListMusic className={compact ? "size-4" : "size-5"} aria-hidden />
     </Link>
   );
 }
@@ -53,7 +59,7 @@ export function PlayerLinks({ current, showPlaylist, children }: { current: Song
   return (
     <div className="flex min-h-10 items-center gap-2">
       {children}
-      {showPlaylist && <PlaylistLink className={UI_STYLES.miniPlayerOpenPost} />}
+      {showPlaylist && <PlaylistLink />}
       <a
         href={buildXShareUrl(current)}
         target="_blank"
