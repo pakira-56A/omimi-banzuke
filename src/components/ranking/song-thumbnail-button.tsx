@@ -11,7 +11,8 @@ import { thumbnailUrl } from "@/lib/youtube-url";
 
 // 曲のサムネイル。押すと queue の index 番目の曲から再生を始める。
 // 小窓に出ている曲なら、頭から流し直さず、再生／一時停止を切り替える（丸の中のアイコンも小窓と同じ向きにする）
-export function SongThumbnailButton({ queue, index, className }: { queue: Song[]; index: number; className?: string }) {
+// smallDuration：小さいサムネ（再生リスト）では、右下の長さの文字を小さくする
+export function SongThumbnailButton({ queue, index, className, smallDuration = false }: { queue: Song[]; index: number; className?: string; smallDuration?: boolean }) {
   const { playFrom, current, playing } = usePlayer();
   const [failed, setFailed] = useState(false);
   const song = queue[index];
@@ -27,7 +28,7 @@ export function SongThumbnailButton({ queue, index, className }: { queue: Song[]
       <span className={UI_STYLES.thumbPlayCircle}>
         <Icon className="size-5 fill-white" aria-hidden />
       </span>
-      {song.durationSeconds !== undefined && <span className={UI_STYLES.thumbDuration}>{formatDuration(song.durationSeconds)}</span>}
+      {song.durationSeconds !== undefined && <span className={cn(UI_STYLES.thumbDuration, smallDuration ? UI_STYLES.thumbDurationSizeSmall : UI_STYLES.thumbDurationSize)}>{formatDuration(song.durationSeconds)}</span>}
     </button>
   );
 }
