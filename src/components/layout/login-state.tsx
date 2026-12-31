@@ -5,6 +5,7 @@ import { SessionProvider, signIn, signOut, useSession } from "next-auth/react";
 import { useEffect, type MouseEvent, type ReactNode } from "react";
 import { toast } from "sonner";
 import { StatusMessage } from "@/components/common/status-message";
+import { clearJustLoggedIn, markJustLoggedIn } from "@/lib/just-logged-in";
 import {
   LOGIN_ERROR_MESSAGE,
   LOGIN_REQUIRED_MESSAGE,
@@ -24,6 +25,7 @@ function useLoginErrorToast() {
     const url = new URL(window.location.href);
     if (!url.searchParams.has("error")) return;
     toast.error(LOGIN_ERROR_MESSAGE);
+    clearJustLoggedIn();
     url.searchParams.delete("error");
     window.history.replaceState(null, "", url);
   }, []);
@@ -37,10 +39,22 @@ export function useLoginState() {
     loggedIn: status === "authenticated",
     // ログイン中の本人の users.id。名前とアイコンは古いことがあるので、ここからは出さない（DB の値を使う）
     userId: data?.user?.id,
-    // 通信が切れているなどで失敗したら、黙って止まらずメッセージを出す
-    login: () => signIn("google").catch(() => toast.error(LOGIN_ERROR_MESSAGE)),
+    // ログインしたらマイページへ移す（Google の名前のままになっていないか、自分の名前を見てもらうため）
+    login: () => startLogin("/mypage"),
+    // 投稿画面だけは、書きかけを戻せるように今の画面へ戻す
+    loginAndStay: () => startLogin(undefined),
     logout: () => signOut({ redirectTo: "/" }).catch(() => toast.error(LOGOUT_ERROR_MESSAGE)),
   };
+}
+
+// redirectTo を渡さなければ、Auth.js が今の画面へ戻す。
+// 通信が切れているなどで失敗したら、黙って止まらずメッセージを出す
+function startLogin(redirectTo: string | undefined) {
+  markJustLoggedIn();
+  return signIn("google", redirectTo ? { redirectTo } : undefined).catch(() => {
+    clearJustLoggedIn();
+    toast.error(LOGIN_ERROR_MESSAGE);
+  });
 }
 
 // ログインの確かめはここ1か所。ログインが要るリンク・ボタンの onClick に渡す。

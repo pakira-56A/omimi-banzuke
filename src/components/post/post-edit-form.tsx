@@ -29,7 +29,7 @@ export function PostEditForm({ song }: { song: Song }) {
         toast.error(result.message);
         return;
       }
-      toast.success(POST_EDIT.updatedMessage);
+      // 「更新したよ」は出さない。マイページの投稿カードで分かるし、メッセージがユーザー名に重なるため
       router.push("/mypage");
     });
   };

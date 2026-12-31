@@ -14,7 +14,7 @@ import { useSearchesLeft } from "@/components/post/use-searches-left";
 import { useUrlCheck } from "@/components/post/use-url-check";
 import { videoSource } from "@/components/post/video-source";
 import { cn } from "@/lib/utils";
-import { POST_DRAFT_STORAGE, POST_FORM, POSTED_MESSAGE } from "@/lib/constants";
+import { POST_DRAFT_STORAGE, POST_FORM } from "@/lib/constants";
 import { isOutdated, orFailure, type SearchesLeft } from "@/lib/post-result";
 import { readSaved, writeSaved } from "@/lib/saved-value";
 import { myPagePath } from "@/lib/user-path";
@@ -25,7 +25,7 @@ const EMPTY_INPUT: PostDraft = { keyword: "", url: "", category: null, oshiPoint
 // 未ログイン（searchesLeft が null）でも入力はできる。入力は変わるたびに取っておき、どのボタンからログインしても、戻ってきたら入力を戻す
 export function PostForm({ searchesLeft }: { searchesLeft: SearchesLeft | null }) {
   const loggedIn = searchesLeft !== null;
-  const { login } = useLoginState();
+  const { loginAndStay } = useLoginState();
   const [remaining, setRemaining] = useSearchesLeft(searchesLeft);
   // 変えると、検索の結果が消える
   const [searchKey, setSearchKey] = useState(0);
@@ -80,7 +80,7 @@ export function PostForm({ searchesLeft }: { searchesLeft: SearchesLeft | null }
   const submit = () => {
     if (!canPost) return;
     if (!loggedIn) {
-      void login();
+      void loginAndStay();
       return;
     }
     startPosting(async () => {
@@ -95,7 +95,7 @@ export function PostForm({ searchesLeft }: { searchesLeft: SearchesLeft | null }
         toast.info(POST_FORM.duplicate);
         router.push(`/songs/${result.songId}`);
       } else {
-        toast.success(POSTED_MESSAGE);
+        // 「投稿できたよ」は出さない。マイページに増えた投稿カードで分かるし、メッセージがユーザー名に重なるため
         router.push(myPagePath(category));
       }
     });
@@ -108,7 +108,7 @@ export function PostForm({ searchesLeft }: { searchesLeft: SearchesLeft | null }
           key={searchKey}
           remaining={remaining}
           onRemainingChange={setRemaining}
-          onLogin={() => void login()}
+          onLogin={() => void loginAndStay()}
           onOutdated={() => setOutdated(true)}
           keyword={keyword}
           onKeywordChange={(keyword) => change({ keyword })}

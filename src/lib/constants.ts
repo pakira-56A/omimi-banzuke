@@ -265,6 +265,11 @@ export const PLAYER_STORAGE = {
   videoIdPattern: /^[\w-]{1,64}$/,
 } as const;
 
+// 「いまログインしたところ」の印の置き場（sessionStorage。タブを閉じると消える）。マイページで、ログイン直後だけユーザー名を目立たせるのに使う
+export const JUST_LOGGED_IN_STORAGE = {
+  key: "omimi-banzuke:just-logged-in",
+} as const;
+
 // 投稿画面に入力した内容を、ログインして戻るまで（画面が古い版のままなら、再読み込みするまで）取っておく置き場（sessionStorage。タブを閉じると消える）
 export const POST_DRAFT_STORAGE = {
   key: "omimi-banzuke:post-draft",
@@ -298,9 +303,6 @@ export const PLAYER = {
 
 // Xシェアボタンの名前（吹き出しと読み上げ）
 export const X_SHARE_LABEL = "投稿をシェア";
-
-// 投稿できたときのフラッシュメッセージ
-export const POSTED_MESSAGE = "投稿できたよ！";
 
 // 投稿画面（/post/create）と編集画面の入力欄の文言
 export const POST_FORM = {
@@ -430,7 +432,6 @@ export const POST_EDIT = {
   videoNote: "動画は変更できないよ",
   submit: "更新",
   submitting: "更新している…",
-  updatedMessage: "投稿を更新したよ",
 } as const;
 
 // 一覧（ランキング）の文言
