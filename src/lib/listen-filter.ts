@@ -5,8 +5,8 @@ export type ListenFilter = {
   categories: CategoryId[]; // 空ならすべて
   oshiPoints: OshiPointId[]; // 空ならすべて（どれかに当てはまれば対象）
   order: ListenOrderId;
-  target: ListenTargetId; // all=全投稿／favorites=お気に入りだけ／mine=自分の投稿だけ／user=その投稿者の投稿だけ
-  // 対象と同じものを除外すると0曲になるので、target が mine なら excludeMine、favorites なら excludeFavorites は false にしておく
+  target: ListenTargetId; // all=全投稿／favorites=お気に入りだけ／mine=自分の投稿だけ／sensitive=センシティブの印が付いた曲だけ／user=その投稿者の投稿だけ
+  // 対象と同じものを除外すると0曲になるので、target が mine なら excludeMine、favorites なら excludeFavorites、sensitive なら excludeSensitive は false にしておく
   excludeMine: boolean;
   excludeFavorites: boolean;
   excludeSensitive: boolean; // 投稿者がセンシティブの印を付けた曲を外す
@@ -45,6 +45,7 @@ export function pickListenSongs(songs: Song[], filter: ListenFilter, { viewerId,
     .filter((song) => filter.oshiPoints.length === 0 || song.oshiPoints.some((point) => filter.oshiPoints.includes(point)))
     .filter((song) => filter.target !== "favorites" || song.isFavorite)
     .filter((song) => filter.target !== "mine" || isMine(song))
+    .filter((song) => filter.target !== "sensitive" || song.isSensitive)
     .filter((song) => filter.target !== "user" || song.postedById === posterId)
     .filter((song) => !filter.excludeMine || !isMine(song))
     .filter((song) => !filter.excludeFavorites || !song.isFavorite)

@@ -160,6 +160,8 @@ export const UI_STYLES = {
   // 一覧が空のときの文（少し濃い灰色。白地で 4.5:1 以上）と、その下の Google ログインボタンの中央寄せ
   emptyMessage: "text-gray-600",
   emptyLogin: "my-3 flex justify-center",
+  // 再生リストの画面の曲数（見出しのすぐ下の中央。その画面の濃い色の太字）
+  playlistCount: "-mt-4 text-center text-sm font-bold text-green-900",
   statusMessage: "space-y-2 py-8 text-center text-green-900",
   // ページの見出し（深緑の太字）
   pageTitle: PAGE_TITLE,

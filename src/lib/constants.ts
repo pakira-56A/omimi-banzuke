@@ -148,6 +148,15 @@ export const INITIAL_USER_NAME_MAX_LENGTH = LIMITS.userNameMaxLength;
 // お気に入り一覧の画面の見出し
 export const FAVORITES_TITLE = "お気に入り";
 
+// 再生リストの画面（/playlist）。プレイヤーの今の並びを、再生順のまま見せる
+export const PLAYLIST = {
+  path: "/playlist",
+  title: "再生リスト",
+  count: (count: number) => `${count}曲`,
+  empty: "再生リストはまだ空やで",
+  findSongs: "曲を探す",
+} as const;
+
 // お気に入りの保存を断るときの文言
 export const FAVORITE_ERRORS = {
   ownSong: "自分の投稿はお気に入りにできないよ",
@@ -214,6 +223,8 @@ export const LISTEN = {
   excludeMine: "自分の投稿",
   excludeSensitive: "センシティブ",
   submitLabel: "を再生",
+  // 絞り込んだ曲を、再生せずに再生リストの画面で見るボタン
+  viewListLabel: "一覧で見る",
   orders: [
     { id: "shuffle", label: "シャッフル" },
     { id: "popular", label: "中毒者順" },
@@ -223,6 +234,7 @@ export const LISTEN = {
     { id: "all", label: "全投稿" },
     { id: "favorites", label: "お気に入り" },
     { id: "mine", label: "自分の投稿" },
+    { id: "sensitive", label: "センシティブ" },
   ],
   // 投稿者のページで開いたときだけ足す対象（「<投稿者の名前>の投稿」）
   userTarget: { id: "user", label: (name: string) => `${name}の投稿` },
@@ -297,6 +309,7 @@ export const PLAYER = {
   collapse: "縮小",
   expand: "拡大",
   openPost: "投稿を見る",
+  openPlaylist: "再生リスト",
   video: "YouTube のプレーヤー",
   allFailed: "再生できる曲が無かったわｺﾞﾒﾝ",
   loadFailed: "YouTube のプレーヤーを読み込めへんかった。通信を確かめて、もう一度押してな",

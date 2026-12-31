@@ -1,17 +1,19 @@
 "use client";
 
 import { ChevronDown, ChevronUp, X } from "lucide-react";
+import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { toast } from "sonner";
-import { PlayerLinks, SeekRow } from "@/components/player/player-controls";
+import { PlayerLinks, PlaylistLink, SeekRow } from "@/components/player/player-controls";
 import { usePlayer } from "@/components/player/player-provider";
 import { isLastFailure, resumeOf, startPositionOf } from "@/components/player/player-state";
 import { SeekGauge } from "@/components/player/seek-gauge";
 import { useYouTubePlayer } from "@/components/player/use-youtube-player";
 import { VolumeControl } from "@/components/player/volume-control";
-import { PLAYER } from "@/lib/constants";
+import { PLAYER, PLAYLIST } from "@/lib/constants";
 import type { Song } from "@/lib/songs";
 import { UI_STYLES } from "@/lib/ui-styles";
+import { cn } from "@/lib/utils";
 
 // 小窓が出ている間、本文が隠れんようにする下の余白。小窓の高さに合わせる
 // （縮小表示と PC はプレーヤー 200px＋余白と枠。スマホは上に曲名の行が付く。スマホの拡大表示はプレーヤーが横幅いっぱいの 16:9 で、その下に再生位置と音量の行が並ぶ）
@@ -38,6 +40,8 @@ function MiniPlayerBody({ current }: { current: Song }) {
   const { playing, volume, muted, canPrev, canNext, next, prev, setVolume, toggleMute, stop } = player;
   // 縮小表示はスマホだけ（曲名・拡大ボタン・プレーヤー）。PC は使う広さが変わらへんので、いつも拡大表示の中身を出す
   const [collapsed, setCollapsed] = useState(true);
+  // 「再生リスト」へ移るボタンは、再生リストの画面に居る間は出さない
+  const showPlaylist = usePathname() !== PLAYLIST.path;
   // ページを読み直す前に流していた位置（読み直した直後の曲だけ。曲を替えたら、その曲の開始秒か頭から）
   const resume = resumeOf(player);
   const { mountRef, position, duration, seekTo } = useYouTubePlayer({
@@ -110,9 +114,11 @@ function MiniPlayerBody({ current }: { current: Song }) {
           </button>
         )}
         <div className={`${UI_STYLES.miniPlayerInner} ${collapsed ? "space-y-1" : ""}`}>
-          {/* スマホ：いちばん上の行に、曲名と拡大／終了ボタン。プレーヤーはこの下に置く */}
+          {/* スマホ：いちばん上の行に、曲名と拡大／終了ボタン。プレーヤーはこの下に置く。
+              縮小表示は、音量の行（「再生リスト」のボタンがある）を出さないので、ここに「再生リスト」を置く */}
           <div className="flex items-center gap-1 sm:hidden">
             {title}
+            {collapsed && showPlaylist && <PlaylistLink className={cn(UI_STYLES.miniPlayerClose, "size-7")} />}
             {mobileButton}
           </div>
           <div className={`flex flex-col sm:flex-row sm:gap-3 ${collapsed ? "gap-1" : "gap-2"}`}>
@@ -134,7 +140,7 @@ function MiniPlayerBody({ current }: { current: Song }) {
                 <SeekGauge position={position} duration={duration} onSeek={seekTo} />
               </SeekRow>
               <div className={collapsed ? "hidden sm:block" : ""}>
-                <PlayerLinks current={current}>
+                <PlayerLinks current={current} showPlaylist={showPlaylist}>
                   <VolumeControl volume={volume} muted={muted} onChange={setVolume} onToggleMute={toggleMute} className="min-w-0 flex-1" />
                 </PlayerLinks>
               </div>

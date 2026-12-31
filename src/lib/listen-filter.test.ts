@@ -47,4 +47,13 @@ describe("聞く曲の絞り込み", () => {
     expect(pick({ excludeSensitive: true })).toEqual(["新しい・2件", "古い・2件"]);
     expect(pick({})).toContain("自分の曲");
   });
+
+  it("センシティブの印が付いた曲だけにする。未ログインでも選べる", () => {
+    expect(pick({ target: "sensitive" })).toEqual(["自分の曲"]);
+    expect(pick({ target: "sensitive", categories: ["laugh"] })).toEqual([]);
+  });
+
+  it("対象も除外もセンシティブなら0曲", () => {
+    expect(pick({ target: "sensitive", excludeSensitive: true })).toEqual([]);
+  });
 });

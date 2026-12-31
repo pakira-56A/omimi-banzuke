@@ -12,6 +12,8 @@ type PlayerContextValue = PlayerState & {
   canNext: boolean;
   start: (queue: Song[]) => void;
   playFrom: (queue: Song[], index: number) => void;
+  // 並びだけ入れ替える（再生は始めない）
+  load: (queue: Song[]) => void;
   toggle: () => void;
   next: () => void;
   prev: () => void;
@@ -60,6 +62,7 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
     () => ({
       start: (queue: Song[]) => dispatch({ type: "start", queue }),
       playFrom: (queue: Song[], index: number) => dispatch({ type: "playFrom", queue, index }),
+      load: (queue: Song[]) => dispatch({ type: "load", queue }),
       toggle: () => dispatch({ type: "toggle" }),
       next: () => dispatch({ type: "next" }),
       prev: () => dispatch({ type: "prev" }),

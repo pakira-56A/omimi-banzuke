@@ -13,18 +13,22 @@ export function ModalHeader({ title, description }: { title: string; description
   );
 }
 
-// モーダルの下の、中央寄せの決定ボタン（オレンジ）
+// モーダルの下の、中央寄せの決定ボタン（オレンジ）。
+// secondary は、決定ボタンと並べる副ボタン（PC は決定ボタンの左、スマホは下に置く）
 export function ModalActionFooter({
   disabled,
   onClick,
+  secondary,
   children,
 }: {
   disabled?: boolean;
   onClick: () => void;
+  secondary?: ReactNode;
   children: ReactNode;
 }) {
   return (
     <DialogFooter className="items-center justify-center bg-transparent sm:justify-center">
+      {secondary}
       <Button className={`${UI_STYLES.primaryButton} ${UI_STYLES.listenPlay}`} disabled={disabled} onClick={onClick}>
         {children}
       </Button>

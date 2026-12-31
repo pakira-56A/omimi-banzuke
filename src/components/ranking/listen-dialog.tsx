@@ -1,7 +1,8 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { Play } from "lucide-react";
+import { ListMusic, Play } from "lucide-react";
 import { CategoryIcon } from "@/components/common/category-icon";
 import { CategoryName } from "@/components/common/category-name";
 import { ChoiceOption } from "@/components/common/choice-option";
@@ -12,7 +13,7 @@ import { usePlayer } from "@/components/player/player-provider";
 import { ListenGroup, RadioGroup } from "@/components/ranking/listen-options";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
-import { CATEGORIES, LISTEN, MOCK_SONG_SECONDS, OSHI_POINTS, type CategoryId, type ListenOrderId, type ListenTargetId, type OshiPointId } from "@/lib/constants";
+import { CATEGORIES, LISTEN, MOCK_SONG_SECONDS, OSHI_POINTS, PLAYLIST, type CategoryId, type ListenOrderId, type ListenTargetId, type OshiPointId } from "@/lib/constants";
 import { DEFAULT_LISTEN_FILTER, pickListenSongs, type ListenFilter } from "@/lib/listen-filter";
 import type { Song } from "@/lib/songs";
 import { UI_STYLES } from "@/lib/ui-styles";
@@ -38,7 +39,8 @@ export function ListenDialog({ songs, categories, oshiPoints, order, target, pos
 }) {
   const [open, setOpen] = useState(false);
   const [filter, setFilter] = useState<ListenFilter>(DEFAULT_LISTEN_FILTER);
-  const { start } = usePlayer();
+  const { start, load } = usePlayer();
+  const router = useRouter();
   const { userId } = useLoginState();
   const people = { viewerId: userId, posterId: poster?.id };
   // 未ログインでは「お気に入り」「自分の投稿」が無いので、対象と除外のその選択肢は押せない（灰色）。除外「センシティブ」は未ログインでも押せる
@@ -51,9 +53,14 @@ export function ListenDialog({ songs, categories, oshiPoints, order, target, pos
   const update = (patch: Partial<ListenFilter>) => setFilter((prev) => ({ ...prev, ...patch }));
 
   // 対象と同じものを除外すると0曲になるので、対象を決めたら、ぶつかる除外を外す
-  // （対象「お気に入り」と除外「お気に入り」、対象「自分の投稿」と除外「自分の投稿」）
+  // （対象「お気に入り」と除外「お気に入り」、対象「自分の投稿」と除外「自分の投稿」、対象「センシティブ」と除外「センシティブ」）
   function targetPatch(next: ListenTargetId): Partial<ListenFilter> {
-    return { target: next, ...(next === "favorites" ? { excludeFavorites: false } : {}), ...(next === "mine" ? { excludeMine: false } : {}) };
+    return {
+      target: next,
+      ...(next === "favorites" ? { excludeFavorites: false } : {}),
+      ...(next === "mine" ? { excludeMine: false } : {}),
+      ...(next === "sensitive" ? { excludeSensitive: false } : {}),
+    };
   }
 
   // 開くたびに、部門・中毒ポイント・対象・再生順を画面の今の状態で入れ直す（除外は、対象とぶつからなければ前のまま。画面側は変えない）。
@@ -70,6 +77,17 @@ export function ListenDialog({ songs, categories, oshiPoints, order, target, pos
 
   function handleExcludeFavoritesChange(excludeFavorites: boolean) {
     update(excludeFavorites && filter.target === "favorites" ? { excludeFavorites, target: "all" } : { excludeFavorites });
+  }
+
+  function handleExcludeSensitiveChange(excludeSensitive: boolean) {
+    update(excludeSensitive && filter.target === "sensitive" ? { excludeSensitive, target: "all" } : { excludeSensitive });
+  }
+
+  function handleViewList() {
+    // 絞り込んだ曲を、選んだ再生順で小窓のプレイヤーの並びに入れる（再生は始めない）。そのあと再生リストの画面へ移る
+    load(pickListenSongs(songs, filter, people));
+    setOpen(false);
+    router.push(PLAYLIST.path);
   }
 
   function handlePlay() {
@@ -119,7 +137,7 @@ export function ListenDialog({ songs, categories, oshiPoints, order, target, pos
               <ChoiceOption type="checkbox" checked={filter.excludeMine} onChange={handleExcludeMineChange} disabled={loggedOut}>
                 {LISTEN.excludeMine}
               </ChoiceOption>
-              <ChoiceOption type="checkbox" checked={filter.excludeSensitive} onChange={(excludeSensitive) => update({ excludeSensitive })}>
+              <ChoiceOption type="checkbox" checked={filter.excludeSensitive} onChange={handleExcludeSensitiveChange}>
                 {LISTEN.excludeSensitive}
               </ChoiceOption>
             </div>
@@ -129,7 +147,15 @@ export function ListenDialog({ songs, categories, oshiPoints, order, target, pos
             <RadioGroup<ListenOrderId> name="listen-order" options={LISTEN.orders} value={filter.order} onChange={(order) => update({ order })} />
           </ListenGroup>
 
-          <ModalActionFooter disabled={count === 0} onClick={handlePlay}>
+          <ModalActionFooter
+            disabled={count === 0}
+            onClick={handlePlay}
+            secondary={
+              <Button variant="outline" className={`${UI_STYLES.secondaryButton} ${UI_STYLES.listenPlay}`} disabled={count === 0} onClick={handleViewList}>
+                <ListMusic aria-hidden /> {LISTEN.viewListLabel}
+              </Button>
+            }
+          >
             <Play aria-hidden fill="currentColor" /> <span className="font-bold sm:text-base">{count}曲（{formatDuration(count * MOCK_SONG_SECONDS)}）{LISTEN.submitLabel}</span>
           </ModalActionFooter>
         </DialogContent>

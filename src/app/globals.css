@@ -234,6 +234,14 @@
   --color-green-100: var(--color-fuchsia-50);
 }
 
+/* 再生リストのページ：緑の部分を青（blue-700）に差し替える。面は blue-50 に薄くする。
+   白地で 6.82、薄い青地（blue-50）で 6.26。ホバーの地（blue-800）に白文字で 8.84 */
+.playlist-page-blue {
+  --color-green-900: var(--color-blue-700);
+  --color-green-700: var(--color-blue-800);
+  --color-green-100: var(--color-blue-50);
+}
+
 /* マイページ：緑の部分を水色（cyan-700）に差し替える。
    白地で 5.28、薄い水色地で 4.71。ホバーの地（cyan-800）に白文字で 7.25 */
 .mypage-cyan {

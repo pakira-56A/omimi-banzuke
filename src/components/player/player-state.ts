@@ -37,6 +37,8 @@ export type SavedPlayer = {
 export type PlayerAction =
   | { type: "start"; queue: Song[] }
   | { type: "playFrom"; queue: Song[]; index: number }
+  // 並びだけ入れ替えて、先頭の曲を止めたまま出す（再生リストの画面で見るため）
+  | { type: "load"; queue: Song[] }
   | { type: "toggle" }
   | { type: "next" }
   | { type: "prev" }
@@ -76,6 +78,12 @@ function isSameQueue(a: Song[], b: Song[]): boolean {
 
 function begin(state: PlayerState, queue: Song[]): PlayerState {
   return { ...state, queue, index: 0, ...playOrHold(state, queue.length > 0), loadId: state.loadId + 1, failures: 0 };
+}
+
+// 並びを入れ替えて、先頭の曲を止めたまま小窓に出す。流していた曲は止まる。
+// モーダルのせいで止めていた印も消すので、モーダルを閉じても流れ出さない
+function loaded(state: PlayerState, queue: Song[]): PlayerState {
+  return { ...state, queue, index: 0, playing: false, heldByModal: false, loadId: state.loadId + 1, failures: 0 };
 }
 
 // 一覧の曲を押した。小窓に出ている曲でなければ、その曲を頭から流す。
@@ -207,6 +215,8 @@ export function playerReducer(state: PlayerState, action: PlayerAction): PlayerS
     // 一覧の表示順のまま、index の曲から再生する（並びは回さない。前の曲へは「前へ」で戻れる）
     case "playFrom":
       return playedFrom(state, action.queue, action.index);
+    case "load":
+      return loaded(state, action.queue);
     case "toggle":
       return { ...state, playing: !state.playing, heldByModal: false };
     case "next":

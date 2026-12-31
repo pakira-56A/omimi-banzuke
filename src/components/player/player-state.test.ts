@@ -30,6 +30,29 @@ describe("playerReducer：再生の始め方", () => {
     expect(state.playing).toBe(true);
   });
 
+  it("load は並びを入れ替えて、先頭の曲を止めたまま出す", () => {
+    const state = run([{ type: "start", queue: [song("x")] }, { type: "load", queue: QUEUE }]);
+    expect(state.queue.map((s) => s.id)).toEqual(["a", "b", "c"]);
+    expect(currentId(state)).toBe("a");
+    expect(state.playing).toBe(false);
+    expect(state.loadId).toBe(2);
+  });
+
+  it("モーダルの中で load したら、流していた曲があっても、閉じたあと流れ出さない", () => {
+    const state = run([{ type: "start", queue: [song("x")] }, { type: "modalOpened" }, { type: "load", queue: QUEUE }, { type: "modalClosed" }]);
+    expect(currentId(state)).toBe("a");
+    expect(state.playing).toBe(false);
+    expect(state.heldByModal).toBe(false);
+    expect(state.modals).toBe(0);
+  });
+
+  it("load のあとにサムネイルを押すと、並びはそのままで、押した曲から流れる", () => {
+    const state = run([{ type: "load", queue: QUEUE }, { type: "playFrom", queue: QUEUE, index: 2 }]);
+    expect(state.queue.map((s) => s.id)).toEqual(["a", "b", "c"]);
+    expect(currentId(state)).toBe("c");
+    expect(state.playing).toBe(true);
+  });
+
   it("playFrom は並びを一覧の順のまま保ち、押した曲から始める", () => {
     const state = run([{ type: "playFrom", queue: QUEUE, index: 1 }]);
     expect(state.queue.map((s) => s.id)).toEqual(["a", "b", "c"]);
