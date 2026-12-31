@@ -1,5 +1,5 @@
 // 動画の長さの列（songs.duration_seconds）が空の投稿に、YouTube から長さを取って入れる（1回きりの穴埋め）。
-// 使い方: node --env-file=.env.local scripts/backfill-durations.mjs
+// 使い方: npm run db:backfill-durations
 // 何度流してもよい（空の行だけを見る）。長さが決まっていない動画・消えた動画は空のまま残す。
 import { neon } from "@neondatabase/serverless";
 

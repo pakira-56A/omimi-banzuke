@@ -16,7 +16,8 @@
     "prepare": "husky",
     "test": "vitest run",
     "db:generate": "drizzle-kit generate",
-    "db:migrate": "drizzle-kit migrate"
+    "db:migrate": "drizzle-kit migrate",
+    "db:backfill-durations": "node --env-file=.env.local scripts/backfill-durations.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
