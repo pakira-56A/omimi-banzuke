@@ -283,6 +283,9 @@ export const UI_STYLES = {
   // Xシェアボタン（カード最下段のボタン群。ふだんは背景なし・薄い黒ロゴ・影あり、ホバーでグレー背景・白ロゴ・影なし）
   xShareButton:
     "group inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-lg hover:bg-gray-600",
+  // 見出しの行（マイページ・投稿者のページ）の Xシェアボタン。ふだんはグレー背景・白ロゴ・影あり、ホバーで白背景・黒ロゴ・影なし
+  xShareButtonFilled:
+    "group inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-gray-600 bg-gray-600 shadow-md hover:bg-white hover:shadow-none",
   // 右端のボタン（お気に入り解除）。ふだんは背景なし、ホバーでページの基調色の背景・白アイコン
   songActionButton: SONG_ICON_GREEN,
   // 他の人の投稿一覧の右端（お気に入り登録/解除。紫）
@@ -304,12 +307,13 @@ export const UI_STYLES = {
   // 曲のページのお気に入り数（部門・中毒ポイントの行の右端。どの幅でもハートと数字を横並び）
   favoriteCountInline:
     "ml-auto inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-sm font-bold tabular-nums text-fuchsia-700",
-  // アイコンだけのボタンにホバーしたとき出る機能名の吹き出し（対象ボタンの真上に固定表示。グレーの地に細い白枠）
+  // アイコンだけのボタンにホバーしたとき出る機能名の吹き出し（対象ボタンの真上に固定表示。グレーの地に細い白枠）。
+  // 文面の改行はそのまま出す。画面の端からはみ出す分は --tip-shift で内へ寄せ、しっぽはボタンの真上に残す
   iconTooltip:
-    "pointer-events-none fixed z-[9999] -translate-x-1/2 -translate-y-full -mt-2.5 whitespace-nowrap rounded-md border border-white bg-gray-600 px-2 py-1 text-xs font-bold text-white after:border-b after:border-r after:border-white after:-bottom-1 after:absolute after:left-1/2 after:size-2 after:-translate-x-1/2 after:rotate-45 after:bg-gray-600 after:content-['']",
+    "pointer-events-none fixed z-[9999] -translate-x-1/2 -translate-y-full -mt-2.5 ml-[calc(var(--tip-shift,0px)*-1)] whitespace-pre text-center rounded-md border border-white bg-gray-600 px-2 py-1 text-xs font-bold text-white after:border-b after:border-r after:border-white after:-bottom-1 after:absolute after:left-[calc(50%+var(--tip-shift,0px))] after:size-2 after:-translate-x-1/2 after:rotate-45 after:bg-gray-600 after:content-['']",
   // 虫眼鏡ボタンと、スマホの小窓の「前へ」「次へ」は、吹き出しをボタンの下に出す
   iconTooltipBelow:
-    "pointer-events-none fixed z-[9999] -translate-x-1/2 mt-2.5 whitespace-nowrap rounded-md border border-white bg-gray-600 px-2 py-1 text-xs font-bold text-white after:border-t after:border-l after:border-white after:-top-1 after:absolute after:left-1/2 after:size-2 after:-translate-x-1/2 after:rotate-45 after:bg-gray-600 after:content-['']",
+    "pointer-events-none fixed z-[9999] -translate-x-1/2 mt-2.5 ml-[calc(var(--tip-shift,0px)*-1)] whitespace-pre text-center rounded-md border border-white bg-gray-600 px-2 py-1 text-xs font-bold text-white after:border-t after:border-l after:border-white after:-top-1 after:absolute after:left-[calc(50%+var(--tip-shift,0px))] after:size-2 after:-translate-x-1/2 after:rotate-45 after:bg-gray-600 after:content-['']",
   // 中毒ポイントの表示（「#中毒ポイント」・背景なし）
   oshiTag: "text-xs font-normal text-green-900",
   // 部門の書体のクラスの後ろに重ねて、中毒ポイントを細く見せる（セロトニンの縁取りを外す。ほかの部門は元から細い書体）

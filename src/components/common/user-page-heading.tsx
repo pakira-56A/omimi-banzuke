@@ -21,7 +21,7 @@ export function UserPageHeading({ user, suffix, action, highlightName = false }:
         </span>
       </h1>
       <div className="flex items-center gap-1 justify-self-end">
-        <XShareButton href={buildUserShareUrl(user.name, user.id)} label={USER_PAGE.shareLabel} />
+        <XShareButton href={buildUserShareUrl(user.name, user.id)} label={USER_PAGE.shareLabel} tip={USER_PAGE.shareTip(user.name)} filled />
         {action ?? <span aria-hidden="true" className={UI_STYLES.gearButtonSpace} />}
       </div>
     </div>

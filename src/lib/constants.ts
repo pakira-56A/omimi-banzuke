@@ -272,6 +272,8 @@ export type ListenTargetId = "all" | ListenRowId;
 // 自分の投稿一覧（/users/<自分のID>）を X でシェアするボタン・自分で開いたときのリンクの文言
 export const USER_PAGE = {
   shareLabel: "投稿一覧をシェア",
+  // ホバーで出す吹き出し（1行目が名前、2行目が機能名）
+  shareTip: (name: string) => `${name}の\n投稿一覧をシェア`,
   shareText: "が中毒になった曲一覧",
   shareEmoji: "🎧🎶",
 } as const;
