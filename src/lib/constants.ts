@@ -55,8 +55,6 @@ export const LIMITS = {
   // 曲の再生を始める秒（URL の t= など）として受け付ける上限（24時間）
   maxStartSeconds: 24 * 60 * 60,
   oshiCommentMaxLength: 50,
-  // 投稿カードに出す、ひとことの頭の文字数。超えた分は「...」にする
-  cardCommentLength: 18,
   // 通報がこの件数たまったら、投稿を自動で隠す
   reportsToHide: 3,
   // 1人（1アカウント）が1分に通報を送れる回数（投稿をまたいだ合計）。仮の値

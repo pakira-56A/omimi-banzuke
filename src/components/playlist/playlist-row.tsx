@@ -25,8 +25,8 @@ export function PlaylistRow({ queue, index }: { queue: Song[]; index: number }) 
         <SongThumbnailButton queue={queue} index={index} className={UI_STYLES.playlistThumb} smallDuration />
         <Link href={`/songs/${song.id}`} data-song-link data-tip={RANKING_TEXT.detailTip} className={cn(UI_STYLES.playlistBody, isCurrent && UI_STYLES.playlistBodyPlaying)}>
           <h2 className={cn(UI_STYLES.songTitle, font, UI_STYLES.songTitleBold)}>{song.title}</h2>
-          {song.channel && <VideoChannel channel={song.channel} />}
-          <ul className={UI_STYLES.oshiList} aria-label={RANKING_TEXT.oshiListLabel}>
+          {song.channel && <VideoChannel channel={song.channel} className={UI_STYLES.oneLineText} />}
+          <ul className={UI_STYLES.playlistOshi} aria-label={RANKING_TEXT.oshiListLabel}>
             {OSHI_POINTS.filter((point) => song.oshiPoints.includes(point.id)).map((point) => (
               <li key={point.id}>
                 <span className={cn(UI_STYLES.oshiTag, font, UI_STYLES.oshiTagThin, UI_STYLES.oshiTagGray)}>#{point.label}</span>
