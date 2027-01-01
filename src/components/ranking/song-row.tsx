@@ -37,16 +37,18 @@ export function SongRow({
     <FavoriteProvider song={song}>
       <SongCard songId={song.id}>
         <CardContent className="flex flex-wrap items-start gap-x-3 gap-y-2 sm:flex-nowrap">
-          {showRank && (
-            <div className={UI_STYLES.rankColumn}>
-              <span className={UI_STYLES.rankNumber}>
-                {rank}
-                <span className="text-sm">{RANKING_TEXT.rankSuffix}</span>
-              </span>
-              <FavoriteCount />
-            </div>
-          )}
-          <SongThumbnailButton queue={queue} index={rank - 1} />
+          <div className={UI_STYLES.songLead}>
+            {showRank && (
+              <div className={UI_STYLES.rankColumn}>
+                <span className={UI_STYLES.rankNumber}>
+                  {rank}
+                  <span className="text-sm">{RANKING_TEXT.rankSuffix}</span>
+                </span>
+                <FavoriteCount />
+              </div>
+            )}
+            <SongThumbnailButton queue={queue} index={rank - 1} className={UI_STYLES.cardThumb} />
+          </div>
           <div className={UI_STYLES.songBody}>
             <div className={UI_STYLES.songMainRow}>
               <Link href={`/songs/${song.id}`} data-song-link data-tip={RANKING_TEXT.detailTip} className={UI_STYLES.songMainLink}>
