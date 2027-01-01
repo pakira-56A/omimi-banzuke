@@ -11,7 +11,6 @@ import { SongCard } from "@/components/ranking/song-card";
 import { CardContent } from "@/components/ui/card";
 import {
   CATEGORY_FONTS,
-  LIMITS,
   OSHI_POINTS,
   RANKING_TEXT,
 } from "@/lib/constants";
@@ -96,7 +95,7 @@ export function SongRow({
                     {song.viewCount !== undefined && <VideoViews viewCount={song.viewCount} />}
                   </div>
                 )}
-                {song.comment && <SongComment text={headOfComment(song.comment)} className={UI_STYLES.cardComment} />}
+                {song.comment && <SongComment text={song.comment} className={UI_STYLES.cardComment} />}
               </Link>
             </div>
             {/* 下の段。左端に #中毒ポイント、右に投稿者名とボタン群（動画の投稿者名と再生回数は曲名のすぐ下、その下にひとこと）。投稿者ページとマイページでは投稿者名を出さない */}
@@ -125,12 +124,4 @@ export function SongRow({
       </SongCard>
     </FavoriteProvider>
   );
-}
-
-// ひとことの頭の部分。上限を超えた分は「...」にする（絵文字を途中で切らないよう、文字単位で数える）
-function headOfComment(comment: string) {
-  const chars = Array.from(comment);
-  return chars.length > LIMITS.cardCommentLength
-    ? `${chars.slice(0, LIMITS.cardCommentLength).join("")}...`
-    : comment;
 }
