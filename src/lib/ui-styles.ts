@@ -425,21 +425,20 @@ export const UI_STYLES = {
   // 曲情報の白い枠
   detailCard:
     "relative flex flex-col gap-4 rounded-lg border border-green-900/20 bg-white p-4",
-  // 部門バッジ・#中毒ポイント・お気に入り数の行。行は折り返さず、中毒ポイントだけが自分の幅の中で折り返す（数が多くても、お気に入り数が次の行へ落ちない）
-  detailBadgeRow: "flex items-center gap-2",
-  detailOshiList: "min-w-0 flex-1",
+  // 部門バッジ・#中毒ポイント・お気に入り数の行。スマホは1段目に部門バッジ（左）とお気に入り数（右端）、2段目に中毒ポイント。PC は1行で、中毒ポイントだけが自分の幅の中で折り返す
+  detailBadgeRow: "flex flex-wrap items-center gap-2 sm:flex-nowrap",
+  detailOshiList: "order-last basis-full sm:order-none sm:min-w-0 sm:flex-1 sm:basis-auto",
   // 部門バッジ（深緑地・白文字）
   detailCategoryBadge:
     "rounded-full bg-green-900 px-3 py-0.5 text-xs font-bold text-white",
   detailTitle: "font-display text-xl text-green-900",
   // 曲のページのサムネイル（左に小さく。スマホは投稿カードと同じ幅 112px、PC は 160px。thumbButton の上書き）
   thumbDetail: "order-none w-28 sm:w-40",
-  // 曲のページで、小さいサムネイル（左）と、曲名・動画の投稿者名と再生回数（右）を横に並べる
+  // 曲のページで、小さいサムネイル（左）と、動画の投稿者名・再生回数（右）を横に並べる。曲名はこの下
   detailLead: "flex items-start gap-3",
-  detailLeadSide: "flex min-w-0 flex-1 flex-col gap-1",
   // 投稿者（左）と、一覧のカードと同じアイコンのボタン群（右）
-  // 投稿詳細で、曲名の下に動画の投稿者名と再生回数を1行で並べる（投稿カードと同じ形。縦に並べるのは投稿画面のモーダルだけ）
-  detailVideoMeta: "flex min-w-0 items-start gap-x-2",
+  // 曲のページで、サムネイルの右に動画の投稿者名と再生回数を縦に並べる（左寄せ。スマホの投稿カードと同じ形）
+  detailVideoMeta: "flex min-w-0 flex-1 flex-col items-start gap-1",
   detailByRow: "flex items-center justify-between gap-2",
   detailComment: "text-sm text-green-900",
   // 自分の投稿一覧から、マイページへ戻るリンク
