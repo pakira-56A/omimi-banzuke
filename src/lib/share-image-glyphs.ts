@@ -103,8 +103,31 @@ export function splitByEmoji(text: string, emojis: EmojiImages): { text: string;
   return parts;
 }
 
+// 字を描く書体の番号を返す関数を作る。fonts の先頭が主役で、その字がある最初の書体の番号。どれにも無ければ -1
+export function fontPicker(fonts: Buffer[]): (char: string) => number {
+  const finders = fonts.map(glyphFinder);
+  return (char) => finders.findIndex((has) => has(char));
+}
+
+// 文字のかたまりを、同じ書体で描く字の続きごとに分ける（fontOf は fontPicker で作る）。
+// next/og は、かたまりの先頭の字がある書体で、そのかたまりを丸ごと描く。
+// 分けずに渡すと、行の先頭が主役の書体に無い記号（「─」など）のとき、その行が丸ごと控えの書体になる
+export function splitByFont(text: string, fontOf: (char: string) => number): string[] {
+  const parts: { text: string; font: number }[] = [];
+  for (const { segment } of segmenter.segment(text)) {
+    const font = fontOf(Array.from(segment)[0]);
+    const last = parts.at(-1);
+    if (last?.font === font) last.text += segment;
+    else parts.push({ text: segment, font });
+  }
+  return parts.map((part) => part.text);
+}
+
 // 絵文字 → 絵（data URL）
 export type EmojiImages = Map<string, string>;
+
+// 1行を描くのに要る物。絵文字の絵と、字を描く書体の番号を返す関数
+export type ShareGlyphs = { emojis: EmojiImages; fontOf: (char: string) => number };
 
 // 描く前に、同梱の書体に無い字の書体と、絵文字の絵を外から取る。どうしても描けない字が残るなら null。
 // 絵文字はここで取った絵をそのまま描く。next/og に取り直させると、そこで失敗したときに欠けた画像が出る
