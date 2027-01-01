@@ -29,29 +29,34 @@ export function SongDetailCard({ song, reported }: { song: Song; reported: boole
               <CategoryName category={category} />
             </span>
           )}
-          <ul className={cn(UI_STYLES.oshiList, UI_STYLES.detailOshiList)} aria-label={SONG_DETAIL.oshiPointsLabel}>
-            {/* 「#センシティブ」は列の先頭。書体と間隔は中毒ポイントと同じで、色だけ赤 */}
-            {song.isSensitive && (
-              <li>
-                <span className={cn(UI_STYLES.oshiTag, CATEGORY_FONTS[song.category].className, UI_STYLES.oshiTagThin, UI_STYLES.sensitiveTag)}>{RANKING_TEXT.sensitiveTag}</span>
-              </li>
-            )}
-            {OSHI_POINTS.filter((p) => song.oshiPoints.includes(p.id)).map((p) => (
-              <li key={p.id}>
-                <span className={cn(UI_STYLES.oshiTag, CATEGORY_FONTS[song.category].className, UI_STYLES.oshiTagThin)}>#{p.label}</span>
-              </li>
-            ))}
-          </ul>
+          {/* 中身が無いときは出さない（スマホで空の2段目ができるのを防ぐ） */}
+          {(song.isSensitive || song.oshiPoints.length > 0) && (
+            <ul className={cn(UI_STYLES.oshiList, UI_STYLES.detailOshiList)} aria-label={SONG_DETAIL.oshiPointsLabel}>
+              {/* 「#センシティブ」は列の先頭。書体と間隔は中毒ポイントと同じで、色だけ赤 */}
+              {song.isSensitive && (
+                <li>
+                  <span className={cn(UI_STYLES.oshiTag, CATEGORY_FONTS[song.category].className, UI_STYLES.oshiTagThin, UI_STYLES.sensitiveTag)}>{RANKING_TEXT.sensitiveTag}</span>
+                </li>
+              )}
+              {OSHI_POINTS.filter((p) => song.oshiPoints.includes(p.id)).map((p) => (
+                <li key={p.id}>
+                  <span className={cn(UI_STYLES.oshiTag, CATEGORY_FONTS[song.category].className, UI_STYLES.oshiTagThin)}>#{p.label}</span>
+                </li>
+              ))}
+            </ul>
+          )}
           <FavoriteCount inline />
         </div>
-        <SongThumbnailButton queue={[song]} index={0} className={UI_STYLES.thumbDetail} />
+        <div className={UI_STYLES.detailLead}>
+          <SongThumbnailButton queue={[song]} index={0} className={UI_STYLES.thumbDetail} />
+          {(song.channel || song.viewCount !== undefined) && (
+            <div className={UI_STYLES.detailVideoMeta}>
+              {song.channel && <VideoChannel channel={song.channel} />}
+              {song.viewCount !== undefined && <VideoViews viewCount={song.viewCount} />}
+            </div>
+          )}
+        </div>
         <h1 className={cn(UI_STYLES.detailTitle, CATEGORY_FONTS[song.category].className)}>{song.title}</h1>
-        {(song.channel || song.viewCount !== undefined) && (
-          <div className={UI_STYLES.detailVideoMeta}>
-            {song.channel && <VideoChannel channel={song.channel} />}
-            {song.viewCount !== undefined && <VideoViews viewCount={song.viewCount} />}
-          </div>
-        )}
         {song.comment && <SongComment text={song.comment} className={UI_STYLES.detailComment} />}
         <div className={UI_STYLES.detailByRow}>
           <p className={cn(UI_STYLES.byline, UI_STYLES.cardBylineWide)}>
