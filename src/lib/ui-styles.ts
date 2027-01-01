@@ -237,15 +237,17 @@ export const UI_STYLES = {
   // 順位の数字（オレンジ）
   rankNumber:
     "shrink-0 whitespace-nowrap text-center font-display text-lg tabular-nums text-orange-700",
-  // 投稿カードの上の段。スマホは左に小さいサムネイル、右に順位・動画の投稿者名・再生回数を置いて、カードの幅いっぱいを使う。PC は枠を無くして、順位とサムネイルをカードの横並びにそのまま入れる
+  // 投稿カードのサムネイルの段。スマホは左に小さいサムネイル、右に動画の投稿者名・再生回数・#中毒ポイントを置いて、カードの幅いっぱいを使う（順位を出す一覧では、この段の上に順位の段が来る）。PC は枠を無くして、サムネイルをカードの横並びにそのまま入れる
   songLead: "flex w-full min-w-0 items-start gap-3 sm:contents",
-  // スマホでサムネイルの右に置く列（上から 順位とお気に入り数・動画の投稿者名・再生回数 を左寄せ）。小窓に出ている曲のカードだけ上を空けて、右上の「再生中」のバッジに重ならないようにする。PC は枠を無くす
-  songLeadSide: "flex min-w-0 flex-1 flex-col items-start gap-1 max-sm:[[aria-current=true]_&]:pt-3 sm:contents",
+  // スマホでサムネイルの右に置く列（上から 動画の投稿者名・再生回数・#中毒ポイント を左寄せ）。PC は枠を無くす
+  songLeadSide: "flex min-w-0 flex-1 flex-col items-start gap-1 sm:contents",
+  // 順位を出さない一覧のスマホのカードで、小窓に出ている曲のカードだけ列の上を空けて、右上の「再生中」のバッジに重ならないようにする（順位を出す一覧は、上の順位の段がバッジの高さを受けるので要らない）
+  songLeadSideBadgeGap: "max-sm:[[aria-current=true]_&]:pt-3",
   // スマホでサムネイルの右に出す、動画の投稿者名と再生回数（縦並び・左寄せ。PC では出さず、曲名の下の cardVideoMeta を出す）
   cardVideoMetaSide: "flex min-w-0 flex-col items-start gap-0.5 sm:hidden",
   // 投稿カードのサムネイル（スマホは幅 112px の小さい 16:9。PC は今までどおり幅 144px。thumbButton の上書き）
   cardThumb: "order-none w-28 sm:w-36",
-  // 順位とお気に入り数のまとまり（スマホは横並びで小さいサムネイルの右の列のいちばん上、PC はサムネの左に 順位／ハート／票数 を縦並び）
+  // 順位とお気に入り数のまとまり（スマホは横並びでサムネイルの上の段。次に来るサムネイルの段が幅いっぱいなので、この段だけで1行になる。PC はサムネの左に 順位／ハート／票数 を縦並び）
   rankColumn:
     "flex shrink-0 items-center gap-2 sm:-order-1 sm:w-10 sm:flex-col sm:gap-0.5",
   // タブ名の件数バッジ（スマホはどの部門もタブ名の下。PC はタブの幅に収まればタブ名の末尾、収まらなければ折り返してタブ名の下）（選択中は白地・緑文字に反転）

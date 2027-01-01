@@ -56,18 +56,19 @@ export function SongRow({
     <FavoriteProvider song={song}>
       <SongCard songId={song.id}>
         <CardContent className="flex flex-wrap items-start gap-x-3 gap-y-2 sm:flex-nowrap">
+          {/* 順位とお気に入り数。スマホはサムネイルの上の段、PC はサムネイルの左 */}
+          {showRank && (
+            <div className={UI_STYLES.rankColumn}>
+              <span className={UI_STYLES.rankNumber}>
+                {rank}
+                <span className="text-sm">{RANKING_TEXT.rankSuffix}</span>
+              </span>
+              <FavoriteCount />
+            </div>
+          )}
           <div className={UI_STYLES.songLead}>
             <SongThumbnailButton queue={queue} index={rank - 1} className={UI_STYLES.cardThumb} />
-            <div className={UI_STYLES.songLeadSide}>
-              {showRank && (
-                <div className={UI_STYLES.rankColumn}>
-                  <span className={UI_STYLES.rankNumber}>
-                    {rank}
-                    <span className="text-sm">{RANKING_TEXT.rankSuffix}</span>
-                  </span>
-                  <FavoriteCount />
-                </div>
-              )}
+            <div className={cn(UI_STYLES.songLeadSide, !showRank && UI_STYLES.songLeadSideBadgeGap)}>
               {/* スマホだけ、動画の投稿者名と再生回数をサムネイルの右に出す（PC は曲名の下） */}
               {hasVideoMeta && (
                 <div className={UI_STYLES.cardVideoMetaSide}>
