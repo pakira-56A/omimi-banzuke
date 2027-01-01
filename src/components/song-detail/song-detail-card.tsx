@@ -44,14 +44,18 @@ export function SongDetailCard({ song, reported }: { song: Song; reported: boole
           </ul>
           <FavoriteCount inline />
         </div>
-        <SongThumbnailButton queue={[song]} index={0} className={UI_STYLES.thumbDetail} />
-        <h1 className={cn(UI_STYLES.detailTitle, CATEGORY_FONTS[song.category].className)}>{song.title}</h1>
-        {(song.channel || song.viewCount !== undefined) && (
-          <div className={UI_STYLES.detailVideoMeta}>
-            {song.channel && <VideoChannel channel={song.channel} />}
-            {song.viewCount !== undefined && <VideoViews viewCount={song.viewCount} />}
+        <div className={UI_STYLES.detailLead}>
+          <SongThumbnailButton queue={[song]} index={0} className={UI_STYLES.thumbDetail} />
+          <div className={UI_STYLES.detailLeadSide}>
+            <h1 className={cn(UI_STYLES.detailTitle, CATEGORY_FONTS[song.category].className)}>{song.title}</h1>
+            {(song.channel || song.viewCount !== undefined) && (
+              <div className={UI_STYLES.detailVideoMeta}>
+                {song.channel && <VideoChannel channel={song.channel} />}
+                {song.viewCount !== undefined && <VideoViews viewCount={song.viewCount} />}
+              </div>
+            )}
           </div>
-        )}
+        </div>
         {song.comment && <SongComment text={song.comment} className={UI_STYLES.detailComment} />}
         <div className={UI_STYLES.detailByRow}>
           <p className={cn(UI_STYLES.byline, UI_STYLES.cardBylineWide)}>
