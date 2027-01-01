@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useState, type ReactNode } from "react";
 import { CategoryIcon } from "@/components/common/category-icon";
 import { CategoryName } from "@/components/common/category-name";
@@ -87,8 +88,10 @@ export function RankingBoard({ songs, listenSongs = songs, poster, variant = "ra
 
       {/* X の「#アプリ名」の検索結果を新しいタブで開く（部門の枠の外。未ログインでも押せる） */}
       <div className={UI_STYLES.xReviewsRow}>
-        <a href={buildXReviewsUrl()} target="_blank" rel="noopener noreferrer" className={UI_STYLES.xReviewsButton}>
-          {X_REVIEWS_LABEL}
+        <a href={buildXReviewsUrl()} target="_blank" rel="noopener noreferrer" aria-label={X_REVIEWS_LABEL.label} className={UI_STYLES.xReviewsButton}>
+          {X_REVIEWS_LABEL.before}
+          <Image src="/x-logo-black.png" alt="" width={16} height={16} />
+          {X_REVIEWS_LABEL.after}
         </a>
       </div>
     </Tabs>

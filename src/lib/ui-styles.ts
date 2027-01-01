@@ -237,13 +237,17 @@ export const UI_STYLES = {
   // 順位の数字（オレンジ）
   rankNumber:
     "shrink-0 whitespace-nowrap text-center font-display text-lg tabular-nums text-orange-700",
-  // 投稿カードの左の列（順位とサムネイル）。スマホは小さいサムネイルの上に順位を重ねた縦の列、PC は枠を無くして、順位とサムネイルをカードの横並びにそのまま入れる
-  songLead: "flex shrink-0 flex-col gap-1 sm:contents",
-  // 投稿カードのサムネイル（スマホは幅 112px の小さい 16:9 で、文字を横に並べる。PC は今までどおり幅 144px。thumbButton の上書き）
-  cardThumb: "w-28 sm:w-36",
-  // 順位とお気に入り数のまとまり（スマホは横並びで小さいサムネイルの上、PC はサムネの左に 順位／ハート／票数 を縦並び）
+  // 投稿カードの上の段。スマホは左に小さいサムネイル、右に順位・動画の投稿者名・再生回数を置いて、カードの幅いっぱいを使う。PC は枠を無くして、順位とサムネイルをカードの横並びにそのまま入れる
+  songLead: "flex w-full min-w-0 items-start gap-3 sm:contents",
+  // スマホでサムネイルの右に置く列（上から 順位とお気に入り数・動画の投稿者名・再生回数 を左寄せ）。小窓に出ている曲のカードだけ上を空けて、右上の「再生中」のバッジに重ならないようにする。PC は枠を無くす
+  songLeadSide: "flex min-w-0 flex-1 flex-col items-start gap-1 max-sm:[[aria-current=true]_&]:pt-3 sm:contents",
+  // スマホでサムネイルの右に出す、動画の投稿者名と再生回数（縦並び・左寄せ。PC では出さず、曲名の下の cardVideoMeta を出す）
+  cardVideoMetaSide: "flex min-w-0 flex-col items-start gap-0.5 sm:hidden",
+  // 投稿カードのサムネイル（スマホは幅 112px の小さい 16:9。PC は今までどおり幅 144px。thumbButton の上書き）
+  cardThumb: "order-none w-28 sm:w-36",
+  // 順位とお気に入り数のまとまり（スマホは横並びで小さいサムネイルの右の列のいちばん上、PC はサムネの左に 順位／ハート／票数 を縦並び）
   rankColumn:
-    "order-1 flex shrink-0 items-center gap-2 max-sm:self-center sm:order-none sm:w-10 sm:flex-col sm:gap-0.5",
+    "flex shrink-0 items-center gap-2 sm:-order-1 sm:w-10 sm:flex-col sm:gap-0.5",
   // タブ名の件数バッジ（スマホはどの部門もタブ名の下。PC はタブの幅に収まればタブ名の末尾、収まらなければ折り返してタブ名の下）（選択中は白地・緑文字に反転）
   tabCount:
     "inline-flex min-w-5 items-center justify-center rounded-full bg-green-900 px-1.5 text-xs font-bold text-white group-data-active/count:bg-white group-data-active/count:text-green-900",
@@ -252,20 +256,21 @@ export const UI_STYLES = {
   // 投稿者名のリンク（アイコン＋名前。ふだんは少し太い字で影つき、ホバーで影を消して太字・クリーム色の背景）
   userLink:
     "inline-flex cursor-pointer items-center gap-1 rounded-full px-2 py-0.5 font-medium drop-shadow-md hover:bg-amber-100 hover:font-bold hover:no-underline hover:drop-shadow-none",
-  // カードの文字側（曲名・中毒ポイント・投稿者・ボタン群を縦に並べる。スマホは枠を無くして、曲名の段を小さいサムネイルの横に、最下段をその下にカードの幅いっぱいで置く。PC はカードの高さいっぱいに伸ばし、ボタン群をカードの右下に置く）
-  songBody: "max-sm:contents sm:flex sm:min-w-0 sm:flex-1 sm:flex-col sm:gap-1.5 sm:self-stretch",
-  // カード最下段（左に投稿者、右にボタン群。全画面共通・重ならない。曲名が1行でも下端に寄せる。スマホはサムネイルと曲名の段の下に、カードの幅いっぱいで置く）
-  songFooter: "mt-auto flex flex-wrap items-center justify-between gap-x-2 gap-y-1 max-sm:basis-full",
-  // 下の段の左端に置く #中毒ポイント（押すと曲のページへ）
-  songFooterOshi: "min-w-0",
+  // カードの文字側（曲名・ひとこと・中毒ポイント・投稿者・ボタン群を縦に並べる。スマホはサムネイルの段の下に、カードの幅いっぱいで置く。PC はカードの高さいっぱいに伸ばし、ボタン群をカードの右下に置く）
+  songBody: "flex min-w-0 basis-full flex-col gap-1.5 sm:basis-0 sm:flex-1 sm:self-stretch",
+  // カード最下段（左に投稿者、右にボタン群。全画面共通・重ならない。曲名が1行でも下端に寄せる）
+  songFooter: "mt-auto flex flex-wrap items-center justify-between gap-x-2 gap-y-1",
+  // 下の段の左端に置く #中毒ポイント（押すと曲のページへ。スマホでは出さず、サムネイルの右の cardOshiSide を出す）
+  songFooterOshi: "min-w-0 max-sm:hidden",
+  // スマホでサムネイルの右、再生回数の下に出す #中毒ポイント（左寄せ。折り返さず1行で、入りきらない分は末尾を「…」で省く。全部は曲のページで見られる。PC では出さず、下の段の songFooterOshi を出す）
+  cardOshiSide: "w-full min-w-0 sm:hidden [&_ul]:block [&_ul]:truncate [&_li]:inline [&_li+li]:ml-1",
   // 投稿者名を出すカード用。スマホでは #中毒ポイントだけで1行を使い、次の行に投稿者名（左）とボタン群（右）を置く。PC では1行で、投稿者名がボタン群のすぐ左に来る
   songFooterOshiWithByline: "basis-full sm:flex-1",
   songActions: "ml-auto flex shrink-0 items-center gap-2",
   // 曲名・中毒ポイント・ひとことをまとめた、曲のページへのリンク（ここに乗っている間、カードの地が少し透けて、深緑の縁が出る）
   songMainLink: "flex min-w-0 flex-1 flex-col gap-1.5",
   // 上のリンクと、投稿者名を出さない一覧（マイページ・投稿者の投稿一覧）のボタン群（下端の右）を並べる行
-  // スマホでは、小窓に出ている曲のカードだけ上を空けて、右上の「再生中」のバッジに曲名が重ならないようにする
-  songMainRow: "flex min-w-0 flex-1 items-end gap-2 max-sm:[[aria-current=true]_&]:pt-3",
+  songMainRow: "flex min-w-0 flex-1 items-end gap-2",
   oshiList: "flex flex-wrap justify-start gap-1",
   byline: "flex items-center gap-1 text-xs font-normal text-green-900",
   // 投稿カードの投稿者名に重ねる（リンクの押せる範囲を広げる）
@@ -308,7 +313,7 @@ export const UI_STYLES = {
   // 部門の書体のクラスの後ろに重ねて、中毒ポイントを細く見せる（セロトニンの縁取りを外す。ほかの部門は元から細い書体）
   oshiTagThin: "[-webkit-text-stroke:0]",
   // 投稿カードで、動画の投稿者名と再生回数を横1行に並べる（曲名のすぐ下、ひとことの上）
-  cardVideoMeta: "flex min-w-0 items-start gap-x-2",
+  cardVideoMeta: "flex min-w-0 items-start gap-x-2 max-sm:hidden",
   // 投稿カードに出す、ひとことの頭の部分
   // 色は画面の色（深緑。お気に入りとマイページでは、その画面の濃い色に差し替わる）
   cardComment: "text-sm font-medium text-green-900",
@@ -322,14 +327,16 @@ export const UI_STYLES = {
   // 投稿カードの「#センシティブ」。中毒ポイントの列の末尾に、少し間を空けて赤で出す（灰色の中毒ポイントと見分ける）
   sensitiveTagGap: "ml-2",
   sensitiveTag: "text-red-700",
+  // 投稿カードの「#センシティブ」だけ少し太くする（本文の書体なので太さが効く。再生リストと曲のページは部門の書体のまま）
+  sensitiveTagBold: "font-semibold",
   // 部門の書体のクラスの後ろに重ねて、カードの曲名を太く見せる（部門の書体は太さが1つしか無いので、縁取りで太らせる）
   songTitleBold: "[-webkit-text-stroke:0.5px_currentColor]",
   // 副ボタン（白地・オレンジ枠）
   secondaryButton:
     "cursor-pointer border-orange-600 bg-white text-orange-700 shadow-md hover:bg-orange-50 hover:text-orange-700 hover:shadow-none",
-  // 一覧の下の「遊んだみんなの感想をXで見る」ボタンの行（中央寄せ）
+  // 一覧の下の「皆の感想を X で見る」ボタンの行（中央寄せ）
   xReviewsRow: "flex justify-center",
-  // 「遊んだみんなの感想をXで見る」ボタン（白地・オレンジ枠・影あり、ホバーで薄いオレンジ・影なし）
+  // 「皆の感想を X で見る」ボタン（X は黒のロゴ画像。白地・オレンジ枠・影あり、ホバーで薄いオレンジ・影なし）
   xReviewsButton:
     "inline-flex h-11 cursor-pointer items-center gap-1.5 rounded-lg border border-orange-600 bg-white px-4 text-sm font-bold text-orange-700 shadow-md hover:bg-orange-50 hover:shadow-none",
   // ヘッダー検索の候補リスト（白・角丸・影つき。入力欄の下に重ねる。スマホはヘッダーのすぐ下に、画面の左右いっぱい（余白 0.5rem）で出す。PC は検索フォームの中央にそろえて 32rem まで広げ、画面からはみ出さない）
@@ -371,17 +378,17 @@ export const UI_STYLES = {
   // 拡大表示の X シェアボタン（白地に黒アイコン。音量の行に並べる。ホバーは一覧の X シェアと同じ、グレーの地に白アイコン）
   miniPlayerShare:
     "group inline-flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full bg-white hover:bg-gray-600",
-  // 小窓の「再生リスト」と、拡大表示の「投稿を見る」のボタン（音量の行に X シェアと並べる。「再生リスト」は、スマホの縮小表示の曲名の行にも出し、そこでは終了ボタンと同じ 28px に小さくする。白地に深緑のアイコン。ホバーで深緑の地・白い塗りつぶしのアイコン）
+  // 小窓の「再生リスト」と、拡大表示の「投稿を見る」のボタン（音量の行に X シェアと並べる。「再生リスト」は、スマホの縮小表示の曲名の行にも出し、大きさはどこでも 40px。白地に深緑のアイコン。ホバーで深緑の地・白い塗りつぶしのアイコン）
   miniPlayerOpenPost:
     "group inline-flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full bg-white text-green-900 hover:bg-green-900 hover:text-white focus-visible:bg-green-900 focus-visible:text-white",
   miniPlayerClose:
     "inline-flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full text-green-900 hover:bg-orange-200",
-  // 小窓の終了ボタン（赤いアイコン。ホバーで赤地に白）
+  // 小窓の終了ボタン（スマホは 40px、PC は 28px。赤いアイコン。ホバーで赤地に白）
   miniPlayerStop:
-    "inline-flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-full text-red-700 hover:bg-red-700 hover:text-white focus-visible:bg-red-700 focus-visible:text-white",
+    "inline-flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full text-red-700 sm:size-7 hover:bg-red-700 hover:text-white focus-visible:bg-red-700 focus-visible:text-white",
   // 拡大表示の縮小ボタン（スマホだけ。PC は縮小表示が無いので出さない。小窓の外の右上に、小窓と同じ薄いオレンジ地のつまみ型で載せる。右側は画面の端で切れて見えるよう、右の角を丸めず右の枠も付けない）
   miniPlayerCloseOutside:
-    "absolute right-0 -top-11 inline-flex sm:hidden h-11 w-12 cursor-pointer items-center justify-center rounded-tl-xl border-4 border-r-0 border-b-0 border-white bg-orange-300 pr-1 text-green-900 hover:bg-orange-200",
+    "absolute right-0 -top-12 inline-flex sm:hidden h-12 w-14 cursor-pointer items-center justify-center rounded-tl-xl border-4 border-r-0 border-b-0 border-white bg-orange-300 pr-1 text-green-900 hover:bg-orange-200",
   // 音量スライダー（つまみと軌道をオレンジに）
   miniPlayerVolume: "mini-player-gauge w-full cursor-pointer",
   // サムネイルボタン（16:9・角丸・読み込み前は薄いグレー。ホバーで少し拡大）
@@ -416,7 +423,9 @@ export const UI_STYLES = {
   // 曲情報の白い枠
   detailCard:
     "relative flex flex-col gap-4 rounded-lg border border-green-900/20 bg-white p-4",
-  detailBadgeRow: "flex flex-wrap items-center gap-2",
+  // 部門バッジ・#中毒ポイント・お気に入り数の行。行は折り返さず、中毒ポイントだけが自分の幅の中で折り返す（数が多くても、お気に入り数が次の行へ落ちない）
+  detailBadgeRow: "flex items-center gap-2",
+  detailOshiList: "min-w-0 flex-1",
   // 部門バッジ（深緑地・白文字）
   detailCategoryBadge:
     "rounded-full bg-green-900 px-3 py-0.5 text-xs font-bold text-white",

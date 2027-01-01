@@ -2,7 +2,7 @@ import { APP_NAME, CATEGORIES, SHARE_HASHTAGS, SHARE_SUFFIX, SITE_URL, USER_PAGE
 import type { Song } from "@/lib/songs";
 import { userPath } from "@/lib/user-path";
 
-// X の「#アプリ名」の検索結果（最新順）の URL。一覧の下の「遊んだみんなの感想をXで見る」ボタンが開く
+// X の「#アプリ名」の検索結果（最新順）の URL。一覧の下の「皆の感想を X で見る」ボタンが開く
 export function buildXReviewsUrl(): string {
   return `https://x.com/hashtag/${encodeURIComponent(APP_NAME)}?src=hashtag_click&f=live`;
 }

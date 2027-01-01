@@ -9,7 +9,7 @@ import { SongThumbnailButton } from "@/components/ranking/song-thumbnail-button"
 import { DetailCardFrame } from "@/components/song-detail/detail-card-frame";
 import { ActionButtons } from "@/components/song-detail/action-buttons";
 import { ReportButton } from "@/components/song-detail/report-button";
-import { CATEGORIES, CATEGORY_FONTS, OSHI_POINTS, SONG_DETAIL } from "@/lib/constants";
+import { CATEGORIES, CATEGORY_FONTS, OSHI_POINTS, RANKING_TEXT, SONG_DETAIL } from "@/lib/constants";
 import type { Song } from "@/lib/songs";
 import { UI_STYLES } from "@/lib/ui-styles";
 import { cn } from "@/lib/utils";
@@ -29,7 +29,13 @@ export function SongDetailCard({ song, reported }: { song: Song; reported: boole
               <CategoryName category={category} />
             </span>
           )}
-          <ul className={UI_STYLES.oshiList} aria-label={SONG_DETAIL.oshiPointsLabel}>
+          <ul className={cn(UI_STYLES.oshiList, UI_STYLES.detailOshiList)} aria-label={SONG_DETAIL.oshiPointsLabel}>
+            {/* 「#センシティブ」は列の先頭。書体と間隔は中毒ポイントと同じで、色だけ赤 */}
+            {song.isSensitive && (
+              <li>
+                <span className={cn(UI_STYLES.oshiTag, CATEGORY_FONTS[song.category].className, UI_STYLES.oshiTagThin, UI_STYLES.sensitiveTag)}>{RANKING_TEXT.sensitiveTag}</span>
+              </li>
+            )}
             {OSHI_POINTS.filter((p) => song.oshiPoints.includes(p.id)).map((p) => (
               <li key={p.id}>
                 <span className={cn(UI_STYLES.oshiTag, CATEGORY_FONTS[song.category].className, UI_STYLES.oshiTagThin)}>#{p.label}</span>
