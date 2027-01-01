@@ -21,11 +21,15 @@ import { cn } from "@/lib/utils";
 
 export function SongRow({
   rank,
+  rankLabel = rank,
   queue,
   variant = "ranking",
   showRank = true,
 }: {
+  // 一覧の何番目か（1始まり。再生の並びにも使う）
   rank: number;
+  // 画面に出す順位。同じお気に入り数の曲は同じ数になる。渡さなければ rank と同じ
+  rankLabel?: number;
   queue: Song[];
   variant?: RowVariant;
   showRank?: boolean;
@@ -60,7 +64,7 @@ export function SongRow({
           {showRank && (
             <div className={UI_STYLES.rankColumn}>
               <span className={UI_STYLES.rankNumber}>
-                {rank}
+                {rankLabel}
                 <span className="text-sm">{RANKING_TEXT.rankSuffix}</span>
               </span>
               <FavoriteCount />

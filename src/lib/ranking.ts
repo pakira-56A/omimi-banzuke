@@ -18,3 +18,14 @@ export function rankSongs(songs: Song[], category: CategoryId, oshiPoints: OshiP
     .filter((song) => oshiPoints.length === 0 || song.oshiPoints.some((point) => oshiPoints.includes(point)))
     .sort((a, b) => b.favoriteCount - a.favoriteCount || Date.parse(b.postedAt) - Date.parse(a.postedAt));
 }
+
+// 画面に出す順位。お気に入り数が同じ曲は同じ順位にして、次の曲はその人数ぶん飛ばす（1位が3曲なら、次は4位）。
+// songs は rankSongs で並べ済み（お気に入り数の多い順）の物を渡す。
+export function displayRanks(songs: Song[]): number[] {
+  const ranks: number[] = [];
+  songs.forEach((song, index) => {
+    const tied = index > 0 && songs[index - 1].favoriteCount === song.favoriteCount;
+    ranks.push(tied ? ranks[index - 1] : index + 1);
+  });
+  return ranks;
+}
