@@ -191,6 +191,10 @@ export const UI_STYLES = {
   playlistBody: "flex min-w-0 flex-1 flex-col gap-1",
   // 小窓に出ている曲は、右上の「再生中」のバッジに曲名が重ならないよう、文字の側を下げる
   playlistBodyPlaying: "pt-3",
+  // 再生リストの #中毒ポイント（折り返さず1行で、入りきらない分は末尾を「…」で省く。全部は曲のページで見られる）
+  playlistOshi: "block min-w-0 truncate [&>li]:mr-1 [&>li]:inline",
+  // アイコン＋文字の行（VideoChannel・SongComment）を、折り返さず1行にして、入りきらない分は末尾を「…」で省く
+  oneLineText: "[&>span]:truncate",
   statusMessage: "space-y-2 py-8 text-center text-green-900",
   // ページの見出し（深緑の太字）
   pageTitle: PAGE_TITLE,
@@ -322,7 +326,7 @@ export const UI_STYLES = {
   cardVideoMeta: "flex min-w-0 items-start gap-x-2 max-sm:hidden",
   // 投稿カードに出す、ひとことの頭の部分
   // 色は画面の色（深緑。お気に入りとマイページでは、その画面の濃い色に差し替わる）
-  cardComment: "text-sm font-medium text-green-900",
+  cardComment: "text-sm font-medium text-green-900 [&>span]:truncate",
   // ひとことの1行目の頭に、吹き出しのアイコンを置く（全画面で同じ形）
   commentRow: "flex min-w-0 items-start gap-1 [&>svg]:mt-0.5 [&>svg]:size-4 [&>svg]:shrink-0",
   // 投稿画面のひとこと欄。1行目だけ字を下げ、空いた所に吹き出しのアイコンを置く
@@ -330,8 +334,6 @@ export const UI_STYLES = {
   commentInputIcon: "pointer-events-none absolute top-3 left-3 size-4 text-green-900",
   // 投稿カードの中毒ポイントは灰色にして、ひとことを目立たせる（曲のページは緑のまま）
   oshiTagGray: "text-[#757575]",
-  // 投稿カードの「#センシティブ」。中毒ポイントの列の末尾に、少し間を空けて赤で出す（灰色の中毒ポイントと見分ける）
-  sensitiveTagGap: "ml-2",
   sensitiveTag: "text-red-700",
   // 投稿カードの「#センシティブ」だけ少し太くする（本文の書体なので太さが効く。再生リストと曲のページは部門の書体のまま）
   sensitiveTagBold: "font-semibold",

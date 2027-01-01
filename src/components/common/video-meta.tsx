@@ -4,9 +4,9 @@ import { UI_STYLES } from "@/lib/ui-styles";
 import { cn } from "@/lib/utils";
 
 // YouTube の動画の投稿者名（カチンコのアイコンつき）。動画の候補と投稿カードで同じ形に出す
-export function VideoChannel({ channel }: { channel: string }) {
+export function VideoChannel({ channel, className }: { channel: string; className?: string }) {
   return (
-    <p className={UI_STYLES.candidateMeta}>
+    <p className={cn(UI_STYLES.candidateMeta, className)}>
       <FilmSlateIcon role="img" aria-label={POST_FORM.candidateChannelLabel} />
       <span className="min-w-0 break-words">{channel}</span>
     </p>
