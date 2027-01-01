@@ -240,6 +240,8 @@ erDiagram
 
 ## 技術
 
+![構成図](docs/readme-images/architecture.png)
+
 | カテゴリ | 技術 |
 | ---- | ---- |
 | フロントエンド | Next.js 16（App Router）, React 19, TypeScript, Tailwind CSS 4, shadcn/ui, [BudouX](https://github.com/google/budoux)（シェア画像の改行） |
