@@ -430,8 +430,11 @@ export const UI_STYLES = {
   detailCategoryBadge:
     "rounded-full bg-green-900 px-3 py-0.5 text-xs font-bold text-white",
   detailTitle: "font-display text-xl text-green-900",
-  // サムネイルを横いっぱい・16:9にする（thumbButton の上書き）
-  thumbDetail: "order-none sm:w-full",
+  // 曲のページのサムネイル（左に小さく。スマホは投稿カードと同じ幅 112px、PC は 160px。thumbButton の上書き）
+  thumbDetail: "order-none w-28 sm:w-40",
+  // 曲のページで、小さいサムネイル（左）と、曲名・動画の投稿者名と再生回数（右）を横に並べる
+  detailLead: "flex items-start gap-3",
+  detailLeadSide: "flex min-w-0 flex-1 flex-col gap-1",
   // 投稿者（左）と、一覧のカードと同じアイコンのボタン群（右）
   // 投稿詳細で、曲名の下に動画の投稿者名と再生回数を1行で並べる（投稿カードと同じ形。縦に並べるのは投稿画面のモーダルだけ）
   detailVideoMeta: "flex min-w-0 items-start gap-x-2",
