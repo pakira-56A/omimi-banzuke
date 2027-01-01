@@ -11,7 +11,8 @@ type Handlers = {
   onVolumeObserved: (volume: number, muted: boolean) => void;
   // 今の再生位置と曲の長さ（秒）を読んだ
   onProgress: (loadId: number, position: number, duration: number) => void;
-  onFailed: (loadId: number) => void;
+  // code は YouTube のプレーヤーが返したエラー番号（2・5・100・101・150 など）
+  onFailed: (loadId: number, code: number) => void;
   // YouTube のスクリプト自体を読めなかった（通信が切れている・広告ブロックなど）
   onApiFailed: () => void;
 };
@@ -148,7 +149,7 @@ export function useYouTubePlayer({ videoId, loadId, playing, volume, muted, star
             },
             // 削除・非公開・埋め込み不可などで再生できない
             // 曲を替えた直後に届いた、前の曲のエラーは捨てる（今の曲まで飛ばさない）
-            onError: () => {
+            onError: ({ data }) => {
               let playerUrl = "";
               try {
                 playerUrl = player?.getVideoUrl() ?? "";
@@ -156,7 +157,9 @@ export function useYouTubePlayer({ videoId, loadId, playing, volume, muted, star
                 // 読めなければ、今の曲のエラーとして扱う
               }
               if (isOtherVideo(playerUrl, loadedVideoId.current)) return;
-              latest.current.onFailed(loadedId.current);
+              // 原因を調べられるよう、エラー番号をブラウザのコンソールに残す
+              console.warn("YouTube のプレーヤーが再生できなかった", { code: data, videoId: loadedVideoId.current });
+              latest.current.onFailed(loadedId.current, data);
             },
             // ブラウザが自動再生を止めたときは「停止中」にそろえる（プレーヤーを押せば流れる）
             onAutoplayBlocked: () => {

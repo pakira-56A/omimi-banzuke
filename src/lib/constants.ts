@@ -329,6 +329,10 @@ export const PLAYER = {
   openPlaylist: "再生リスト",
   video: "YouTube のプレーヤー",
   allFailed: "再生できる曲が無かったわｺﾞﾒﾝ",
+  // 並びの途中の1曲が再生できず、次の曲へ進んだとき
+  skipped: (title: string) => `「${title}」は再生できへんから、次の曲へ飛ばしたで`,
+  // 再生できなかったときに YouTube が返した番号（原因を調べる手がかり。知らせの2行目に出す）
+  errorCode: (code: number) => `YouTube のエラー番号：${code}`,
   loadFailed: "YouTube のプレーヤーを読み込めへんかった。通信を確かめて、もう一度押してな",
 } as const;
 
