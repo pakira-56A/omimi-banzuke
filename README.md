@@ -70,8 +70,8 @@ ____
 - X のシェア文には、ハッシュタグ [`#お耳が中毒番付`](https://x.com/search?q=%23お耳が中毒番付&src=typed_query) [`#RUNTEQ祭`](https://x.com/search?q=%23RUNTEQ祭&src=typed_query) が自動で入る（曲のシェアも、投稿一覧のシェアも同じ）
 - シェアしたあとは、[X で `#お耳が中毒番付`](https://x.com/search?q=%23お耳が中毒番付&src=typed_query) を押すと、ほかの人がシェアした曲も探せる
 - 一覧の下の「皆の感想を X で見る」ボタン（X はロゴ）からも、X の `#お耳が中毒番付` の投稿（最新順）を見られる
-  |<img src="docs/readme-images/19_ogp_comment.png" alt="投稿者のひとことが入った OGP 画像" width="300">|<img src="docs/readme-images/21_user_ogp.png" alt="投稿者の投稿一覧をシェアしたときの OGP 画像。投稿者名が入る" width="300">|
-  |--|--|
+  |<img src="docs/readme-images/19_ogp_comment.png" alt="投稿者のひとことが入った OGP 画像" width="300">|<img src="docs/readme-images/21_user_ogp.png" alt="投稿者の投稿一覧をシェアしたときの OGP 画像。投稿者名が入る" width="300">|<img src="docs/readme-images/22_x_search.png" alt="X で #お耳が中毒番付 を検索した実際の画面。シェアされた曲が OGP 画像つきで並ぶ" width="300">|
+  |--|--|--|
 
 **断念したこと**😭
 - 再生中の映像を隠して音だけで聴けるようにしたかったが、YouTube の規定で非表示にできないため、断念した
