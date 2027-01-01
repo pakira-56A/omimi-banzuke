@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import type { ReactNode } from "react";
 import { logError } from "@/lib/log-error";
-import { type EmojiImages, loadMissingGlyphs, splitByEmoji } from "@/lib/share-image-glyphs";
+import { fontPicker, loadMissingGlyphs, type ShareGlyphs, splitByEmoji, splitByFont } from "@/lib/share-image-glyphs";
 import { SHARE_LINE_HEIGHT } from "@/lib/share-image-text";
 
 export const SHARE_IMAGE_SIZE = { width: 1200, height: 630 };
@@ -20,7 +20,7 @@ type ShareDesign = { base: string; fonts: string[]; color: string };
 
 // fonts は先頭が主役の書体。2つ目からは、前の書体に無い字だけに使う。
 // 右上のロゴとアプリ名が入った土台の絵に、文字を真ん中に載せる。text は draw が描く文で、描けない字が残るときは共通の画像にする
-export async function renderShareImage(design: ShareDesign, text: string, draw: (emojis: EmojiImages) => ReactNode): Promise<Response> {
+export async function renderShareImage(design: ShareDesign, text: string, draw: (glyphs: ShareGlyphs) => ReactNode): Promise<Response> {
   const [base, ...bundled] = await Promise.all([
     asset("assets", "ogp", design.base),
     ...design.fonts.map((font) => asset("assets", "fonts", font)),
@@ -44,7 +44,7 @@ export async function renderShareImage(design: ShareDesign, text: string, draw: 
           lineHeight: SHARE_LINE_HEIGHT,
         }}
       >
-        {draw(missing.emojis)}
+        {draw({ emojis: missing.emojis, fontOf: fontPicker(fonts) })}
       </div>
     ),
     {
@@ -61,20 +61,23 @@ export async function renderShareImage(design: ShareDesign, text: string, draw: 
   }
 }
 
-// 折り返さない1行。絵文字は、先に取っておいた絵を、文字と同じ大きさで並べる
-export function ShareLine({ text, fontSize, emojis }: { text: string; fontSize: number; emojis: EmojiImages }) {
+// 折り返さない1行。絵文字は、先に取っておいた絵を、文字と同じ大きさで並べる。
+// 文字は、同じ書体で描く字の続きごとに分けて置き、主役の書体に無い字だけを控えの書体で描かせる
+export function ShareLine({ text, fontSize, glyphs }: { text: string; fontSize: number; glyphs: ShareGlyphs }) {
   // 高さを決めておかないと、絵文字だけの行が縮んで行の間が詰まる
   const height = Math.round(fontSize * SHARE_LINE_HEIGHT);
   return (
     <div style={{ display: "flex", alignItems: "center", height, fontSize, whiteSpace: "pre" }}>
-      {splitByEmoji(text, emojis).map((part, index) =>
+      {splitByEmoji(text, glyphs.emojis).map((part, index) =>
         part.image ? (
           // eslint-disable-next-line @next/next/no-img-element -- 画像の中に描く絵なので、next/image は使えない
           <img key={index} src={part.image} alt="" width={fontSize} height={fontSize} />
         ) : (
-          <div key={index} style={{ display: "flex" }}>
-            {part.text}
-          </div>
+          splitByFont(part.text, glyphs.fontOf).map((run, at) => (
+            <div key={`${index}-${at}`} style={{ display: "flex" }}>
+              {run}
+            </div>
+          ))
         ),
       )}
     </div>

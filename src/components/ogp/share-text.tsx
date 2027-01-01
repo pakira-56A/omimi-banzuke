@@ -23,10 +23,10 @@ export function songShareImage(song: { comment?: string; category: CategoryId } 
   return renderShareImage(
     { ...SONG_DESIGN, fonts: [...new Set([songFont(song.category), ...SONG_FALLBACK_FONTS])] },
     lines.join(""),
-    (emojis) => (
+    (glyphs) => (
       <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", marginTop: 50 }}>
         {lines.map((line, index) => (
-          <ShareLine key={index} text={line} fontSize={fontSize} emojis={emojis} />
+          <ShareLine key={index} text={line} fontSize={fontSize} glyphs={glyphs} />
         ))}
       </div>
     ),
@@ -40,10 +40,10 @@ export function userShareImage(name: string | undefined): Promise<Response> {
   return renderShareImage(
     USER_DESIGN,
     text + SHARE_IMAGE.userCatch,
-    (emojis) => (
+    (glyphs) => (
       <div style={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
-        <ShareLine text={text} fontSize={fontSize} emojis={emojis} />
-        <ShareLine text={SHARE_IMAGE.userCatch} fontSize={88} emojis={emojis} />
+        <ShareLine text={text} fontSize={fontSize} glyphs={glyphs} />
+        <ShareLine text={SHARE_IMAGE.userCatch} fontSize={88} glyphs={glyphs} />
       </div>
     ),
   );

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { rankSongs, sortByNewest } from "@/lib/ranking";
+import { displayRanks, rankSongs, sortByNewest } from "@/lib/ranking";
 import { songIds, testSong } from "@/lib/test-song";
 
 // 並びと「同じ数は新しい順」は src/db/songs.test.ts で見ている。ここは部門と中毒ポイントの絞り込み
@@ -26,5 +26,21 @@ describe("新着順", () => {
     const before = songIds(songs);
     sortByNewest(songs);
     expect(songIds(songs)).toEqual(before);
+  });
+});
+
+describe("画面に出す順位", () => {
+  const counted = (counts: number[]) => counts.map((favoriteCount, i) => testSong(`曲${i}`, { favoriteCount }));
+
+  it("お気に入り数が同じ曲は同じ順位にして、次の曲はその曲数ぶん飛ばす", () => {
+    expect(displayRanks(counted([5, 5, 5, 3, 1, 1, 0]))).toEqual([1, 1, 1, 4, 5, 5, 7]);
+  });
+
+  it("同じ数が無ければ、上から 1・2・3 と付ける", () => {
+    expect(displayRanks(counted([3, 2, 1]))).toEqual([1, 2, 3]);
+  });
+
+  it("曲が無ければ空", () => {
+    expect(displayRanks([])).toEqual([]);
   });
 });

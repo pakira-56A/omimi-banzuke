@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import type { CSSProperties } from "react";
 import { UI_STYLES } from "@/lib/ui-styles";
 
 type Tip = { text: string; x: number; y: number; below: boolean };
@@ -22,6 +23,20 @@ function findIconOnlyTarget(node: EventTarget | null): HTMLElement | null {
 
 export function IconTooltip() {
   const [tip, setTip] = useState<Tip | null>(null);
+  const boxRef = useRef<HTMLDivElement>(null);
+  // 吹き出しが画面の左右からはみ出す幅（正なら左へ、負なら右へ寄せる）
+  const [shift, setShift] = useState(0);
+
+  // 描いたあとに幅を測り、画面の端から 4px より外へ出る分だけ内へ寄せる（見出しの行の右端のボタンで、名前入りの長い吹き出しが切れるため）
+  useLayoutEffect(() => {
+    const box = boxRef.current;
+    if (!tip || !box) return;
+    const width = box.offsetWidth;
+    const margin = 4;
+    const over = tip.x + width / 2 - (document.documentElement.clientWidth - margin);
+    const under = margin - (tip.x - width / 2);
+    setShift(over > 0 ? over : under > 0 ? -under : 0);
+  }, [tip]);
 
   useEffect(() => {
     const showFor = (el: HTMLElement) => {
@@ -75,9 +90,10 @@ export function IconTooltip() {
   if (!tip) return null;
   return (
     <div
+      ref={boxRef}
       role="presentation"
       className={tip.below ? UI_STYLES.iconTooltipBelow : UI_STYLES.iconTooltip}
-      style={{ left: tip.x, top: tip.y }}
+      style={{ left: tip.x, top: tip.y, "--tip-shift": `${shift}px` } as CSSProperties}
     >
       {tip.text}
     </div>

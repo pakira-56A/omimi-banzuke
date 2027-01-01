@@ -2,6 +2,7 @@ import Link from "next/link";
 import { EmptyAction } from "@/components/ranking/empty-action";
 import { SongRow } from "@/components/ranking/song-row";
 import { RANKING_TEXT } from "@/lib/constants";
+import { displayRanks } from "@/lib/ranking";
 import type { RowVariant, Song } from "@/lib/songs";
 import { UI_STYLES } from "@/lib/ui-styles";
 
@@ -22,11 +23,14 @@ export function RankingList({ songs, variant = "ranking", showRank = true }: { s
     );
   }
 
+  // 同じお気に入り数の曲は同じ順位で出す（順位を出さない一覧では使わない）
+  const ranks = showRank ? displayRanks(songs) : [];
+
   return (
     <ol className="space-y-2">
       {songs.map((song, index) => (
         <li key={song.id}>
-          <SongRow rank={index + 1} queue={songs} variant={variant} showRank={showRank} />
+          <SongRow rank={index + 1} rankLabel={ranks[index]} queue={songs} variant={variant} showRank={showRank} />
         </li>
       ))}
     </ol>

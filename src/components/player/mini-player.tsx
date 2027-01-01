@@ -56,9 +56,11 @@ function MiniPlayerBody({ current }: { current: Song }) {
     onPaused: player.reportPaused,
     onEnded: player.reportEnded,
     onVolumeObserved: player.reportVolume,
-    onFailed: (loadId) => {
-      // 並びの全曲が再生できなかったら、小窓を閉じる前に理由を出す
-      if (loadId === player.loadId && isLastFailure(player)) toast.error(PLAYER.allFailed);
+    onFailed: (loadId, code) => {
+      // 再生できなかった曲は、黙って飛ばさずに知らせる。並びの全曲が再生できなかったら、小窓を閉じる前に理由を出す
+      if (loadId === player.loadId) {
+        toast.error(isLastFailure(player) ? PLAYER.allFailed : PLAYER.skipped(current.title), { description: PLAYER.errorCode(code) });
+      }
       player.reportFailed(loadId);
     },
     onApiFailed: () => {

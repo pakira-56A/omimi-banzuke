@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { emojiUrl, glyphFinder, loadMissingGlyphs, splitByEmoji } from "@/lib/share-image-glyphs";
+import { emojiUrl, fontPicker, glyphFinder, loadMissingGlyphs, splitByEmoji, splitByFont } from "@/lib/share-image-glyphs";
 
 const font = (name: string) => readFileSync(join(process.cwd(), "src/assets/fonts", name));
 const rocknRoll = font("RocknRollOne-Regular.ttf");
@@ -113,5 +113,29 @@ describe("loadMissingGlyphs", () => {
     expect(await loadMissingGlyphs("𠮷𠦝", [rocknRoll, omimi, mochiy])).toBeNull();
     expect(await loadMissingGlyphs("𠦝𠮷", [rocknRoll, omimi, mochiy])).toEqual(NOTHING);
     expect(await loadMissingGlyphs("𠮷𠮷", [rocknRoll, omimi, mochiy])).toEqual(NOTHING);
+  });
+});
+
+describe("splitByFont", () => {
+  // 主役の書体と、その書体に無い記号。控えは、シェア画像で実際に使う書体
+  const cases = [
+    { main: "OmimiGothic-Thin.ttf", fallback: "KaiseiDecol-Bold.ttf", mark: "─" },
+    { main: "MochiyPopOne-Thin.ttf", fallback: "KaiseiDecol-Bold.ttf", mark: "─" },
+    { main: "KaiseiDecol-Bold.ttf", fallback: "OmimiGothic-Thin.ttf", mark: "﨑" },
+    { main: "RocknRollOne-Regular.ttf", fallback: "OmimiGothic-Thin.ttf", mark: "﨑" },
+  ];
+  it.each(cases)("$main で、行の先頭が書体に無い字（$mark）でも、残りの字を別のかたまりにする", ({ main, fallback, mark }) => {
+    const fontOf = fontPicker([font(main), font(fallback)]);
+    expect([fontOf(mark), fontOf("ま")]).toEqual([1, 0]);
+    expect(splitByFont(`${mark}${mark}まだ効かない`, fontOf)).toEqual([`${mark}${mark}`, "まだ効かない"]);
+    expect(splitByFont(`まだ${mark}${mark}効かない`, fontOf)).toEqual(["まだ", `${mark}${mark}`, "効かない"]);
+  });
+
+  it("主役の書体にある字だけなら分けず、どの書体にも無い字は別のかたまりにする", () => {
+    const fontOf = fontPicker([rocknRoll, omimi]);
+    expect(splitByFont("Taro は最高", fontOf)).toEqual(["Taro は最高"]);
+    expect(fontOf("한")).toBe(-1);
+    expect(splitByFont("﨑한国", fontOf)).toEqual(["﨑", "한", "国"]);
+    expect(splitByFont("", fontOf)).toEqual([]);
   });
 });

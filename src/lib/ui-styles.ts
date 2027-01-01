@@ -237,15 +237,17 @@ export const UI_STYLES = {
   // 順位の数字（オレンジ）
   rankNumber:
     "shrink-0 whitespace-nowrap text-center font-display text-lg tabular-nums text-orange-700",
-  // 投稿カードの上の段。スマホは左に小さいサムネイル、右に順位・動画の投稿者名・再生回数を置いて、カードの幅いっぱいを使う。PC は枠を無くして、順位とサムネイルをカードの横並びにそのまま入れる
+  // 投稿カードのサムネイルの段。スマホは左に小さいサムネイル、右に動画の投稿者名・再生回数・#中毒ポイントを置いて、カードの幅いっぱいを使う（順位を出す一覧では、この段の上に順位の段が来る）。PC は枠を無くして、サムネイルをカードの横並びにそのまま入れる
   songLead: "flex w-full min-w-0 items-start gap-3 sm:contents",
-  // スマホでサムネイルの右に置く列（上から 順位とお気に入り数・動画の投稿者名・再生回数 を左寄せ）。小窓に出ている曲のカードだけ上を空けて、右上の「再生中」のバッジに重ならないようにする。PC は枠を無くす
-  songLeadSide: "flex min-w-0 flex-1 flex-col items-start gap-1 max-sm:[[aria-current=true]_&]:pt-3 sm:contents",
+  // スマホでサムネイルの右に置く列（上から 動画の投稿者名・再生回数・#中毒ポイント を左寄せ）。PC は枠を無くす
+  songLeadSide: "flex min-w-0 flex-1 flex-col items-start gap-1 sm:contents",
+  // 順位を出さない一覧のスマホのカードで、小窓に出ている曲のカードだけ列の上を空けて、右上の「再生中」のバッジに重ならないようにする（順位を出す一覧は、上の順位の段がバッジの高さを受けるので要らない）
+  songLeadSideBadgeGap: "max-sm:[[aria-current=true]_&]:pt-3",
   // スマホでサムネイルの右に出す、動画の投稿者名と再生回数（縦並び・左寄せ。PC では出さず、曲名の下の cardVideoMeta を出す）
   cardVideoMetaSide: "flex min-w-0 flex-col items-start gap-0.5 sm:hidden",
   // 投稿カードのサムネイル（スマホは幅 112px の小さい 16:9。PC は今までどおり幅 144px。thumbButton の上書き）
   cardThumb: "order-none w-28 sm:w-36",
-  // 順位とお気に入り数のまとまり（スマホは横並びで小さいサムネイルの右の列のいちばん上、PC はサムネの左に 順位／ハート／票数 を縦並び）
+  // 順位とお気に入り数のまとまり（スマホは横並びでサムネイルの上の段。次に来るサムネイルの段が幅いっぱいなので、この段だけで1行になる。PC はサムネの左に 順位／ハート／票数 を縦並び）
   rankColumn:
     "flex shrink-0 items-center gap-2 sm:-order-1 sm:w-10 sm:flex-col sm:gap-0.5",
   // タブ名の件数バッジ（スマホはどの部門もタブ名の下。PC はタブの幅に収まればタブ名の末尾、収まらなければ折り返してタブ名の下）（選択中は白地・緑文字に反転）
@@ -281,6 +283,9 @@ export const UI_STYLES = {
   // Xシェアボタン（カード最下段のボタン群。ふだんは背景なし・薄い黒ロゴ・影あり、ホバーでグレー背景・白ロゴ・影なし）
   xShareButton:
     "group inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-lg hover:bg-gray-600",
+  // 見出しの行（マイページ・投稿者のページ）の Xシェアボタン。ふだんはグレー背景・白ロゴ・影あり、ホバーで白背景・黒ロゴ・影なし
+  xShareButtonFilled:
+    "group inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-gray-600 bg-gray-600 shadow-md hover:bg-white hover:shadow-none",
   // 右端のボタン（お気に入り解除）。ふだんは背景なし、ホバーでページの基調色の背景・白アイコン
   songActionButton: SONG_ICON_GREEN,
   // 他の人の投稿一覧の右端（お気に入り登録/解除。紫）
@@ -302,12 +307,13 @@ export const UI_STYLES = {
   // 曲のページのお気に入り数（部門・中毒ポイントの行の右端。どの幅でもハートと数字を横並び）
   favoriteCountInline:
     "ml-auto inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-sm font-bold tabular-nums text-fuchsia-700",
-  // アイコンだけのボタンにホバーしたとき出る機能名の吹き出し（対象ボタンの真上に固定表示。グレーの地に細い白枠）
+  // アイコンだけのボタンにホバーしたとき出る機能名の吹き出し（対象ボタンの真上に固定表示。グレーの地に細い白枠）。
+  // 文面の改行はそのまま出す。画面の端からはみ出す分は --tip-shift で内へ寄せ、しっぽはボタンの真上に残す
   iconTooltip:
-    "pointer-events-none fixed z-[9999] -translate-x-1/2 -translate-y-full -mt-2.5 whitespace-nowrap rounded-md border border-white bg-gray-600 px-2 py-1 text-xs font-bold text-white after:border-b after:border-r after:border-white after:-bottom-1 after:absolute after:left-1/2 after:size-2 after:-translate-x-1/2 after:rotate-45 after:bg-gray-600 after:content-['']",
+    "pointer-events-none fixed z-[9999] -translate-x-1/2 -translate-y-full -mt-2.5 ml-[calc(var(--tip-shift,0px)*-1)] whitespace-pre text-center rounded-md border border-white bg-gray-600 px-2 py-1 text-xs font-bold text-white after:border-b after:border-r after:border-white after:-bottom-1 after:absolute after:left-[calc(50%+var(--tip-shift,0px))] after:size-2 after:-translate-x-1/2 after:rotate-45 after:bg-gray-600 after:content-['']",
   // 虫眼鏡ボタンと、スマホの小窓の「前へ」「次へ」は、吹き出しをボタンの下に出す
   iconTooltipBelow:
-    "pointer-events-none fixed z-[9999] -translate-x-1/2 mt-2.5 whitespace-nowrap rounded-md border border-white bg-gray-600 px-2 py-1 text-xs font-bold text-white after:border-t after:border-l after:border-white after:-top-1 after:absolute after:left-1/2 after:size-2 after:-translate-x-1/2 after:rotate-45 after:bg-gray-600 after:content-['']",
+    "pointer-events-none fixed z-[9999] -translate-x-1/2 mt-2.5 ml-[calc(var(--tip-shift,0px)*-1)] whitespace-pre text-center rounded-md border border-white bg-gray-600 px-2 py-1 text-xs font-bold text-white after:border-t after:border-l after:border-white after:-top-1 after:absolute after:left-[calc(50%+var(--tip-shift,0px))] after:size-2 after:-translate-x-1/2 after:rotate-45 after:bg-gray-600 after:content-['']",
   // 中毒ポイントの表示（「#中毒ポイント」・背景なし）
   oshiTag: "text-xs font-normal text-green-900",
   // 部門の書体のクラスの後ろに重ねて、中毒ポイントを細く見せる（セロトニンの縁取りを外す。ほかの部門は元から細い書体）
