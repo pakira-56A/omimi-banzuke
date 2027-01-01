@@ -5,9 +5,10 @@
 
 ### マイナーだけど脳に残る中毒性のある曲を、投稿・お気に入りして再生・シェアするアプリ
 
-- お気に入り登録された数がそのまま順位（中毒者数順）になるよ
+- お気に入り登録された数がそのまま順位（中毒者数順）になるよ。同じ数の曲は同じ順位（1位が3曲なら、次は4位）
 - 曲は YouTube から投稿し、聴くと出ると**思う**もの（`ドーパミン` `セロトニン` `微笑み`）と、中毒ポイント（声・歌い方・歌詞・音・リズム）を添える  
 - 未ログインでも閲覧・視聴・Xシェアと、投稿画面への入力ができ、ログインすると投稿・お気に入りが可能
+- ヘッダーのボタンでログインすると、マイページへ移る（名前とアイコンをすぐ変えられる）
 - 自分が投稿した一覧もXシェアできます
 
 ### 紹介動画（約1分・音あり）
@@ -45,8 +46,10 @@ ____
 
 - 画面を移っても再生が途切れないので、聴きながら次の投稿を探せる
 - 再生中の投稿の詳細を見たり、X でシェアしたりできる
-- 絞り込んで再生するときは、条件を選ぶたびに、ボタンの曲数が変わる  
-  |<img src="docs/readme-images/15_page_continues.gif" alt="一覧で曲を流したまま曲のページへ移っても、再生が続く" width="300">|<img src="docs/readme-images/13_filter_count.gif" alt="条件を選ぶと、再生ボタンの曲数が変わる" width="300">|
+- 絞り込んで再生するときは、条件を選ぶたびに、ボタンの上の「N件（合計の再生時間）を」が変わる
+- お気に入り・自分の投稿・センシティブは、行ごとに「ふくむ／だけ／除く」から選べる（センシティブは、投稿者が `#センシティブ` の印を付けた曲。一覧では隠さず、流したくない人は「除く」で外せる）
+- 「一覧で見る」を押すと、絞り込んだ曲が再生リストの画面に並び、流す前に中身を確かめられる  
+  |<img src="docs/readme-images/15_page_continues.gif" alt="一覧で曲を流したまま曲のページへ移っても、再生が続く" width="300">|<img src="docs/readme-images/13_filter_count.gif" alt="条件を選ぶと、ボタンの上の件数と合計の再生時間が変わる" width="300">|
   |--|--|
 
 **未知と出会える・布教しがいがある**
@@ -71,13 +74,13 @@ ____
 <table>
   <tr><th align="center" nowrap>番付（全投稿一覧／中毒者数順）</th><th align="center" nowrap>絞り込んで再生</th></tr>
   <tr><td align="center"><img src="docs/readme-images/01_ranking.gif" alt="番付" width="250"></td><td align="center"><img src="docs/readme-images/02_filter.gif" alt="絞り込んで再生" width="250"></td></tr>
-  <tr><td align="center" nowrap>中毒者数順は、お気に入りの多い順に並ぶ</td><td align="center" nowrap>部門と中毒ポイントで絞り、続けて再生できる</td></tr>
+  <tr><td align="center" nowrap>中毒者数順は、お気に入りの多い順に並ぶ（同じ数は同じ順位）</td><td align="center" nowrap>部門・中毒ポイント・再生対象で絞り、続けて再生できる</td></tr>
 </table>
 
 <table>
   <tr><th align="center" nowrap>投稿カードと曲のページ</th><th align="center" nowrap>曲の検索</th></tr>
   <tr><td align="center"><img src="docs/readme-images/03_detail.png" alt="曲のページ" width="250"></td><td align="center"><img src="docs/readme-images/04_search.gif" alt="曲の検索" width="250"></td></tr>
-  <tr><td align="center" nowrap>曲名や再生回数、投稿者のひとことを見られる</td><td align="center" nowrap>曲名・投稿者名・チャンネル名から探せる</td></tr>
+  <tr><td align="center" nowrap>サムネイルの右に動画の投稿者名と再生回数、下に曲名とひとこと</td><td align="center" nowrap>曲名・投稿者名・チャンネル名から探せる</td></tr>
 </table>
 
 <table>
