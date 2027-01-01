@@ -126,11 +126,7 @@ ____
 
 
 ____
-## 制作時間
-
-12/26 まではオーナーの申告。
-12/27 からは、コミットの時刻から計算した（間が60分以内のコミットを1回の作業にまとめ、1回ごとに「最初から最後までの時間＋30分」を足した）。
-**合計 約66時間〜**（時間が未記録の日を除く。12/26 までが32時間半、12/27 からが約33時間半）。
+## 制作時間（約66時間）
 
 ```mermaid
 %%{init: {'theme':'base', 'gantt':{'barHeight':28,'barGap':10,'leftPadding':90}, 'themeCSS':'.taskText,.taskTextOutsideRight,.taskTextOutsideLeft,.sectionTitle{font-weight:800 !important;}', 'themeVariables':{'doneTaskBkgColor':'#bfe6b8','doneTaskBorderColor':'#3f9a4a','taskBkgColor':'#ffd59e','taskBorderColor':'#e08a1e','taskTextColor':'#1a1a1a','taskTextDarkColor':'#1a1a1a','taskTextOutsideColor':'#1a1a1a'}}}%%
