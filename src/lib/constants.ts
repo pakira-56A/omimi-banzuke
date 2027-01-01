@@ -56,7 +56,7 @@ export const LIMITS = {
   maxStartSeconds: 24 * 60 * 60,
   oshiCommentMaxLength: 50,
   // 投稿カードに出す、ひとことの頭の文字数。超えた分は「...」にする
-  cardCommentLength: 20,
+  cardCommentLength: 18,
   // 通報がこの件数たまったら、投稿を自動で隠す
   reportsToHide: 3,
   // 1人（1アカウント）が1分に通報を送れる回数（投稿をまたいだ合計）。仮の値
@@ -334,6 +334,14 @@ export const PLAYER = {
 
 // Xシェアボタンの名前（吹き出しと読み上げ）
 export const X_SHARE_LABEL = "投稿をシェア";
+
+// 一覧の下に置く、X のハッシュタグ検索を開くボタンの文言
+// 一覧の下のボタンの文言。「X」の所は X のロゴ画像を挟む（読み上げ用は label）
+export const X_REVIEWS_LABEL = {
+  before: "皆の感想を",
+  after: "で見る",
+  label: "皆の感想をXで見る",
+} as const;
 
 // 投稿画面（/post/create）と編集画面の入力欄の文言
 export const POST_FORM = {
