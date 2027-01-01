@@ -334,8 +334,6 @@ export const UI_STYLES = {
   commentInputIcon: "pointer-events-none absolute top-3 left-3 size-4 text-green-900",
   // 投稿カードの中毒ポイントは灰色にして、ひとことを目立たせる（曲のページは緑のまま）
   oshiTagGray: "text-[#757575]",
-  // 投稿カードの「#センシティブ」。中毒ポイントの列の末尾に、少し間を空けて赤で出す（灰色の中毒ポイントと見分ける）
-  sensitiveTagGap: "ml-2",
   sensitiveTag: "text-red-700",
   // 投稿カードの「#センシティブ」だけ少し太くする（本文の書体なので太さが効く。再生リストと曲のページは部門の書体のまま）
   sensitiveTagBold: "font-semibold",
