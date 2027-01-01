@@ -173,6 +173,7 @@ erDiagram
     text channel_title "動画の投稿者名（投稿した時点）"
     integer view_count "再生回数（投稿した時点）"
     integer start_seconds "再生を始める秒。空なら頭から"
+    integer duration_seconds "動画の長さ（秒。投稿した時点）。空でもよい"
     text user_id FK
     timestamptz created_at
     timestamptz fetched_at
@@ -189,7 +190,7 @@ erDiagram
   }
   song_reports {
     text song_id PK, FK
-    text line_key PK "通報した回線の印"
+    text line_key PK "通報した人の印（アカウントと曲から作る。列の名前は回線で数えていたころのまま）"
   }
   search_usages {
     text user_id PK, FK
