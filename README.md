@@ -14,7 +14,6 @@
 ### 紹介動画（約2分・音あり）
 
 https://github.com/user-attachments/assets/836d784d-fc02-4c48-a299-bdd28a2bb743
-　
 
 ### 解説記事・ユーザーの反応
 <a href="https://qiita.com/pakira-56A/items/44b69edd84a755883c83">
