@@ -12,8 +12,7 @@
 - 自分が投稿した一覧もXシェアできます
 
 ### 紹介動画（約2分・音なし）
-
-https://github.com/user-attachments/assets/a21602b4-1a0d-4307-8f73-39ab97dbcbdf
+https://github.com/user-attachments/assets/836d784d-fc02-4c48-a299-bdd28a2bb743
 
 ## 作った理由
 - 脳を焼かれた腹いせに、誰かに聴かせたい気持ちをぶつけたかったから😭  
