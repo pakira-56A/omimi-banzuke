@@ -12,6 +12,7 @@
 - 自分が投稿した一覧もXシェアできます
 
 ### 紹介動画（約2分・音あり）
+
 https://github.com/user-attachments/assets/836d784d-fc02-4c48-a299-bdd28a2bb743
 　
 
