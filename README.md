@@ -13,6 +13,13 @@
 
 ### 紹介動画（約2分・音あり）
 https://github.com/user-attachments/assets/836d784d-fc02-4c48-a299-bdd28a2bb743
+　
+
+### 解説記事・ユーザーの反応
+<a href="https://qiita.com/pakira-56A/items/44b69edd84a755883c83">
+  <img width="400" alt="【個人開発】脳を焼かれた曲を布教するアプリ「お耳が中毒番付」を作りました" src="https://github.com/user-attachments/assets/ae056efd-853c-46c6-9524-9048727714e5" />
+</a>
+
 
 ## 作った理由
 - 脳を焼かれた腹いせに、誰かに聴かせたい気持ちをぶつけたかったから😭  
