@@ -252,3 +252,7 @@ erDiagram
 | API | YouTube Data API v3, YouTube IFrame Player API |
 | テスト | Vitest, PGlite（メモリ上の Postgres） |
 | 検査・CI | ESLint, knip, jscpd, husky, GitHub Actions |
+
+※ Claude codeを使ったAI駆動開発です。  
+- サーバー代を課金をしたくなかったこととから、基本的にVercelと相性の良く無料で運用できるものを選びました
+- 私自身はベーシック認証で会員登録/ログインする操作が煩わしくて嫌いなので、実装するならGoogle認証一択
